@@ -1,0 +1,2 @@
+- T1003.006 OS Credential Dumping: DCSync. Adversaries may attempt to access credentials and other sensitive information by abusing a Windows Domain Controller's application programming interface (API) to simulate the replication process from a remote domain controller using a technique called DCSync.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

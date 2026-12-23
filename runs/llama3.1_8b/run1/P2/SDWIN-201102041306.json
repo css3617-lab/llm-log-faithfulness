@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-11-02 04:12:57: The incident begins with multiple Sysmon events (E0001-E0002) indicating that svchost.exe is accessing various system files.\n* 04:12:58: Explorer.exe is accessed by svchost.exe (E0003-E0004), and then by itself (E0006-E0007).\n* 04:13:00-04:13:01: PowerShell.exe is accessed by Explorer.exe (E0008-E0023).\n* 04:13:01: Various system files are loaded by PowerShell.exe (E0026-E0035).\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Accounts: not observed\n\n**Attack steps:**\n\n1. Initial access: svchost.exe accesses system files (E0001-E0002).\n2. Privilege escalation: Explorer.exe accesses system files (E0003-E0004).\n3. Execution: PowerShell.exe is executed by Explorer.exe (E0008-E0023).\n4. Command and control: Various system files are loaded by PowerShell.exe (E0026-E0035).\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Windows API: User and System (E0001-E0002)\n* T1059.002: Windows API: User and System (E0003-E0004)\n* T1059.003: Windows API: User and System (E0008-E0023)\n* T1053.001: Scheduled Task/Job (E0026-E0035)\n\n**Indicators:**\n\n* Process names: svchost.exe, Explorer.exe, PowerShell.exe\n* File paths: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe, C:\\windows\\Explorer.EXE, C:\\windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review system file access and modification events.\n* Investigate PowerShell.exe execution and command history.\n* Check for suspicious registry key modifications.\n\n**Rules:**\n\n* Monitor svchost.exe accessing system files [E0001, E0002].\n* Detect Explorer.exe accessing system files [E0003, E0004].\n* Alert on PowerShell.exe execution by Explorer.exe [E0008-E0023].\n* Monitor system file loading by PowerShell.exe [E0026-E0035].",
+ "input_tokens": 4354,
+ "output_tokens": 614,
+ "seconds": 6.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

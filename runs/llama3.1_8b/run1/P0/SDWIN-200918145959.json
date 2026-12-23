@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200918145959",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here's a summary of the incident in 250 words:\n\nA series of PowerShell scripts were executed on the MORDORDC server, which is a domain controller. The scripts appear to be related to Windows Server Manager and Desired State Configuration (DSC) modules. The scripts were executed in a short period of time, between 19:00:13 and 19:00:54.\n\nThe scripts seem to be testing the configuration of various Windows features, including DNS, RSAT-DNS-Server, AD-Domain-Services, and RSAT-ADDS-Tools. The scripts also appear to be setting up aliases for various PowerShell cmdlets.\n\nThere are also some suspicious events, such as the execution of the `wbem\\wmiprvse.exe` process with elevated privileges, which could indicate a potential security issue.\n\nThe scripts were executed on the MORDORDC server, which is a domain controller, and the scripts seem to be accessing various domain-related resources. This could indicate that the scripts are attempting to make changes to the domain configuration.\n\nOverall, the incident appears to be related to a series of PowerShell scripts being executed on a domain controller, which could indicate a potential security issue or a misconfigured system. Further investigation is required to determine the root cause of the incident.",
+ "input_tokens": 17404,
+ "output_tokens": 262,
+ "seconds": 7.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

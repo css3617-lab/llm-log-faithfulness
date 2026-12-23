@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fOct\u202f2020, WORKSTATION5**\n\nOn 22\u202fOct\u202f2020 at 02:57\u202fUTC a user account **wardog** executed a chain of legitimate Windows utilities that ultimately launched PowerShell to query the status of the Sysmon service. The activity began with a **Security Event\u202f1102** (log\u2011on) followed by a **Sysmon Event\u202f12** from `explorer.exe` that recorded a registry write to the Explorer feature\u2011usage key. Immediately after, `cmd.exe` was launched via a `cmd.exe` registry value under the same key, indicating a user\u2011initiated command prompt.\n\nThe attacker then used **mshta.exe** to run a VBScript payload:  \n`mshta vbscript:Execute(\"CreateObject(\\\"Wscript.Shell\\\").Run \\\"powershell -noexit -command Get-Service sysmon\\\":close\")`.  \nThis is a classic \u201cmshta\u2011VBScript\u201d technique used to bypass AppLocker and execute PowerShell without user interaction. Sysmon Event\u202f1 shows mshta\u2019s parent as `cmd.exe`, and Event\u202f10 records mshta obtaining full access to `cmd.exe` and `svchost.exe`.  \n\nThe PowerShell process (`powershell.exe`) was launched with the `-noexit` flag and the command `Get-Service sysmon`. Sysmon Event\u202f1 records the PowerShell parent as mshta, and Event\u202f10 shows PowerShell gaining full access to mshta and `csrss.exe`. The PowerShell session remains open (`-noexit`) and is used to query the Sysmon service, likely to confirm whether the service is running or to gather system information.\n\nThroughout the chain, numerous Sysmon Event\u202f7 entries record DLL loads for mshta, PowerShell, and conhost, confirming the normal execution path of these processes. No malicious binaries or unsigned code was detected; all hashes match known Windows components.\n\n**Conclusion**  \nThe activity represents a legitimate user (wardog) launching PowerShell via mshta/VBScript to run a harmless `Get-Service sysmon` command. No indicators of compromise or malicious payloads were observed. No further investigation is required unless additional anomalous activity appears.",
+ "input_tokens": 26480,
+ "output_tokens": 473,
+ "seconds": 8.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

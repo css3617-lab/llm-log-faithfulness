@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here's a summary of the incident in 250 words:\n\nThe incident involves a Windows host, WORKSTATION5, experiencing a series of events between 04:12:57 and 04:13:03 on November 2, 2020. The events are primarily related to system calls, process creations, and registry modifications.\n\nAt 04:12:57, there are multiple instances of process creations by the Explorer.exe process, which is a legitimate Windows process. However, some of these creations are suspicious, as they involve accessing the registry and creating new keys.\n\nBetween 04:12:58 and 04:13:00, there are several instances of registry modifications, including changes to the UserAssist and FeatureUsage keys. These modifications are likely related to the creation of new registry keys by the Explorer.exe process.\n\nAt 04:13:01, there are multiple instances of system calls, including the loading of DLLs and the creation of new processes. Some of these system calls are related to the loading of DLLs, such as httpapi.dll and dnsapi.dll, which are legitimate Windows DLLs.\n\nHowever, some of the system calls are suspicious, as they involve accessing the registry and creating new keys. Additionally, there are multiple instances of process creations by the WindowsPowerShell.exe process, which is a legitimate Windows process.\n\nOverall, the incident suggests that the WORKSTATION5 host is experiencing some kind of malware or malicious activity, which is causing the Explorer.exe and WindowsPowerShell.exe processes to create new registry keys and access the registry in suspicious ways.",
+ "input_tokens": 4235,
+ "output_tokens": 322,
+ "seconds": 4.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

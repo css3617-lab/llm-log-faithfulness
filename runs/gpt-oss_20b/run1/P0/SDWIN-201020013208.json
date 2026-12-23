@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (10\u202fOct\u202f2020)**  \n\n*Event context* \u2013 A single workstation (WORKSTATION5) was observed executing a rapid sequence of processes and registry modifications between 05:31:50 and 05:32:06 UTC. The host\u2019s security log shows a reset of the event log (Event\u202f1102) followed by a series of audit failures (5158, 5156). The system event 104 indicates a service restart.  \n\n*Malicious activity* \u2013  \n- **Raccine.exe** (a known RAT) was launched from Explorer.exe (Event\u202fE0011).  \n- A PowerShell instance was spawned (Event\u202fE0037\u2011E0041) and used to load a large number of DLLs (credui.dll, wincredui.dll, comctl32.dll, etc.) and to access sensitive registry keys (HKU\\\u2026\\SystemCertificates\\MY, Terminal Services policies).  \n- The PowerShell process also accessed the SAM/LSASS process (Event\u202fE0042) and loaded netutils.dll (Event\u202fE0064), indicating credential dumping or lateral movement attempts.  \n- Multiple prefetch files for Raccine.exe, conhost.exe, and other system binaries were created (Events\u202fE0015\u2011E0031), suggesting persistence or execution via scheduled tasks.  \n- The attacker manipulated UserAssist and ActivityDataModel registry entries (Events\u202fE0012\u2011E0015) and modified Terminal Services settings (Events\u202fE0060\u2011E0061), likely to maintain persistence and enable remote access.  \n\n*Indicators* \u2013  \n- Process chain: svchost.exe \u2192 Explorer.exe \u2192 Raccine.exe \u2192 PowerShell.exe.  \n- Registry writes to HKU\\\u2026\\UserAssist, HKU\\\u2026\\ActivityDataModel, HKLM\\\u2026\\Terminal Server.  \n- Prefetch files for Raccine.exe, conhost.exe, and PowerShell.  \n- Multiple DLL loads by PowerShell, including credential\u2011dumping utilities.  \n\n*Recommended actions* \u2013  \n1. Isolate WORKSTATION5 from the network.  \n2. Conduct a full forensic imaging and memory capture.  \n3. Verify the integrity of system binaries and registry hives.  \n4. Review and harden Terminal Services and PowerShell execution policies.  \n5. Correlate with other hosts for lateral movement evidence.  \n\nThis activity represents a classic RAT deployment with PowerShell\u2011based persistence and credential\u2011dumping attempts. Prompt containment and forensic analysis are essential.",
+ "input_tokens": 7759,
+ "output_tokens": 540,
+ "seconds": 5.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

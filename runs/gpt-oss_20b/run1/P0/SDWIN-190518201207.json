@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 21\u202fSep\u202f2020**\n\nOn 21\u202fSep\u202f2020 a series of lateral\u2011movement and privilege\u2011escalation events were detected across the Theshire domain. The activity began with a successful **NTLM authentication** from the domain controller **MORDORDC** to the workstation **WORKSTATION6** (Event\u202fE0001\u2011E0006). The logon was a **network\u2011share (LogonType\u202f3)** from the IP 172.18.38.5, followed by a **file\u2011share access** to the SYSVOL directory (Event\u202fE0003\u2011E0005). This indicates the attacker was enumerating domain policy files.\n\nShortly thereafter, the attacker executed a **PowerShell session** on WORKSTATION6 (Event\u202fE0061\u2011E0064). The session ran a **`net group \"Domain Admins\" /domain`** command via `net.exe` and `net1.exe` (Event\u202fE0122\u2011E0125). The command was executed under the user **sbeavers** (a domain account) and the resulting **group membership query** was captured in the Security log (Event\u202fE0122\u2011E0125). The attacker also performed a **registry read** on the LSA key (Event\u202fE0127\u2011E0128), a common technique for credential dumping.\n\nThe attacker then logged into the domain controller **MORDORDC** as **sbeavers** (Event\u202fE0130\u2011E0133), again using a network logon. The attacker accessed the **IPC$ share** and performed a **SAMR query** (Event\u202fE0132\u2011E0133), confirming the presence of the **Domain Admins** group.\n\nThroughout the window, extensive **Sysmon activity** on WORKSTATION5 and WORKSTATION6 shows normal system processes being spawned, but the key malicious activity is the **`net group`** command and the **registry read**. No evidence of credential dumping tools or persistence mechanisms was observed in the provided logs.\n\n**Recommendations**\n\n1. **Verify the integrity** of the sbeavers account \u2013 check for unauthorized changes or new group memberships.  \n2. **Audit the domain controller** for any anomalous logons or policy changes.  \n3. **Enable and review** audit logs for SAMR and LSA access on all domain controllers.  \n4. **Deploy** a host\u2011based IDS or endpoint detection on WORKSTATION6 to alert on future `net group` or `net1` executions.  \n5. **Consider** a password reset for sbeavers and a review of privileged account management.  \n\nThis activity represents a classic lateral\u2011movement and reconnaissance pattern; prompt containment and investigation are essential.",
+ "input_tokens": 22369,
+ "output_tokens": 589,
+ "seconds": 8.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 21:58:10: Initial suspicious activity detected on WORKSTATION5\n* 2020-09-21 21:58:18: Multiple suspicious events detected on WORKSTATION5, including PowerShell execution and task creation\n* 2020-09-21 21:58:38: Suspicious activity detected on WORKSTATION6\n* 2020-09-21 21:58:42: Multiple suspicious events detected on WORKSTATION5, including Windows Defender and svchost.exe activity\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* THESHIRE\\pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, indicating potential malware execution\n2. PowerShell execution on WORKSTATION5, suggesting potential lateral movement or command and control (C2) communication\n3. Task creation on WORKSTATION5, potentially used for persistence or lateral movement\n4. Windows Defender and svchost.exe activity on WORKSTATION5, potentially used for evasion or C2 communication\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used for execution (E0004)\n* T1059.002: Task creation is used for persistence (E0011)\n* T1059.003: Windows Defender and svchost.exe activity is used for evasion (E0063, E0064)\n* T1059.004: PowerShell is used for command and control (C2) communication (E0017)\n* T1059.005: Task creation is used for lateral movement (E0035)\n\n**Indicators:**\n\n* Process names: schtasks.exe, powershell.exe, svchost.exe, MpCmdRun.exe\n* File paths: C:\\Windows\\System32\\schtasks.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.2008.9-0\\MpCmdRun.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{B0B74E52-DBE7-4DCB-8D67-48005276051C}\n* IP addresses: None\n* Hashes: Various hashes associated with the suspicious processes and files\n\n**Recommended checks:**\n\n1. Review the PowerShell execution and task creation events on WORKSTATION5\n2. Investigate the Windows Defender and svchost.exe activity on WORKSTATION5\n3. Check for any suspicious network activity or lateral movement\n4. Review the registry keys and file paths associated with the suspicious activity\n5. Run a full system scan to detect and remove any potential malware",
+ "input_tokens": 24971,
+ "output_tokens": 602,
+ "seconds": 14.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

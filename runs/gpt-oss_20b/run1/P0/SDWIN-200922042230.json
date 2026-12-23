@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fSep\u202f2020**\n\nOn 22\u202fSep\u202f2020 a Windows workstation (WORKSTATION5) was compromised by an attacker who executed a sophisticated PowerShell\u2011based code\u2011generation and credential\u2011dumping routine. The activity began at 08:22:43 with a PowerShell process (`powershell.exe`) that created a temporary directory (`C:\\Users\\pgustavo\\AppData\\Local\\Temp\\swetvsln`) and wrote a series of encoded files (`.cmdline`, `.dll`, `.cs`, `.tmp`, `.out`, `.err`). The script used `Add-Type` to compile C# code on\u2011the\u2011fly with `csc.exe`, generating a DLL that was loaded into the PowerShell process. The compiled code performed a full SAM dump by reading the `HKLM\\SAM\\SAM\\Domains\\Account` registry hive, extracting RID, username, and NTLM hashes, and then encoded the output into a PowerShell variable. The attacker also elevated privileges by manipulating the `TOKEN_PRIVILEGES` structure to enable `SeDebugPrivilege` and accessed `lsass.exe` (granted 0x1f3fff) to read memory.\n\nDuring the same window, the attacker executed a series of registry queries and modifications on the local machine and on the domain controller (MORDORDC). The domain controller logged a logon event for the computer account (`MORDORDC$`) at 08:22:55, followed by a logoff at 08:22:55. The attacker also accessed the `ControlSet001\\Control\\Lsa` keys, indicating an attempt to gather domain\u2011level secrets.\n\nThe attacker used legitimate Windows binaries (svchost, usocoreworker, sppsvc) to evade detection, but Sysmon captured extensive file creation, registry access, and process creation events. The presence of multiple temporary directories, compiled DLLs, and the use of `csc.exe` and `cvtres.exe` strongly suggests a custom, in\u2011memory PowerShell backdoor that performed credential harvesting and privilege escalation. The activity should be treated as a confirmed compromise and warrants immediate containment, forensic imaging, and a review of domain\u2011level security controls.",
+ "input_tokens": 22282,
+ "output_tokens": 476,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

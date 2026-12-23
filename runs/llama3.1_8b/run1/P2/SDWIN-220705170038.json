@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:00:36: Multiple events occur on the host, indicating a potential security incident.\n* 02:00:36-02:00:38: The host experiences a series of events related to the loading of various DLLs and EXE files, including `msedge.exe`, `dllhost.exe`, and `svchost.exe`.\n* 02:00:37-02:00:40: The host experiences a series of events related to the loading of various DLLs and EXE files, including `msedge.exe`, `dllhost.exe`, and `svchost.exe`.\n* 02:00:38-02:01:09: The host experiences a series of events related to the loading of various DLLs and EXE files, including `msedge.exe`, `dllhost.exe`, and `svchost.exe`.\n\n**Affected hosts and accounts:**\n\n* Hostname: DESKTOP-CQF82L6\n* User: DESKTOP-CQF82L6\\pedro\n\n**Attack steps:**\n\n1. The host experiences a series of events related to the loading of various DLLs and EXE files, including `msedge.exe`, `dllhost.exe`, and `svchost.exe`.\n2. The host experiences a series of events related to the loading of various DLLs and EXE files, including `msedge.exe`, `dllhost.exe`, and `svchost.exe`.\n3. The host experiences a series of events related to the loading of various DLLs and EXE files, including `msedge.exe`, `dllhost.exe`, and `svchost.exe`.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Windows API calls (multiple events related to the loading of DLLs and EXE files)\n* T1059.002: Windows API calls (multiple events related to the loading of DLLs and EXE files)\n* T1059.003: Windows API calls (multiple events related to the loading of DLLs and EXE files)\n\n**Indicators:**\n\n* Process names: `msedge.exe`, `dllhost.exe`, `svchost.exe`\n* File paths: `C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe`, `C:\\Windows\\SysWOW64\\dllhost.exe`, `C:\\Windows\\system32\\svchost.exe`\n* Registry keys: `HKU\\S-1-5-21-2073674718-3587034731-622476709-1001`, `HKU\\S-1-5-21-2073674718-3587034731-622476709-1001_Classes`\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review the host's event logs for any suspicious activity.\n2. Check the host's system for any malware or suspicious files.\n3. Verify the host's system configuration and ensure that all necessary security patches are applied.\n\n**Rules:**\n\n1. [E0012, E0040]: Monitor for suspicious API calls related to the loading of DLLs and EXE files.\n2. [E0013, E0041]: Monitor for suspicious API calls related to the loading of DLLs and EXE files.\n3. [E0014, E0042]: Monitor for suspicious API calls related to the loading of DLLs and EXE files.\n\nNote: The above rules are based on the events observed in the provided log data and may not be comprehensive or accurate. Additional analysis and investigation may be necessary to determine the full scope of the incident.",
+ "input_tokens": 24935,
+ "output_tokens": 760,
+ "seconds": 16.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

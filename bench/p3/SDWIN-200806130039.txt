@@ -1,0 +1,2 @@
+- T1001.003 Data Obfuscation: Protocol or Service Impersonation. Adversaries may impersonate legitimate protocols or web service traffic to disguise command and control activity and thwart analysis efforts.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

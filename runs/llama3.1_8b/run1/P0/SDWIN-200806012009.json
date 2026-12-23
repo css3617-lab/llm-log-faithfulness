@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806012009",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple Windows hosts (WORKSTATION5, WORKSTATION6, MORDORDC) are experiencing suspicious activity. The events indicate that a malicious process (GruntHTTP.exe) is running on WORKSTATION5, and it is interacting with the system's pipes and files. The process is also attempting to connect to external IP addresses.\n\nOn MORDORDC, the events suggest that a process (dsregcmd.exe) is running and interacting with the system's registry and files. The process is also attempting to connect to external IP addresses.\n\nThe events also indicate that there are multiple instances of svchost.exe running on the hosts, which is a legitimate Windows process. However, the high frequency of these events and the fact that they are occurring simultaneously with the suspicious activity on WORKSTATION5 and MORDORDC suggests that the malicious activity may be related to a compromised svchost.exe process.\n\nThe security team should investigate further to determine the cause of the suspicious activity and take steps to mitigate the threat. This may involve analyzing the system logs, network traffic, and system files to identify the source of the malicious activity and prevent further damage.",
+ "input_tokens": 24567,
+ "output_tokens": 248,
+ "seconds": 10.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

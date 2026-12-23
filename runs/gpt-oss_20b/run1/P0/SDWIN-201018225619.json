@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 2020\u201110\u201119, WORKSTATION5**\n\nA single user account, **wardog**, performed a series of privileged actions that culminated in the execution of a custom tool, *Outflank\u2011Dumpert.exe*, and the creation of a memory dump of **lsass.exe**.  \n\n1. **Privilege escalation & audit** \u2013 Multiple Security event IDs (5156, 5158, 4689, 4658, 4663, 4656, 4690, 4703) show the user opening, reading, and modifying the LSASS process and registry keys under `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa`.  \n2. **Tool deployment** \u2013 The user copies *Outflank\u2011Dumpert.exe* to the Desktop (E0011).  \n3. **Execution chain** \u2013 Sysmon logs (EventID\u202f1,\u202f7,\u202f10,\u202f11,\u202f12,\u202f13) record the tool being launched from `cmd.exe`, loading numerous system DLLs, and spawning `cmd.exe`, `powershell.exe`, and `svchost.exe`.  \n4. **Memory dump** \u2013 The tool writes a dump file `C:\\Windows\\Temp\\dumpert.dmp` (E0055) and a prefetch file (E0059).  \n5. **Cleanup** \u2013 EventID\u202f1102 indicates the Windows event log was cleared, likely to hide the activity.  \n\n**Indicators of compromise**  \n- Process creation of *Outflank\u2011Dumpert.exe* (hashes SHA256\u202fD286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0).  \n- LSASS access and dump file path.  \n- Cleared event logs.  \n\n**Recommended actions**  \n- Verify the legitimacy of *Outflank\u2011Dumpert.exe* and the user account.  \n- Isolate the host, capture volatile memory, and perform a forensic analysis of the dump.  \n- Review audit policies and enforce least\u2011privilege for LSASS access.  \n- Monitor for similar LSASS dump attempts and anomalous event\u2011log clearing.",
+ "input_tokens": 7774,
+ "output_tokens": 482,
+ "seconds": 4.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 25,
+ "done_reason": "stop"
+}

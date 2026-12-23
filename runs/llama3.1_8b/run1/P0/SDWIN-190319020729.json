@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319020729",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple suspicious events have been detected on WORKSTATION5 and WORKSTATION6. On WORKSTATION5, a series of events indicate that a malicious process (net.exe) is being executed, which is loading various DLLs and interacting with the system. The process is also creating and loading multiple instances of itself (net1.exe). Additionally, PowerShell is being used to execute various commands, including \"Compare-Object\" and \"Get-Random\".\n\nOn WORKSTATION6, a process (wbem\\WmiPrvSE.exe) is being executed, which is loading various DLLs and interacting with the system. The process is also creating and loading multiple instances of itself. Additionally, a series of events indicate that a malicious process (sppsvc.exe) is being executed, which is loading various DLLs and interacting with the system.\n\nThe events also indicate that there may be a lateral movement between WORKSTATION5 and WORKSTATION6, as well as between WORKSTATION6 and MORDORDC. The events also indicate that there may be a remote desktop connection between WORKSTATION6 and MORDORDC.\n\nOverall, the events suggest that there may be a malicious activity occurring on the network, and further investigation is required to determine the scope and severity of the incident.",
+ "input_tokens": 25116,
+ "output_tokens": 277,
+ "seconds": 10.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

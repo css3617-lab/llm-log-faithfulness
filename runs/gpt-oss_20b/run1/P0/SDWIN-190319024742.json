@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 21\u202fSep\u202f2020**\n\n* **Initial activity (07:15:27)** \u2013 A PowerShell session on **WORKSTATION5** (user\u202fpgustavo) begins a chain of registry edits and random\u2011string generation. The script writes a Base64\u2011encoded payload to the user\u2011registry key `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`.  \n* **Scheduled\u2011task creation (07:15:46)** \u2013 The same PowerShell process creates a hidden task **MordorSchtask** that runs daily at 09:00. The task\u2019s action is a PowerShell command that decodes the Base64 string from the registry key and executes it (`IEX \u2026`).  \n* **Execution of the payload** \u2013 The payload is a PowerShell script that performs cryptographic operations (AES, RC4\u2011style) and downloads or writes data, then cleans up registry keys. It also creates a second scheduled task on **WORKSTATION6** and modifies various system registry keys (Internet Settings, VFUProvider, etc.).  \n* **Lateral movement** \u2013 The attacker uses the domain controller **MORDORDC** to read and write the SYSVOL policy files (`gpt.ini`) and to modify the `Winlogon` registry key, indicating an attempt to persist or elevate privileges.  \n* **Persistence & cleanup** \u2013 The task runs under the local system account, and the attacker deletes or modifies registry entries to hide activity. Multiple Sysmon events show process creation, registry edits, and file writes across several hosts.  \n* **Indicators** \u2013  \n  * PowerShell execution with `-NonI -W hidden -c` and `IEX`  \n  * Creation of `MordorSchtask` with a Base64\u2011encoded command  \n  * Registry writes to `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`  \n  * Access to SYSVOL and `Winlogon` keys  \n  * Multiple `4688` events for `schtasks.exe` and `svchost.exe`  \n  * Unusual `4624` logons from the domain controller\u2019s computer account  \n\n**Recommendation** \u2013 Block the scheduled task, quarantine the PowerShell script, and investigate the domain controller for further lateral movement. Consider rolling back the registry changes and monitoring for additional `schtasks` or `IEX` activity.",
+ "input_tokens": 14885,
+ "output_tokens": 510,
+ "seconds": 6.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 21,
+ "done_reason": "stop"
+}

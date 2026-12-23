@@ -1,0 +1,9 @@
+- T1007 System Service Discovery. Adversaries may try to gather information about registered local system services.
+- T1021.002 Remote Services: SMB/Windows Admin Shares. Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB).
+- T1036 Masquerading. Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1201 Password Policy Discovery. Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.
+- T1489 Service Stop. Adversaries may stop or disable services on a system to render those services unavailable to legitimate users.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1574.001 Hijack Execution Flow: DLL. Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses.

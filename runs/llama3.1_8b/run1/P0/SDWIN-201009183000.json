@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Based on the provided event logs, it appears that there are multiple processes running on the host WORKSTATION5.theshire.local, including:\n\n* SearchUI.exe (C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe)\n* MicrosoftEdge.exe (C:\\Windows\\SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\\MicrosoftEdge.exe)\n* wlrmdr.exe (C:\\Windows\\System32\\wlrmdr.exe)\n* winlogon.exe (C:\\windows\\system32\\winlogon.exe)\n* svchost.exe (C:\\windows\\System32\\svchost.exe)\n\nThese processes are loading various DLLs and interacting with the registry, including:\n\n* Loading DLLs such as rsaenh.dll, profext.dll, bcrypt.dll, and others\n* Creating and modifying registry keys, including HKU\\S-1-5-21-1966984447-233561266-573182232-500_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.windows.cortana_cw5n1h2txyewy\\SOFTWARE\\Microsoft\\Speech_OneCore\\Isolated\\ohDO1Sgy3MzgdEgEb4WYfDS4eikKwN2EBJ1Cyr7HTF0\n* Modifying registry values, including setting the value of HKU\\S-1-5-21-1966984447-233561266-573182232-500_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.windows.cortana_cw5n1h2txyewy\\SOFTWARE\\Microsoft\\Speech_OneCore\\Isolated\\ohDO1Sgy3MzgdEgEb4WYfDS4eikKwN2EBJ1Cyr7HTF0\\HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech_OneCore\\AudioInput\\DefaultDefaultTokenId to HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech_OneCore\\AudioInput\\TokenEnums\\MMAudioIn\\\n\nIt's worth noting that some of these events may be related to normal system operations, while others may indicate potential security issues or anomalies.\n\nBased on the provided information, it's difficult to determine the root cause of the issue or the specific threat actor involved. However, the following potential indicators of compromise (IOCs) can be identified:\n\n* The presence of suspicious DLLs, such as rsaenh.dll and profext.dll\n* The creation and modification of registry keys and values, including those related to speech recognition and audio input\n* The loading of DLLs by wlrmdr.exe, which may indicate a potential malware or rootkit infection\n\nFurther investigation and analysis are required to determine the scope and severity of the issue, as well as to identify the specific threat actor and their intentions.",
+ "input_tokens": 22989,
+ "output_tokens": 611,
+ "seconds": 13.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

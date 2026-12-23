@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-191027055035",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "This incident appears to be a remote desktop connection (RDP) session being established on the WORKSTATION5 host. The events indicate that a user, pgustavo, is logging in to the system using RDP from a remote location (1.2.3.4). The events also show that various system processes, such as svchost.exe, winlogon.exe, and atbroker.exe, are being executed.\n\nThe events also indicate that the system is loading various DLLs and libraries, such as ntdll.dll, win32u.dll, and kernel32.dll. Additionally, the events show that the system is accessing various registry keys and values, such as HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ThemeManager and HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Remote.\n\nThe events also show that the system is accessing various files and directories, such as C:\\Windows\\System32\\svchost.exe and C:\\Windows\\System32\\winlogon.exe. The events also indicate that the system is executing various commands, such as \"C:\\windows\\System32\\WUDFHost.exe\" -HostGUID:{193a1820-d9ac-4997-8c55-be817523f6aa} -IoEventPortName:\\UMDFCommunicationPorts\\WUDF\\HostProcess-d80a8884-7d43-4e5e-8ad2-571c4a1fc1f6 -SystemEventPortName:\\UMDFCommunicationPorts\\WUDF\\HostProcess-3cfaf20f-7bef-4936-b223-536b844bcc8f -IoCancelEventPortName:\\UMDFCommunicationPorts\\WUDF\\HostProcess-f188fd9b-b9cd-4220-8757-81abacc121ab -NonStateChangingEven...\n\nThe events also indicate that the system is accessing various network resources, such as the RDP server (172.18.39.5). The events also show that the system is accessing various system services, such as the Windows Update service (WU).\n\nOverall, the events suggest that a remote desktop connection is being established on the WORKSTATION5 host, and various system processes and services are being executed as a result.",
+ "input_tokens": 22891,
+ "output_tokens": 496,
+ "seconds": 11.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of events on multiple hosts, including WORKSTATION5, WORKSTATION6, and MORDORDC. The events are related to the execution of various processes, including Office Click-to-Run, svchost.exe, and cmd.exe.\n\nOn WORKSTATION5, there are multiple events related to the execution of Office Click-to-Run, which is accessing various registry keys and values. There are also events related to the execution of svchost.exe, which is accessing various registry keys and values, including those related to Delivery Optimization.\n\nOn WORKSTATION6, there are multiple events related to the execution of svchost.exe, which is accessing various registry keys and values, including those related to Delivery Optimization. There are also events related to the execution of cmd.exe, which is executing various commands.\n\nOn MORDORDC, there are multiple events related to the execution of svchost.exe, which is accessing various registry keys and values.\n\nThe events suggest that there may be some malicious activity occurring on the hosts, possibly related to the execution of unauthorized processes or the access of sensitive registry keys and values. Further investigation is needed to determine the root cause of the incident.\n\nIt's worth noting that the events are related to legitimate processes and registry keys, but the frequency and pattern of the events may indicate some kind of malicious activity.",
+ "input_tokens": 24174,
+ "output_tokens": 291,
+ "seconds": 10.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

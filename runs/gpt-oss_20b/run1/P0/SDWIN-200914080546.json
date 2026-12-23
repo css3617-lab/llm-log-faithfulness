@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 14\u202fSep\u202f2020**\n\nOn 14\u202fSep\u202f2020, a coordinated attack was detected across the Theshire domain. The activity began on **WORKSTATION6** with a series of Sysmon events (Event\u202f12, 10, 11) indicating registry modifications and file writes by **svchost.exe**. Shortly after, **MORDORDC** (the domain controller) logged two LDAP queries (Event\u202f3) from **Microsoft.ActiveDirectory.WebServices.exe** and **lsass.exe** targeting port\u202f389, suggesting an attempt to enumerate domain objects.\n\nThe attacker then pivoted to **WORKSTATION5**. PowerShell (Event\u202f4103) executed a complex script that:\n\n1. Created a new local user **backdoor** with password **pa$$w0rd1** via `net user /add`.\n2. Invoked `wmic /node:WORKSTATION6 process call create` to run the same command on the remote workstation.\n3. Generated a large number of Sysmon Event\u202f7 entries for **WMIC.exe** and **WmiPrvSE.exe**, loading numerous system DLLs (e.g., `amsi.dll`, `cryptsp.dll`, `userenv.dll`) to mask activity.\n\nThe script also used `net.exe` (Event\u202f1) to add the user on **WORKSTATION6**, with the command executed under the context of **THESHIRE\\pgustavo**. Multiple Sysmon Event\u202f10 entries show high\u2011privilege access (0x1fffff) from **svchost.exe**, **csrss.exe**, and **lsass.exe** to the newly created processes, indicating privilege escalation.\n\nThe attacker leveraged **WMI** and **PowerShell remoting** to propagate the backdoor, creating persistence via the new local account. The activity was confined to the investigation window but demonstrates lateral movement, credential creation, and use of legitimate Windows tools for stealth. Immediate containment and credential review are recommended.",
+ "input_tokens": 26113,
+ "output_tokens": 431,
+ "seconds": 8.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

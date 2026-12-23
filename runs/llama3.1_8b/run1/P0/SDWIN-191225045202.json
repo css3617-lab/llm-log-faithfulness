@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident appears to be a coordinated attack on multiple hosts within the Shire network. The attackers used PowerShell to execute various commands, including Get-Random, New-Object, and Compare-Object. These commands were used to gather information, create new objects, and compare data.\n\nThe attackers also used Sysmon to execute various commands, including creating new processes and accessing system files. The Sysmon events indicate that the attackers were attempting to access and modify system files, including the Windows Error Reporting (WER) database.\n\nThe attackers also used the Windows Management Instrumentation (WMI) to access and modify system settings. The WMI events indicate that the attackers were attempting to modify system settings, including the Windows Error Reporting (WER) settings.\n\nThe attackers also used the Windows Event Log to gather information and create new events. The Event Log events indicate that the attackers were attempting to gather information about the system and create new events to cover their tracks.\n\nThe incident appears to be a sophisticated attack, with the attackers using multiple tools and techniques to gather information and create new events. The attackers also appear to be attempting to cover their tracks by creating new events and modifying system settings.\n\nThe incident is ongoing, with multiple hosts within the Shire network being affected. The SOC analyst should continue to monitor the situation and work with the incident response team to contain and remediate the attack.",
+ "input_tokens": 19140,
+ "output_tokens": 289,
+ "seconds": 8.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

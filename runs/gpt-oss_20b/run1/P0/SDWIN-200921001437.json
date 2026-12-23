@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200921001437",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 21\u202fSep\u202f2020**\n\nOn 21\u202fSep\u202f2020 a series of anomalous Sysmon, PowerShell, and Security events were recorded on three hosts in the Theshire domain: **WORKSTATION5**, **WORKSTATION6**, and **MORDORDC**.  \n\n1. **Privilege\u2011Escalation & Registry Manipulation (WORKSTATION5)**  \n   - Sysmon Event\u202f12 shows the System process reading the driver registry hive (`HKLM\\System\\CurrentControlSet\\Control\\hivelist`).  \n   - Immediately after, `svchost.exe` (Event\u202f12) accesses the `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache` tree, creating a new scheduled task under `Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTask`.  \n   - The task\u2019s registry key contains a binary payload and a `SecurityDescriptor` that grants full access to the SYSTEM account, indicating a potential back\u2011door or persistence mechanism.  \n\n2. **Execution of a PowerShell Payload (WORKSTATION6)**  \n   - `wmiprvse.exe` (Event\u202f1) spawns a PowerShell process (`powershell.exe`) with a Base64\u2011encoded command line (Event\u202f4688).  \n   - The command creates an AES cipher object, decrypts a payload stored in a variable named `packet`, and executes it.  \n   - The PowerShell process loads a large number of system DLLs (Event\u202f7) and obtains extensive access to `svchost.exe`, `lsass.exe`, and `conhost.exe` (Event\u202f10), suggesting lateral movement or credential dumping.  \n\n3. **File\u2011Share Access (MORDORDC)**  \n   - Security Event\u202f5140/5145 shows the domain controller\u2019s computer account accessing the `\\\\*\\SYSVOL` share, likely part of the same lateral movement chain.  \n\n4. **Additional Indicators**  \n   - Multiple Sysmon Event\u202f13 entries on WORKSTATION6 show registry reads of the same task key, confirming persistence.  \n   - Security Event\u202f4670/4688/4690 on WORKSTATION6 indicate token manipulation and process creation by the SYSTEM account.  \n\n**Conclusion**  \nThe activity represents a coordinated attack: a malicious scheduled task was created on WORKSTATION5 to provide persistence, and a PowerShell back\u2011door was executed on WORKSTATION6, likely leveraging the task for lateral movement. The attacker used legitimate Windows components (`wmiprvse`, `powershell`, `svchost`) to evade detection. Immediate containment (disable the task, isolate the hosts, and investigate the PowerShell payload) and forensic analysis of the encrypted payload are recommended.",
+ "input_tokens": 25750,
+ "output_tokens": 585,
+ "seconds": 9.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

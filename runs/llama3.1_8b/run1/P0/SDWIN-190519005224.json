@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of PowerShell commands executed on the MORDORDC server, which appears to be a domain controller. The commands are related to DNS client configuration, DNS client server address, and DNS client NRPT policy. The commands also create aliases for various PowerShell cmdlets, including those related to DNS, WMI, and registry access.\n\nThe incident also involves a series of Windows events, including:\n\n* A Windows PowerShell event (EventID 4103) indicating that a PowerShell script is being executed on the MORDORDC server.\n* A Windows PowerShell event (EventID 4104) indicating that a PowerShell script is being loaded on the MORDORDC server.\n* A Windows PowerShell event (EventID 4103) indicating that a PowerShell cmdlet is being invoked on the MORDORDC server.\n* A Windows PowerShell event (EventID 4104) indicating that a PowerShell script is being executed on the MORDORDC server.\n\nThe incident also involves a series of Windows security events, including:\n\n* A Windows security event (EventID 4770) indicating that a user (WORKSTATION5$) is attempting to log on to the MORDORDC server.\n* A Windows security event (EventID 4769) indicating that a user (WORKSTATION5$) is attempting to log on to the MORDORDC server.\n* A Windows security event (EventID 4624) indicating that a user (WORKSTATION5$) is logging on to the MORDORDC server.\n* A Windows security event (EventID 4627) indicating that a user (WORKSTATION5$) is logging on to the MORDORDC server.\n\nThe incident appears to be related to a PowerShell script being executed on the MORDORDC server, which is attempting to configure DNS client settings and create aliases for various PowerShell cmdlets.",
+ "input_tokens": 17999,
+ "output_tokens": 400,
+ "seconds": 9.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

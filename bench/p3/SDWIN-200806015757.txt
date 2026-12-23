@@ -1,0 +1,2 @@
+- T1021.002 Remote Services: SMB/Windows Admin Shares. Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB).
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

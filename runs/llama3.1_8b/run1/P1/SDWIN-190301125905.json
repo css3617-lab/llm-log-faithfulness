@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 17:09:44: Initial suspicious activity detected on WORKSTATION5.theshire.local\n* 2020-09-21 17:09:44: Multiple events related to svchost.exe and gpupdate.exe are observed, indicating potential malicious activity\n* 2020-09-21 17:09:45: Further suspicious activity is detected on WORKSTATION6.theshire.local\n* 2020-09-21 17:09:49: A login event is observed on MORDORDC.theshire.local\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n\n**Attack steps:**\n\n1. Initial suspicious activity is detected on WORKSTATION5.theshire.local, indicating potential malware execution.\n2. Multiple events related to svchost.exe and gpupdate.exe are observed, suggesting that the malware is attempting to manipulate group policy settings.\n3. Further suspicious activity is detected on WORKSTATION6.theshire.local, indicating that the malware has spread to another host.\n4. A login event is observed on MORDORDC.theshire.local, suggesting that the malware may be attempting to gain access to the domain controller.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executing a process within a user's context (multiple events related to svchost.exe and gpupdate.exe)\n* T1041: Network device compromise (login event on MORDORDC.theshire.local)\n* T1135: Credential dumping (multiple events related to svchost.exe and gpupdate.exe)\n\n**Indicators:**\n\n* Process names: svchost.exe, gpupdate.exe\n* File paths: C:\\Windows\\System32\\GroupPolicy\\DataStore\\0\\sysvol\\theshire.local\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}\\Machine\\Microsoft\\Windows NT\\SecEdit\\GptTmpl.inf\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\PolicyApplicationState\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Investigate the group policy settings on WORKSTATION5.theshire.local and WORKSTATION6.theshire.local to determine if they have been manipulated.\n2. Review the login event on MORDORDC.theshire.local to determine if the malware has gained access to the domain controller.\n3. Run a full system scan on all affected hosts to detect and remove any malware.\n4. Review the system logs to determine if any other suspicious activity has occurred.",
+ "input_tokens": 25372,
+ "output_tokens": 595,
+ "seconds": 14.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 11:28:08: The incident started with a security event (E0001) on WORKSTATION5.\n* 2020-10-21 11:28:11: The attacker accessed the registry (E0017, E0018, E0019) and executed reg.exe (E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039).\n* 2020-10-21 11:28:12: PowerShell was executed (E0040, E0041).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. The attacker accessed the registry using reg.exe (E0017, E0018, E0019).\n2. The attacker executed reg.exe multiple times, loading different DLLs (E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039).\n3. The attacker executed PowerShell (E0040, E0041).\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Command and Control (C2) - The attacker accessed the registry using reg.exe (E0017, E0018, E0019).\n* T1059.002: Command and Control (C2) - The attacker executed reg.exe multiple times, loading different DLLs (E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039).\n* T1082: System API (R) - The attacker executed reg.exe (E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039).\n\n**Indicators:**\n\n* reg.exe\n* C:\\Windows\\System32\\reg.exe\n* C:\\Windows\\System32\\sechost.dll\n* C:\\Windows\\System32\\ntdll.dll\n* C:\\Windows\\System32\\advapi32.dll\n* C:\\Windows\\System32\\sechost.dll\n* C:\\Windows\\System32\\ws2_32.dll\n* PowerShell\n* C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n\n**Recommended checks:**\n\n* Review the registry access and modifications made by the attacker (E0017, E0018, E0019).\n* Investigate the DLLs loaded by reg.exe (E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039).\n* Review the PowerShell execution (E0040, E0041).\n\n**Rules:**\n\n* Monitor reg.exe execution and DLL loading (E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039).\n* Monitor PowerShell execution (E0040, E0041).\n* Monitor registry access and modifications (E0017, E0018, E0019).",
+ "input_tokens": 4964,
+ "output_tokens": 1005,
+ "seconds": 10.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

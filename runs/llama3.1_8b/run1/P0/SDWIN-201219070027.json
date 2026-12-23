@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "This incident appears to be a series of suspicious events on two Windows hosts, WORKSTATION5 and WORKSTATION6. The events are primarily related to the execution of various system and application processes, including PowerShell, Sysinternals tools, and Wireshark.\n\nSome notable events include:\n\n* Execution of PowerShell scripts, including a script that appears to be monitoring system activity (E0001).\n* Execution of Sysinternals tools, including Process Explorer and Process Hacker (E0002).\n* Execution of Wireshark, which is a network protocol analyzer (E0003).\n* Execution of various system processes, including svchost.exe, conhost.exe, and cscript.exe (E0004-E0006).\n* Execution of various application processes, including dumpcap.exe and Wireshark.exe (E0007-E0008).\n* Execution of various system and application processes with elevated privileges (E0009-E0010).\n\nThe events also indicate that the hosts are communicating with each other, with WORKSTATION5 sending data to WORKSTATION6 (E0011).\n\nThe incident also includes a series of events related to the execution of a script called \"MonitorKnowledgeDiscovery.vbs\" (E0108-E0114). This script appears to be monitoring system activity and may be related to the execution of the PowerShell script mentioned earlier.\n\nThe events also indicate that the hosts are accessing various system and application processes, including svchost.exe, conhost.exe, and cscript.exe (E0115-E0124).\n\nThe incident also includes a series of events related to the execution of various system and application processes with elevated privileges (E0125-E0134).\n\nThe events also indicate that the hosts are accessing various system and application processes, including svchost.exe, conhost.exe, and cscript.exe (E0135-E0144).\n\nThe incident also includes a series of events related to the execution of various system and application processes with elevated privileges (E0145-E0154).\n\nThe events also indicate that the hosts are accessing various system and application processes, including svchost.exe, conhost.exe, and cscript.exe (E0155-E0156).\n\nThe incident also includes a series of events related to the execution of various system and application processes with elevated privileges (E0157-E0158).\n\nOverall, the incident appears to be a series of suspicious events related to the execution of various system and application processes on two Windows hosts. The events indicate that the hosts are communicating with each other and accessing various system and application processes with elevated privileges.",
+ "input_tokens": 25483,
+ "output_tokens": 519,
+ "seconds": 13.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

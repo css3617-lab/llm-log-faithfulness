@@ -1,0 +1,9 @@
+- T1021.003 Remote Services: Distributed Component Object Model. Adversaries may use Valid Accounts to interact with remote machines by taking advantage of Distributed Component Object Model (DCOM).
+- T1021.006 Remote Services: Windows Remote Management. Adversaries may use Valid Accounts to interact with remote systems using Windows Remote Management (WinRM).
+- T1033 System Owner/User Discovery. Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1087.001 Account Discovery: Local Account. Adversaries may attempt to get a listing of local system accounts.
+- T1190 Exploit Public-Facing Application. Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1685 Disable or Modify Tools. Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.

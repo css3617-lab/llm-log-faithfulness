@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518210125",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nA suspicious activity has been detected on multiple hosts within the network. The activity involves a series of PowerShell commands being executed, which appear to be attempting to disable script block logging and invocation logging. The commands also attempt to create a new object of type `System.Net.WebClient`.\n\nThe activity is associated with the user `pgustavo` and appears to be originating from the hosts `WORKSTATION5` and `WORKSTATION6`. The PowerShell commands are being executed from within a PowerShell session, and the activity is also associated with the creation of a new service named `PGUJLOAKFQFVOMHGFQPX`.\n\nThe activity is also associated with the execution of the `CollectGuestLogs.exe` command, which is a tool used by Azure to collect guest logs from virtual machines. This suggests that the activity may be related to a malicious attempt to collect sensitive information from the network.\n\nThe incident is ongoing, and further investigation is required to determine the full extent of the activity and the potential impact on the network.\n\n**Recommendations**\n\n1. Immediately block the execution of PowerShell commands on all hosts within the network.\n2. Investigate the creation of the new service `PGUJLOAKFQFVOMHGFQPX` and determine its purpose and potential impact on the network.\n3. Review the execution of the `CollectGuestLogs.exe` command and determine if it is being used maliciously.\n4. Monitor the network for any further suspicious activity and take appropriate action to prevent any potential damage.\n5. Consider implementing additional security measures to prevent similar incidents in the future.",
+ "input_tokens": 25652,
+ "output_tokens": 331,
+ "seconds": 11.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious PowerShell activity has been detected on WORKSTATION5.theshire.local. The activity involves a series of PowerShell commands that appear to be related to domain enumeration and discovery. The commands are executed from the context of the SYSTEM account and target various domain objects, including computers, groups, and users.\n\nThe PowerShell commands are executed from the context of the SYSTEM account, which suggests that the activity may be related to a malicious actor attempting to gather information about the domain. The commands are executed from the C:\\Windows\\System32\\svchost.exe process, which is a legitimate Windows process.\n\nThe activity also involves the execution of various PowerShell cmdlets, including Get-ChildItem, Get-Variable, and New-Object. These cmdlets are used to retrieve and manipulate various domain objects, including computer accounts, group memberships, and user attributes.\n\nThe activity also involves the execution of several PowerShell functions, including PowerView functions, which are designed to facilitate domain enumeration and discovery. The functions are executed from the context of the SYSTEM account and target various domain objects.\n\nOverall, the activity suggests that a malicious actor may be attempting to gather information about the domain and its objects. Further investigation is required to determine the full extent of the activity and to identify the malicious actor.",
+ "input_tokens": 17481,
+ "output_tokens": 268,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

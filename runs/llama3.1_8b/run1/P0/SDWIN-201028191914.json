@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident appears to be a series of suspicious activities on the WORKSTATION5 host. The events start with a high number of Sysmon events (E0001-E0019) indicating that the Windows Explorer process (explorer.exe) is accessing various registry keys and files. The events also show that the Windows PowerShell process (powershell.exe) is being launched and accessing various registry keys and files.\n\nThe next set of events (E0020-E0022) show that the Windows Explorer process is accessing the registry keys related to user assist and virtual desktops. The events also show that the Windows PowerShell process is accessing the registry keys related to system certificates and disallowed certificates.\n\nThe final set of events (E0023-E0055) show that the user \"wardog\" is performing various actions on the host, including accessing the registry keys related to system certificates and disallowed certificates, and launching the Windows PowerShell process. The events also show that the Windows PowerShell process is accessing various registry keys and files.\n\nOverall, the incident appears to be a series of suspicious activities on the WORKSTATION5 host, including the launch of the Windows PowerShell process and the access of various registry keys and files. The user \"wardog\" appears to be the primary actor in the incident.",
+ "input_tokens": 5892,
+ "output_tokens": 273,
+ "seconds": 4.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

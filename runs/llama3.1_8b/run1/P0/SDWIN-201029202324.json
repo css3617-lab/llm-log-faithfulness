@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious process, SharpView.exe, was executed on the workstation WORKSTATION5. The process was loaded from the ProgramData directory, and it was executed by the user pgustavo. The process was loaded with a large number of DLLs, including various Windows system DLLs, which suggests that it may be a malicious process attempting to evade detection.\n\nThe process accessed a number of registry keys and values, including those related to the Windows Firewall, the Windows Defender, and the Active Directory. It also accessed a number of system files, including those related to the Windows kernel and the Windows networking stack.\n\nThe process also made a number of network connections, including a connection to the LDAP server on the domain controller MORDORDC.THESHIRE.LOCAL. The process also made a number of DNS queries, including a query for the LDAP server.\n\nThe process was executed at 08:23:17 on October 29, 2020, and it continued to run for several minutes. The process was eventually terminated, but not before it had made a number of suspicious connections and accessed a number of sensitive system files and registry keys.\n\nThe incident suggests that the workstation may have been compromised by a malicious process, and that the process may have been attempting to gain unauthorized access to the domain controller and other system resources. Further investigation is required to determine the full extent of the compromise and to take corrective action to prevent similar incidents in the future.",
+ "input_tokens": 21394,
+ "output_tokens": 305,
+ "seconds": 9.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

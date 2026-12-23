@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious process, MoveWMI.exe, was executed on WORKSTATION5 and WORKSTATION6. The process was loaded with various system libraries, including kernel32.dll, user32.dll, and gdi32.dll. The process also interacted with the Windows Management Instrumentation (WMI) service, which is used for system monitoring and management.\n\nThe process was executed by a user named pgustavo, and it communicated with a remote IP address (172.18.39.6). The process also interacted with the Windows Defender service, which suggests that it may be attempting to evade detection.\n\nThe incident also involved a series of network connections between WORKSTATION5, WORKSTATION6, and MORDORDC. The connections were made using various protocols, including DNS, SMB, and NetBIOS.\n\nThe incident was detected by the Windows Event Log, which recorded a series of events related to the execution of MoveWMI.exe and its interactions with system libraries and services. The events included process creation, library loading, and network connections.\n\nOverall, the incident suggests that a malicious process was executed on WORKSTATION5 and WORKSTATION6, and it interacted with various system libraries and services to evade detection and carry out its malicious activities.",
+ "input_tokens": 25957,
+ "output_tokens": 271,
+ "seconds": 10.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

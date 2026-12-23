@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 2020\u201108\u201106 07:56 UTC**\n\nA coordinated activity was observed across three hosts (WORKSTATION5, WORKSTATION6, and the domain controller MORDORDC) involving legitimate Windows processes (svchost.exe, System, dns.exe) and Microsoft Azure NetworkWatcherAgent. The activity began with a registry write to the Internet\u2011Settings Connections key on WORKSTATION5, followed by a burst of outbound connections from SYSTEM to external IPs (52.114.158.91, 52.167.249.196) and internal SMB traffic to the domain controller. The same pattern repeats on WORKSTATION6, indicating a lateral movement or coordinated script.\n\nKey indicators:\n\n1. **Registry and file activity** \u2013 Multiple writes to HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack and Wosc\\Client\\Persistent keys, creation of new telemetry JSON files (TELEMETRY.ASM\u2011WINDOWSSQ.json.new, utc.tracing.json.new).  \n2. **Process loading** \u2013 svchost.exe loads `utcutil.dll` and `dcntel.dll` (hashes match known Microsoft components).  \n3. **Network traffic** \u2013 SMB (445) and HTTPS (443) connections to external IPs, DNS queries from the domain controller to 13.107.252.10 (Microsoft).  \n4. **Security logs** \u2013 Successful logon (EventID\u202f4624) of WORKSTATION6$ to MORDORDC, followed by a logon (EventID\u202f4627) and an IPC$ share access (EventID\u202f5140).  \n5. **Telemetry configuration** \u2013 Repeated writes to DiagTrack SettingsRequests with identical ETag values, suggesting a telemetry refresh loop.\n\n**Assessment**\n\nThe pattern is consistent with a benign Windows telemetry update (DiagTrack) that has been triggered or accelerated by a script or scheduled task. The registry writes and file creations are typical for Windows 10 telemetry. No malicious binaries or unusual hashes were detected. The SMB traffic is likely part of the domain controller\u2019s normal operation or a legitimate file share sync.\n\n**Recommendations**\n\n1. Verify that the NetworkWatcherAgent and telemetry services are up\u2011to\u2011date and properly configured.  \n2. Monitor for any further outbound connections to unfamiliar IPs or unusual registry changes.  \n3. Correlate with other logs (PowerShell, WMI) to confirm no persistence mechanisms were installed.  \n4. If suspicious activity persists, consider disabling or restricting the DiagTrack service and reviewing group policy settings for telemetry.  \n\nNo immediate evidence of compromise; treat as a normal telemetry refresh unless additional anomalous behavior appears.",
+ "input_tokens": 19812,
+ "output_tokens": 569,
+ "seconds": 8.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

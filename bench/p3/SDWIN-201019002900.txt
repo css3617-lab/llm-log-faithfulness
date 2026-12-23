@@ -1,0 +1,5 @@
+- T1003.002 OS Credential Dumping: Security Account Manager. Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry where the SAM database is stored.
+- T1003.003 OS Credential Dumping: NTDS. Adversaries may attempt to access or create a copy of the Active Directory domain database in order to steal credential information, as well as obtain other information about domain members such as devices, users, and access rights.
+- T1105 Ingress Tool Transfer. Adversaries may transfer tools or other files from an external system into a compromised environment.
+- T1218 System Binary Proxy Execution. Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.
+- T1490 Inhibit System Recovery. Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.

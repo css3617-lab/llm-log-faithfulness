@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nMultiple hosts (WORKSTATION5 and WORKSTATION6) have been compromised by a malicious actor. The incident started with a series of suspicious events, including:\n\n* A Windows Azure Guest Agent (E0023) accessing the system's certificate store (HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot).\n* A PowerShell command (E0031) creating a new object with a suspicious argument list.\n* A series of Sysmon events (E0032-E0035) indicating that the svchost.exe process was accessing various system objects, including the registry and file system.\n\nThe malicious actor then executed a series of PowerShell commands (E0102-E0105) to gather information about the system and its users. The commands included:\n\n* A Compare-Object command (E0102) to compare two sets of data.\n* A Get-ChildItem command (E0103) to retrieve a list of files.\n* A New-Object command (E0104) to create a new object with a suspicious argument list.\n\nThe malicious actor also executed a series of Sysmon events (E0106-E0110) to access various system objects, including the registry and file system.\n\nThe incident also involved the execution of a malicious Office application (E0122-E0149) on WORKSTATION5, which accessed various system objects and executed PowerShell commands.\n\nThe malicious actor also accessed the system's certificate store (E0165-E0167) and executed a series of PowerShell commands (E0168-E0171) to gather information about the system and its users.\n\nThe incident was detected through a combination of Sysmon and PowerShell event logs. The malicious actor's activities were likely carried out using a combination of PowerShell and Office applications.\n\n**Recommendations**\n\n* Review the system's security policies and ensure that they are up-to-date and configured correctly.\n* Investigate the source of the malicious Office application and ensure that it is removed from the system.\n* Review the system's certificate store and ensure that it is secure.\n* Monitor the system's event logs for any further suspicious activity.\n* Consider implementing additional security measures, such as endpoint detection and response (EDR) tools, to detect and respond to future incidents.",
+ "input_tokens": 23164,
+ "output_tokens": 454,
+ "seconds": 12.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

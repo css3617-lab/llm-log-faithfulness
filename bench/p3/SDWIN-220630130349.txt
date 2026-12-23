@@ -1,0 +1,7 @@
+- T1003.001 OS Credential Dumping: LSASS Memory. Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS).
+- T1006 Direct Volume Access. Adversaries may directly access a volume to bypass file access controls and file system monitoring.
+- T1070.004 Indicator Removal: File Deletion. Adversaries may delete files left behind by the actions of their intrusion activity.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1685.001 Disable or Modify Tools: Disable or Modify Windows Event Log. Adversaries may disable or modify the Windows Event Log to limit data that can be leveraged for detections and audits.

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 DC01.pandalab.com (19\u202fJul\u202f2023)**  \n\nAt 09:02\u202fUTC a PowerShell script (`Collection\u2011Start.ps1`) was executed by the local Administrator. The script invoked `Get\u2011Date` and then launched a series of benign\u2011looking system utilities (svchost, explorer, cmd, conhost, ntdsutil). The execution chain is visible in Sysmon Event\u202f7 (process creation) and Event\u202f10 (access) logs.  \n\nImmediately after the script launch, the attacker used `ntdsutil` to create a full NTDS backup (`ntds_T1003`) in `C:\\Windows\\Temp`. This is a classic credential\u2011dumping technique (T1003.002). The backup was created by a privileged process (`ntdsutil.exe`) running under the Administrator account, and the command line is captured in Event\u202f11 (file creation) and Event\u202f12 (target filename).  \n\nDuring the same window, the attacker accessed the SYSVOL share (`\\\\*\\SYSVOL`) via SMB (Event\u202f5140/5145). The access was performed by the DC01 computer account (`DC01$`), indicating lateral movement or a credential\u2011reuse attempt.  \n\nThe attacker also performed extensive registry reads/writes (Sysmon Event\u202f12/13) on HKLM and HKU keys, likely to gather configuration data or to prepare for persistence.  \n\nNo malicious binaries were loaded; all image loads are legitimate Windows components. However, the use of `ntdsutil` for NTDS backup and the SMB access to SYSVOL are clear indicators of a credential\u2011stealing attempt.  \n\n**Recommendations**  \n1. Verify the legitimacy of the `Collection\u2011Start.ps1` script and its source.  \n2. Inspect the NTDS backup file (`C:\\Windows\\Temp\\ntds_T1003`) for evidence of credential dumping.  \n3. Review SYSVOL access logs for other anomalous activity.  \n4. Ensure that the DC\u2019s local Administrator account is secured and that `ntdsutil` usage is logged and monitored.  \n5. Consider enabling audit for `ntdsutil` execution and for any future NTDS backup operations.",
+ "input_tokens": 25284,
+ "output_tokens": 470,
+ "seconds": 8.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

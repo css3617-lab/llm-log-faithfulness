@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 21\u202fSep\u202f2020, WORKSTATION5 (theshire.local)**  \n\nAt 23:35:34 a.m., a user **pgustavo** logged on to WORKSTATION5. Within seconds a PowerShell session was launched (Sysmon\u202fEvent\u202f17/18). The script performed a series of cryptographic operations: it instantiated an AES provider, created a StringWriter, and generated a 768\u2011byte byte array. The payload was then base\u201164\u2011encoded and executed via `Invoke\u2011Expression`. The command string was a `net user /domain` query, which returned domain\u2011wide user information.  \n\nThe PowerShell process spawned a child `net.exe` (Event\u202f1) and a second instance `net1.exe` (Event\u202f1). Both binaries loaded the full set of Windows system DLLs (ntdll, kernel32, secur32, etc.) and accessed the registry under `HKLM\\System\\CurrentControlSet\\Services\\NdisCap\\Parameters` and `HKLM\\System\\CurrentControlSet\\Control\\NetworkSetup2`. The script also created a temporary packet capture session via the Azure NetworkWatcher agent, writing a `.cap` file to `C:\\Windows\\Temp\\Azure_AZNetCapture_GuestPacketCapture_Session_Cache`.  \n\nDuring the same window, the attacker accessed the IPC$ share on the domain controller **MORDORDC** (Event\u202f4769, 5140, 5145) and performed a Kerberos ticket\u2011grabbing operation (Event\u202f4769 for `krbtgt`). The attacker then logged off the domain controller (Event\u202f4634).  \n\nThe activity shows a classic lateral\u2011movement technique: a PowerShell\u2011based credential\u2011dumping script that queries domain users, captures network traffic, and exfiltrates data via a temporary capture file. The use of `net1.exe` (a renamed copy of `net.exe`) and the extensive DLL loading suggest an attempt to evade detection.  \n\n**Recommendations**  \n1. Block execution of `net1.exe` and monitor for `Invoke\u2011Expression` with base\u201164 payloads.  \n2. Correlate Sysmon Event\u202f17/18 with Security Event\u202f4769 to detect similar lateral movement.  \n3. Review and harden the Azure NetworkWatcher agent permissions; consider disabling packet capture unless required.  \n4. Investigate the user pgustavo for potential compromise and enforce MFA.",
+ "input_tokens": 23566,
+ "output_tokens": 523,
+ "seconds": 8.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

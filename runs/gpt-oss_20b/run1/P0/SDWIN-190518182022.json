@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518182022",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 4\u202fSep\u202f2020, WORKSTATION5 (THESHIRE)**  \n\nOn 4\u202fSep\u202f2020 at 20:09\u202fUTC a user\u2011initiated script execution was detected on WORKSTATION5. The activity began with the user \u201cpgustavo\u201d launching **launcher.vbs** from the Desktop via **WScript.exe** (Event\u202fE0131). The script then spawned a PowerShell process (Event\u202fE0138) that executed an obfuscated command line (base64\u2011encoded) and loaded a large number of system DLLs, indicating a full PowerShell session.  \n\nDuring the same second, the script performed extensive registry manipulation: it created/modified keys under the user\u2019s HKCU for **ApplicationAssociationToasts**, **FileExts\\.vbs**, **RecentDocs**, **Shell Extensions**, and **Explorer** settings. These changes are typical of a persistence or configuration\u2011tweak technique used by malware to register a custom file type (.vbs) and ensure the script runs automatically.  \n\nThe Sysmon logs also show the creation of a **launcher.lnk** shortcut in the user\u2019s Recent folder (Event\u202fE0046) and a **launcher.vbs** file in the Desktop, suggesting the attacker is establishing a foothold. The PowerShell process loaded numerous system libraries (ntdll, kernel32, etc.) and accessed **svchost.exe** and **csrss.exe** with high privileges, indicating potential privilege escalation or lateral movement attempts.  \n\nNo evidence of external network connections or known malicious binaries was observed in the provided logs, but the registry changes and PowerShell execution are consistent with a **malicious script-based persistence**.  \n\n**Recommended actions:**  \n1. Isolate WORKSTATION5 from the network.  \n2. Perform a full malware scan and memory analysis to identify the payload.  \n3. Review the user\u2019s recent activity and audit for other compromised accounts.  \n4. Reset the user\u2019s password and enforce MFA.  \n5. Monitor for similar registry modifications or PowerShell activity across the domain.",
+ "input_tokens": 24993,
+ "output_tokens": 443,
+ "seconds": 8.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 28\u202fOct\u202f2020, WORKSTATION5**\n\nA single user session (user\u202f*wardog*) on WORKSTATION5 shows a rapid sequence of process\u2011creation, registry\u2011access, and file\u2011loading events that indicate a **PowerShell\u2011based lateral\u2011movement or credential\u2011stealing activity**.\n\n1. **Initial activity (07:19:03)** \u2013 Multiple Sysmon Event\u202f10 entries show `svchost.exe` granting access to `InputApp.exe`, `backgroundTaskHost.exe`, and `Explorer.exe`. This is typical of a benign Windows background process but sets the stage for further activity.\n\n2. **PowerShell launch (07:19:04.532)** \u2013 `powershell.exe` is spawned by `Explorer.exe` (Event\u202f10, 10\u202fx). The process obtains extensive access (0x2000, 0x1000) and immediately loads several DLLs (Event\u202f7). The DLLs include `vaultcli.dll`, `System.Runtime.InteropServices.WindowsRuntime`, and others, suggesting the script is preparing to interact with credential stores.\n\n3. **Registry manipulation (07:19:09)** \u2013 A burst of Event\u202f12 entries shows the PowerShell process writing to a wide range of certificate\u2011related registry keys under both HKCU and HKLM (e.g., `Software\\Microsoft\\SystemCertificates\\Disallowed`, `EnterpriseCertificates\\Disallowed`). This pattern is characteristic of a credential\u2011dumping or persistence technique that disables or manipulates certificate validation to facilitate credential extraction.\n\n4. **Security logs (07:19:09)** \u2013 Event\u202f4690, 4658, 4656, 4663, 5381, and 5382 confirm that *wardog* performed registry reads/writes and that the PowerShell process was launched from `lsass.exe` (Event\u202f10, 10\u202fx). The `lsass.exe` source indicates the script may have been executed with elevated privileges or via a compromised service.\n\n5. **Additional activity** \u2013 The session also shows a `SearchUI.exe` process accessing a Bing XML file (Event\u202f23) and a `GuestAgent` registry write (Event\u202f12), but these are secondary to the main PowerShell activity.\n\n**Conclusion & Recommendations**\n\n- The pattern strongly suggests a **credential\u2011stealing or persistence** operation executed by PowerShell under the *wardog* account.\n- Investigate the origin of the PowerShell script (file hash, command line) and verify whether *wardog* is a legitimate user or a compromised account.\n- Correlate with other hosts for similar PowerShell activity or registry writes.\n- Consider disabling or monitoring PowerShell execution, especially from `lsass.exe` or `svchost.exe`.\n- Review the certificate store for unauthorized entries and audit any changes to `Disallowed` keys.\n\nThis incident should be escalated for further forensic analysis and potential containment of the compromised account.",
+ "input_tokens": 5986,
+ "output_tokens": 625,
+ "seconds": 5.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-28 07:19:03: Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malware activity.\n* 2020-10-28 07:19:09: PowerShell.exe is launched, and multiple events indicate that it is accessing and modifying system certificates, registry keys, and other sensitive areas.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malware activity.\n2. PowerShell.exe is launched, and multiple events indicate that it is accessing and modifying system certificates, registry keys, and other sensitive areas.\n3. The attacker appears to be attempting to disable security features and gain elevated privileges.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious scripts.\n* T1112: Information stolen or transferred using internal tools.\n* T1136: Create or modify system settings.\n* T1212: Update existing malware.\n\n**Indicators:**\n\n* Process names: PowerShell.exe, WindowsAzureGuestAgent.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-10-08_063613\\GuestAgent\\WindowsAzureGuestAgent.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA\n* IP addresses: None\n* Hashes: SHA1=67433EEBE552A4A81915BF2CFD855053265E5D70, MD5=53733CF420070BC40564FB6DA27204BD, SHA256=7582BC9469898ACF9182A253A7CA9851D98F7FA7D138FC0F71D5229997235B5A\n\n**Recommended checks:**\n\n* Review PowerShell execution logs for suspicious activity.\n* Investigate system certificate and registry key modifications.\n* Check for any suspicious network activity.\n* Review system settings and configuration for any changes.\n* Run a full system scan to detect and remove any malware.",
+ "input_tokens": 5959,
+ "output_tokens": 577,
+ "seconds": 7.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

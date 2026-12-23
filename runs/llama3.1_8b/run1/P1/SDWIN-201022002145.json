@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 12:21:33.833: Initial suspicious activity detected on WORKSTATION5, with event E0001 indicating a potential security event.\n* 2020-10-22 12:21:36.601: Event E0009 indicates RuntimeBroker.exe was executed, which is a legitimate process but may be used as a pivot point for malicious activity.\n* 2020-10-22 12:21:36.782: Event E0011 indicates PowerShell.exe was executed, which is a common tool used in malicious activities.\n* 2020-10-22 12:21:38.065: Event E0042 indicates a command was executed with the hh.exe process, which is a legitimate process but may be used as a pivot point for malicious activity.\n* 2020-10-22 12:21:38.979: Event E0150 indicates a command was executed with the cmd.exe process, which is a legitimate process but may be used as a pivot point for malicious activity.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5 (E0001).\n2. RuntimeBroker.exe executed (E0009).\n3. PowerShell.exe executed (E0011).\n4. hh.exe process executed (E0042).\n5. cmd.exe process executed (E0150).\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is executed (E0011).\n* T1218.001: .chm files are used for lateral movement (E0038).\n* T1056: API hooking is used (E0073).\n* T1055: Process injection is used (E0089).\n* T1053: Scheduled task creation is used (E0109).\n* T1052: Scheduled task execution is used (E0109).\n* T1056: API hooking is used (E0111).\n* T1055: Process injection is used (E0111).\n\n**Indicators:**\n\n* Process names: RuntimeBroker.exe, PowerShell.exe, hh.exe, cmd.exe\n* File paths: C:\\ProgramData\\T1218.001.chm\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:00000000003204BE\n* IP addresses: 140.82.112.4\n* Hashes: SHA1: 13D34F2596A43A2467CFC901CEEBE8457B7F195F (edputil.dll)\n\n**Recommended checks:**\n\n* Review the PowerShell execution logs to determine if any malicious scripts were executed.\n* Investigate the .chm file used for lateral movement (E0038).\n* Review the registry keys accessed by the hh.exe process (E0113).\n* Check for any suspicious API hooking or process injection activity.\n* Review the scheduled task logs to determine if any malicious tasks were created or executed.",
+ "input_tokens": 26237,
+ "output_tokens": 677,
+ "seconds": 14.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

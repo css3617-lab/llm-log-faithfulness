@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 25\u202fDec\u202f2019**\n\nOn 25\u202fDec\u202f2019 a coordinated activity was detected across multiple hosts in the Shire network. The attack began with a burst of **Sysmon Event\u202f10** (process creation) on **HR001** and **IT001** at 04:52:02, where the legitimate **svchost.exe** process was repeatedly opened with elevated access (0x1000, 0x1400). Almost simultaneously, **PowerShell** was invoked on IT001 (Event\u202f4103) to download and execute a payload from an external web server (`/admin/get.php`, `/news.php`, `/login/process.php`). The PowerShell session then spawned numerous child processes (e.g., `SearchIndexer.exe`, `OneDrive.exe`, `Amazon\u202fEc2Config.exe`, `Amazon\u202fSSM\u2011agent.exe`, `MicrosoftEdgeCP.exe`, `spoolsv.exe`, etc.) all with full access (0x1f3fff), indicating lateral movement and persistence mechanisms.\n\nThe attacker leveraged **Windows Remote Management (WinRM)** and **WSMan** (Event\u202f3 with destination port\u202f5985) to communicate with the **HFDC01** domain controller, performing DNS queries and LDAP traffic. Multiple **security** events (Event\u202f4663, 4656, 4658, 4690) show registry modifications under `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa`, suggesting an attempt to weaken authentication (e.g., disabling NTLM, lowering LMCompatibilityLevel). The attacker also used **wermgr.exe** (Event\u202f1, 7, 10) to upload error reports, likely as a covert exfiltration channel.\n\nFile\u2011system activity on **FILE001** (Event\u202f5158, 5156) and **ACCT001** (Event\u202f1, 7, 10) indicates attempts to tamper with local logs and system files. The presence of **Amazon EC2Config** and **XenTools** binaries points to a cloud\u2011native foothold, possibly exploiting AWS credentials.\n\nOverall, the pattern is consistent with a **persistent, credential\u2011stealing, and exfiltration** campaign using PowerShell, WinRM, and registry tampering to maintain persistence and expand lateral reach across the domain. Immediate containment, credential rotation, and forensic analysis of the affected hosts are recommended.",
+ "input_tokens": 19312,
+ "output_tokens": 511,
+ "seconds": 7.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

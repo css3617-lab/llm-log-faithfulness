@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022013121",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fOct\u202f2020, WORKSTATION5**\n\nOn 22\u202fOct\u202f2020 at 01:31\u202fUTC, a user account **wardog** on WORKSTATION5 performed a series of actions that indicate a successful exploitation of the system and execution of a malicious payload. The activity began with a clean system\u2011event log (Event\u202f1102) followed by a system reboot (Event\u202f104). Immediately after, Sysmon recorded a chain of process creations and registry modifications that are typical of a post\u2011exploitation \u201cliving\u2011off\u2011the\u2011land\u201d technique.\n\n1. **Privilege escalation / persistence** \u2013 The attacker launched **powershell.exe** from `explorer.exe` (Event\u202f10) and accessed the registry key `HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched` (Events\u202f12/13). This key is often used to trigger the execution of a PowerShell script via the \u201cAppSwitched\u201d feature.\n\n2. **Execution of a malicious script** \u2013 PowerShell loaded a series of DLLs (Events\u202f7) and accessed the registry key `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475` (Event\u202f13), a known indicator of a PowerShell\u2011based backdoor. The script then downloaded a file from `github.com` and `raw.githubusercontent.com` (Event\u202f22), indicating a remote code fetch.\n\n3. **Persistence via Control Panel** \u2013 The attacker used `control.exe` to launch `calc.cpl` (Event\u202f11) and subsequently executed `rundll32.exe` with `shell32.dll,Control_RunDLL calc.cpl` (Events\u202f4,\u202f10,\u202f14,\u202f15). This is a classic \u201cControl\u2011Panel\u201d persistence technique that creates a shortcut in the user\u2019s Start Menu.\n\n4. **Command execution** \u2013 `rundll32.exe` was used to run `calc.cpl` under the wardog account (Event\u202f10,\u202f14,\u202f15). The process chain shows multiple DLL loads and registry writes, confirming that the payload was executed with user\u2011level privileges.\n\n5. **Network activity** \u2013 The host made outbound DNS queries to Microsoft\u2019s Azure endpoint (168.63.129.16) and HTTPS connections to GitHub (140.82.114.3) and Cloudflare (151.101.208.133), consistent with the download of the malicious script.\n\n**Conclusion**\n\nThe logs show a clear post\u2011exploitation activity: a PowerShell backdoor was downloaded and executed, and persistence was established via a Control\u2011Panel shortcut. The attacker leveraged legitimate Windows binaries (explorer, control, rundll32) to avoid detection. Immediate containment (terminate the wardog session, remove the shortcut, block outbound connections to the malicious domains) and forensic analysis of the downloaded payload are recommended.",
+ "input_tokens": 26227,
+ "output_tokens": 625,
+ "seconds": 9.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

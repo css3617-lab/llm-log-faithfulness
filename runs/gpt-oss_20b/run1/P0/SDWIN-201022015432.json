@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022015432",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fOct\u202f2020, WORKSTATION5**\n\nA single host (WORKSTATION5) experienced a rapid, multi\u2011stage compromise beginning at 01:54:20\u202fUTC. The attacker first cleared the Windows Security log (Event\u202f1102) and then executed a chain of processes that leveraged legitimate Windows binaries to avoid detection.\n\n1. **Initial foothold** \u2013 PowerShell was launched from Explorer (Event\u202f10, 01:54:21) and immediately used to download and execute a malicious CMSTP payload. The CMSTP executable was signed with a valid Microsoft hash but was used in a classic UAC\u2011bypass technique (Event\u202f46, 01:54:23).  \n2. **Privilege escalation & persistence** \u2013 CMSTP created a registry key under `HKLM\\SOFTWARE\\Microsoft\\Tracing\\CMSTP` and loaded a large number of system DLLs (Events\u202f50\u201170). It then launched `DllHost.exe` (Event\u202f71) to run the payload under the user context `wardog`.  \n3. **Command\u2011and\u2011control** \u2013 PowerShell connected to GitHub and raw.githubusercontent.com (Events\u202f42\u201143) and opened outbound HTTPS connections to 140.82.113.3 and 151.101.248.133 (Events\u202f44\u201145).  \n4. **Execution of malicious code** \u2013 The CMSTP payload created a hidden file `C:\\ProgramData\\T1218.003_uacbypass.inf` and executed it via `cmstp.exe`. The payload then launched `cmd.exe` (Event\u202f65) and executed further commands under the same user.  \n5. **Defense evasion** \u2013 The attacker used a wide array of system DLLs to mask activity, cleared logs, and performed registry modifications to avoid detection.  \n\n**Impact & Recommendations**\n\n- The host was compromised and used for C2 communication.  \n- Immediate containment: isolate the workstation, block outbound HTTPS to the identified IPs, and revoke the `wardog` account.  \n- Conduct a full forensic analysis of the CMSTP payload and any persistence mechanisms.  \n- Review and harden UAC settings, enforce application whitelisting, and monitor for CMSTP usage.  \n- Update endpoint protection and ensure all systems are patched against known CMSTP exploitation vectors.",
+ "input_tokens": 25806,
+ "output_tokens": 507,
+ "seconds": 9.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

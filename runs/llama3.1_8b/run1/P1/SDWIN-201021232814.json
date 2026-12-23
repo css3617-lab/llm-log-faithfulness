@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 11:28:08: The incident started with a series of events on WORKSTATION5, including a security event (E0001) and system events (E0002).\n* 11:28:09-11:28:11: A series of Sysmon events (E0003-E0029) indicate that the system was accessed by the user \"wardog\" and that there were multiple instances of reg.exe running, loading various DLLs.\n* 11:28:11: The user \"wardog\" performed several registry modifications (E0030-E0035).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. The attacker accessed the system using the user \"wardog\".\n2. The attacker ran reg.exe to modify the registry, loading various DLLs.\n3. The attacker modified the registry, specifically in the \"HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer\" key.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Using built-in commands (reg.exe)\n* T1082: System API (loading DLLs)\n* T1116: Scheduling ( registry modifications)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer\n* IP addresses: None\n* Hashes: Various hashes associated with reg.exe and DLLs\n\n**Recommended checks:**\n\n* Review the system's registry modifications to determine the extent of the attack.\n* Investigate the user \"wardog\" to determine how their account was compromised.\n* Review the system's event logs for any other suspicious activity.\n* Consider implementing additional security measures to prevent similar attacks in the future.",
+ "input_tokens": 4912,
+ "output_tokens": 412,
+ "seconds": 6.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

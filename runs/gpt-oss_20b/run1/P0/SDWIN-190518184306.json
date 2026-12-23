@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 4\u202fSep\u202f2020, Theshire Domain**\n\nA coordinated activity was detected on the domain controller **MORDORDC** and a workstation **WORKSTATION5**. The event timeline shows a rapid chain of process creations, DLL loads, and registry modifications that indicate a lateral\u2011movement or persistence attempt.\n\n1. **Initial Process Activity**  \n   - `RuntimeBroker.exe` (E0001) writes to a registry key under `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data`.  \n   - `SecurityHealthService.exe` (E0002\u2011E0003) loads system DLLs, suggesting a benign service but may be a foothold.\n\n2. **Suspicious Process Creation**  \n   - `svchost.exe` is spawned with the `NetSetupSvc` service (E0017\u2011E0019).  \n   - `svchost.exe` then loads `NetSetupSvc.dll` (E0022) and other system DLLs, a pattern often used by malware to masquerade as a legitimate service.\n\n3. **Registry Persistence**  \n   - `sppsvc.exe` (E0060\u2011E0105) is created and loads a large number of DLLs, including `sppwinob.dll`, `dsrole.dll`, and `Clipc.dll`.  \n   - It writes to `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform\\ServiceSessionId` (E0100) and `HKLM\\SYSTEM\\WPA` (E0101), indicating an attempt to establish persistence or modify system settings.\n\n4. **WMI Activity**  \n   - `WmiPrvSE.exe` is launched (E0070\u2011E0139) and loads numerous WMI\u2011related DLLs (`wbemprox.dll`, `wmiprov.dll`, etc.).  \n   - Multiple registry writes to `HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\\u2026` (E0140\u2011E0154) show WMI provider registration, a common technique for stealth persistence or remote code execution.\n\n5. **Network Communication**  \n   - DNS queries from `dns.exe` (E0052\u2011E0056) target external IPs (40.90.4.205) and internal broadcast (172.18.38.255), suggesting command\u2011and\u2011control or data exfiltration attempts.\n\n6. **Security Events**  \n   - Security logs (E0056\u2011E0059) show privileged access to SAM objects, indicating privilege escalation or credential dumping.\n\n**Conclusion**  \nThe activity demonstrates a multi\u2011stage attack: initial foothold via legitimate services, persistence through `sppsvc.exe` and WMI provider registration, and potential lateral movement or C2 communication. Immediate containment of the domain controller, forensic imaging, and investigation of the involved processes are recommended.",
+ "input_tokens": 25646,
+ "output_tokens": 614,
+ "seconds": 9.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: Initial suspicious activity detected on WORKSTATION5, with multiple events related to Sysmon and Explorer.exe.\n* 2020-10-20 02:46:44: Multiple events related to process creation and access, including cmd.exe, conhost.exe, and svchost.exe.\n* 2020-10-20 02:46:54: Events related to Sysmon and svchost.exe, with multiple access attempts.\n* 2020-10-20 02:47:00: Continued suspicious activity, with multiple events related to svchost.exe and cmd.exe.\n* 2020-10-20 02:47:08: Final events related to reg.exe, with multiple access attempts and image loading.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events related to Sysmon and Explorer.exe.\n2. Multiple events related to process creation and access, including cmd.exe, conhost.exe, and svchost.exe.\n3. Events related to Sysmon and svchost.exe, with multiple access attempts.\n4. Continued suspicious activity, with multiple events related to svchost.exe and cmd.exe.\n5. Final events related to reg.exe, with multiple access attempts and image loading.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.002: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.003: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.004: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.005: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.006: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.007: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.008: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.009: Executable code loaded via registry (multiple events related to reg.exe)\n* T1059.010: Executable code loaded via registry (multiple events related to reg.exe)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, conhost.exe, svchost.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the event logs for further suspicious activity.\n* Investigate the registry keys and file paths mentioned in the events.\n* Check for any malware or suspicious software on the affected host.\n* Review the system configuration and security settings to ensure they are up-to-date and secure.",
+ "input_tokens": 6527,
+ "output_tokens": 671,
+ "seconds": 8.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220803205800",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nA malicious PowerShell script was executed on the host \"Pedro01\" on August 3rd, 2022, at approximately 04:43:15. The script was downloaded from the user's downloads folder and was executed by the user \"PEDRO01\\pedro\". The script was likely used to install malware on the system.\n\nThe script was executed using the \"IEX\" cmdlet, which is a PowerShell cmdlet that executes a string as PowerShell code. The script was encoded in base64 and was decoded using the \"FromBase64String\" method.\n\nThe script created a new registry key at \"HKLM:\\SYSTEM\\ControlSet001\\Control\\MiniNt\" and set its value to a binary data. This suggests that the script was attempting to modify the system's registry settings.\n\nThe script also executed several other PowerShell cmdlets, including \"Get-ItemProperty\", \"New-Item\", and \"Out-Default\". These cmdlets were likely used to gather information about the system and to create new registry keys.\n\nThe script was executed multiple times throughout the day, with the last execution occurring at approximately 04:57:03. The script was executed using different user accounts, including \"PEDRO01\\IT01-Pedro\" and \"NT AUTHORITY\\SYSTEM\".\n\nThe incident was detected by the Windows Event Log, which recorded several events related to the script's execution. The events included PowerShell cmdlet execution events, registry key modification events, and system access events.\n\n**Recommendations**\n\n1. Review the system's event logs to identify any other suspicious activity.\n2. Run a full system scan to detect and remove any malware that may have been installed.\n3. Review the system's registry settings to ensure that they have not been modified by the script.\n4. Consider implementing additional security measures, such as PowerShell script blocking or registry key protection, to prevent similar incidents in the future.\n\n**Additional Notes**\n\n* The script was executed using the \"IEX\" cmdlet, which is a PowerShell cmdlet that executes a string as PowerShell code.\n* The script was encoded in base64 and was decoded using the \"FromBase64String\" method.\n* The script created a new registry key at \"HKLM:\\SYSTEM\\ControlSet001\\Control\\MiniNt\" and set its value to a binary data.\n* The script executed several other PowerShell cmdlets, including \"Get-ItemProperty\", \"New-Item\", and \"Out-Default\".\n* The script was executed multiple times throughout the day, with the last execution occurring at approximately 04:57:03.",
+ "input_tokens": 22553,
+ "output_tokens": 534,
+ "seconds": 12.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 21\u202fSep\u202f2020, WORKSTATION5 (theshire.local)**  \n\nOn 21\u202fSep\u202f2020 at 21:58\u202fUTC, a user (pgustavo) on WORKSTATION5 executed a malicious PowerShell payload that created a scheduled task named **MordorElevated**. The task runs under the SYSTEM account at log\u2011on, executing a hidden PowerShell command that decodes a Base64 string from the registry key `HKLM\\Software\\Microsoft\\Network\\debug`. The payload is a classic \u201cInvoke\u2011Expression\u201d technique used to launch arbitrary code.\n\nKey events:  \n\n* **E0006/E0060** \u2013 `schtasks.exe /Create /F /RU system /SC ONLOGON /TN MordorElevated /TR \"powershell.exe \u2026\"` \u2013 shows the task creation.  \n* **E0005/E0069** \u2013 PowerShell command line contains the Base64\u2011encoded payload.  \n* **E0004/E0017** \u2013 PowerShell invokes `Compare\u2011Object` and `Invoke\u2011Expression`, indicating script execution.  \n* **E0015/E0016** \u2013 Registry key `HKLM\\Software\\Microsoft\\Network\\debug` is read and written, confirming the payload source.  \n* **E0035\u2011E0049** \u2013 Creation of the task registry entries under `HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MordorElevated` and associated metadata (author, triggers, actions).  \n* **E0054** \u2013 Security event 4698 shows the task was scheduled.  \n* **E0055** \u2013 A separate unrelated event on WORKSTATION6 (NetworkWatcherAgent) is noted but not linked to the attack.\n\nThe attacker leveraged legitimate Windows utilities (PowerShell, schtasks, registry) to establish persistence. The task runs with SYSTEM privileges, providing a high\u2011privilege foothold. No evidence of lateral movement or data exfiltration is present in the captured window, but the persistence mechanism is fully established.\n\n**Recommended actions**  \n1. **Delete the scheduled task** (`schtasks /Delete /TN MordorElevated /F`).  \n2. **Revoke or reset the `HKLM\\Software\\Microsoft\\Network\\debug` registry value** to remove the payload.  \n3. **Audit the user account (pgustavo)** for any other malicious activity.  \n4. **Run a full endpoint scan** on WORKSTATION5 and any other hosts that may have accessed the same registry key.  \n5. **Implement monitoring** for future scheduled\u2011task creation and PowerShell execution with hidden windows.  \n\nThis activity represents a classic \u201cliving off the land\u201d persistence technique; prompt containment and investigation are essential.",
+ "input_tokens": 25038,
+ "output_tokens": 592,
+ "seconds": 9.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-04 07:06:21: Initial PowerShell commands are executed on WORKSTATION5.theshire.local\n* 2020-09-04 07:06:22: WmiPrvSE.exe is executed on MORDORDC.theshire.local, loading various DLLs and accessing system certificates and registry keys\n* 2020-09-04 07:06:22: PowerShell commands are executed on MORDORDC.theshire.local, importing modules and accessing system resources\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* MORDORDC.theshire.local (domain controller)\n\n**Attack steps:**\n\n1. Initial PowerShell commands are executed on WORKSTATION5.theshire.local, likely as part of a lateral movement attack.\n2. WmiPrvSE.exe is executed on MORDORDC.theshire.local, which is a domain controller. This process loads various DLLs and accesses system certificates and registry keys.\n3. PowerShell commands are executed on MORDORDC.theshire.local, importing modules and accessing system resources.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious commands\n* T1210: Exploitation of Remote Services: WmiPrvSE.exe is used to access system resources on MORDORDC.theshire.local\n* T1135: Credential Dumping: PowerShell commands are used to access system resources and potentially dump credentials\n\n**Indicators:**\n\n* Process names: WmiPrvSE.exe, PowerShell.exe\n* File paths: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe, C:\\Program Files\\WindowsPowerShell\\Modules\\xActiveDirectory\\DscResources\\MSFT_xADDomain\\MSFT_xADDomain.psm1\n* Registry keys: HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Debug, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review PowerShell command history on WORKSTATION5.theshire.local and MORDORDC.theshire.local\n* Investigate WmiPrvSE.exe execution on MORDORDC.theshire.local and its potential impact on system resources\n* Review system certificates and registry keys accessed by WmiPrvSE.exe on MORDORDC.theshire.local\n* Check for any suspicious PowerShell modules or scripts on MORDORDC.theshire.local",
+ "input_tokens": 22589,
+ "output_tokens": 526,
+ "seconds": 12.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

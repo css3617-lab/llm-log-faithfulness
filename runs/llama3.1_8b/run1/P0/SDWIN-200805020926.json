@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple hosts (WORKSTATION5, WORKSTATION6, MORDORDC) are experiencing unusual activity, with numerous events logged in a short period of time. The events suggest that a malicious process (GruntHTTP.exe) is running on WORKSTATION5, with the process attempting to connect to various IP addresses, including 172.18.38.5 and 172.18.39.6. The process is also loading various DLLs, including cabinet.dll, cryptdll.dll, and netapi32.dll.\n\nOn WORKSTATION6, the svchost.exe process is being used to access various registry keys, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats. The process is also attempting to connect to various IP addresses, including 52.114.76.37.\n\nOn MORDORDC, the dns.exe process is being used to connect to various IP addresses, including 172.18.39.6. The process is also attempting to connect to 172.18.38.5 on port 52346.\n\nThe events suggest that the malicious activity is related to a potential lateral movement or data exfiltration attempt. Further investigation is required to determine the scope and impact of the incident.",
+ "input_tokens": 21046,
+ "output_tokens": 276,
+ "seconds": 9.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

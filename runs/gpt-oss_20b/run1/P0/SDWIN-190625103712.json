@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190625103712",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fSep\u202f2020**\n\nA single workstation (WORKSTATION5) and the domain controller (MORDORDC) were involved in a coordinated activity that began with a local service\u2011host process creating a file in the EventLog data folder (E0001). Within seconds, the domain controller logged a service\u2011account logon (E0002\u2011E0003) and a series of SYSVOL share accesses by the machine account (E0004\u2011E0005). A Windows Event Collector (WEC$) then accessed a large number of policy files in the SYSVOL GPO directory (E0006\u2011E0017), indicating a potential policy\u2011distribution or manipulation attempt.\n\nOn WORKSTATION5, PowerShell executed a script that compared two byte arrays (E0018) and then launched the Office helper executable (SDXHelper.exe) with the \u201c/onlogon\u201d switch (E0020). This process performed extensive registry writes (E0026\u2011E0036), file writes to the user\u2019s temp folder (E0042, E0033), and loaded numerous Office DLLs (E0070\u2011E0084). The helper then executed a whoami command via PowerShell (E0086\u2011E0095), creating a chain of child processes (svchost, lsass, wmiprvse) and performing further registry and file activity (E0100\u2011E0167). The activity culminated in a WMI query for processor information (E0169) and a final domain\u2011controller logon from the local machine account (E0170).\n\n**Key Indicators**\n\n- **Unusual SYSVOL access** by a machine account (E0004\u2011E0017).  \n- **Execution of Office helper (SDXHelper.exe)** with \u201c/onlogon\u201d \u2013 a known persistence vector.  \n- **Extensive registry and file writes** to user temp and HKLM/HKCU paths.  \n- **Multiple child processes** (svchost, lsass, wmiprvse) with elevated access.  \n- **PowerShell obfuscation** (Compare\u2011Object, Remove\u2011Variable, Get\u2011Random) and encoded command (E0086).  \n\n**Recommended Actions**\n\n1. **Isolate WORKSTATION5** and perform a full malware scan.  \n2. **Audit SYSVOL** for unauthorized GPO changes; restore from backup if needed.  \n3. **Investigate SDXHelper.exe** \u2013 verify its hash against known benign samples; check for signed binaries.  \n4. **Review WMI activity** for persistence or lateral movement.  \n5. **Check for additional persistence mechanisms** (Scheduled Tasks, Run keys).  \n6. **Apply the latest Office security patches** and consider disabling the \u201c/onlogon\u201d helper if not required.  \n\nThis activity suggests a potential compromise leveraging Office helper binaries to gain persistence and modify group policy objects. Prompt containment and forensic analysis are essential.",
+ "input_tokens": 24030,
+ "output_tokens": 626,
+ "seconds": 9.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

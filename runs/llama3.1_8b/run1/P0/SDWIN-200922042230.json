@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "This incident appears to be a malicious PowerShell script execution on multiple hosts. Here's a summary of the key findings:\n\n* Multiple hosts (WORKSTATION5 and WORKSTATION6) have PowerShell scripts executing, which are creating temporary files and modifying system settings.\n* The scripts are using various PowerShell cmdlets, such as `Add-Type`, `New-Object`, `Get-Process`, and `Get-Item`, to create and manipulate files, registry keys, and system settings.\n* The scripts are also using the `csc.exe` and `cvtres.exe` executables to compile and execute code.\n* The scripts are creating temporary files in the `C:\\Users\\<username>\\AppData\\Local\\Temp` directory, which are then executed by the `powershell.exe` process.\n* The scripts are modifying system settings, including registry keys and file permissions.\n* The scripts are also accessing and modifying the `lsass.exe` process, which is a system process responsible for handling password storage and authentication.\n* The scripts are creating and modifying files in the `C:\\ProgramData\\USOPrivate\\UpdateStore` directory, which is a directory used by the Windows Update service.\n* The scripts are also accessing and modifying the `svchost.exe` process, which is a system process responsible for hosting various Windows services.\n\nThe malicious activity appears to be related to a malware or a malicious script that is executing on the hosts. The script is using various techniques to evade detection and maintain persistence on the system.\n\nRecommendations:\n\n* Investigate the source of the malicious script and identify the attacker's intent.\n* Review the system settings and registry keys modified by the script to determine the extent of the damage.\n* Remove any temporary files and malicious code created by the script.\n* Update the Windows Update service and ensure that all system patches are up-to-date.\n* Review the system logs and security settings to determine if any other malicious activity has occurred.\n* Consider implementing additional security measures, such as monitoring and alerting, to detect and prevent similar incidents in the future.",
+ "input_tokens": 22084,
+ "output_tokens": 421,
+ "seconds": 11.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

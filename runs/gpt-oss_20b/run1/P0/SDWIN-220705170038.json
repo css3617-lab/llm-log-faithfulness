@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 5\u202fJul\u202f2022, 02:00\u202fUTC \u2013 DESKTOP\u2011CQF82L6**\n\nA burst of Sysmon activity was recorded on the workstation at 02:00\u202f36\u202fUTC. The events show a rapid sequence of registry writes and reads performed by **svchost.exe** (SYSTEM) and **explorer.exe** (user\u202fpedro) that target the *HostActivityManager* and *AppModel* registry keys for the Microsoft\u202fWindows\u202fCommunications\u202fApps and Microsoft\u202fWallet UWP applications. These writes are typical of the normal \u201ccommit\u2011history\u201d logging performed by Windows Store apps when they start, but the volume and timing suggest a scripted or automated process.\n\nImmediately after the registry activity, **Microsoft Edge** (msedge.exe) launches as user\u202fpedro. Edge spawns numerous child processes (renderer, utility, data\u2011decoder, etc.) and creates a large number of pipes (mojo.*) for inter\u2011process communication. Edge also loads a wide array of DLLs from both the system and the Windows\u202fApps folder, including Skype components, and accesses a broad set of certificate stores (CA, Root, SmartCardRoot, etc.). The process also performs DNS queries to *ntp.msn.com* and *api.edgeoffer.microsoft.com*.\n\nThe event stream shows no obvious malicious binaries or known indicators of compromise. The activity appears to be a legitimate startup sequence for Edge and the Windows Store apps, triggered by a user login or scheduled task. No anomalous network connections, persistence mechanisms, or suspicious file writes were detected.\n\n**Recommendation**  \n- Verify that the Windows Store apps and Edge are up\u2011to\u2011date and that no unauthorized scheduled tasks or startup items exist.  \n- Correlate with other logs (DNS, firewall, endpoint protection) to confirm that the network queries are expected.  \n- If the activity is unexpected, investigate the user\u2019s session for signs of credential theft or lateral movement.",
+ "input_tokens": 24747,
+ "output_tokens": 422,
+ "seconds": 8.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 2020\u201109\u201102**\n\nOn 2\u202fSep\u202f2020 a user (THESHIRE\\pgustavo) on **WORKSTATION5** executed a custom binary **MoveWMI.exe** (SHA\u2011256\u202f=\u202f794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288). The process was launched from PowerShell and immediately loaded a large number of system DLLs (ntdll, kernel32, advapi32, etc.) and WMI\u2011specific libraries (WmiPrvSE, wmiutils, wbemprox, etc.).  \n\nThe binary then opened a TCP connection to the remote IP **172.18.39.6** (likely a command\u2011and\u2011control or staging server). Concurrently, **WORKSTATION6** (a domain\u2011joined machine) started **wmiprvse.exe** under the NETWORK SERVICE account, also connecting to the same IP.  The Sysmon logs show that both processes were granted extensive access (0x1fffff) to each other\u2019s image files and to system services (svchost, csrss, lsass).  \n\nSecurity logs indicate that the remote host (MORDORDC) authenticated the WORKSTATION6$ computer account via SMB (IPC$ share) and that the domain controller logged a successful logon (Event\u202f4624) from that machine.  The attacker also created a named object (SM0:4800:304:WilStaging_02) and several semaphores on WORKSTATION5, suggesting a persistence or coordination mechanism.  \n\nThe activity is consistent with a **WMI\u2011based lateral movement** or **remote code execution** campaign.  The attacker used a custom executable to spawn WMI processes, establish privileged connections, and likely exfiltrate or receive commands from the C2 server.  Immediate containment of the compromised hosts, investigation of the MoveWMI binary, and review of domain trust relationships are recommended.",
+ "input_tokens": 26121,
+ "output_tokens": 440,
+ "seconds": 8.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,4 @@
+- T1003.001 OS Credential Dumping: LSASS Memory. Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS).
+- T1036 Masquerading. Adversaries may attempt to manipulate features of their artifacts to make them appear legitimate or benign to users and/or security tools.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1218.011 System Binary Proxy Execution: Rundll32. Adversaries may abuse rundll32.exe to proxy execution of malicious code.

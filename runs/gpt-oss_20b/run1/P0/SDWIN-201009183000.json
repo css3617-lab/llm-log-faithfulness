@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 9\u202fOct\u202f2020, WORKSTATION5**\n\nOn 9\u202fOct\u202f2020 at 22:30\u202fUTC a series of Sysmon events were recorded on WORKSTATION5 (theshire.local). The activity began with the launch of **SearchUI.exe** (Cortana) and **winlogon.exe**. Immediately after, a new process **wlrmdr.exe** was spawned by winlogon with the command line `-c -s 0 -f 0 -t Empty -m Empty -a 0 -u Empty`. The parent user was **WARDOG**. This process is not a standard Windows component and is suspicious.\n\nwlrmdr.exe loaded an extensive set of DLLs (kernel32, ntdll, advapi32, secur32, etc.) and performed a large number of registry queries and writes. The registry activity focused on the user\u2019s AppContainer storage for Microsoft Edge and Cortana, creating/reading keys under:\n\n- `HKU\\<SID>\\_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.microsoftedge_...`\n- `HKU\\<SID>\\_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.windows.cortana_...`\n\nThese keys contain configuration for the **AutoFormFill** Edge extension and various speech\u2011converter tokens. The process also accessed the **BackgroundTaskHost.exe** and **ContentDeliveryManager** files, indicating possible data exfiltration or background activity.\n\nThe event stream shows no other suspicious processes or network activity in this window, but the presence of wlrmdr.exe, its unusual command line, and the heavy registry manipulation suggest a potential compromise or malicious persistence mechanism. Further investigation should focus on:\n\n1. **File integrity** \u2013 verify wlrmdr.exe against known good hashes (SHA256: AFD7A491842A8C8685D6B07A7AB915C3DCF9B6C157485C143ED0D0EC81C71C58).\n2. **Process lineage** \u2013 confirm whether wlrmdr.exe was launched by a legitimate parent or via a scheduled task.\n3. **Registry persistence** \u2013 check for autorun entries or scheduled tasks created by the process.\n4. **Network activity** \u2013 correlate with any outbound connections from wlrmdr.exe or related processes.\n\nIf the file is confirmed malicious, quarantine it, remove any registry keys it created, and run a full host scan. The activity is consistent with a stealthy persistence mechanism that leverages legitimate Windows components to hide its presence.",
+ "input_tokens": 23194,
+ "output_tokens": 566,
+ "seconds": 8.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

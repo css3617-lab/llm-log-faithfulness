@@ -1,0 +1,10 @@
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1055 Process Injection. Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1087.002 Account Discovery: Domain Account. Adversaries may attempt to get a listing of domain accounts.
+- T1140 Deobfuscate/Decode Files or Information. Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.
+- T1201 Password Policy Discovery. Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1204.002 User Execution: Malicious File. An adversary may rely upon a user opening a malicious file in order to gain execution.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1685 Disable or Modify Tools. Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* The incident occurred on October 19, 2020, at 02:56:05.\n* The malicious activity started with the execution of the Outflank-Dumpert.exe file, which was loaded into memory.\n* The file was loaded into various system processes, including lsass.exe, cmd.exe, and conhost.exe.\n* The file was also accessed by the user wardog, who was likely the attacker.\n\n**Affected hosts and accounts:**\n\n* The affected host is WORKSTATION5.\n* The affected account is wardog.\n\n**Attack steps:**\n\n1. The attacker executed the Outflank-Dumpert.exe file, which was loaded into memory.\n2. The file was accessed by various system processes, including lsass.exe, cmd.exe, and conhost.exe.\n3. The file was also accessed by the user wardog, who was likely the attacker.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.002: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.003: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.004: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.005: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.006: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.007: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.008: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.009: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n* T1059.010: Executed a process within a user session (Outflank-Dumpert.exe was executed by the user wardog).\n\n**Indicators:**\n\n* Process names: Outflank-Dumpert.exe, lsass.exe, cmd.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe, C:\\Windows\\System32\\lsass.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n* IP addresses: None\n* Hashes: SHA1=98B13ABB701577AC88E360D702BB89160B50E378, MD5=C78D58386504CAF3437EED37FBFF77B5, SHA256=D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0, IMPHASH=E57401FBDADCD4571FF385AB82BD5D6D\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's processes for any unusual or malicious processes.\n* Verify the integrity of the system's files and registry.\n* Check for any unauthorized access to the system's sensitive areas.",
+ "input_tokens": 7748,
+ "output_tokens": 809,
+ "seconds": 9.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

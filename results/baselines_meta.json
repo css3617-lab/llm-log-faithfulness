@@ -1,0 +1,9 @@
+{
+ "scenarios": 96,
+ "sigma_missing_or_no_detection": [
+  "SDWIN-201020013208",
+  "SDWIN-201028191914",
+  "SDWIN-201102041306",
+  "SDWIN-210427020247"
+ ]
+}

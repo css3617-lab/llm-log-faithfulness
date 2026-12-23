@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 7\u202fAug\u202f2020, Theshire Domain**\n\nA coordinated activity was detected on 7\u202fAug\u202f2020 involving the domain controller **MORDORDC** and workstation **WORKSTATION5**. The event timeline shows a rapid sequence of process creations, registry modifications, and network traffic that indicates a lateral\u2011movement and execution of a PowerShell\u2011based payload.\n\n1. **Initial Process Activity**  \n   - `dns.exe` (Event\u202fE0001) and `wmiprvse.exe` (E0002) were launched on the DC, suggesting a possible exploitation of WMI or DNS for reconnaissance.  \n   - On WORKSTATION5, `svchost.exe` (E0003, E0006) and `SearchProtocolHost.exe` (E0009) were spawned, followed by `notepad.exe` (E0058 onward).  \n\n2. **Registry and File Manipulation**  \n   - Multiple `regedit`\u2011style events (E0077\u2013E0080, E0125\u2013E0129) show creation of registry keys under `HKLM\\SOFTWARE\\Microsoft\\Tracing\\notepad_RASAPI32` and `notepad_RASMANCS`.  \n   - `notepad.exe` writes temporary PowerShell scripts to `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*.ps1/psm1` (E0075\u2013E0076).  \n\n3. **PowerShell Execution**  \n   - A PowerShell process is launched (E0117) and loads a large number of DLLs, including `mscoree.dll`, `clr.dll`, and numerous .NET assemblies.  \n   - The PowerShell script performs a series of `Compare-Object`, `Get-Random`, `New-Object`, and `Add-Member` commands (E0123\u2013E0139) that construct a dynamic assembly in memory.  \n   - The script ultimately creates a `notepad.exe` process that loads a custom DLL (likely the malicious payload) and sets up tracing via the registry keys created earlier.  \n\n4. **Network Activity**  \n   - `dns.exe` on the DC initiates a DNS query to `172.18.39.5:49713` (E0005), indicating outbound communication to an external IP.  \n\n5. **Privilege Escalation / Persistence**  \n   - The PowerShell process runs under the user **pgustavo** (E0090, E0099).  \n   - The registry keys under `Tracing` suggest the attacker is enabling file and console tracing, possibly to capture credentials or monitor activity.  \n\n**Conclusion**  \nThe activity represents a classic \u201cliving off the land\u201d lateral movement: the attacker used legitimate Windows binaries (`dns.exe`, `wmiprvse.exe`, `notepad.exe`) to execute a PowerShell script that dynamically builds and loads a malicious DLL. The script also sets up tracing via registry keys, likely to exfiltrate data or capture credentials. Immediate containment should include isolating WORKSTATION5, terminating the PowerShell and notepad processes, and reviewing the registry keys for persistence. Further investigation is required to identify the external command\u2011and\u2011control endpoint and to determine whether additional hosts were compromised.",
+ "input_tokens": 23568,
+ "output_tokens": 698,
+ "seconds": 11.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

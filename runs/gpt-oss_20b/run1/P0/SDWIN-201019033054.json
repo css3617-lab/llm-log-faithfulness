@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (Oct\u202f19\u202f2020)**  \n\nA single workstation (WORKSTATION5) was the target of a coordinated lateral\u2011movement and credential\u2011exfiltration activity. The attacker used the legitimate Sysinternals tool **PsExec** to run commands remotely and to create a new service that persisted on the host.\n\n1. **Initial compromise** \u2013 The user **wardog** executed `PsExec.exe -accepteula -s reg save HKLM\\security\\policy\\secrets C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets`.  \n   * Event\u202fE0033 shows the command run under the local system context via PsExec.  \n   * The command writes the Windows credential store (`secrets`) to a temporary file, a classic credential\u2011dumping technique.\n\n2. **Service creation** \u2013 PsExec created a new service **PSEXESVC**.  \n   * Sysmon events E0087\u2011E0094 record the registry keys added under `HKLM\\SYSTEM\\CurrentControlSet\\Services\\PSEXESVC` (type, start, image path, etc.).  \n   * The service is set to run as LocalSystem and is started immediately (E0094).\n\n3. **Persistence & execution** \u2013 The service runs `C:\\Windows\\PSEXESVC.exe`, which is a copy of PsExec.  \n   * Sysmon events E0100\u2011E0116 show the service binary loading numerous system DLLs, establishing a pipe (`\\PSEXESVC`) for remote command execution.  \n   * The service repeatedly spawns `reg.exe` to dump secrets (E0145\u2011E0147) and then terminates, leaving the service running for future use.\n\n4. **Privilege escalation & lateral movement** \u2013 The attacker used the service to run commands as SYSTEM, bypassing user\u2011level restrictions.  \n   * Event\u202fE0011 shows access to the IPC$ share, a common vector for remote code execution.  \n   * The attacker also accessed the `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa` key (E0055\u2011E0060) to read sensitive registry data.\n\n5. **Cleanup** \u2013 The event log was cleared (E0001) and the security log was truncated (E0002), indicating an attempt to hide the activity.\n\n**Impact** \u2013 Credential theft (secrets dump), persistence via a SYSTEM\u2011level service, and potential for further lateral movement.  \n**Recommendation** \u2013 Investigate the service, remove PSEXESVC, audit the user account, and review other hosts for similar persistence mechanisms.",
+ "input_tokens": 26345,
+ "output_tokens": 558,
+ "seconds": 9.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

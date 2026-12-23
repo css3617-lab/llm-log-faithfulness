@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of suspicious events on WORKSTATION5 and WORKSTATION6, including PowerShell commands and Windows Sysmon events. The events suggest that an attacker may have gained access to the systems and is attempting to execute malicious code.\n\nOn WORKSTATION5, the attacker executed a PowerShell command to download and execute a script, which was likely used to gain elevated privileges. The script was executed from a remote location, and the attacker used the \"mimikatz\" tool to extract credentials from the system.\n\nOn WORKSTATION6, the attacker executed a PowerShell command to download and execute a script, which was likely used to gain elevated privileges. The script was executed from a remote location, and the attacker used the \"mimikatz\" tool to extract credentials from the system.\n\nThe attacker also attempted to access the SYSVOL share on MORDORDC, which suggests that they may be attempting to spread the malware to other systems on the network.\n\nThe incident was detected by Windows Sysmon, which logged a series of events indicating that the attacker was attempting to execute malicious code on the systems. The events included PowerShell commands, Windows Sysmon events, and security events indicating that the attacker was attempting to access the SYSVOL share.\n\nOverall, the incident suggests that the attacker has gained access to the systems and is attempting to execute malicious code. The incident should be investigated further to determine the extent of the attack and to take steps to prevent further damage.",
+ "input_tokens": 24487,
+ "output_tokens": 312,
+ "seconds": 10.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518210125",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 20\u202fSep\u202f2020, 06:57\u202fUTC**\n\nA single workstation (WORKSTATION5) was used to launch a sophisticated PowerShell\u2011based lateral\u2011movement operation that created a hidden Windows service on a domain controller (MORDORDC) and a remote workstation (WORKSTATION6).  \n\n1. **Initial activity** \u2013 A PowerShell script (E0030) executed on WORKSTATION5 creates a random\u2011named service (`PGUJLOAKFQFVOMHGFQPX`) via `services.exe` (E0031\u2011E0036). The service\u2019s image path is a base64\u2011encoded PowerShell command that starts a hidden PowerShell session on the target host.  \n\n2. **Lateral movement** \u2013 The script connects to WORKSTATION6 over SMB (E0044\u2011E0046). The service is installed on WORKSTATION6, and a new PowerShell process is spawned with the same encoded payload (E0057\u2011E0060).  \n\n3. **Privilege escalation** \u2013 The attacker uses the service to obtain SYSTEM privileges on WORKSTATION6 (E0041, E0047, E0048). The service is configured to run as LocalSystem and is hidden from normal service listings.  \n\n4. **Persistence & stealth** \u2013 The service is created with a random name, and the registry keys are written with minimal permissions (E0031\u2011E0036). The PowerShell script disables script\u2011block logging (E0134) and clears audit logs (E0028).  \n\n5. **Command execution** \u2013 The attacker runs arbitrary commands via the hidden PowerShell session, as evidenced by the numerous `Invoke-SMBExec` and `Invoke-Command` events (E0066, E0067).  \n\n**Impact** \u2013 The attacker now has SYSTEM access on two hosts and can move laterally across the domain. Immediate containment is required: stop and delete the malicious service, revoke SMB shares, and audit for other compromised accounts.  \n\n**Recommendations** \u2013  \n- Verify and remove the `PGUJLOAKFQFVOMHGFQPX` service on all affected hosts.  \n- Block SMB traffic from the attacker\u2019s IP (172.18.39.5).  \n- Enable and review audit logs for PowerShell and service creation.  \n- Conduct a full host integrity check and credential review.",
+ "input_tokens": 25705,
+ "output_tokens": 507,
+ "seconds": 8.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

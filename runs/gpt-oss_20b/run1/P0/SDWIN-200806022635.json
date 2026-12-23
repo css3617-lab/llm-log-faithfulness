@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806022635",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 6\u202fAug\u202f2020**\n\nOn 6\u202fAugust\u202f2020 a Windows domain controller (MORDORDC.theshire.local) and two workstations (WORKSTATION5 & WORKSTATION6) were involved in a coordinated activity that appears to be a lateral\u2011movement and data\u2011exfiltration attempt.\n\n1. **Initial Access** \u2013 A logon (Event\u202f4624, LogonType\u202f3) from WORKSTATION6 to MORDORDC shows a network\u2011service account (MORDORDC$) authenticating via SMB. Immediately after, the domain controller logs a session termination (Event\u202f4634) for WORKSTATION6$.\n\n2. **Group Policy & SYSVOL Interaction** \u2013 The domain controller performs a series of registry reads/writes (Event\u202f12/13) under `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Group Policy` and accesses the SYSVOL share (Event\u202f5140/5145). Two policy files (`gpt.ini`) are read, indicating a policy refresh or enumeration.\n\n3. **Lateral Movement** \u2013 WORKSTATION5 launches a custom executable (`GruntHTTP.exe`) from the user\u2019s Desktop. This process opens anonymous pipes (Event\u202f17/18) and later initiates a connection to the domain controller\u2019s LDAP port (389) and a remote host (13.107.4.50) on port\u202f80. The same workstation also contacts the domain controller\u2019s DNS service (Event\u202f3, port\u202f51054) and the domain controller\u2019s DFS Replication service (DFSRs.exe) to read replication configuration files, suggesting an attempt to gather domain metadata.\n\n4. **Privilege Escalation / Persistence** \u2013 Multiple system processes (svchost, taskhostw, TrustedInstaller, TiWorker) are spawned or accessed with elevated privileges. Numerous DLLs are loaded, and registry keys under `Component Based Servicing` are read, indicating the attacker may be preparing for persistence or further exploitation.\n\n5. **Indicators of Compromise** \u2013  \n   * SMB authentication from a workstation to the DC (Event\u202f4624).  \n   * SYSVOL read of `gpt.ini` files (Event\u202f5145).  \n   * Execution of a user\u2011downloaded binary (`GruntHTTP.exe`).  \n   * LDAP and DNS queries to the DC.  \n   * DFSR configuration file reads.  \n   * Multiple elevated process creations and DLL loads.\n\n**Recommended Actions**\n\n- Isolate the affected workstations and DC from the network.  \n- Conduct a full forensic imaging of the hosts.  \n- Verify the integrity of Group Policy objects and SYSVOL.  \n- Review and harden SMB authentication (require strong passwords, enforce MFA).  \n- Monitor for further LDAP/DNS queries and DFSR activity.  \n- Apply the latest security patches and consider disabling unnecessary services.  \n\nThis activity demonstrates a classic lateral\u2011movement pattern with potential for data exfiltration; immediate containment and forensic analysis are essential.",
+ "input_tokens": 24137,
+ "output_tokens": 635,
+ "seconds": 9.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

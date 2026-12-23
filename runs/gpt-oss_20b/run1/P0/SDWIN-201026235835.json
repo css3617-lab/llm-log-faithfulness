@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201026235835",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (10\u202fOct\u202f2020)**  \n\nAt 08:28:54\u202fUTC the local security log was cleared (Event\u202f1102). Within seconds a chain of activity began that culminated in the execution of a custom binary, *ProcessHerpaderping.exe*, launched by a user named **wardog**. The binary was dropped to the desktop, executed, and immediately spawned a second instance of itself (Event\u202f1). The process then launched **wardog.exe** (the same binary renamed) and used it to create a new executable, **wardog.exe**, on the desktop (Event\u202f11).  \n\nThe attacker leveraged legitimate Windows utilities to evade detection:  \n* **Explorer.exe** was used to write to the registry (Events\u202f12/13) and to launch **cmd.exe** and **powershell.exe** (Event\u202f10).  \n* **cmd.exe** was invoked with a command line that included *mimikatz.exe* and *wardog.exe* (Event\u202f4688).  \n* The attacker used **svchost.exe** and **lsass.exe** as sources for file\u2011system access to the newly created *wardog.exe* (Events\u202f10).  \n\nDuring execution, *wardog.exe* loaded an extensive set of system DLLs (conhost, ntdll, kernel32, etc.) and performed registry writes under the user\u2019s hive (Events\u202f13). It also accessed the **BAM** service registry key to persist the executable (Events\u202f12/13).  \n\nThe activity shows a classic \u201cliving off the land\u201d approach: using built\u2011in Windows tools (Explorer, cmd, PowerShell, svchost) to drop, execute, and persist a custom payload while attempting to hide its presence. The presence of *mimikatz* suggests credential dumping was also attempted.  \n\n**Recommendations**  \n1. Verify the integrity of the *wardog.exe* binary and investigate its origin.  \n2. Correlate with other hosts for similar activity.  \n3. Block execution of *ProcessHerpaderping.exe* and *wardog.exe* from the desktop.  \n4. Review the registry keys modified (BAM, UserAssist, Explorer settings) for persistence.  \n5. Conduct a full credential\u2011dump investigation to confirm whether *mimikatz* succeeded.",
+ "input_tokens": 26166,
+ "output_tokens": 500,
+ "seconds": 9.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

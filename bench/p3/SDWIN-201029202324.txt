@@ -1,0 +1,8 @@
+- T1001.003 Data Obfuscation: Protocol or Service Impersonation. Adversaries may impersonate legitimate protocols or web service traffic to disguise command and control activity and thwart analysis efforts.
+- T1033 System Owner/User Discovery. Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.
+- T1049 System Network Connections Discovery. Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.
+- T1059 Command and Scripting Interpreter. Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries.
+- T1069.002 Permission Groups Discovery: Domain Groups. Adversaries may attempt to find domain-level groups and permission settings.
+- T1135 Network Share Discovery. Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement.
+- T1482 Domain Trust Discovery. Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments.
+- T1490 Inhibit System Recovery. Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.

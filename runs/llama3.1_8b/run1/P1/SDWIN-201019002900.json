@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First suspicious activity detected, with esentutl.exe loading various DLLs.\n* 04:28:31: esentutl.exe continues to load DLLs and interact with the registry.\n* 04:28:35: VSS (Volume Shadow Service) is triggered, with various services and processes interacting with the VSS.\n* 04:28:35: esentutl.exe continues to load DLLs and interact with the registry.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial execution of esentutl.exe, which loads various DLLs.\n2. Interaction with the registry, specifically with the VSS.\n3. Triggering of VSS services and processes.\n4. Continued loading of DLLs and interaction with the registry.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Windows API calls to access registry (loading DLLs and interacting with the registry).\n* T1059.002: Windows API calls to access registry (triggering VSS services and processes).\n* T1059.003: Windows API calls to access registry (continued loading of DLLs and interaction with the registry).\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe, SearchIndexer.exe\n* File paths: C:\\windows\\system32\\esentutl.exe, C:\\windows\\system32\\vssvc.exe, C:\\windows\\system32\\SearchIndexer.exe\n* Registry keys: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa\n* IP addresses: None\n* Hashes: Various DLL hashes loaded by esentutl.exe\n\n**Recommended checks:**\n\n1. Review the registry for any suspicious entries or modifications.\n2. Investigate the VSS services and processes for any unusual activity.\n3. Check for any malware or suspicious files on the system.\n4. Review the system's event logs for any other suspicious activity.",
+ "input_tokens": 22330,
+ "output_tokens": 458,
+ "seconds": 11.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

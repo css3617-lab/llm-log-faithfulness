@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple suspicious events have been detected on WORKSTATION5 and WORKSTATION6. The events indicate that an attacker has gained access to the systems and is attempting to execute malicious commands.\n\nOn WORKSTATION5, the attacker used PowerShell to execute a series of commands, including creating a new user account and executing a command to create a new process. The commands were executed using the \"Invoke-Expression\" and \"Format-Table\" cmdlets.\n\nOn WORKSTATION6, the attacker used the \"net user\" command to add a new user account, and then executed a command to create a new process using the \"conhost.exe\" process.\n\nThe attacker also loaded several DLLs, including \"perfos.dll\", \"framedynos.dll\", and \"sspicli.dll\", which are not typically loaded by legitimate processes.\n\nThe events also indicate that the attacker has attempted to execute a command to create a new user account with a weak password.\n\nOverall, the incident suggests that an attacker has gained access to the systems and is attempting to execute malicious commands to gain further access and potentially escalate privileges.",
+ "input_tokens": 25949,
+ "output_tokens": 236,
+ "seconds": 10.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

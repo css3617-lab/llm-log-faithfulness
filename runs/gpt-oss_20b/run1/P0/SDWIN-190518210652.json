@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 20\u202fSep\u202f2020, WORKSTATION6 (theshire.local)**  \n\nAt 16:16:10 a.m., a legitimate Windows process, **RuntimeBroker.exe**, spawned a child **svchost.exe** (Event\u202fE0003). Within seconds, the same svchost modified several registry keys under HKLM and HKU\\.DEFAULT, including TCP/IP parameters and Windows Error Reporting settings (Events\u202fE0003\u2011E0010).  \n\nAt 16:16:24, a large burst of registry writes (Event\u202fE0011\u2011E0016) targeted the *TermReason* sub\u2011key, a known indicator of the **Office Click\u2011To\u2011Run (C2R)** update engine. The Office C2R client (OfficeC2RClient.exe) then executed (Event\u202fE0020) with a command line that requested a scheduled update (`/frequentupdate SCHEDULEDTASK`). The process was launched by **svchost.exe** and ran under **NT AUTHORITY\\SYSTEM**.  \n\nThe Office client loaded an extensive set of DLLs (Events\u202fE0021\u2011E0039), including system libraries and Office\u2011specific components, and performed numerous registry writes under HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0 (Events\u202fE0066\u2011E0076). These writes created telemetry and experiment configuration keys, a common behavior of the C2R updater.  \n\nThe process also created a temporary log file (`WORKSTATION6-20200920-1216.log`) with an empty content (Event\u202fE0117). No anomalous network activity is recorded in the provided window, but the rapid registry churn and system\u2011level privileges suggest a **routine Office update** rather than malicious activity.  \n\n**Recommendation:** Verify that the Office installation is up\u2011to\u2011date and that no unauthorized update sources are configured. Monitor for repeated, high\u2011frequency registry writes or unexpected network connections from OfficeC2RClient.exe. No immediate containment actions are required.",
+ "input_tokens": 23431,
+ "output_tokens": 436,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

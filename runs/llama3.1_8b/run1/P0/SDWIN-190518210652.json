@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of events on a Windows host, WORKSTATION6, that occurred on September 20, 2020. The events are related to the Office Click-to-Run client (OfficeC2RClient.exe) and the Windows Delivery Optimization service (svchost.exe).\n\nThe OfficeC2RClient.exe process was launched at 16:16:10 and continued to run for several minutes, loading various DLLs and interacting with the registry. The process also created several temporary files in the Windows Temp directory.\n\nMeanwhile, the svchost.exe process was also active and interacting with the registry, specifically with the Delivery Optimization service settings.\n\nAt 16:16:43, a login event was recorded on MORDORDC, a different host, with the username MORDORDC$.\n\nThe OfficeC2RClient.exe process continued to run until 16:16:54, when it was terminated. The svchost.exe process also terminated around the same time.\n\nThe PowerShell events on WORKSTATION5, which occurred around the same time, suggest that a malicious script was executed, but the details of the script are not provided.\n\nOverall, the incident appears to be related to a malicious Office Click-to-Run client installation and potential lateral movement between hosts. Further investigation is required to determine the full extent of the incident.",
+ "input_tokens": 23436,
+ "output_tokens": 289,
+ "seconds": 10.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

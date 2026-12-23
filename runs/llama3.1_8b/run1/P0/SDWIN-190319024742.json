@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious activity was detected on multiple hosts in the network. The activity started with a PowerShell script being executed on WORKSTATION5, which attempted to download and execute a malicious script from a remote server. The script was encoded in Base64 and was decoded using the `IEX` command.\n\nThe script then created a scheduled task on WORKSTATION5, which was used to execute a PowerShell script that attempted to connect to a remote server. The script also created a new user account on MORDORDC and attempted to access the SYSVOL share.\n\nOn WORKSTATION6, a similar activity was detected, where a PowerShell script was executed that attempted to connect to a remote server. The script also created a scheduled task on WORKSTATION6.\n\nOn MORDORDC, a series of security events were detected, including logon events, access to sensitive registry keys, and access to the SYSVOL share. The events suggest that an attacker may have gained access to the system and is attempting to escalate privileges.\n\nThe incident suggests that the attackers may be using a combination of PowerShell and scheduled tasks to execute malicious scripts and gain access to sensitive areas of the network. Further investigation is required to determine the full extent of the attack and to identify the attackers' ultimate goals.",
+ "input_tokens": 14710,
+ "output_tokens": 272,
+ "seconds": 7.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

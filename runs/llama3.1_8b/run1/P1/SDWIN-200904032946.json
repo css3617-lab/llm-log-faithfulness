@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-04 07:29:47: Initial suspicious activity detected on WORKSTATION5\n* 2020-09-04 07:30:00: PowerShell commands executed on WORKSTATION5\n* 2020-09-04 07:30:12: PowerShell commands executed on WORKSTATION5\n* 2020-09-04 07:30:13: PowerShell commands executed on WORKSTATION5\n* 2020-09-04 07:30:13: Fodhelper.exe executed on WORKSTATION5\n* 2020-09-04 07:30:13: Fodhelper.exe executed on WORKSTATION5\n* 2020-09-04 07:30:13: Fodhelper.exe executed on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, indicating potential malware execution.\n2. PowerShell commands executed on WORKSTATION5, suggesting lateral movement and potential exploitation of vulnerabilities.\n3. Fodhelper.exe executed on WORKSTATION5, which is a legitimate Windows utility, but its execution in this context suggests potential exploitation of vulnerabilities or malicious activity.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used for lateral movement and exploitation of vulnerabilities.\n* T1082: PowerShell is used for execution of malicious scripts.\n* T1210: Fodhelper.exe is executed, potentially exploiting vulnerabilities or engaging in malicious activity.\n\n**Indicators:**\n\n* PowerShell commands executed on WORKSTATION5\n* Fodhelper.exe executed on WORKSTATION5\n* Suspicious activity detected on WORKSTATION5\n* pgustavo user account involved in suspicious activity\n\n**Recommended checks:**\n\n1. Review PowerShell command logs for suspicious activity.\n2. Investigate Fodhelper.exe execution on WORKSTATION5.\n3. Check for potential vulnerabilities exploited by the attacker.\n4. Review user account activity for pgustavo.\n5. Conduct a thorough analysis of the affected hosts and accounts.",
+ "input_tokens": 24666,
+ "output_tokens": 473,
+ "seconds": 12.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

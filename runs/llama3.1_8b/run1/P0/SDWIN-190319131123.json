@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of suspicious events on a Windows host, WORKSTATION6.theshire.local. The events start with a Sysmon event (E0001) indicating that the host is running a process with a suspicious image name, sppsvc.exe. This is followed by a series of events indicating that the host is accessing various system registry keys and files, including the Windows Prefetch folder.\n\nThe events also indicate that the host is running PowerShell commands, including the use of the Get-WmiObject and Add-Member cmdlets. The commands appear to be attempting to access and modify system files and registry keys.\n\nThe events also indicate that the host is accessing various system services, including the Windows Management Instrumentation (WMI) service and the Windows Event Log service.\n\nThe incident also involves a login event (E0171) on a different host, MORDORDC.theshire.local, indicating that an account named MORDORDC$ logged in to the system.\n\nThe events suggest that the host may be compromised by a malicious actor, and that the actor is attempting to access and modify system files and registry keys. Further investigation is required to determine the full extent of the compromise and to identify the malicious actor.",
+ "input_tokens": 23769,
+ "output_tokens": 260,
+ "seconds": 9.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

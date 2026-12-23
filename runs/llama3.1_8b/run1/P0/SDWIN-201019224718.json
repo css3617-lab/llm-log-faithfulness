@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident for the SOC analyst:\n\n**Incident Summary:**\n\nA suspicious activity was detected on WORKSTATION5 on October 20, 2020, at 02:46:43. The activity involves a series of events related to the Windows Sysmon logs, which indicate potential malware activity.\n\n**Key Events:**\n\n1. Event E0004: A registry key was modified using the REG.exe command, adding a new value to the UserInitMprLogonScript key. The value points to a malicious script (art.bat) in the user's temp directory.\n2. Event E0005: A process was created with the same name as the modified registry key (reg.exe).\n3. Event E0007: A suspicious file (cbjrefuryy.rkr) was accessed by the Explorer.exe process.\n4. Event E0010: A process (cmd.exe) was accessed by the Explorer.exe process, with a granted access of 0x0000004a.\n5. Event E0020: A file (art.bat) was accessed by the cmd.exe process.\n6. Event E0021: A process (MsMpEng.exe) was accessed by the svchost.exe process, with a granted access of 0x1000.\n7. Event E0025: A process (Sysmon.exe) was accessed by the svchost.exe process, with a granted access of 0x1000.\n8. Event E0026: A process (rdpclip.exe) was accessed, with a hash that matches a known malware hash.\n9. Event E0038: A process (reg.exe) was accessed, with a parent process of cmd.exe and a modified registry key.\n10. Event E0042: A process (reg.exe) was accessed, with a target image of reg.exe and a granted access of 0x1fffff.\n\n**Recommendations:**\n\n1. Investigate the modified registry key and the malicious script (art.bat) in the user's temp directory.\n2. Review the Sysmon logs for any further suspicious activity.\n3. Check for any malware infections on the system.\n4. Consider taking the system offline and running a full scan with an anti-virus solution.\n\nPlease note that this is a summary of the incident, and further investigation is required to determine the root cause and scope of the incident.",
+ "input_tokens": 6460,
+ "output_tokens": 490,
+ "seconds": 6.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

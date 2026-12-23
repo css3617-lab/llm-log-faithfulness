@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nA suspicious activity has been detected on WORKSTATION6.theshire.local. The incident started at 02:38:55 on 2020-09-22 and is still ongoing.\n\n**Key Events:**\n\n1. A logon event (EventID 4634) occurred at 02:38:55, indicating a user logged on to the system.\n2. A series of events (EventIDs 11, 13, and 7) indicate that the system is loading various DLLs and libraries, including svchost.exe, SearchProtocolHost.exe, and SearchFilterHost.exe.\n3. A PowerShell command (EventID 4103) was executed at 02:39:11, which suggests that an attacker may be attempting to execute malicious code.\n4. A Rubeus.exe process was launched at 02:39:11, which is a known tool used for Kerberos ticket manipulation.\n5. The Rubeus.exe process is loading various DLLs and libraries, including bcryptprimitives.dll, advapi32.dll, and sechost.dll.\n6. A series of events (EventIDs 10 and 7) indicate that the system is granting access to the Rubeus.exe process.\n7. A security event (EventID 4673) occurred at 02:39:12, indicating that a user (wardog) is attempting to access a resource.\n8. A series of events (EventIDs 10 and 7) indicate that the system is granting access to the SearchProtocolHost.exe and SearchFilterHost.exe processes.\n\n**Recommendations:**\n\n1. Investigate the user account that logged on to the system at 02:38:55.\n2. Review the PowerShell command executed at 02:39:11 to determine if it is malicious.\n3. Investigate the Rubeus.exe process and its loaded DLLs and libraries.\n4. Review the system's access control lists (ACLs) to ensure that they are properly configured.\n5. Consider implementing additional security measures, such as monitoring for suspicious PowerShell commands or Rubeus.exe activity.\n\n**Next Steps:**\n\n1. Conduct a thorough investigation of the system to determine the root cause of the incident.\n2. Review the system's security logs to identify any other suspicious activity.\n3. Implement additional security measures to prevent similar incidents in the future.",
+ "input_tokens": 25240,
+ "output_tokens": 487,
+ "seconds": 13.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

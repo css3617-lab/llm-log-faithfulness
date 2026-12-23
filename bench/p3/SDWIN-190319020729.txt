@@ -1,0 +1,12 @@
+- T1007 System Service Discovery. Adversaries may try to gather information about registered local system services.
+- T1018 Remote System Discovery. Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.
+- T1021.002 Remote Services: SMB/Windows Admin Shares. Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB).
+- T1033 System Owner/User Discovery. Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.
+- T1049 System Network Connections Discovery. Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.
+- T1069.001 Permission Groups Discovery: Local Groups. Adversaries may attempt to find local system groups and permission settings.
+- T1069.002 Permission Groups Discovery: Domain Groups. Adversaries may attempt to find domain-level groups and permission settings.
+- T1087.001 Account Discovery: Local Account. Adversaries may attempt to get a listing of local system accounts.
+- T1087.002 Account Discovery: Domain Account. Adversaries may attempt to get a listing of domain accounts.
+- T1135 Network Share Discovery. Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement.
+- T1201 Password Policy Discovery. Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200609225055",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 10\u202fJun\u202f2020**\n\nA Windows host (WORKSTATION6.mordor.local) generated a burst of Sysmon events at 02:50:56\u202fUTC. The activity is dominated by the Cortana SearchUI.exe process (Event\u202fID\u202f13/12) performing extensive registry reads/writes under HKU and HKLM, indicating normal Windows search indexing activity. Immediately after, the system\u2019s svchost.exe (Event\u202fID\u202f13) updates the W32Time \u201cLastKnownGoodTime\u201d key, a routine time\u2011sync operation.\n\nAt 02:50:58\u202fUTC a DNS query from the domain controller (MORDORDC.mordor.local) to an external IP (40.90.4.4) is logged, followed by a local broadcast (172.18.38.255) \u2013 typical for a DNS request. The same timestamp shows a series of Event\u202fID\u202f7 entries from WmiPrvSE.exe on the DC, loading a large number of system DLLs (e.g., ntoskrnl, kernel32, advapi32). This is a normal WMI service start, but the volume of loaded modules and the presence of many \u201cMofResource\u201d registry entries suggest a WMI provider initialization.\n\nThe DC also logs a Security event 5140 (IPC$ access) and 4688 (wmiprvse.exe \u2013Embedding) at 02:51:06, indicating that a remote client (likely WORKSTATION6) accessed the DC\u2019s WMI service via IPC$.\n\nNo suspicious binaries, privilege escalation, or anomalous network connections are evident. The activity aligns with routine Windows search indexing, time synchronization, and WMI service startup. No evidence of compromise or malicious lateral movement is present in the provided logs.",
+ "input_tokens": 25407,
+ "output_tokens": 388,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

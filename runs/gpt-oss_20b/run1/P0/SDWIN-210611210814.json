@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-210611210814",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (06\u201111\u20112021)**  \n\nA single workstation (WORKSTATION5) was used by an internal user \u201cAPT\u2011Simulator\u201d to run a malicious toolset. The activity began with a benign ping command (E0001) that triggered the creation of a prefetch file for PING.EXE (E0002\u2011E0003). Immediately after, the user extracted a 7\u2011zip archive containing the attacker\u2019s payload (E0004\u2011E0008). The extracted executable **CreateNamedPipe.exe** was written to\u202fC:\\TMP (E0028\u2011E0029) and executed (E0033\u2011E0034).  \n\nThe process created a named pipe (`\\MSSE-1337-server`) and then launched a series of \u201cservice\u2011like\u201d commands via `sc` to create, start, and delete a hidden service (`tbbd05`) that used the pipe as its image path (E0075\u2011E0085). The service was removed immediately after execution (E0137\u2011E0141).  \n\nDuring execution, the attacker used `curl.exe` to contact an external server (E0141\u2011E0144) and then extracted a second payload, **b6a1458f396.exe** (E0072\u2011E0074). This binary was written to the Windows directory, executed, and used to create a second named pipe (`\\334485`) (E0063\u2011E0069). The pipe was used to send the payload to the attacker\u2019s C2.  \n\nThe entire chain was performed under the user context of \u201cAPT\u2011Simulator\u201d (NT AUTHORITY\\SYSTEM for system\u2011level actions). All binaries were signed with unique hashes, and the activity involved extensive Sysmon logging (process creation, image loading, file creation, registry changes).  \n\n**Key Indicators**  \n- Extraction of 7\u2011zip archive containing malicious executables.  \n- Creation of hidden service (`tbbd05`) with pipe\u2011based image path.  \n- Use of named pipes for covert communication.  \n- Execution of a second payload from the Windows directory.  \n- Multiple Sysmon events (EventIDs 1, 7, 10, 11, 13, 17, 26, 28).  \n\n**Recommended Actions**  \n1. Quarantine the workstation and isolate it from the network.  \n2. Conduct a full forensic imaging of the system.  \n3. Verify integrity of system binaries and prefetch files.  \n4. Review and harden service creation policies.  \n5. Monitor for similar named\u2011pipe activity and service creation on other hosts.",
+ "input_tokens": 25461,
+ "output_tokens": 560,
+ "seconds": 9.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

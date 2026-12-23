@@ -1,0 +1,17 @@
+- T1007 System Service Discovery. Adversaries may try to gather information about registered local system services.
+- T1018 Remote System Discovery. Adversaries may attempt to get a listing of other systems by IP address, hostname, or other logical identifier on a network that may be used for Lateral Movement from the current system.
+- T1021.002 Remote Services: SMB/Windows Admin Shares. Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB).
+- T1047 Windows Management Instrumentation. Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.
+- T1049 System Network Connections Discovery. Adversaries may attempt to get a listing of network connections to or from the compromised system they are currently accessing or from remote systems by querying for information over the network.
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1069.001 Permission Groups Discovery: Local Groups. Adversaries may attempt to find local system groups and permission settings.
+- T1069.002 Permission Groups Discovery: Domain Groups. Adversaries may attempt to find domain-level groups and permission settings.
+- T1087.001 Account Discovery: Local Account. Adversaries may attempt to get a listing of local system accounts.
+- T1087.002 Account Discovery: Domain Account. Adversaries may attempt to get a listing of domain accounts.
+- T1098 Account Manipulation. Adversaries may manipulate accounts to maintain and/or elevate access to victim systems.
+- T1135 Network Share Discovery. Adversaries may look for folders and drives shared on remote systems as a means of identifying sources of information to gather as a precursor for Collection and to identify potential systems of interest for Lateral Movement.
+- T1136.001 Create Account: Local Account. Adversaries may create a local account to maintain access to victim systems.
+- T1201 Password Policy Discovery. Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1686.003 Disable or Modify System Firewall: Windows Host Firewall. Adversaries may disable or modify the Windows host firewall to bypass controls limiting network usage.

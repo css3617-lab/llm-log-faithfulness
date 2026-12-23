@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (Oct\u202f21\u202f2020)**  \n\nDuring a short window (04:19\u202f\u2013\u202f04:19:17\u202fUTC) a user account **wardog** performed a series of actions that indicate a \u201catomic\u201d test of firewall manipulation and lateral movement.  \n\n1. **Event\u202fE0002** \u2013 `netsh advfirewall firewall add rule name=\"atomic testing\" \u2026` was executed by *wardog*, creating a temporary inbound TCP rule on port\u202f450.  \n2. **E0013** \u2013 The rule was immediately removed by the same user, suggesting a test or a short\u2011lived persistence mechanism.  \n3. **E0011\u2013E0013** \u2013 Sysmon logs show the `netsh` process was launched from `cmd.exe`, with extensive DLL loading (hundreds of system libraries).  \n4. **E0016\u2013E0019** \u2013 Explorer and cmd interactions with the registry (HKU, HKLM) and the creation of a prefetch file for `NETSH.EXE`.  \n5. **E0010, E0011, E0012** \u2013 `svchost.exe` (service host) was spawned with the `gpsvc` service, indicating the system was preparing for network services.  \n6. **E0014\u2013E0018** \u2013 Additional Sysmon events confirm the firewall rule was added to the registry under `SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`.  \n7. **E0019\u2013E0020** \u2013 The rule\u2019s GUID `{F7259D6F-D580-4DF1-8371-60520B42164D}` is logged, confirming the rule\u2019s presence.  \n8. **E0021\u2013E0023** \u2013 The rule is later deleted (`netsh advfirewall firewall delete rule \u2026`), and the registry entry is removed.  \n9. **E0024\u2013E0025** \u2013 The system logs show the rule\u2019s removal from the firewall policy.  \n\n**Key Indicators**  \n- Use of `netsh` to add/delete firewall rules \u2013 a common technique for temporary lateral movement or privilege escalation.  \n- Short\u2011lived rule (added and removed within seconds).  \n- Execution chain: `cmd.exe \u2192 netsh.exe \u2192 svchost.exe` with extensive DLL loading, typical of legitimate Windows processes but used here for a quick test.  \n\n**Recommendation**  \n- Verify whether the user *wardog* is legitimate or compromised.  \n- Correlate with other logs (e.g., authentication, file changes) to determine if this was part of a broader attack.  \n- Monitor for repeated `netsh` firewall rule creation/deletion patterns, which may indicate automated testing or malicious persistence attempts.",
+ "input_tokens": 26348,
+ "output_tokens": 588,
+ "seconds": 9.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,11 @@
+- T1003 OS Credential Dumping. Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.
+- T1003.001 OS Credential Dumping: LSASS Memory. Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS).
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1055 Process Injection. Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1550 Use Alternate Authentication Material. Adversaries may use alternate authentication material, such as password hashes, Kerberos tickets, and application access tokens, in order to move laterally within an environment and bypass normal system access controls.
+- T1550.002 Use Alternate Authentication Material: Pass the Hash. Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls.
+- T1550.003 Use Alternate Authentication Material: Pass the Ticket. Adversaries may “pass the ticket” using stolen Kerberos tickets to move laterally within an environment, bypassing normal system access controls.
+- T1558 Steal or Forge Kerberos Tickets. Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable Pass the Ticket.
+- T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting. Adversaries may abuse a valid Kerberos ticket-granting ticket (TGT) or sniff network traffic to obtain a ticket-granting service (TGS) ticket that may be vulnerable to Brute Force.

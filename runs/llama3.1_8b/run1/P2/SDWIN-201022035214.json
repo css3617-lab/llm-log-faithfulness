@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 03:52:01: The incident started with a Windows event ID 1102, indicating a security event.\n* 03:52:01-03:52:05: A series of events with Windows event ID 104, indicating a system event, and Windows event ID 10, indicating a system call, were recorded.\n* 03:52:03-03:52:05: Windows event ID 12 and 13 events were recorded, indicating registry access.\n* 03:52:04-03:52:05: Windows event ID 9 and 12 events were recorded, indicating system call and registry access.\n* 03:52:05-03:52:06: A series of Windows event ID 7 events were recorded, indicating DLL loading.\n* 03:52:05-03:52:06: Windows event ID 10 and 12 events were recorded, indicating system call and registry access.\n* 03:52:06: Windows event ID 4688 was recorded, indicating a process creation.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. The attacker created a malicious HTA file (T1218.005.hta) in the startup folder of the user's profile.\n2. The attacker used the mshta.exe process to execute the malicious HTA file.\n3. The mshta.exe process loaded various DLLs, including kernel32.dll, advapi32.dll, and mshtml.dll.\n4. The attacker used the cmd.exe process to execute the calc.exe application.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: Taint Sourcing (loading of malicious HTA file)\n* T1059.001: Command and Control (use of mshta.exe and cmd.exe processes)\n* T1059.002: Command and Control (use of cmd.exe process to execute calc.exe)\n\n**Indicators:**\n\n* Process names: mshta.exe, cmd.exe\n* File paths: C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the startup folder of the user's profile for any suspicious files.\n* Monitor the mshta.exe and cmd.exe processes for any suspicious activity.\n* Review the registry for any suspicious entries.\n\n**Rules:**\n\n* Rule 1: Monitor the startup folder of the user's profile for any suspicious files. [E0063]\n* Rule 2: Monitor the mshta.exe and cmd.exe processes for any suspicious activity. [E0064, E0151]\n* Rule 3: Review the registry for any suspicious entries. [E0136, E0137, E0138, E0139]",
+ "input_tokens": 25781,
+ "output_tokens": 664,
+ "seconds": 15.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

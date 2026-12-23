@@ -1,0 +1,6 @@
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1218.010 System Binary Proxy Execution: Regsvr32. Adversaries may abuse Regsvr32.exe to proxy execution of malicious code.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1559.001 Inter-Process Communication: Component Object Model. Adversaries may use the Windows Component Object Model (COM) for local code execution.
+- T1685 Disable or Modify Tools. Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.

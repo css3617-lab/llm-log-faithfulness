@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-191027055035",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fSep\u202f2020**\n\nOn 22\u202fSep\u202f2020 a user account **pgustavo** on the domain *THESHIRE* was used to establish a Remote Desktop session from an external IP (1.2.3.4) to **WORKSTATION5** (RDP\u2011Tcp#5). The session was authenticated via a Kerberos ticket (Event\u202f4769) and a subsequent logon (Event\u202f4624, LogonType\u202f3). Immediately after the connection, a chain of legitimate\u2011looking processes was spawned under the user\u2019s context:\n\n1. **TSTheme.exe** (C:\\Windows\\System32\\TSTheme.exe) \u2013 a legitimate Remote Desktop theme engine \u2013 was launched with the `-Embedding` switch (Event\u202f4688).  \n2. The process loaded a large number of system DLLs (ntdll, kernel32, user32, etc.) and accessed many registry keys under the user\u2019s hive (HKU\\S-1-5-21\u2011\u2026\\Remote, Desktop, WindowMetrics, etc.).  \n3. The same process also accessed the **RemoteDisplayEnum** registry tree, indicating it was configuring the RDP session.  \n4. Concurrently, **svchost.exe** and **WUDFHost.exe** were started by the system service account, and **atbroker.exe** was launched by the system (Event\u202f4688).  \n5. A series of registry modifications and file accesses (e.g., `lastalive0.dat`, `EventLog\\Data`, `RemoteDisplayEnum` entries) were recorded, all consistent with a normal RDP session.\n\nNo anomalous binaries, persistence mechanisms, or lateral movement indicators were observed. The activity appears to be a legitimate RDP login by a domain user, with no evidence of compromise or malicious exploitation. No suspicious network connections or file modifications outside the RDP context were detected. The event stream ends with normal system cleanup and logon\u2011UI termination.  \n\n**Recommendation:** Continue monitoring for repeated RDP logins from unfamiliar IPs and verify that the user\u2019s credentials are not being reused elsewhere. No immediate remediation is required.",
+ "input_tokens": 22954,
+ "output_tokens": 458,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

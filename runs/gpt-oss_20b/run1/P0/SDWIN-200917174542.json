@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200917174542",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 17\u202fSep\u202f2020, 21:45\u202fUTC**\n\nA single workstation (WORKSTATION6.theshire.local) was the focal point of a rapid, multi\u2011stage activity that began with a successful network logon from the domain controller (MORDORDC.theshire.local). The logon (Event\u202f4624, LogonType\u202f3) used the computer account\u202fMORDORDC$ and was established over IPv6. Immediately thereafter, a cascade of Sysmon Event\u202f7 entries shows the launch of **svchost.exe** and **provtool.exe** with a large number of system DLLs loaded (e.g., `CellularAPI.dll`, `rilproxy.dll`, `provplatformdesktop.dll`, `provhandlers.dll`, etc.). The hashes of these DLLs are all legitimate Windows components, indicating that the process is using native system binaries rather than custom malware.\n\nThe activity includes a series of registry modifications (Event\u202f12/13) under `HKLM\\System\\CurrentControlSet\\Services\\SmsRouter\\State`. Two distinct registration IDs are created:  \n* `6FAC04E4-\u2026` \u2013 a \u201cDrop\u201d filter that immediately rejects SMS messages.  \n* `A98DA68B\u2011\u2026` \u2013 an \u201cAcceptImmediately\u201d filter for WAP messages.  \n\nThese changes suggest manipulation of the Windows SMS routing service, potentially to intercept or block SMS traffic.\n\nConcurrently, **provtool.exe** creates an extensive set of temporary files under `C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\`. The filenames are GUID\u2011based and appear to be part of a provisioning or configuration routine. The sheer volume of file creation (hundreds of entries in a single second) is atypical for normal system operations and may indicate a scripted provisioning or a malicious payload attempting to hide its activity.\n\nNo clear evidence of external command execution (Event\u202f4688) beyond the legitimate `svchost.exe` launch is present. However, the rapid registry changes and file churn, coupled with the SMS filter manipulation, raise suspicion of a targeted attack aimed at compromising the device\u2019s messaging capabilities or using the device as a pivot for further lateral movement.\n\n**Recommendations**\n\n1. **Validate the SMSRouter service** \u2013 check for unauthorized configuration changes and restore default settings.  \n2. **Inspect the provisioning files** \u2013 verify integrity and origin; quarantine any suspicious binaries.  \n3. **Monitor for further registry or file activity** \u2013 set alerts on `SmsRouter` registry keys and `provtool.exe` file creation.  \n4. **Review network traffic** \u2013 ensure no outbound connections to malicious IPs or domains.  \n5. **Consider a full forensic imaging** of the workstation to capture any hidden payloads or persistence mechanisms.",
+ "input_tokens": 22660,
+ "output_tokens": 585,
+ "seconds": 8.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

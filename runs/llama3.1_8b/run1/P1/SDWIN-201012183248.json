@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201012183248",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-12 22:32:48: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-12 22:33:02: DNS traffic detected on MORDORDC\n* 2020-10-12 22:33:14: GruntHTTP.exe executed on WORKSTATION5\n* 2020-10-12 22:33:15: DFSRs.exe executed on MORDORDC\n* 2020-10-12 22:33:17: DNS traffic detected on MORDORDC\n* 2020-10-12 22:33:19: GruntHTTP.exe executed on WORKSTATION5\n* 2020-10-12 22:33:20: DFSRs.exe executed on MORDORDC\n* 2020-10-12 22:33:34: NetworkWatcherAgent.exe executed on WORKSTATION6\n* 2020-10-12 22:33:44: svchost.exe executed on MORDORDC\n* 2020-10-12 22:33:46: DNS traffic detected on MORDORDC\n* 2020-10-12 22:34:01: svchost.exe executed on WORKSTATION5\n* 2020-10-12 22:34:09: svchost.exe executed on WORKSTATION6\n* 2020-10-12 22:34:10: svchost.exe executed on WORKSTATION5\n* 2020-10-12 22:34:20: svchost.exe executed on MORDORDC\n* 2020-10-12 22:34:38: cmd.exe executed on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account on WORKSTATION5)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5 (E0001-E0003)\n2. DNS traffic detected on MORDORDC (E0007, E0021)\n3. GruntHTTP.exe executed on WORKSTATION5 (E0008)\n4. DFSRs.exe executed on MORDORDC (E0009-E0016)\n5. svchost.exe executed on MORDORDC (E0020, E0024, E0025)\n6. NetworkWatcherAgent.exe executed on WORKSTATION6 (E0022)\n7. cmd.exe executed on WORKSTATION5 (E0105-E0119)\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code loaded (GruntHTTP.exe, DFSRs.exe, svchost.exe, cmd.exe)\n* T1041: Network traffic (DNS traffic on MORDORDC)\n* T1053: Scheduled task (NetworkWatcherAgent.exe executed on WORKSTATION6)\n* T1055: Process injection (svchost.exe executed on MORDORDC)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe, DFSRs.exe, svchost.exe, cmd.exe\n* File paths: C:\\ProgramData\\SimpleInjection.dll, C:\\System Volume Information\\DFSR\\Config\\Replica_97D9634C-611C-418C-B807-83070FC7A0CA.XML.TMP\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* IP addresses: 172.18.38.5, 172.18.39.5, 40.90.4.205\n* Hashes: SHA1, MD5, SHA256 (various)\n\n**Recommended checks:**\n\n* Review DNS traffic on MORDORDC\n* Investigate GruntHTTP.exe and DFSRs.exe execution on WORKSTATION5 and MORDORDC\n* Check for suspicious scheduled tasks on WORKSTATION6\n* Review svchost.exe execution on MORDORDC\n* Investigate cmd.exe execution on WORKSTATION5",
+ "input_tokens": 23573,
+ "output_tokens": 894,
+ "seconds": 17.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

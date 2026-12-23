@@ -1,0 +1,4 @@
+- T1003.002 OS Credential Dumping: Security Account Manager. Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry where the SAM database is stored.
+- T1003.004 OS Credential Dumping: LSA Secrets. Adversaries with SYSTEM access to a host may attempt to access Local Security Authority (LSA) secrets, which can contain a variety of different credential materials, such as credentials for service accounts.
+- T1003.005 OS Credential Dumping: Cached Domain Credentials. Adversaries may attempt to access cached domain credentials used to allow authentication to occur in the event a domain controller is unavailable.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

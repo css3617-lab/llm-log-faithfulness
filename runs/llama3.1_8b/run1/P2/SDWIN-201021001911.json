@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:19:03:557 - A process with the image name \"Explorer.EXE\" is seen loading the target object \"HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\".\n* 04:19:04:401 - A process with the image name \"netsh.exe\" is seen loading various DLLs, including \"sechost.dll\", \"ntdll.dll\", and \"kernel32.dll\".\n* 04:19:04:416 - The process \"netsh.exe\" is seen loading multiple DLLs, including \"msvcrt.dll\", \"oleaut32.dll\", and \"msvcp_win.dll\".\n* 04:19:07:543 - A process with the image name \"svchost.exe\" is seen loading various DLLs, including \"gpsvc.dll\", \"umpdc.dll\", and \"sysntfy.dll\".\n* 04:19:08:543 - A process with the image name \"svchost.exe\" is seen loading the target object \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup\".\n* 04:19:09:027 - A process with the image name \"netsh.exe\" is seen executing the command \"netsh advfirewall firewall delete rule name=\"atomic testing\" protocol=TCP localport=450\".\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. An attacker executed a command to add a firewall rule using the \"netsh\" command.\n2. The attacker then executed a command to delete the firewall rule using the \"netsh\" command.\n3. The attacker also executed a command to load various DLLs using the \"netsh\" command.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Command and Control: Staged (loading DLLs using \"netsh\" command)\n* T1059.002: Command and Control: Staged (executing commands using \"netsh\" command)\n* T1059.003: Command and Control: Staged (loading DLLs using \"netsh\" command)\n\n**Indicators:**\n\n* Process names: netsh.exe, svchost.exe, Explorer.EXE\n* File paths: C:\\Windows\\System32\\netsh.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\Explorer.EXE\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the firewall rules to ensure that no suspicious rules have been added.\n* Check the system for any suspicious DLLs or executables.\n* Review the system's event logs for any other suspicious activity.\n\n**Rules:**\n\n* Rule 1: Monitor for \"netsh\" commands with suspicious arguments [E0013, E0161]\n* Rule 2: Monitor for \"svchost.exe\" loading suspicious DLLs [E0112, E0113]\n* Rule 3: Monitor for \"Explorer.EXE\" loading suspicious registry keys [E0016, E0017]",
+ "input_tokens": 26298,
+ "output_tokens": 725,
+ "seconds": 16.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

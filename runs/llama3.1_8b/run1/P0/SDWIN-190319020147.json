@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious activity was detected on multiple hosts in the network. The activity started with a PowerShell script running on WORKSTATION5, which executed a series of commands, including Get-Random, ForEach-Object, and New-Object. The script also attempted to access the Windows registry and execute system commands.\n\nThe activity then spread to WORKSTATION6, where a similar PowerShell script was executed. The script accessed the Windows registry and executed system commands, including accessing the Windows Service State and Event Log.\n\nOn MORDORDC, a series of security events were detected, including logon attempts, registry access, and file access. The activity on MORDORDC appears to be related to the execution of a PowerShell script, which accessed the Windows registry and executed system commands.\n\nThe activity on all hosts appears to be related to a malicious PowerShell script, which was executed remotely. The script accessed the Windows registry and executed system commands, potentially indicating a lateral movement or a malicious activity.\n\nThe incident was detected through a combination of Windows event logs and security events. The logs indicate that the activity was executed by a user with elevated privileges, and the script accessed sensitive areas of the Windows registry and executed system commands.",
+ "input_tokens": 14023,
+ "output_tokens": 257,
+ "seconds": 6.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

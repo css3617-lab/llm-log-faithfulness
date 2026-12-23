@@ -1,0 +1,6 @@
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1197 BITS Jobs. Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks.
+- T1203 Exploitation for Client Execution. Adversaries may exploit software vulnerabilities in client applications to execute code.
+- T1204.002 User Execution: Malicious File. An adversary may rely upon a user opening a malicious file in order to gain execution.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder. Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key.

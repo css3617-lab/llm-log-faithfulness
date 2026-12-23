@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518235535",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of suspicious events on multiple hosts, including WORKSTATION5, WORKSTATION6, WORKSTATION7, MORDORDC, and WORKSTATION6. The events suggest a potential lateral movement and exploitation of vulnerabilities.\n\nOn WORKSTATION5, there are multiple instances of PowerShell commands being executed, including Get-WmiObject, Add-Member, and Out-Null. These commands appear to be related to the exploitation of a vulnerability in the Windows Management Instrumentation (WMI) service.\n\nOn MORDORDC, there are events related to a potential Kerberos authentication attempt, including a login event (EventID 4624) and a service access event (EventID 5140). These events suggest that an attacker may be attempting to authenticate to the system using a Kerberos ticket.\n\nOn WORKSTATION6 and WORKSTATION7, there are events related to the execution of the svchost.exe process, which may be related to the exploitation of a vulnerability in the Windows Service Control Manager.\n\nThe incident also involves the execution of the Windows PowerShell process (powershell.exe) on multiple hosts, including WORKSTATION5, WORKSTATION6, and MORDORDC. The PowerShell commands being executed suggest that an attacker may be attempting to exploit a vulnerability in the Windows Management Instrumentation (WMI) service.\n\nOverall, the incident suggests a potential lateral movement and exploitation of vulnerabilities by an attacker. Further investigation is required to determine the full extent of the attack and to identify the attacker's ultimate goals.",
+ "input_tokens": 24652,
+ "output_tokens": 328,
+ "seconds": 11.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

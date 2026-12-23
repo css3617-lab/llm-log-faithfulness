@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518211456",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple suspicious events have been detected on WORKSTATION5 and WORKSTATION6. On WORKSTATION5, a PowerShell script was executed with the command \"Compare-Object\" and \"Remove-Variable\" with a variable named \"packet\". This suggests that an attacker may be attempting to remove or modify system variables.\n\nOn WORKSTATION6, a Windows Service Host (svchost.exe) process was seen loading various DLLs, including FWPUCLNT.DLL, FWPUCLNT.DLL, and FWPUCLNT.DLL. This is suspicious as it may indicate an attempt to load malicious code.\n\nAdditionally, a Windows Management Instrumentation (WMI) event was detected on WORKSTATION6, indicating that an attacker may be attempting to access or modify system settings.\n\nA Windows PowerShell process (powershell.exe) was also seen on WORKSTATION5, loading various DLLs, including WsmSvc.dll and WsmSvc.dll. This is suspicious as it may indicate an attempt to load malicious code.\n\nA Windows Service Host (svchost.exe) process was seen on WORKSTATION6, loading various DLLs, including FWPUCLNT.DLL, FWPUCLNT.DLL, and FWPUCLNT.DLL. This is suspicious as it may indicate an attempt to load malicious code.\n\nOverall, these events suggest that an attacker may be attempting to gain access to or modify system settings on WORKSTATION5 and WORKSTATION6. Further investigation is required to determine the full extent of the attack.",
+ "input_tokens": 23816,
+ "output_tokens": 326,
+ "seconds": 10.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

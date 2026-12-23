@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nA suspicious activity has been detected on the WORKSTATION5 host. The activity involves the execution of a malicious script, likely a PowerShell script, which has been loaded into memory. The script has been executed by the Windows PowerShell process (powershell.exe) and has loaded various DLLs into memory.\n\nThe script has also loaded the mshta.exe process, which is a Windows executable that can be used to execute arbitrary code. The mshta.exe process has loaded various DLLs into memory, including the Windows API (win32u.dll) and the Windows Shell (shell32.dll).\n\nThe script has also accessed various registry keys, including the Windows Defender Security Center and the Windows Security Health settings. This suggests that the script may be attempting to disable or bypass Windows Defender or other security features.\n\nThe script has also executed the cmd.exe process, which is a Windows command-line interpreter. The cmd.exe process has executed the calc.exe process, which is a Windows calculator application. This suggests that the script may be attempting to execute arbitrary code or to create a backdoor on the system.\n\n**Recommendations**\n\n1. Investigate the source of the malicious script and determine how it was executed on the system.\n2. Review the system's security settings and ensure that Windows Defender and other security features are enabled and configured correctly.\n3. Run a full system scan to detect and remove any malware that may be present on the system.\n4. Consider implementing additional security measures, such as a host-based intrusion detection system (HIDS) or a network-based intrusion detection system (NIDS), to detect and prevent similar attacks in the future.\n\n**Timeline**\n\nThe suspicious activity was detected on October 22, 2020, at 03:52:01.720. The activity continued until 03:52:06.182.\n\n**System Information**\n\nThe system is a Windows 10 system, version 18362.1139. The system is running on a 64-bit architecture.",
+ "input_tokens": 25662,
+ "output_tokens": 403,
+ "seconds": 12.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

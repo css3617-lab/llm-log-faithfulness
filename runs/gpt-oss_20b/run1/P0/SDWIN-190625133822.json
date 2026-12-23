@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fSep\u202f2020**\n\nA coordinated PowerShell\u2011based lateral\u2011movement campaign was detected on the Theshire domain. The activity began on WORKSTATION5 and WORKSTATION6, with a brief spike on the domain controller MORDORDC.\n\n1. **Initial Execution** \u2013 A PowerShell process (`powershell.exe`) was launched on WORKSTATION5 (Event\u202fE0015) and later on WORKSTATION6 (E0061). The script performs a series of obfuscated commands: `Start\u2011Sleep`, `Get\u2011Random`, `ForEach\u2011Object`, and `New\u2011Object` to build a payload. The payload creates a `System.Net.WebClient` object and downloads a file from a remote server (`/admin/get.php`, `/news.php`, `/login/process.php`).  \n\n2. **Credential Dumping** \u2013 The script invokes `reg.exe` to export the SAM hive (`reg save HKLM\\sam sam`). This is captured in Sysmon events (E0035\u2011E0048) and a security event (E0052). The command is executed under user **pgustavo**.  \n\n3. **Registry Manipulation** \u2013 The attacker writes to several HKLM keys (e.g., `Internet Settings\\Connections`, `VFUProvider`) on both workstations (E0055, E0061\u2011E0065). These writes are typical of persistence or anti\u2011analysis attempts.  \n\n4. **Lateral Movement** \u2013 A brief logon to the domain controller (MORDORDC) occurs (E0056\u2011E0059), suggesting credential reuse or pass\u2011the\u2011hash activity.  \n\n5. **Cleanup & Persistence** \u2013 The attacker creates a registry key under `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections` and modifies `VFUProvider` values, potentially to maintain persistence or evade detection.  \n\n**Recommendations**\n\n- **Immediate**: Isolate the affected workstations, block outbound traffic to the malicious URLs, and delete the downloaded payloads.  \n- **Forensic**: Collect full memory dumps, analyze the PowerShell script for additional malicious modules, and verify if the SAM export was exfiltrated.  \n- **Detection**: Deploy PowerShell logging (module load, script block logging) and monitor for `reg.exe` usage exporting SAM.  \n- **Remediation**: Reset credentials for **pgustavo**, review group memberships, and patch any unpatched vulnerabilities that may have been exploited.  \n\nThis activity represents a classic \u201cdownload\u2011and\u2011dump\u201d lateral\u2011movement pattern and should be treated as a high\u2011severity incident.",
+ "input_tokens": 7791,
+ "output_tokens": 563,
+ "seconds": 5.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

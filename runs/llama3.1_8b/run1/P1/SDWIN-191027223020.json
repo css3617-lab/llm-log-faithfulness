@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:17:07: Events E0001-E0009 indicate a series of registry access events by OfficeClickToRun.exe, which may be a legitimate process but warrants further investigation.\n* 01:17:16: Events E0010-E0019 indicate a series of security events on MORDORDC, including logon and logoff events, which may be related to a system restart or maintenance.\n* 01:17:16: Events E0020-E0021 indicate a series of security events on MORDORDC, including a command line execution event, which may be related to a system maintenance or update.\n* 01:18:00: Events E0022-E0049 indicate a series of registry access events by svchost.exe on WORKSTATION6, which may be related to a legitimate system process but warrants further investigation.\n* 01:18:13: Events E0090-E0119 indicate a series of process creation and execution events on WORKSTATION5, including the execution of GruntHTTP.exe, which is a known malicious process.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6\n\n**Attack steps:**\n\n1. Initial access: The attacker may have gained initial access to the network through a compromised system or a phishing attack.\n2. Lateral movement: The attacker may have moved laterally within the network by exploiting vulnerabilities or using stolen credentials.\n3. Execution: The attacker executed GruntHTTP.exe on WORKSTATION5, which is a known malicious process.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Execution of malicious process (GruntHTTP.exe)\n* T1060: Execution of malicious process (OfficeClickToRun.exe)\n* T1071: Application protocol: Windows registry access (OfficeClickToRun.exe)\n* T1071: Application protocol: Windows registry access (svchost.exe)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe, OfficeClickToRun.exe, svchost.exe\n* File paths: C:\\ProgramData\\GruntHTTP.dll, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Office, HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Investigate the initial access vector and identify the compromised system or phishing attack.\n2. Review the network traffic and system logs to identify any lateral movement or exploitation of vulnerabilities.\n3. Quarantine WORKSTATION5 and WORKSTATION6 to prevent further damage.\n4. Run a full system scan on WORKSTATION5 and WORKSTATION6 to detect and remove any malware.\n5. Review the system configuration and ensure that all systems are up-to-date with the latest security patches.",
+ "input_tokens": 24241,
+ "output_tokens": 611,
+ "seconds": 14.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019232515",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 21\u202fOct\u202f2020, WORKSTATION5**\n\nOn 21\u202fOct\u202f2020 at 09:40\u202fUTC a user account **wardog** performed a series of suspicious actions on the workstation. The activity began with a normal PowerShell session (E0060\u2011E0064) that loaded a large number of system DLLs, followed by a **process injection** event (E0122\u2011E0129) where `mavinject.exe` injected a custom DLL (`C:\\ProgramData\\T1055.dll`) into the running `notepad.exe` process. The injection was executed by PowerShell and the injector had full access to the target process (Event\u202f10 grants 0x1fffff).  \n\nImmediately after the injection, the attacker executed `notepad.exe` (E0123\u2011E0129) and then launched a **remote\u2011desktop clipboard** helper (`rdpclip.exe`) and a **PowerShell script** that downloaded files from `github.com` and `raw.githubusercontent.com` (E0033\u2011E0034). The script then wrote a malicious DLL (`T1055.dll`) to disk and loaded it into the injected process (E0099).  \n\nThe attacker also performed extensive **registry manipulation** (E0035, E0040\u2011E0058, E0111\u2011E0116) to add entries under `HKU\\\u2026\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo` and `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings`, likely to maintain persistence or evade detection.  \n\nThroughout the session, Sysmon recorded numerous **process creation** (Event\u202f1), **image load** (Event\u202f7), and **network connection** (Event\u202f3) events. The attacker connected to external IPs 140.82.121.4 and 151.101.208.133 over HTTPS, consistent with command\u2011and\u2011control traffic.  \n\n**Key Indicators of Compromise**\n\n| Indicator | Description |\n|-----------|-------------|\n| `mavinject.exe` injection | Process injection into `notepad.exe` |\n| `T1055.dll` | Custom DLL loaded into victim process |\n| PowerShell download from GitHub | External code execution |\n| Registry writes to Explorer SessionInfo | Persistence/credential dumping |\n| Network connections to GitHub | C2 activity |\n| Multiple Sysmon image\u2011load events | Process tampering |\n\n**Recommended Actions**\n\n1. **Isolate the host** and block outbound traffic to the identified IPs.  \n2. **Collect full memory dump** for further analysis of the injected process.  \n3. **Verify integrity** of system binaries and registry keys.  \n4. **Check for other compromised accounts** and enforce password reset.  \n5. **Deploy endpoint detection** to monitor for similar injection patterns.  \n\nThis activity represents a clear compromise with potential persistence and lateral movement capabilities. Prompt containment and forensic analysis are essential.",
+ "input_tokens": 25670,
+ "output_tokens": 629,
+ "seconds": 9.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

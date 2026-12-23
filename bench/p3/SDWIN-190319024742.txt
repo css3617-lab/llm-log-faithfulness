@@ -1,0 +1,7 @@
+- T1027 Obfuscated Files or Information. Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1059.005 Command and Scripting Interpreter: Visual Basic. Adversaries may abuse Visual Basic (VB) for execution.
+- T1140 Deobfuscate/Decode Files or Information. Adversaries may use Obfuscated Files or Information to hide artifacts of an intrusion from analysis.
+- T1218 System Binary Proxy Execution. Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

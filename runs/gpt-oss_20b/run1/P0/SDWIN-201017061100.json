@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201017061100",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (Oct\u202f18\u202f2020)**  \n\nOn 18\u202fOct\u202f2020 a single workstation (WORKSTATION5) exhibited a burst of anomalous activity centered around the user account **wardog**. The first event (E0001) shows a process creation of RuntimeBroker.exe with the \u201c\u2011Embedding\u201d flag, a common technique for privilege\u2011escalation or persistence. Immediately thereafter, a series of legitimate system processes (svchost, wmiprvse, WmiPrvSE, etc.) were spawned with the target user set to wardog, indicating that the attacker had gained a foothold under that account.\n\nKey indicators of compromise:\n\n1. **Process Injection & DLL Loading** \u2013 Multiple Sysmon Event\u202f7 entries reveal that the attacker loaded a large number of system DLLs (ntdll, kernel32, secur32, etc.) into the WMIC.exe process, a classic sign of process hollowing or injection.  \n2. **Registry & File Access** \u2013 Event\u202f4656 shows access to WinMetadata and lsass.exe, while Event\u202f4663 records reads of the lsass process and the Environment registry key, suggesting credential dumping or environment manipulation.  \n3. **Network Activity** \u2013 Event\u202f3 (Sysmon) logs a connection from WMIC.exe to 151.101.248.133:443, a known malicious C2 IP.  \n4. **Command Execution** \u2013 The attacker executed a WMIC command that downloaded a script from GitHub (raw.githubusercontent.com) and ran it via `wmic process list /FORMAT:\u2026`, a known atomic test for persistence (T1220).  \n5. **Privilege Escalation** \u2013 Event\u202f4672 (privilege assignment) and Event\u202f4624/4627 show a logon of SYSTEM via wardog, indicating that the attacker escalated to SYSTEM privileges.  \n6. **Persistence** \u2013 The attacker created a scheduled task or service (Event\u202f4688 for wmiprvse with \u201c\u2011secured \u2011Embedding\u201d) that could survive reboots.  \n\nThe activity is consistent with a **post\u2011exploitation** phase: the attacker leveraged wardog to inject into system processes, dump credentials, establish a C2 channel, and set up persistence. Immediate containment should include isolating the host, terminating all suspicious processes, and conducting a full forensic imaging. Further investigation should focus on identifying the initial compromise vector and checking for lateral movement to other hosts.",
+ "input_tokens": 25847,
+ "output_tokens": 525,
+ "seconds": 9.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

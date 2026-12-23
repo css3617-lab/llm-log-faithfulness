@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: First suspicious activity detected, with multiple Sysmon events indicating potential malware activity.\n* 2020-10-20 02:46:54: Sysmon events continue to indicate malware activity, with multiple processes being launched and accessed.\n* 2020-10-20 02:47:08: Reg.exe is launched, and multiple events indicate that it is attempting to modify the registry.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. Malware is launched on WORKSTATION5, as indicated by multiple Sysmon events.\n2. The malware attempts to access and modify the registry, as indicated by Reg.exe events.\n3. The malware attempts to launch multiple processes, including cmd.exe, powershell.exe, and reg.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code execution (multiple Sysmon events indicating malware activity)\n* T1082: System API (Reg.exe events indicating registry modification)\n* T1055: Process injection (multiple Sysmon events indicating process launching and accessing)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, powershell.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry for any modifications made by Reg.exe.\n* Investigate the malware that was launched on WORKSTATION5.\n* Review the system for any other suspicious activity.\n\n**Rules:**\n\n* Create a rule to monitor for Reg.exe launching and accessing the registry [E0040, E0042].\n* Create a rule to monitor for malware launching and accessing the registry [E0004, E0005].\n* Create a rule to monitor for process injection [E0011, E0012].",
+ "input_tokens": 6579,
+ "output_tokens": 455,
+ "seconds": 6.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

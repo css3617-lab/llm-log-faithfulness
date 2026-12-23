@@ -1,0 +1,6 @@
+- T1047 Windows Management Instrumentation. Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.
+- T1055.011 Process Injection: Extra Window Memory Injection. Adversaries may inject malicious code into a process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges.
+- T1057 Process Discovery. Adversaries may attempt to get information about running processes on a system.
+- T1059.005 Command and Scripting Interpreter: Visual Basic. Adversaries may abuse Visual Basic (VB) for execution.
+- T1059.007 Command and Scripting Interpreter: JavaScript. Adversaries may abuse various implementations of JavaScript for execution.
+- T1220 XSL Script Processing. Adversaries may bypass application control and obscure execution of code by embedding scripts inside XSL files.

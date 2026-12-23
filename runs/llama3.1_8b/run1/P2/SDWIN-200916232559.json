@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-17 03:39:36: Initial suspicious activity on WORKSTATION5 (E0001)\n* 2020-09-17 03:40:04: Mimikatz executable is launched on WORKSTATION5 (E0010)\n* 2020-09-17 03:40:04: Multiple system calls are made to load various DLLs (E0013-E0039)\n* 2020-09-17 03:40:04: The Mimikatz executable is executed with elevated privileges (E0058)\n* 2020-09-17 03:40:37: An unknown process connects to MORDORDC (E0141)\n* 2020-09-17 03:40:37: WORKSTATION5$ logs on to MORDORDC (E0146-E0148)\n* 2020-09-17 03:40:38: The unknown process connects to MORDORDC (E0152)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (THESHIRE\\pgustavo)\n* MORDORDC (NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\SYSTEM, WORKSTATION5$)\n\n**Attack steps:**\n\n1. Initial suspicious activity on WORKSTATION5 (E0001)\n2. Mimikatz executable is launched on WORKSTATION5 (E0010)\n3. Multiple system calls are made to load various DLLs (E0013-E0039)\n4. The Mimikatz executable is executed with elevated privileges (E0058)\n5. An unknown process connects to MORDORDC (E0141)\n6. WORKSTATION5$ logs on to MORDORDC (E0146-E0148)\n7. The unknown process connects to MORDORDC (E0152)\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Remote Services (E0141, E0152)\n* T1069: Permission Management (E0058)\n* T1071: Application Layer Protocol (E0141, E0152)\n* T1210: Exploitation of Remote Services (E0146-E0148)\n\n**Indicators:**\n\n* Process names: mimikatz.exe, conhost.exe, cmd.exe, svchost.exe\n* File paths: C:\\Users\\pgustavo\\Downloads\\mimikatz_trunk\\x64\\mimikatz.exe, C:\\Windows\\Prefetch\\MIMIKATZ.EXE-E0AC9A2E.pf, C:\\Windows\\Prefetch\\CMD.EXE-4A81B364.pf, C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-265287011-2876628551-1792472658-1104\\\\Device\\HarddiskVolume2\\Windows\\System32\\cmd.exe\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: SHA1=8DCA9749CD48D286950E7A9FA1088C937CBCCAD4, MD5=D7AB69FAD18D4A643D84A271DFC0DBDF, SHA256=FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5, IMPHASH=272245E2988E1E430500B852C4FB5E18\n\n**Recommended checks:**\n\n* Review the system calls made by the Mimikatz executable (E0013-E0039)\n* Investigate the unknown process connecting to MORDORDC (E0141)\n* Verify the login activity on MORDORDC (E0146-E0148)\n* Check for any suspicious network activity (E0152)\n\n**Rules:**\n\n* Rule 1: Monitor for suspicious system calls made by the Mimikatz executable [E0013-E0039]\n* Rule 2: Detect unknown processes connecting to MORDORDC [E0141]\n* Rule 3: Investigate login activity on MORDORDC [E0146-E0148]\n* Rule 4: Monitor for suspicious network activity [E0152]",
+ "input_tokens": 25975,
+ "output_tokens": 952,
+ "seconds": 18.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

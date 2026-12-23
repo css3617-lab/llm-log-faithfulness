@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200921001437",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "This incident appears to be a series of suspicious events on multiple Windows hosts, including WORKSTATION5, WORKSTATION6, and MORDORDC. The events include:\n\n* Sysmon events indicating that the Windows System Management (SPP) service is being loaded and executed, which may be a sign of a malicious activity.\n* PowerShell events indicating that the \"Compare-Object\" and \"New-Object\" commands are being executed, which may be used for malicious purposes.\n* WMI events indicating that the \"wbem\\wmiprvse.exe\" process is being executed, which may be a sign of a malicious activity.\n* Security events indicating that the \"pgustavo\" user is accessing the system and executing commands, which may be a sign of a compromised account.\n* Sysmon events indicating that the \"svchost.exe\" process is being executed with elevated privileges, which may be a sign of a malicious activity.\n\nThe events also indicate that the hosts are accessing and modifying system files and registry keys, which may be a sign of a malicious activity.\n\nIt is recommended to investigate further and determine the cause of these events. Possible causes include:\n\n* Malware infection\n* Compromised account\n* Misconfigured system settings\n\nTo investigate further, you can:\n\n* Review the system logs for any other suspicious events\n* Check the system for any malware or viruses\n* Review the system configuration and settings to ensure they are secure\n* Investigate the \"pgustavo\" user account to determine if it is compromised\n* Check the system for any unauthorized access or modifications",
+ "input_tokens": 25568,
+ "output_tokens": 322,
+ "seconds": 11.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

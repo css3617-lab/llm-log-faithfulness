@@ -1,0 +1,5 @@
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1543.003 Create or Modify System Process: Windows Service. Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.
+- T1548 Abuse Elevation Control Mechanism. Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions.
+- T1569.002 System Services: Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.
+- T1574.011 Hijack Execution Flow: Services Registry Permissions Weakness. Adversaries may execute their own malicious payloads by hijacking the Registry entries used by services.

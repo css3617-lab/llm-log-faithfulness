@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious activity was detected on WORKSTATION5.theshire.local on September 21, 2020, at 21:58:18. The activity involved a series of events related to the creation of a new task in the Task Scheduler, including the creation of a new task named \"MordorElevated\" with a hidden PowerShell command. The command was encoded in Base64 and executed using the `IEX` cmdlet.\n\nThe activity also involved the loading of various DLLs, including `taskschd.dll`, `ntdll.dll`, and `kernel32.dll`. The DLLs were loaded by the `schtasks.exe` process, which was running under the context of the `THESHIRE\\pgustavo` user.\n\nThe activity also involved the creation of a new registry key under `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{B0B74E52-DBE7-4DCB-8D67-48005276051C}`. The key was created with a binary value containing a Base64-encoded string.\n\nThe activity was detected by the Windows Defender platform, which generated a series of events related to the execution of the `MpCmdRun.exe` process. The process was running under the context of the `NT AUTHORITY\\SYSTEM` user and was involved in the execution of various Windows Defender-related tasks.\n\nThe incident was also detected by the Windows Sysmon platform, which generated a series of events related to the execution of the `schtasks.exe` process. The process was running under the context of the `THESHIRE\\pgustavo` user and was involved in the creation of the new task in the Task Scheduler.",
+ "input_tokens": 24904,
+ "output_tokens": 369,
+ "seconds": 11.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 17\u202fSep\u202f2020**\n\nOn 17\u202fSep\u202f2020 a user (THESHIRE\\pgustavo) on **WORKSTATION5** executed a malicious payload that leveraged **Mimikatz** to perform a **Zero\u2011Logon** credential\u2011dump against the domain controller **MORDORDC**. The activity began with a series of Sysmon events on the workstation:\n\n1. **Process creation** (Event\u202f1) of `cmd.exe` launched from `GruntHTTP.exe`, which in turn spawned `mimikatz.exe`.  \n2. **DLL loading** (Event\u202f7) shows the full set of system libraries loaded by `cmd.exe` and `mimikatz`, confirming the process ran in user context.  \n3. **Registry and file access** (Events\u202f10,\u202f11,\u202f12,\u202f13) indicate attempts to read/write system files and registry keys, typical of credential\u2011dumping tools.  \n4. **Command\u2011line** (Event\u202f5) shows the exact Mimikatz command:  \n   ```\n   lsadump::zerologon /target:MORDORDC.theshire.local /account:MORDORDC$ /exploit\n   ```\n5. **Network activity** (Events\u202f3) shows outbound RPC/SMB traffic from the workstation to the DC on ports 135 and 49674, followed by a successful **anonymous logon** to the DC\u2019s `MORDORDC$` service (Event\u202f4742).  \n6. The DC logged a **network logon** (Event\u202f4624) from `WORKSTATION5$` (computer account) and subsequent file\u2011share access to `\\\\*\\IPC$` (Event\u202f5140).  \n7. The DC also recorded a **named pipe** connection to `\\srvsvc` from `lsass.exe` (Event\u202f18), a typical side\u2011channel used by Zero\u2011Logon exploits.\n\nThe attack chain demonstrates a classic **Zero\u2011Logon** exploitation: the attacker used a local user to run Mimikatz, exploited the vulnerable DC to obtain domain\u2011level credentials, and then used those credentials to access the DC\u2019s IPC$ share. No persistence mechanisms were observed beyond the temporary execution of the payload. The activity was confined to the workstation and the DC, with no lateral movement to other hosts recorded in the provided logs.  \n\n**Recommendations**  \n- Patch the DC to fix the Zero\u2011Logon vulnerability (MS17\u2011010).  \n- Review and harden the DC\u2019s `MORDORDC$` service permissions.  \n- Enable auditing for credential\u2011dumping tools and monitor for similar Sysmon patterns.  \n- Conduct a full forensic analysis of the workstation to ensure no additional backdoors were installed.",
+ "input_tokens": 25792,
+ "output_tokens": 590,
+ "seconds": 9.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201009173318",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 2020\u201110\u201109**\n\nOn 9\u202fOct\u202f2020 a series of Sysmon events were captured from two workstations (WORKSTATION5 and WORKSTATION6) and the domain controller (MORDORDC). The activity began at 21:33:34 with the normal loading of system DLLs by `svchost.exe` on WORKSTATION5. Immediately after, a large number of EventID\u202f12 (registry key creation) entries were recorded, all targeting the *SystemCertificates* registry tree (CA, Disallowed, Root, TrustedPeople, etc.). This pattern is typical of a certificate\u2011manipulation or \u201croot\u2011kit\u201d technique used by the **GruntHTTP** malware family to install a rogue certificate for man\u2011in\u2011the\u2011middle (MITM) or persistence.\n\nAt 21:33:48 a new process `GruntHTTP.exe` (hash\u202f2F94628F\u2026) was launched from the user\u2019s Desktop. The binary loaded `ntmarta.dll` (hash\u202f5C986A06\u2026) and immediately began writing to the registry under HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections, a known persistence vector for GruntHTTP. The process also spawned `cmd.exe` (hash\u202fFF79D3C4\u2026) which executed `wmic /node:WORKSTATION6 os get`. This indicates lateral movement to the second workstation.\n\nDuring the same window, DNS queries from the domain controller to external IPs (13.107.4.1, 13.107.160.4) and HTTP traffic from WORKSTATION6 to 13.107.4.50 were observed, consistent with the malware contacting its C2 server. The domain controller also performed DNS lookups to 172.18.39.6, suggesting the attacker used the DC as a pivot.\n\nThe attacker used `wmic` and `cmd.exe` to enumerate the target machine, then used `GruntHTTP.exe` to install a rogue certificate and establish persistence. The activity was confined to the two workstations and the DC, with no evidence of exfiltration or further lateral movement beyond the initial two hosts.\n\n**Recommendations**\n\n1. Quarantine WORKSTATION5 and WORKSTATION6; run full AV/EDR scans.  \n2. Verify and clean the *SystemCertificates* registry keys; remove any unknown certificates.  \n3. Block outbound traffic to 13.107.* IPs and monitor for similar DNS/HTTP patterns.  \n4. Review user \u201cpgustavo\u201d for privilege escalation or credential theft.  \n5. Apply the latest Windows updates and ensure the domain controller\u2019s DNS is hardened.",
+ "input_tokens": 23828,
+ "output_tokens": 577,
+ "seconds": 9.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

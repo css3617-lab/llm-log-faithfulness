@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a Windows host, WORKSTATION5, with a series of events occurring on October 20, 2020. The events are primarily related to system and security logs, with a focus on process creation and access.\n\nThe first notable event is E0001, which indicates a security event (1102) on WORKSTATION5. This is followed by a series of events related to process creation, including E0006, E0007, and E0008, which show svchost.exe and Explorer.exe creating processes.\n\nThe majority of the events (E0010-E0057) are related to PowerShell.exe creating processes and loading DLLs. These events are likely related to a PowerShell script or malware running on the system.\n\nThe events also show a series of access attempts to various registry keys and files, including E0031, which shows a Cortana search query being made.\n\nThe incident appears to be a malicious activity, with the attacker using PowerShell to create processes and access sensitive areas of the system. Further investigation is required to determine the root cause and scope of the incident.\n\nRecommendations:\n\n* Review the system's security logs to determine the source of the malicious activity.\n* Investigate the PowerShell scripts and DLLs loaded by the system.\n* Check for any suspicious files or registry keys created during the incident.\n* Consider running a full system scan to detect any malware or rootkits.",
+ "input_tokens": 7686,
+ "output_tokens": 299,
+ "seconds": 5.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

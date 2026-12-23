@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220803205800",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 Pedro01 (08\u202fAug\u202f2022)**  \n\nOn 3\u202fAug\u202f2022, the host *Pedro01* exhibited a burst of activity that began with normal Windows processes (RuntimeBroker, Explorer, svchost) creating temporary files in the OneConnect and OneDrive directories. The first notable event is a Sysmon **EventID\u202f11** (file creation) by *RuntimeBroker.exe* writing a temporary OneConnect log file, followed by a **EventID\u202f23** (file hash) confirming the file\u2019s integrity.  \n\nAt 04:02\u202fUTC, a PowerShell script was executed from the user *pedro*\u2019s profile. The script created a registry key `HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt` (EventID\u202f4104/4103) \u2013 a known persistence technique used by the \u201cMiniNt\u201d backdoor family. The script also launched a PowerShell payload (`payload.exe`) that downloaded two PowerShell modules (`__PSScriptPolicyTest_*.ps1`/`.psm1`) into the user\u2019s Temp folder. These modules were hashed (SHA\u2011256\u202f96AD1146\u2026) and executed via `IEX` (EventID\u202f4104).  \n\nThe payload then opened a named pipe (`\\PSHost.*.payload`) and performed registry writes to `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\...` \u2013 another MiniNt persistence vector.  \n\nConcurrent with the PowerShell activity, the host ran **VBoxTray.exe** and **VBoxService.exe** (EventID\u202f24/7) \u2013 VirtualBox components that are often abused for persistence or lateral movement.  \n\nThe attacker also manipulated the Windows Update scheduler (`usocoreworker.exe`) and cleared various registry caches, likely to avoid detection.  \n\n**Key Indicators of Compromise (IOCs):**  \n- `HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt` creation.  \n- PowerShell execution of `payload.exe` and `__PSScriptPolicyTest_*.ps1`.  \n- Registry writes to `AppModel\\SystemAppData\\...`.  \n- Presence of VirtualBox binaries (`VBoxTray.exe`, `VBoxService.exe`).  \n- File hashes: `96AD1146\u2026`, `6AB83620\u2026`, `EC2D1944\u2026`.  \n\n**Recommended Actions:**  \n1. Isolate *Pedro01* and perform a full disk image.  \n2. Verify the integrity of the VirtualBox binaries and remove any unauthorized installations.  \n3. Scan for the MiniNt backdoor and related registry keys.  \n4. Review user *pedro*\u2019s account for lateral movement or privilege escalation.  \n5. Update endpoint protection signatures and enforce PowerShell execution policy restrictions.",
+ "input_tokens": 22382,
+ "output_tokens": 595,
+ "seconds": 8.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

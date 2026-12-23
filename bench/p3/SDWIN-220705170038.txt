@@ -1,0 +1,10 @@
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1055 Process Injection. Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.
+- T1070.004 Indicator Removal: File Deletion. Adversaries may delete files left behind by the actions of their intrusion activity.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1197 BITS Jobs. Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1204.002 User Execution: Malicious File. An adversary may rely upon a user opening a malicious file in order to gain execution.
+- T1566.001 Phishing: Spearphishing Attachment. Adversaries may send spearphishing emails with a malicious attachment in an attempt to gain access to victim systems.
+- T1685.001 Disable or Modify Tools: Disable or Modify Windows Event Log. Adversaries may disable or modify the Windows Event Log to limit data that can be leveraged for detections and audits.
+- T1685.005 Disable or Modify Tools: Clear Windows Event Logs. Adversaries may clear Windows Event Logs to hide the activity of an intrusion.

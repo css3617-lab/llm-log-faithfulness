@@ -1,0 +1,1 @@
+- T1686.003 Disable or Modify System Firewall: Windows Host Firewall. Adversaries may disable or modify the Windows host firewall to bypass controls limiting network usage.

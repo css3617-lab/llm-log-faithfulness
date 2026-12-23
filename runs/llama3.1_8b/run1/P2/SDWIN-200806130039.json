@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 18:10:10: Initial suspicious activity detected on WORKSTATION5 and WORKSTATION6.\n* 2020-09-22 18:10:23: GruntHTTP.exe is loaded on WORKSTATION5, and various system files are accessed.\n* 2020-09-22 18:10:24: OfficeClickToRun.exe is accessed on WORKSTATION6.\n* 2020-09-22 18:10:38: Local Service account is used to access system files on MORDORDC.\n* 2020-09-22 18:11:02: System files are accessed on WORKSTATION5 and MORDORDC.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* Local Service account\n* pgustavo account\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5 and WORKSTATION6.\n2. GruntHTTP.exe is loaded on WORKSTATION5, and various system files are accessed.\n3. OfficeClickToRun.exe is accessed on WORKSTATION6.\n4. Local Service account is used to access system files on MORDORDC.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code loaded (GruntHTTP.exe)\n* T1059.002: Executable code loaded (OfficeClickToRun.exe)\n* T1069: System service execution (Local Service account used to access system files)\n* T1071: Application protocol interaction (GruntHTTP.exe accessed system files)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe, OfficeClickToRun.exe\n* File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\n* IP addresses: 172.18.39.5, ::1\n* Hashes: SHA1, MD5, SHA256 (various)\n\n**Recommended checks:**\n\n* Review system logs for further suspicious activity.\n* Investigate the pgustavo account for potential malicious activity.\n* Check for any unauthorized system file access or modifications.\n* Review system configuration for any potential vulnerabilities.\n\n**Rules:**\n\n* [E0012, E0040]: Monitor for GruntHTTP.exe and OfficeClickToRun.exe processes.\n* [E0020, E0021]: Monitor for Local Service account access to system files.\n* [E0061, E0062]: Monitor for system service execution by Local Service account.\n* [E0090, E0091]: Monitor for application protocol interaction by GruntHTTP.exe.",
+ "input_tokens": 11941,
+ "output_tokens": 627,
+ "seconds": 9.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

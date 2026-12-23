@@ -1,0 +1,12 @@
+- T1021.002 Remote Services: SMB/Windows Admin Shares. Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB).
+- T1021.003 Remote Services: Distributed Component Object Model. Adversaries may use Valid Accounts to interact with remote machines by taking advantage of Distributed Component Object Model (DCOM).
+- T1027.004 Obfuscated Files or Information: Compile After Delivery. Adversaries may attempt to make payloads difficult to discover and analyze by delivering files to victims as uncompiled code.
+- T1033 System Owner/User Discovery. Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.
+- T1047 Windows Management Instrumentation. Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1087.001 Account Discovery: Local Account. Adversaries may attempt to get a listing of local system accounts.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1490 Inhibit System Recovery. Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1685 Disable or Modify Tools. Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.

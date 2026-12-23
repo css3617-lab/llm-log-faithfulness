@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 29\u202fOct\u202f2020, WORKSTATION5**\n\nOn 29\u202fOct\u202f2020 a user account **wardog** performed a series of actions that indicate a malicious or compromised environment. The activity began with a **Security Event\u202f1102** (log\u2011on) followed by a **PowerShell** process launched from Explorer (Event\u202f10). Within milliseconds, the attacker executed **netsh.exe** to add firewall rules that expose the local machine to inbound TCP/UDP traffic on all ports for the Python executable located at `C:\\Users\\wardog\\AppData\\Local\\Programs\\Python\\Python39\\python.exe`. Two separate **Security Event\u202f4688** entries confirm the creation of these rules, and a **Sysmon Event\u202f1** shows the same command line executed by PowerShell.\n\nImmediately after, the attacker launched the Python interpreter itself (`python.exe -m http.server 8000`). Sysmon logs (Event\u202f1, 10, 7) capture the full image load chain for the Python process, including all standard DLLs and the Python runtime libraries. The process is granted full access (`0x1fffff`) to the system and is executed under the same user context (`WORKSTATION5\\wardog`).\n\nThe attacker also created a **Python HTTP server** listening on port\u202f8000, which could be used for exfiltration or command\u2011and\u2011control. The presence of a **Sysmon Event\u202f22** with a reverse\u2011DNS query for an IPv6 address suggests an attempt to resolve a remote host, possibly for C2 communication.\n\nNo clear evidence of persistence mechanisms (e.g., registry run keys) is shown in the provided window, but the rapid creation of firewall rules and execution of a Python server indicates a clear malicious intent. The activity should be investigated further for lateral movement or data exfiltration.",
+ "input_tokens": 25865,
+ "output_tokens": 402,
+ "seconds": 8.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

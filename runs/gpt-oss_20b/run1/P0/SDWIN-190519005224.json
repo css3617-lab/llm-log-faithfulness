@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fSep\u202f2020**\n\nAt 07:45\u202fUTC a coordinated activity began on the domain controller **MORDORDC** and two workstations (WORKSTATION5 and WORKSTATION6). The first event (E0001) shows a registry read of the WPAD key by svchost on WORKSTATION6, followed by a series of Sysmon process\u2011creation and registry\u2011access events on both workstations and the DC. The activity is consistent with a lateral\u2011movement script that first enumerates network settings and then attempts to gain elevated privileges.\n\nKey indicators:\n\n1. **Credential\u2011stealing / lateral movement** \u2013  \n   * E0002/E0003: svchost on WORKSTATION5 opens a handle to lsass.exe with read access (0x3000).  \n   * E0102/E0103/E0104: A Kerberos ticket\u2011granting service (krbtgt) is requested from the DC for WORKSTATION5$ (service account).  \n   * E0105: IPC$ share access from WORKSTATION5$ to the DC, a classic \u201cpass\u2011the\u2011ticket\u201d or \u201cpass\u2011the\u2011hash\u201d technique.\n\n2. **PowerShell exploitation** \u2013  \n   * From 07:45:16 onward, the DC logs a flood of PowerShell 4103/4104 events. The script imports numerous Microsoft DSC modules (xActiveDirectory, xDNSServerAddress, etc.) and creates a large number of CIM aliases.  \n   * The script also loads a custom assembly (Win32) and creates a byte array, indicating the execution of a compiled payload.  \n   * The PowerShell session is established from the DC itself (E0096: wmiprvse.exe \u2013Embedding), suggesting the attacker is running the script locally on the DC.\n\n3. **Registry tampering** \u2013  \n   * Multiple registry writes to HKU and HKLM keys related to Internet Settings, AuthRoot, and Wpad are recorded (E0001, E0031, E0114, E0116).  \n   * These changes are typical of a \u201cman\u2011in\u2011the\u2011middle\u201d or proxy configuration to exfiltrate traffic.\n\n4. **Network activity** \u2013  \n   * E0119 shows a connection from WORKSTATION5 to 13.107.4.50:80 (Microsoft Azure), likely a C2 or download of a payload.\n\n**Conclusion**\n\nThe logs indicate a successful lateral movement from a compromised workstation to the domain controller, followed by execution of a PowerShell\u2011based malicious script that modifies registry settings and establishes a C2 channel. The attacker leveraged service accounts (WORKSTATION5$) and the krbtgt service to elevate privileges. Immediate containment should include isolating the DC, revoking the compromised service account, and conducting a full forensic analysis of the PowerShell script and any downloaded payloads.",
+ "input_tokens": 18031,
+ "output_tokens": 619,
+ "seconds": 8.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

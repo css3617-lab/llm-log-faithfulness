@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple hosts (WORKSTATION5, WORKSTATION6, and MORDORDC) are experiencing suspicious activity. On WORKSTATION5, a process named GruntHTTP.exe is being executed, and it is loading various DLLs from the Windows System32 directory. This process is also accessing the registry and making changes to the system's internet settings.\n\nOn WORKSTATION6, the Office Click-to-Run process is being executed, and it is accessing various registry keys related to Office telemetry.\n\nOn MORDORDC, there are multiple security events related to the LOCAL SERVICE account accessing the registry and making changes to the system's security settings.\n\nThe events suggest that there may be a malware or a malicious script running on these hosts, which is attempting to make changes to the system's configuration and access sensitive data.\n\nIt is recommended to investigate further and take action to contain and remediate the issue. This may involve running a full system scan, removing any suspicious files or processes, and updating the system's security patches.",
+ "input_tokens": 11822,
+ "output_tokens": 221,
+ "seconds": 5.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,12 @@
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1055.011 Process Injection: Extra Window Memory Injection. Adversaries may inject malicious code into a process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges.
+- T1059 Command and Scripting Interpreter. Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1059.005 Command and Scripting Interpreter: Visual Basic. Adversaries may abuse Visual Basic (VB) for execution.
+- T1059.007 Command and Scripting Interpreter: JavaScript. Adversaries may abuse various implementations of JavaScript for execution.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1204.002 User Execution: Malicious File. An adversary may rely upon a user opening a malicious file in order to gain execution.
+- T1218 System Binary Proxy Execution. Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.
+- T1218.005 System Binary Proxy Execution: Mshta. Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.
+- T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder. Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key.

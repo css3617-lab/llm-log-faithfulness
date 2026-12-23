@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201009173318",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-09 21:33:34: A series of events occur on WORKSTATION5 and WORKSTATION6, indicating a potential malware infection.\n* 2020-10-09 21:33:48: A suspicious process, GruntHTTP.exe, is executed on WORKSTATION5.\n* 2020-10-09 21:34:28: The Windows Azure Guest Agent is executed on WORKSTATION5.\n* 2020-10-09 21:34:59: A series of events occur on WORKSTATION5, indicating a potential lateral movement attempt.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC (a domain controller)\n\n**Attack steps:**\n\n1. Initial compromise: The malware infects WORKSTATION5 and WORKSTATION6, likely through a phishing email or exploit kit.\n2. Lateral movement: The malware attempts to move laterally to other hosts on the network, including MORDORDC.\n3. Execution of malicious processes: The malware executes suspicious processes, such as GruntHTTP.exe and the Windows Azure Guest Agent.\n4. Attempt to access sensitive data: The malware attempts to access sensitive data, such as certificates and CRLs.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code execution ( GruntHTTP.exe)\n* T1053.003: Scheduled task/Job (Windows Azure Guest Agent)\n* T1055: Process injection (attempt to inject code into svchost.exe)\n* T1041: Network socket creation (attempt to create a network socket)\n* T1021: Remote services (attempt to access remote services, such as DNS)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe, Windows Azure Guest Agent\n* File paths: C:\\ProgramData\\test.dll, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\CA\\Certificates, HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\CA\\CRLs\n* IP addresses: 172.18.38.5, 172.18.39.5, 13.107.4.1\n* Hashes: CB0FED80A33581425BBEA334D9185F63C5EE315F, 64CC9E48F979B833AF5135CB528C68500D2487AF\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check for any unauthorized changes to the system's configuration or files.\n* Run a full system scan to detect and remove any malware.\n* Review the system's network traffic to identify any suspicious connections.\n* Check for any suspicious processes or services running on the system.",
+ "input_tokens": 23724,
+ "output_tokens": 614,
+ "seconds": 14.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

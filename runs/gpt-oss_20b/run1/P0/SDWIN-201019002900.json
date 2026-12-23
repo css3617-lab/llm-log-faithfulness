@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (10\u202fOct\u202f2020)**  \n\nA single user account, **wardog**, performed a series of privileged actions on WORKSTATION5 that culminated in a full VSS\u2011based backup of the SAM database. The activity began with a security\u2011logon (Event\u202f4673) and subsequent audit events (4904/4905) indicating the user was logged on locally. The user then accessed the LSA registry key (Event\u202f4663/4656) and terminated the LSASS process (Event\u202f4690).  \n\nImmediately after, the user launched **esentutl.exe** with the command `esentutl.exe /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM`. Sysmon captured the process creation (Event\u202f1) and the extensive DLL loading sequence (Event\u202f7 series) for both esentutl.exe and the VSS service (vssvc.exe). The command triggered a full VSS snapshot cycle: numerous VSS provider and writer events (Event\u202f13) were logged, including the creation of a new volume snapshot, the freezing of the SAM file, and the final backup completion.  \n\nThe backup was written to `C:\\ProgramData\\SAM`, a non\u2011standard location, and the original SAM file was left intact. The event log shows the VSS snapshot was successfully created and the backup completed (Event\u202f13 \u201cBACKUPCOMPLETE\u201d).  \n\n**Key Indicators**  \n- Privileged registry access to LSA.  \n- LSASS termination.  \n- esentutl.exe execution with VSS flags.  \n- Full VSS snapshot cycle with SAM as target.  \n- Backup written to an unusual location.  \n\n**Recommendation**  \n- Verify the integrity of the SAM file and the backup copy.  \n- Investigate the user\u2019s authorization and intent.  \n- Review group policy and audit settings to prevent unauthorized VSS\u2011based SAM extraction.  \n- Consider disabling esentutl.exe execution or restricting VSS access for non\u2011admin accounts.",
+ "input_tokens": 22432,
+ "output_tokens": 441,
+ "seconds": 7.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

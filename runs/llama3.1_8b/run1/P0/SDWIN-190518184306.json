@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident:\n\n**Incident Summary**\n\nThe security operations centre (SOC) has detected a series of suspicious events on two hosts, WORKSTATION5 and MORDORDC. The events suggest that an attacker may have gained access to the systems and is attempting to execute malicious code.\n\n**Key Events**\n\n1. On WORKSTATION5, an event was detected at 20:43:13 where the RuntimeBroker.exe process attempted to access the HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data registry key.\n2. On MORDORDC, a series of events were detected between 20:43:17 and 20:43:35 where the svchost.exe process attempted to access various registry keys and loaded multiple DLLs.\n3. On MORDORDC, the wbem\\WmiPrvSE.exe process was detected attempting to access various registry keys and loaded multiple DLLs.\n4. On WORKSTATION5, a PowerShell script was detected executing at 20:43:27, which attempted to create a new event filter and consumer binding.\n5. On MORDORDC, the sppsvc.exe process was detected attempting to access various registry keys and loaded multiple DLLs.\n\n**Suspicious Activity**\n\nThe SOC has identified suspicious activity on both hosts, including:\n\n* Unusual registry key access and DLL loading\n* Execution of PowerShell scripts\n* Attempted access to sensitive registry keys\n\n**Recommendations**\n\nThe SOC recommends that the incident response team investigate further and take the following actions:\n\n* Review the system logs to determine the source of the suspicious activity\n* Run a full system scan to detect and remove any malware\n* Review the system configuration to ensure that all necessary security patches are applied\n* Consider implementing additional security measures to prevent similar incidents in the future.",
+ "input_tokens": 25475,
+ "output_tokens": 372,
+ "seconds": 12.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

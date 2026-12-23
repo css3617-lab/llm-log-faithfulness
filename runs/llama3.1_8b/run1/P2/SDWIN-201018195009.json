@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 23:49:40:854: Sysmon events start being generated on WORKSTATION5\n* 23:50:00:007: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:04:073: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:838: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:900: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:916: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:947: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:963: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:06:010: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:06:119: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:06:213: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:07:338: Sysmon events continue to be generated on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. The attacker accessed the system using the wardog account.\n2. The attacker attempted to dump the LSASS process using rundll32.exe.\n3. The attacker accessed various registry keys and modified them.\n4. The attacker accessed various system files and modified them.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Using built-in commands (rundll32.exe)\n* T1082: System API (registry key modification)\n* T1083: File and Directory Discovery (accessing system files)\n* T1055: Process Injection (dumping LSASS process)\n\n**Indicators:**\n\n* Process names: rundll32.exe, lsass.exe, svchost.exe, powershell.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp\n* Registry keys: \\Device\\HarddiskVolume2\\Windows\\System32\\lsass.exe, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's registry for any modifications.\n* Check the system's files for any modifications.\n* Review the system's network traffic for any suspicious activity.\n\n**Rules:**\n\n* Monitor for access to the LSASS process using rundll32.exe [E0089]\n* Monitor for access to the registry keys \\Device\\HarddiskVolume2\\Windows\\System32\\lsass.exe, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment [E0003, E0007, E0010]\n* Monitor for access to the system files C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp [E0088]\n* Monitor for access to the registry keys \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment [E0011]",
+ "input_tokens": 12572,
+ "output_tokens": 756,
+ "seconds": 10.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,1 @@
+- T1518 Software Discovery. Adversaries may attempt to get a listing of software and software versions that are installed on a system or in a cloud environment.

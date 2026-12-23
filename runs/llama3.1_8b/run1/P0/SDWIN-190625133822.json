@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nA suspicious activity has been detected on WORKSTATION5 and WORKSTATION6, both located in the THESHIRE domain. The activity appears to be a series of PowerShell commands and registry modifications, potentially indicating a malicious actor attempting to gain unauthorized access or manipulate system settings.\n\n**Key Observations**\n\n1. PowerShell commands: Multiple PowerShell commands are being executed, including `Get-Random`, `Compare-Object`, `New-Object`, and `Invoke-Expression`. These commands may be used to gather information, manipulate system settings, or execute malicious code.\n2. Registry modifications: The registry is being modified, with multiple events indicating changes to the `HKLM` and `HKU` keys. This could be an attempt to install malware, modify system settings, or gain unauthorized access.\n3. System calls: System calls are being made, including `reg.exe` and `svchost.exe`, which may be used to execute malicious code or manipulate system settings.\n4. User activity: User `pgustavo` is involved in several events, including registry modifications and system calls. This may indicate that the user is being compromised or is involved in the malicious activity.\n\n**Recommendations**\n\n1. Investigate further: Conduct a thorough investigation to determine the source and intent of the malicious activity.\n2. Monitor system activity: Continuously monitor system activity to detect any further suspicious behavior.\n3. Review user activity: Review user activity to determine if any other users are involved in the malicious activity.\n4. Update security measures: Update security measures to prevent similar incidents in the future.\n\n**Next Steps**\n\n1. Conduct a thorough investigation to determine the source and intent of the malicious activity.\n2. Review system logs and network activity to gather more information.\n3. Consult with security experts to determine the best course of action to prevent similar incidents in the future.",
+ "input_tokens": 7701,
+ "output_tokens": 379,
+ "seconds": 5.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

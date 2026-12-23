@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220703123711",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 18\u202fAug\u202f2022, Host: pedro\u2011computer**\n\nA Windows host (pedro\u2011computer) generated a burst of Sysmon, Security, and PowerShell events between\u202f03:46\u202fand\u202f05:34\u202fUTC. The activity began with normal Explorer\u2011related registry writes (EventIDs\u202f12/13) and OneDrive/Windows\u202fUpdate registry updates. At\u202f03:46:31 a **payload.exe** was executed from the user\u2019s Downloads folder. The file was hashed (SHA\u2011256\u202f=\u202fED200EE10C0CA5FF144F17A0452517CD0108F6A445269B75923C4A3A8FADEF5B) and launched **cmd.exe** under the user\u202fpedro\u2011admin. The command line \u201cC:\\Windows\\system32\\cmd.exe\u201d was spawned by the payload, and the cmd process inherited full access from the payload (EventID\u202f10). The cmd process then executed a series of registry writes (EventID\u202f13) to the BAM state key, likely to persist or modify system settings.\n\nDuring the same window, a large number of **taskhostw.exe** and **svchost.exe** processes were spawned, each loading hundreds of DLLs (EventID\u202f7). These processes were used to access system services (e.g., WMI, network configuration) and to write to the registry (EventID\u202f13). The activity also included multiple **prefetch** file creations for CHXSmartScreen, AgRobust, and other system binaries, indicating that the attacker was probing or manipulating system components.\n\nThe attacker also executed a PowerShell script (EventID\u202f4104) that exported event logs to a JSON file on the desktop, suggesting exfiltration or forensic preparation. The script was run by pedro\u2011admin and used the `Export\u2011WinEvents` cmdlet.\n\n**Key Indicators**\n\n- Execution of a downloaded payload (`payload.exe`) with a known SHA\u2011256 hash.\n- Launch of `cmd.exe` from the payload, with full access and subsequent registry writes.\n- Extensive DLL loading by `taskhostw.exe` and `svchost.exe`, indicating lateral movement or persistence attempts.\n- PowerShell export of event logs to a local file, potentially for exfiltration.\n- Multiple registry modifications to BAM and system settings, possibly to evade detection or maintain persistence.\n\n**Recommended Actions**\n\n1. **Isolate the host** and perform a full forensic imaging.\n2. **Validate the integrity** of system binaries and registry keys; check for unauthorized modifications.\n3. **Investigate the payload** (static and dynamic analysis) to confirm malicious intent and capabilities.\n4. **Review user account activity** for signs of credential theft or lateral movement.\n5. **Implement stricter execution policies** (AppLocker, Defender ATP) and monitor for similar payload execution patterns.",
+ "input_tokens": 24388,
+ "output_tokens": 613,
+ "seconds": 9.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

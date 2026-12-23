@@ -1,0 +1,6 @@
+- T1055.011 Process Injection: Extra Window Memory Injection. Adversaries may inject malicious code into a process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges.
+- T1059.005 Command and Scripting Interpreter: Visual Basic. Adversaries may abuse Visual Basic (VB) for execution.
+- T1105 Ingress Tool Transfer. Adversaries may transfer tools or other files from an external system into a compromised environment.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1218 System Binary Proxy Execution. Adversaries may bypass process and/or signature-based defenses by proxying execution of malicious content with signed, or otherwise trusted, binaries.
+- T1218.005 System Binary Proxy Execution: Mshta. Adversaries may abuse mshta.exe to proxy execution of malicious .hta files and Javascript or VBScript through a trusted Windows utility.

@@ -1,0 +1,2 @@
+- T1007 System Service Discovery. Adversaries may try to gather information about registered local system services.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

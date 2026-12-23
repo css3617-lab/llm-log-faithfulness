@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious PowerShell script was executed on the MORDORDC server, which is a Windows Server 2012 R2 system. The script was likely used to install a malicious module, as evidenced by the numerous PowerShell events with Event ID 4103. The script attempted to import various modules, including xNetworking and xActiveDirectory, and executed several PowerShell commands, including ConvertFrom-StringData, Import-LocalizedData, and Import-Module.\n\nThe script also attempted to modify the system's certificate store, as evidenced by the numerous events with Event ID 12, which indicate access to various certificate stores. Additionally, the script attempted to modify the system's registry, as evidenced by the events with Event ID 7, which indicate access to various registry keys.\n\nThe script was likely executed by a user with elevated privileges, as evidenced by the events with Event ID 4656, which indicate access to sensitive registry keys. The script's behavior is consistent with a malicious PowerShell script designed to install a backdoor or other malicious software on the system.\n\nThe incident occurred on September 4, 2020, at 07:06:22. The affected system is MORDORDC, and the hostname of the system that executed the script is WORKSTATION5.",
+ "input_tokens": 22522,
+ "output_tokens": 270,
+ "seconds": 9.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

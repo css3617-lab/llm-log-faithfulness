@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518213907",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple suspicious events have been detected on WORKSTATION5 and WORKSTATION6. On WORKSTATION5, a process named svchost.exe was seen accessing the registry key HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\CachedSizes. This could be indicative of a malicious activity.\n\nOn WORKSTATION6, a process named OfficeClickToRun.exe was seen accessing the registry key HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry. This could be indicative of a malicious activity related to Office software.\n\nAdditionally, on WORKSTATION6, a process named cmd.exe was seen accessing the registry key HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-4228717743-1032521047-1810997296-1104\\\\Device\\HarddiskVolume2\\Windows\\System32\\cmd.exe. This could be indicative of a malicious activity.\n\nFurthermore, on WORKSTATION6, a process named conhost.exe was seen accessing multiple DLLs, including ntdll.dll, kernel32.dll, and user32.dll. This could be indicative of a malicious activity.\n\nIt is also worth noting that on WORKSTATION6, a process named MSBuild.exe was seen accessing the registry key HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-4228717743-1032521047-1810997296-1104\\\\Device\\HarddiskVolume2\\Windows\\System32\\cmd.exe. This could be indicative of a malicious activity.\n\nOverall, these events suggest that there may be a malicious activity occurring on WORKSTATION6, and potentially on WORKSTATION5 as well. Further investigation is required to determine the root cause of these events.",
+ "input_tokens": 25003,
+ "output_tokens": 412,
+ "seconds": 12.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

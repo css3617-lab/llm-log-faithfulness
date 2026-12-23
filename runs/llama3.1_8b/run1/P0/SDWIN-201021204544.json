@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a Windows host, WORKSTATION5, experiencing a series of suspicious events. The events start with a security event (E0014) where a user, wardog, executes a PowerShell command to configure the Fax service. This is followed by a series of Sysmon events (E0003-E0013) showing PowerShell.exe loading various DLLs and accessing system registry keys.\n\nThe events then shift to a series of PowerShell.exe loading various system DLLs (E0020-E0045) and accessing system registry keys (E0046-E0049). The events also show PowerShell.exe loading various .NET assemblies (E0046-E0049).\n\nThe incident also involves a series of security events (E0026-E0036) showing the user, wardog, executing PowerShell commands to start the Fax service and accessing system registry keys.\n\nThe Sysmon events (E0046-E0049) show PowerShell.exe accessing system registry keys, including the Trusted People and Trusted Publishers certificates. The events also show PowerShell.exe loading various system DLLs, including the Windows API and the .NET Framework.\n\nThe incident appears to be a malicious activity, possibly related to a PowerShell-based attack. The events show a high level of activity from PowerShell.exe, accessing system registry keys and loading various system DLLs. The security events show the user, wardog, executing PowerShell commands to start the Fax service and accessing system registry keys.",
+ "input_tokens": 24571,
+ "output_tokens": 302,
+ "seconds": 10.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

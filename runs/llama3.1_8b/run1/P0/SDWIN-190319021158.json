@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "This incident appears to be a coordinated attack on the network, with multiple hosts involved. Here's a summary of the key events:\n\n* At 23:35:37, a PowerShell process (powershell.exe) is launched on WORKSTATION5, which then executes a series of PowerShell commands, including `New-Object`, `Remove-Variable`, and `Invoke-Expression`. These commands appear to be attempting to execute malicious code.\n* At 23:35:37, a Net.exe process is launched on WORKSTATION5, which then connects to the domain controller MORDORDC.\n* At 23:35:38, a series of security events are logged on MORDORDC, including login attempts and access to sensitive areas of the registry.\n* At 23:35:38, a Net.exe process is launched on WORKSTATION6, which then connects to the domain controller MORDORDC.\n* At 23:36:01, a svchost.exe process is launched on WORKSTATION6, which then accesses the registry and logs a series of events.\n* At 23:36:08, a svchost.exe process is launched on WORKSTATION6, which then accesses the registry and logs a series of events.\n* At 23:36:09, a NetworkWatcherAgent.exe process is launched on WORKSTATION5, which then logs a series of events related to network activity.\n\nThe attackers appear to be using a combination of PowerShell and Net.exe to execute malicious code and gain access to sensitive areas of the network. The use of svchost.exe and NetworkWatcherAgent.exe suggests that the attackers may be attempting to use legitimate system processes to hide their malicious activity.\n\nThe SOC analyst should investigate further to determine the scope and impact of the attack, and to identify any potential vulnerabilities that may have been exploited.",
+ "input_tokens": 23378,
+ "output_tokens": 379,
+ "seconds": 11.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

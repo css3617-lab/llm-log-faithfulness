@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 16:16:10: Initial event log entry indicating a potential security threat.\n* 16:16:24: Multiple event log entries indicating a series of suspicious activities, including registry modifications and file loading.\n* 16:16:39: Event log entries indicating a large number of DLLs being loaded by the OfficeC2RClient.exe process.\n* 16:16:43: Event log entries indicating a login attempt by the MORDORDC$ account.\n* 16:16:50: Event log entries indicating a series of network connections and file operations.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* NT AUTHORITY\\SYSTEM\n* MORDORDC$\n\n**Attack steps:**\n\n1. Initial event log entry indicating a potential security threat.\n2. Registry modifications and file loading by the OfficeC2RClient.exe process.\n3. Loading of multiple DLLs by the OfficeC2RClient.exe process.\n4. Login attempt by the MORDORDC$ account.\n5. Network connections and file operations.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Office Application Security Bypass (loading of DLLs by OfficeC2RClient.exe)\n* T1059.002: Office Application Security Bypass (registry modifications)\n* T1059.003: Office Application Security Bypass (file loading)\n* T1059.004: Office Application Security Bypass (network connections)\n* T1059.005: Office Application Security Bypass (file operations)\n\n**Indicators:**\n\n* Process names: OfficeC2RClient.exe, svchost.exe\n* File paths: C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances\n* IP addresses: 172.18.38.5\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n* Review the OfficeC2RClient.exe process and its associated DLLs for any suspicious activity.\n* Investigate the registry modifications and file loading by the OfficeC2RClient.exe process.\n* Review the network connections and file operations to determine if any sensitive data was accessed or modified.\n* Check for any login attempts by the MORDORDC$ account and investigate any potential security breaches.",
+ "input_tokens": 23503,
+ "output_tokens": 516,
+ "seconds": 12.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

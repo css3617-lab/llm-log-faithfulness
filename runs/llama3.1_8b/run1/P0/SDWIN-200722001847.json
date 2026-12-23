@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe security operations centre (SOC) has detected a series of suspicious events on multiple hosts within the Mordor.local domain. The events suggest a coordinated attack, with multiple hosts being compromised and used to execute malicious PowerShell scripts.\n\nThe attack appears to have started with a series of PowerShell commands being executed on WORKSTATION5.mordor.local, which were used to download and execute a malicious payload. The payload was then used to compromise the host and execute further malicious commands.\n\nThe compromised hosts were then used to execute a series of malicious commands, including the creation of new registry keys and the modification of existing ones. The commands also appear to have been used to download and execute additional malicious payloads.\n\nThe SOC has also detected a series of suspicious network connections, including connections to external IP addresses and ports. The connections appear to be related to the malicious activity detected on the hosts.\n\nThe incident is ongoing, and the SOC is working to contain and remediate the affected hosts. Further analysis is required to determine the full extent of the attack and to identify the attackers' intentions.\n\nRecommendations:\n\n* Immediately isolate the affected hosts to prevent further damage\n* Conduct a thorough analysis of the compromised hosts to determine the extent of the attack\n* Implement additional security measures to prevent similar attacks in the future\n* Consider implementing a PowerShell logging and monitoring solution to detect similar attacks in the future.",
+ "input_tokens": 9175,
+ "output_tokens": 290,
+ "seconds": 5.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

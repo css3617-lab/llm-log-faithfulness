@@ -1,0 +1,5 @@
+- T1047 Windows Management Instrumentation. Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1490 Inhibit System Recovery. Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1546.003 Event Triggered Execution: Windows Management Instrumentation Event Subscription. Adversaries may establish persistence and elevate privileges by executing malicious content triggered by a Windows Management Instrumentation (WMI) event subscription.

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of events on multiple hosts (WORKSTATION5, WORKSTATION6, and MORDORDC) between 07:56:22 and 07:56:32. The events are related to the Windows Sysmon service (svchost.exe) and involve various system calls, registry modifications, and network connections.\n\nThe events suggest that the system is experiencing issues with telemetry and diagnostic data collection. The Sysmon service is attempting to collect data from various sources, including registry keys and system files. However, the data collection is failing, and the service is experiencing errors.\n\nThe network connections involved in the incident suggest that the system is attempting to communicate with external servers, including those with IP addresses 52.114.158.91 and 52.167.249.196. The connections are likely related to the telemetry and diagnostic data collection.\n\nThe incident also involves a series of registry modifications, including changes to the Windows SelfHost and DiagTrack settings. These modifications suggest that the system is attempting to configure itself for telemetry and diagnostic data collection.\n\nOverall, the incident suggests that the system is experiencing issues with telemetry and diagnostic data collection, and that the Sysmon service is attempting to collect data from various sources. Further investigation is required to determine the root cause of the issue.",
+ "input_tokens": 19770,
+ "output_tokens": 279,
+ "seconds": 8.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

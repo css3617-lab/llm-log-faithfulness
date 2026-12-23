@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201023020513",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious activity was detected on the WORKSTATION5 host. The activity started with a series of Sysmon events indicating that the Windows PowerShell (powershell.exe) process was loading various DLLs, including edputil.dll, iphlpapi.dll, and nsi.dll. These DLLs are typically used for system maintenance and troubleshooting, but their loading in this context suggests a potential malicious activity.\n\nThe powershell.exe process then made network connections to various IP addresses, including 140.82.113.4 and 151.101.208.133, which are likely associated with GitHub and another unknown host. The process also made a query to the raw.githubusercontent.com domain.\n\nThe activity continued with the loading of various DLLs by the Register-CimProvider.exe process, including kernel32.dll, kernelbase.dll, and msvcrt.dll. This process is typically used for system management and maintenance, but its loading in this context suggests a potential malicious activity.\n\nThe activity concluded with the loading of the Calculator.exe process, which is a legitimate Windows application. However, the loading of various DLLs by this process suggests that it may have been compromised or hijacked by a malicious actor.\n\nOverall, the incident suggests that the WORKSTATION5 host may have been compromised by a malicious actor, who used the Windows PowerShell process to load various DLLs and make network connections to suspicious IP addresses.",
+ "input_tokens": 25731,
+ "output_tokens": 296,
+ "seconds": 11.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

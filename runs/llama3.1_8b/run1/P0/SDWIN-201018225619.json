@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a Windows host, WORKSTATION5, with a user named wardog. The events suggest a malicious activity, likely a malware infection, on the host. The malware is identified as Outflank-Dumpert.exe, which is loaded into memory and executed multiple times.\n\nThe Sysmon events (E0013-E0063) show that the malware is interacting with various system components, including lsass.exe, cmd.exe, and powershell.exe. The malware is also accessing and modifying system registry keys and files.\n\nThe Sysmon events also show that the malware is attempting to dump system memory and process information, suggesting that it is attempting to exfiltrate sensitive data.\n\nThe EventID 7 events (E0034-E0062) show that the malware is loading various DLLs into memory, including kernel32.dll, ntdll.dll, and sechost.dll. These DLLs are likely being used by the malware to interact with the system.\n\nThe EventID 10 events (E0021-E0063) show that the malware is attempting to access and interact with various system processes, including cmd.exe, powershell.exe, and svchost.exe.\n\nOverall, the incident suggests a malicious activity involving a malware infection on the WORKSTATION5 host, with the malware attempting to exfiltrate sensitive data and interact with various system components.",
+ "input_tokens": 7681,
+ "output_tokens": 291,
+ "seconds": 4.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

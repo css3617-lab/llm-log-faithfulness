@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200806115603",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 6\u202fAug\u202f2020, Theshire Domain**\n\nOn 6\u202fAug\u202f2020 a series of Sysmon and Security events were captured from two hosts: the domain controller **MORDORDC** and a workstation **WORKSTATION6**. The activity began with a DNS query from the DC to an external IP (64.4.48.201) and a subsequent SMB connection from the same host to the workstation\u2019s IPC$ share. Immediately after, the workstation logged a successful **WEC$** (Windows Event Collector) logon (Event\u202f4624/4627) and an IPC$ file\u2011share access (Event\u202f5140). This indicates the DC was authenticating to the workstation as a service account.\n\nShortly thereafter, the workstation executed **taskhostw.exe** (Event\u202f4688) under the SYSTEM account, loading a large number of system DLLs and the **TiWorker.exe** (Windows Update servicing) process. The Sysmon logs show extensive image\u2011load events for the TiWorker and TrustedInstaller binaries, along with registry writes to the Component\u2011Based Servicing keys and a new task scheduler entry (Event\u202f129). The workstation also performed a registry query on the Ubpm key (Event\u202f12/13) and created a new task host process that loaded taskschd.dll and ssPICLI.dll.\n\nThe pattern is consistent with a **Windows Update or servicing operation** that was triggered remotely from the DC. The use of the WEC$ account and IPC$ share suggests the DC initiated the update via the Windows Update Agent or a remote management tool. No clear malicious indicators (e.g., unusual binaries, persistence mechanisms, or lateral movement) are present in the captured events. However, the rapid execution of system services and registry changes warrants monitoring for potential exploitation of the servicing stack.  \n\n**Recommendations**\n\n1. Verify the legitimacy of the update request on the DC (e.g., check WSUS or SCCM logs).  \n2. Ensure the workstation\u2019s Windows Update Agent is up\u2011to\u2011date and that the servicing stack is not compromised.  \n3. Monitor for any subsequent anomalous activity (e.g., unexpected service creation, persistence).  \n4. Consider isolating the workstation if any suspicious behavior is detected.",
+ "input_tokens": 25727,
+ "output_tokens": 481,
+ "seconds": 8.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 4\u202fSep\u202f2020, WORKSTATION5 (theshire.local)**  \n\nOn 4\u202fSep\u202f2020 at 07:29\u202f\u2013\u202f07:30\u202fUTC, a series of Sysmon and PowerShell events indicate a stealthy execution chain that culminated in the launch of **fodhelper.exe** (a legitimate Windows helper process) with elevated privileges.  \n\n1. **Registry and file activity** \u2013 Early Sysmon events (E0001\u2011E0006) show writes to HKLM registry keys and creation of `lastalive*.dat` files by `svchost.exe` on WORKSTATION5, WORKSTATION6, and the domain controller. These are typical of benign system housekeeping but may be leveraged for persistence.  \n\n2. **PowerShell payload** \u2013 At 07:30:12, a PowerShell script is executed (E0070\u2011E0081). The script constructs a byte array, loads a PowerShell command, and uses `Start-Process` to launch `fodhelper.exe` with the `-NoP -NonI -W Hidden` flags. The script also modifies the HKCU registry key `Software\\Classes\\ms-settings\\Shell\\Open\\command` to point to a PowerShell command that reads a value from `HKCU:\\Software\\Microsoft\\Windows Update` and re\u2011executes it. This is a classic \u201ccommand\u2011execution via registry\u201d technique used by adversaries to bypass AppLocker and other controls.  \n\n3. **Process creation chain** \u2013 Sysmon logs (E0072, E0078, E0083) show `fodhelper.exe` spawned by `svchost.exe` (running as SYSTEM). The process inherits a large set of loaded DLLs (EventID\u202f7 entries) and is granted extensive access (EventID\u202f10). The chain is consistent with a privilege\u2011escalation or persistence technique that uses a trusted helper process to run arbitrary code.  \n\n4. **Persistence and lateral movement** \u2013 The registry modifications to `ms-settings` are a known persistence vector. The attacker may later use the same technique to execute additional payloads or move laterally.  \n\n**Recommendations**  \n- Verify the legitimacy of the `fodhelper.exe` execution \u2013 check the command line and the registry value written.  \n- Block or monitor modifications to `HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command`.  \n- Ensure AppLocker or similar controls are enabled for PowerShell scripts.  \n- Correlate with other hosts for similar registry changes or `fodhelper.exe` executions.  \n- Conduct a full host forensic analysis to confirm no additional malicious code was loaded.",
+ "input_tokens": 24742,
+ "output_tokens": 569,
+ "seconds": 9.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

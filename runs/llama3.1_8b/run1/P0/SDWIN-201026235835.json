@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201026235835",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nA suspicious process, \"ProcessHerpaderping.exe\", was executed on the workstation \"WORKSTATION5\" by the user \"wardog\". The process was loaded from the user's desktop and had a command line argument that included \"mimikatz.exe\". This suggests that the process may be related to a malicious activity, possibly a lateral movement or privilege escalation attempt.\n\nThe process \"ProcessHerpaderping.exe\" loaded several DLLs, including \"ntdll.dll\", \"kernel32.dll\", and \"KernelBase.dll\", which are all part of the Windows operating system. This is unusual, as legitimate processes typically do not load these DLLs.\n\nThe user \"wardog\" also executed several other processes, including \"conhost.exe\", \"powershell.exe\", and \"cmd.exe\", which may be related to the malicious activity.\n\nThe incident also includes several registry access events, including changes to the \"UserAssist\" and \"VFUProvider\" keys, which may be related to the malicious activity.\n\nOverall, the incident suggests that the user \"wardog\" may have been involved in a malicious activity, possibly a lateral movement or privilege escalation attempt, and that the workstation \"WORKSTATION5\" may have been compromised.",
+ "input_tokens": 26022,
+ "output_tokens": 265,
+ "seconds": 11.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

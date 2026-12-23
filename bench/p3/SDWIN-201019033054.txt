@@ -1,0 +1,9 @@
+- T1003.002 OS Credential Dumping: Security Account Manager. Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry where the SAM database is stored.
+- T1003.004 OS Credential Dumping: LSA Secrets. Adversaries with SYSTEM access to a host may attempt to access Local Security Authority (LSA) secrets, which can contain a variety of different credential materials, such as credentials for service accounts.
+- T1003.005 OS Credential Dumping: Cached Domain Credentials. Adversaries may attempt to access cached domain credentials used to allow authentication to occur in the event a domain controller is unavailable.
+- T1021 Remote Services. Adversaries may use Valid Accounts to log into a service that accepts remote connections, such as telnet, SSH, and VNC.
+- T1021.002 Remote Services: SMB/Windows Admin Shares. Adversaries may use Valid Accounts to interact with a remote network share using Server Message Block (SMB).
+- T1569 System Services. Adversaries may abuse system services or daemons to execute commands or programs.
+- T1569.002 System Services: Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.
+- T1587.001 Develop Capabilities: Malware. Adversaries may develop malware and malware components that can be used during targeting.
+- T1588.002 Obtain Capabilities: Tool. Adversaries may buy, steal, or download software tools that can be used during targeting.

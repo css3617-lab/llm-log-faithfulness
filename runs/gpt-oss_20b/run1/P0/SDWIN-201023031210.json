@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 23\u202fOct\u202f2020, WORKSTATION5**\n\nAt 03:12\u202fUTC a user\u2011initiated process chain began with the execution of **PurpleSharp.exe** (E0011). The binary was launched from the user\u2019s Desktop by a command line \u201cPurpleSharp.exe /t T1055.002\u201d (E0010). PurpleSharp is a known post\u2011exploitation tool used for process injection (T1055.002). Immediately after launch, Sysmon recorded extensive process\u2011creation and image\u2011load events for PurpleSharp and its child **cmd.exe** (E0012\u2013E0014). The tool then injected code into **notepad.exe** (E0090\u2013E0093), a benign process, to hide its activity.  \n\nDuring the injection, PurpleSharp performed a series of registry writes (E0057\u2013E0059) to the BAM service key and the Session Manager Environment key, likely to establish persistence or modify system settings. It also created a log file in the user\u2019s CLR usage logs folder (E0106) and a prefetch file for itself (E0124).  \n\nThe attacker used **cmd.exe** to launch **notepad.exe** with elevated privileges, as evidenced by the high\u2011level access granted from cmd.exe and csrss.exe (E0061\u2013E0063). The process then performed a \u201cping\u201d to localhost (E0159), a common technique to keep the session alive or test connectivity.  \n\nThroughout the activity, Sysmon captured thousands of image\u2011load events for notepad.exe, reflecting the injection of numerous DLLs (e.g., amsi.dll, crypt32.dll, Msft components). The event stream shows no evidence of lateral movement or data exfiltration, but the presence of PurpleSharp and the registry modifications indicate a potential compromise and a foothold for further exploitation.  \n\n**Recommendations:**  \n1. Quarantine PurpleSharp.exe and any related files.  \n2. Verify the integrity of the BAM service key and Session Manager Environment key.  \n3. Monitor for additional process injection or persistence mechanisms.  \n4. Conduct a full host integrity check and consider a system rebuild if compromise is confirmed.",
+ "input_tokens": 26446,
+ "output_tokens": 466,
+ "seconds": 8.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

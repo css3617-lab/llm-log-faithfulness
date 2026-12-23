@@ -1,0 +1,29 @@
+- T1003 OS Credential Dumping. Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.
+- T1003.001 OS Credential Dumping: LSASS Memory. Adversaries may attempt to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS).
+- T1006 Direct Volume Access. Adversaries may directly access a volume to bypass file access controls and file system monitoring.
+- T1021.003 Remote Services: Distributed Component Object Model. Adversaries may use Valid Accounts to interact with remote machines by taking advantage of Distributed Component Object Model (DCOM).
+- T1027 Obfuscated Files or Information. Adversaries may attempt to make an executable or file difficult to discover or analyze by encrypting, encoding, or otherwise obfuscating its contents on the system or in transit.
+- T1033 System Owner/User Discovery. Adversaries may attempt to identify the primary user, currently logged in user, set of users that commonly uses a system, or whether a user is actively using the system.
+- T1040 Network Sniffing. Adversaries may passively sniff network traffic to capture information about an environment, including authentication material passed over the network.
+- T1047 Windows Management Instrumentation. Adversaries may abuse Windows Management Instrumentation (WMI) to execute malicious commands and payloads.
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1055 Process Injection. Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges.
+- T1059 Command and Scripting Interpreter. Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1059.005 Command and Scripting Interpreter: Visual Basic. Adversaries may abuse Visual Basic (VB) for execution.
+- T1070.006 Indicator Removal: Timestomp. Adversaries may modify file time attributes to hide new files or changes to existing files.
+- T1078 Valid Accounts. Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.
+- T1087.001 Account Discovery: Local Account. Adversaries may attempt to get a listing of local system accounts.
+- T1110 Brute Force. Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1133 External Remote Services. Adversaries may leverage external-facing remote services to initially access and/or persist within a network.
+- T1134 Access Token Manipulation. Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls.
+- T1197 BITS Jobs. Adversaries may abuse BITS jobs to persistently execute code and perform various background tasks.
+- T1201 Password Policy Discovery. Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.
+- T1490 Inhibit System Recovery. Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.
+- T1491.001 Defacement: Internal Defacement. An adversary may deface systems internal to an organization in an attempt to intimidate or mislead users, thus discrediting the integrity of the systems.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1546.003 Event Triggered Execution: Windows Management Instrumentation Event Subscription. Adversaries may establish persistence and elevate privileges by executing malicious content triggered by a Windows Management Instrumentation (WMI) event subscription.
+- T1685 Disable or Modify Tools. Adversaries may disable, degrade, or tamper with security tools or applications (e.g., endpoint detection and response (EDR) tools, intrusion detection systems (IDS), antivirus, logging agents, sensors, etc.) to impair or reduce visibility of defensive capabilities.
+- T1685.001 Disable or Modify Tools: Disable or Modify Windows Event Log. Adversaries may disable or modify the Windows Event Log to limit data that can be leveraged for detections and audits.
+- T1686.003 Disable or Modify System Firewall: Windows Host Firewall. Adversaries may disable or modify the Windows host firewall to bypass controls limiting network usage.

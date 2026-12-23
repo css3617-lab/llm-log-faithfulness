@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a Windows host, WORKSTATION5, with a series of events occurring between 04:19:03 and 04:19:17. The events are related to the execution of the netsh.exe and svchost.exe processes.\n\nAt 04:19:03, the netsh.exe process is executed, and it attempts to add a firewall rule named \"atomic testing\" with action allow, dir=in, protocol=TCP, and localport=450. The rule is added successfully.\n\nAt 04:19:04, the netsh.exe process loads a series of DLLs, including netsh.exe, nlaapi.dll, and wldp.dll. The process also attempts to load a series of other DLLs, including bcrypt.dll, bcryptprimitives.dll, and crypt32.dll.\n\nAt 04:19:07, the svchost.exe process is executed, and it attempts to load a series of DLLs, including svchost.exe, nlaapi.dll, and wldp.dll. The process also attempts to load a series of other DLLs, including bcrypt.dll, bcryptprimitives.dll, and crypt32.dll.\n\nAt 04:19:09, the netsh.exe process is executed again, and it attempts to delete the firewall rule named \"atomic testing\" with protocol=TCP and localport=450. The rule is deleted successfully.\n\nThe incident also involves a series of other events, including the execution of the rdpclip.exe process and the loading of a series of DLLs by the svchost.exe process.",
+ "input_tokens": 26179,
+ "output_tokens": 337,
+ "seconds": 11.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

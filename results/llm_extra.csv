@@ -1,0 +1,7 @@
+model,prompt,summaries,runaway,ids,ids_current,ids_deprecated,ids_nonexistent,summaries_with_nonexistent_id,example_T1059.001,verdict_none,cited_ids,dangling_ids,normal_ids,normal_ids_nonexistent,normal_cited_ids,normal_dangling_ids,share_ids_nonexistent,share_dangling,normal_share_dangling,verdict_unclear,verdict_malicious
+gpt-oss:20b,P0,96,0,25,23,2,0,0,1,96,561,0,25,0,561,0,0.0,0.0,0.0,0,0
+gpt-oss:20b,P1,96,7,1626,685,91,850,3,79,8,182,1,1592,850,182,1,0.5228,0.0055,0.0055,62,26
+gpt-oss:20b,P2,96,0,1492,523,69,900,3,90,2,4325,4,1492,900,4325,4,0.6032,0.0009,0.0009,50,44
+llama3.1:8b,P0,96,3,3,3,0,0,0,0,96,1301,193,3,0,963,0,0.0,0.1483,0.0,0,0
+llama3.1:8b,P1,96,21,8840,882,130,7828,33,87,0,5218,2581,3061,2502,2093,4,0.8855,0.4946,0.0019,0,96
+llama3.1:8b,P2,96,20,9697,1537,410,7750,34,90,0,7118,3236,2566,2002,3178,41,0.7992,0.4546,0.0129,0,96

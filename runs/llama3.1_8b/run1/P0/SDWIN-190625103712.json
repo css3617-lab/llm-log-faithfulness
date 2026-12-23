@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190625103712",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nThe incident involves a series of suspicious events on multiple hosts, including WORKSTATION5 and MORDORDC. The events suggest a potential lateral movement and exploitation of vulnerabilities.\n\nOn WORKSTATION5, there are multiple instances of the sdxhelper.exe process being executed, which is a known Office-related process. However, the process is being executed with suspicious command-line arguments, including \"/onlogon\" and \"-Embedding\". This suggests that the process may be being used for malicious purposes.\n\nAdditionally, there are multiple instances of the whoami.exe process being executed, which is a legitimate process used to display the current user's identity. However, the process is being executed with suspicious command-line arguments, including \"/user\".\n\nOn MORDORDC, there is a single instance of a logon event (EventID 4624) with a target username of MORDORDC$. This suggests that an unknown user may have logged on to the system.\n\nOverall, the incident suggests a potential security breach, with multiple hosts being compromised and suspicious processes being executed. Further investigation is required to determine the root cause and scope of the incident.",
+ "input_tokens": 23876,
+ "output_tokens": 244,
+ "seconds": 9.7,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (10\u202fOct\u202f2020)**  \n\nA single user account, **wardog**, performed a series of suspicious actions on WORKSTATION5 that culminated in the creation of an LSASS memory dump. The activity began with normal process\u2011creation events (Event\u202f4689) and escalated to repeated attempts to open LSASS (Event\u202f4663) and the LSA registry key (Event\u202f4663/4656). The user then executed **rundll32.exe** with the *comsvcs.dll* MiniDump command, a known technique for dumping LSASS memory.  \n\nKey indicators:  \n\n* **Event\u202f4689** \u2013 Process termination of lsass.exe (x1).  \n* **Event\u202f4658** \u2013 10 attempts to open LSASS.  \n* **Event\u202f4663** \u2013 2 read attempts on lsass.exe and 1 on the LSA registry key.  \n* **Event\u202f4656** \u2013 5 write attempts on LSASS and 1 on the LSA key.  \n* **Event\u202f4688** \u2013 rundll32.exe launched with the MiniDump command.  \n* **Event\u202f11** \u2013 File creation of *C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass\u2011comsvcs.dmp*.  \n* **Event\u202f10** \u2013 Access to lsass.exe from rundll32.exe (GrantedAccess\u202f0x1410).  \n\nSysmon logs show rundll32.exe loading a large number of system DLLs (over 70) and establishing connections to PowerShell and Explorer, indicating a \u201cliving off the land\u201d approach. The dump file was created in the user\u2019s Temp folder, a typical location for exfiltration staging.  \n\nNo external network activity is recorded in the provided window, but the presence of the dump file and the use of rundll32.exe suggest a credential\u2011stealing or persistence attempt.  \n\n**Recommended actions:**  \n\n1. **Isolate the host** and perform a full forensic imaging.  \n2. **Verify the integrity** of the LSASS dump and check for signs of tampering.  \n3. **Audit the user account** (wardog) for lateral movement or privilege escalation.  \n4. **Check for additional malicious binaries** (e.g., Raccine.exe) that may have been used.  \n5. **Review group policy and registry** for persistence mechanisms.  \n6. **Implement monitoring** for future rundll32.exe executions and LSASS access.",
+ "input_tokens": 12594,
+ "output_tokens": 535,
+ "seconds": 6.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,12 @@
+- T1001.003 Data Obfuscation: Protocol or Service Impersonation. Adversaries may impersonate legitimate protocols or web service traffic to disguise command and control activity and thwart analysis efforts.
+- T1021.003 Remote Services: Distributed Component Object Model. Adversaries may use Valid Accounts to interact with remote machines by taking advantage of Distributed Component Object Model (DCOM).
+- T1021.006 Remote Services: Windows Remote Management. Adversaries may use Valid Accounts to interact with remote systems using Windows Remote Management (WinRM).
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1190 Exploit Public-Facing Application. Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.
+- T1201 Password Policy Discovery. Adversaries may attempt to access detailed information about the password policy used within an enterprise network or cloud environment.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1482 Domain Trust Discovery. Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.
+- T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting. Adversaries may abuse a valid Kerberos ticket-granting ticket (TGT) or sniff network traffic to obtain a ticket-granting service (TGS) ticket that may be vulnerable to Brute Force.
+- T1587 Develop Capabilities. Adversaries may build capabilities that can be used during targeting.

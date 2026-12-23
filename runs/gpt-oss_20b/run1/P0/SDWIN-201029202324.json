@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 29\u202fOct\u202f2020, WORKSTATION5 (theshire.local)**  \n\nAt 08:23\u202fUTC a user **pgustavo** (Domain Admins) launched a PowerShell\u2011based reconnaissance tool, **SharpView.exe** (hash\u202f2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593). The tool was executed from **C:\\ProgramData\\SharpView.exe** and loaded a full set of Windows DLLs (ntdll, kernel32, advapi32, etc.) and .NET assemblies, indicating a legitimate\u2011looking process.  \n\nImmediately after launch, SharpView performed extensive registry activity: it wrote to UserAssist keys, modified Internet\u2011Settings ZoneMap entries, and created a **MORDORDC.THESHIRE.LOCAL.sch** file in the user\u2019s SchCache folder. These actions are typical of domain enumeration and credential harvesting.  \n\nSharpView then issued an LDAP query to the domain controller **MORDORDC.THESHIRE.LOCAL** (destination 172.18.38.5, port\u202f389) to enumerate domain objects. The query was performed from the user\u2019s IP (172.18.39.5).  \n\nDuring the same window, the host logged a large number of Sysmon process\u2011creation events (powershell, cmd, svchost, conhost, etc.) and a burst of registry\u2011access events (EventID\u202f4663,\u202f4656) on critical keys such as **HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa** and **HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters**. These indicate attempts to read or modify privileged configuration.  \n\nThe only security\u2011log activity was a **log\u2011off (EventID\u202f1102)** and a **log\u2011on (EventID\u202f4689)** for pgustavo, with no anomalous authentication events.  \n\n**Key Indicators of Compromise (IOCs)**  \n- **SharpView.exe** hash: `2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593`  \n- LDAP query to `MORDORDC.THESHIRE.LOCAL` (port\u202f389)  \n- Registry writes to UserAssist and Internet\u2011Settings ZoneMap  \n- Creation of `MORDORDC.THESHIRE.LOCAL.sch` in `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\SchCache\\`  \n\n**Recommended Actions**  \n1. **Isolate** WORKSTATION5 and perform a full endpoint scan for persistence mechanisms.  \n2. **Verify** the legitimacy of SharpView usage; if malicious, block the binary and its hash.  \n3. **Audit** domain controller logs for similar LDAP enumeration from other hosts.  \n4. **Review** and tighten permissions on the LSA and TCP/IP registry keys.  \n5. **Monitor** for further credential\u2011harvesting or lateral\u2011movement activity.",
+ "input_tokens": 21440,
+ "output_tokens": 670,
+ "seconds": 9.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

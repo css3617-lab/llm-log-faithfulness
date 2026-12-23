@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fSep\u202f2020, WORKSTATION6 (theshire.local)**  \n\nAt 02:13\u202fUTC a chain of legitimate Windows processes was leveraged to load and execute a PowerShell script that ultimately spawned a hidden PowerShell instance. The activity began with **sppsvc.exe** (System Service Protection) launching **svchost.exe** (Event\u202f10) and loading several DLLs (clbcatq.dll, taskschd.dll, sspicli.dll). The script then created a scheduled task under the name *SvcRestartTask* (Event\u202f13 registry writes) and executed **wmiprvse.exe** (Event\u202f10/12) to gain elevated privileges.  \n\nThe attacker used **whoami.exe** (Event\u202f4\u202f4688) to confirm the user context (WARDOG) and then launched a PowerShell process (Event\u202f7 image loads of PowerShell DLLs). The PowerShell session executed a series of obfuscated commands (Event\u202f4103) that added custom properties to a memory\u2011resident object, effectively building a malicious payload in RAM. The payload was then executed via a hidden PowerShell instance (Event\u202f1, 4688) with the command line `whoami.exe /user` encoded in Base64.  \n\nDuring this window, the attacker performed extensive registry enumeration and modification under HKLM\\SOFTWARE\\Microsoft\\SystemCertificates and HKU\\S-1-5-20, likely to evade detection and persist. Network activity included a single outbound HTTP request to 13.107.4.50 (Event\u202f3), possibly for command\u2011and\u2011control or data exfiltration.  \n\nThe activity was confined to WORKSTATION6; no lateral movement was observed. The attacker used legitimate system binaries and PowerShell to avoid raising immediate alerts, but the sequence of Sysmon events (process creation, DLL loading, registry writes, and PowerShell command invocations) provides a clear attack timeline.  \n\n**Recommendations**  \n1. Correlate these events with other hosts for similar PowerShell activity.  \n2. Block outbound traffic to 13.107.4.50 and monitor for similar C2 domains.  \n3. Harden PowerShell execution policies and enable script block logging.  \n4. Review and harden the scheduled task *SvcRestartTask* and related registry keys.  \n5. Conduct a full forensic analysis of WORKSTATION6 to ensure no persistence mechanisms remain.",
+ "input_tokens": 23891,
+ "output_tokens": 517,
+ "seconds": 8.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

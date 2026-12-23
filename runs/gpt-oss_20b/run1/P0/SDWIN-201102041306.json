@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 2020\u201111\u201102, WORKSTATION5**\n\nAt 04:12:57 a burst of Sysmon Event\u202f10 (process creation) shows **svchost.exe** and **backgroundTaskHost.exe** opening handles to the Windows InputApp and other system processes. Shortly after, Event\u202f13 (registry write) records Explorer writing to UserAssist keys, indicating user activity.  \n\nAt 04:12:58 the Security log shows Event\u202f1102 (audit log cleared), suggesting an attempt to hide activity.  \n\nFrom 04:12:59 onward, a chain of PowerShell executions is evident:  \n- Event\u202f9 (Event\u202f10) shows **powershell.exe** launched by Explorer with full access.  \n- Event\u202f22 (Event\u202f7) records multiple DLLs loaded into PowerShell (edputil.dll, httpapi.dll, mswsock.dll, dnsapi.dll, nsi.dll, iphlpapi.dll, rasadhlp.dll, fwpuclnt.dll).  \n- Event\u202f22 (Event\u202f12) shows PowerShell modifying the registry key `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, a typical step for persistence or network configuration.  \n\nSecurity Event\u202f5154 (network connection) and 5158/5156 (process creation/termination) confirm outbound activity.  \n\nThe pattern\u2014log clearing, PowerShell spawning, DLL injection, registry tweaks\u2014matches a **PowerShell\u2011based lateral movement or persistence** technique. The host likely received a malicious payload that executed PowerShell to load additional modules and modify system settings.  \n\n**Immediate actions:**  \n1. Isolate WORKSTATION5 from the network.  \n2. Capture a full memory dump and disk image for forensic analysis.  \n3. Verify the integrity of the loaded DLLs (hashes match known benign versions, but confirm).  \n4. Review other hosts for similar PowerShell activity.  \n5. Apply the latest security updates and harden PowerShell execution policies.",
+ "input_tokens": 4306,
+ "output_tokens": 432,
+ "seconds": 4.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 25,
+ "done_reason": "stop"
+}

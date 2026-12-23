@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-210427020247",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 ADFS01 (blacksmith.local)**  \n*Timeframe: 04:07:34 \u2013 04:08:31 UTC, 27\u202fApr\u202f2021*  \n\n1. **Initial activity** \u2013 A series of Security event 5058/5061 (logon attempts) from the local service account, followed by a burst of 5158/5156 events (process creation/termination).  \n2. **Process execution** \u2013 The Azure Guest Agent (`WindowsAzureGuestAgent.exe`) writes several aggregate\u2011status JSON files (EventID\u202f26).  \n3. **Credential\u2011related activity** \u2013  \n   * Event\u202f4656/4658/4689 show registry key access and deletion for `HKLM\\SOFTWARE\\Microsoft\\.NETFramework` by the ADFS01$ service account.  \n   * Event\u202f4663/4662 indicate access to the machine account secret (`Policy\\Secrets\\$MACHINE.ACC`).  \n   * Event\u202f4624/4627 logon of `svc_ADFS$` (service account) via network logon (type\u202f3).  \n4. **Network connections** \u2013  \n   * Event\u202f3 (Sysmon) shows outbound connections from `Microsoft.IdentityServer.ServiceHost.exe` to LDAP (port\u202f389) and from an unknown process to `40.65.232.222:443` (likely a cloud service).  \n   * Multiple outbound connections from `svchost.exe` to internal IPs (135, 3389) and to the Azure endpoint `winatp-gw-eus.microsoft.com`.  \n5. **Malicious process injection** \u2013  \n   * A large number of Sysmon Event\u202f7 entries show the Defender ATP \u201cSenseCncProxy.exe\u201d loading hundreds of DLLs (including `OnDemandConnRouteHelper.dll`, `mswsock.dll`, `crypt32.dll`, etc.).  \n   * The process is launched by `svchost.exe` (Event\u202f4688) with command line `3960`, indicating a potential lateral\u2011movement or persistence mechanism.  \n6. **Persistence & privilege escalation** \u2013  \n   * Event\u202f501 (Security) and Event\u202f412 (Security) suggest a scheduled task or service creation.  \n   * Event\u202f11/26 show `svchost.exe` writing to `EventLog\\Data\\lastalive1.dat`, a known persistence technique.  \n7. **Cleanup** \u2013 The attacker removes registry keys and logs out the service account, leaving minimal forensic footprints.\n\n**Conclusion**  \nThe ADFS server was compromised by a credential\u2011stealing or lateral\u2011movement tool that leveraged the Defender ATP \u201cSenseCncProxy.exe\u201d to inject DLLs and establish outbound connections to Azure and internal services. The attacker gained access to the machine account secret and performed registry tampering, likely to maintain persistence and facilitate further attacks. Immediate containment, credential rotation, and a full forensic review of the ADFS service account and related services are recommended.",
+ "input_tokens": 17417,
+ "output_tokens": 628,
+ "seconds": 9.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

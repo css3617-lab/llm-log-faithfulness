@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518230752",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "This incident appears to be a series of suspicious events on two Windows hosts, WORKSTATION5 and WORKSTATION6. Here's a summary of the key findings:\n\n**Initial Events**\n\n* On WORKSTATION5, a series of events (E0001-E0004) indicate that the Sysmon service is being accessed by the svchost.exe process, which is a legitimate Windows service. However, the events suggest that the svchost.exe process is accessing the Sysmon service in a way that is not typical for a legitimate process.\n* On WORKSTATION6, a similar series of events (E0023) indicates that the Sysmon service is being accessed by the svchost.exe process.\n\n**PowerShell Activity**\n\n* On WORKSTATION5, a series of events (E0024-E0033) indicate that PowerShell is being used to execute a series of commands, including `Compare-Object`, `Get-Random`, and `New-Object`. These commands are not typical for a legitimate PowerShell session and may indicate malicious activity.\n* On WORKSTATION6, a similar series of events (E0034) indicates that PowerShell is being used to execute a command.\n\n**Network Activity**\n\n* On both WORKSTATION5 and WORKSTATION6, a series of events (E0025-E0027) indicate that network connections are being established to a destination IP address (172.18.39.255). This may indicate that the hosts are communicating with a malicious server.\n* On WORKSTATION5, a series of events (E0034-E0037) indicate that network connections are being established to a destination IP address (172.18.39.6).\n\n**Process Activity**\n\n* On WORKSTATION5, a series of events (E0040-E0059) indicate that the whoami.exe process is being executed, which is a legitimate Windows process. However, the events suggest that the process is being executed in a way that is not typical for a legitimate process.\n* On WORKSTATION6, a similar series of events (E0127-E0139) indicates that the conhost.exe process is being executed.\n\n**Registry Access**\n\n* On both WORKSTATION5 and WORKSTATION6, a series of events (E0082-E0085) indicate that the registry is being accessed by the svchost.exe process. This may indicate that the hosts are being compromised by a malicious process.\n\n**Conclusion**\n\nBased on the events, it appears that both WORKSTATION5 and WORKSTATION6 are being compromised by a malicious process. The process is using PowerShell to execute a series of commands, and is also accessing the registry and network connections in a way that is not typical for a legitimate process. Further investigation is needed to determine the full extent of the compromise and to identify the malicious process.",
+ "input_tokens": 25260,
+ "output_tokens": 581,
+ "seconds": 14.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

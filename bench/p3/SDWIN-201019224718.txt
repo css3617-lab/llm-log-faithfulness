@@ -1,0 +1,2 @@
+- T1037.001 Boot or Logon Initialization Scripts: Logon Script (Windows). Adversaries may use Windows logon scripts automatically executed at logon initialization to establish persistence.
+- T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder. Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key.

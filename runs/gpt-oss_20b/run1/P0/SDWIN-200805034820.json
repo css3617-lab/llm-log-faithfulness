@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-200805034820",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 5\u202fAug\u202f2020**\n\nOn 5\u202fAug\u202f2020 a user\u2011initiated activity on **WORKSTATION5** (user\u202fpgustavo) triggered a chain of events that culminated in a lateral\u2011movement attempt to the domain controller **MORDORDC**. The activity began with a benign\u2011looking \u201cGruntHTTP.exe\u201d binary launched from the user\u2019s Desktop. Within seconds the process spawned **cmd.exe** (Event\u202fE0017) and executed `sc.exe \\\\MORDORDC.theshire.local query IKEEXT`. This command was logged in the Security channel (Event\u202fE0090) and triggered a service\u2011query on the DC.\n\nThe DC responded with a DNS query (Event\u202fE0098) and a subsequent RPC/SMB connection (Event\u202fE0099). The attacker then used the `sc.exe` command to query the **IKEEXT** service on the DC (Event\u202fE0124). The DC logged the service query in the Security channel (Event\u202fE0124) and the user was authenticated via a Kerberos ticket (Events\u202fE0125\u2011E0127). The attacker also accessed the IPC$ share (Events\u202fE0128\u2011E0130) and performed a \u201cquery\u201d on the DC\u2019s `lsass.exe` and `dns.exe` processes.\n\nDuring this window, **WORKSTATION5** performed extensive registry and file activity (Events\u202fE0011\u2011E0016, E0101\u2011E0104, E0111\u2011E0116) and launched several system utilities (e.g., `sc.exe`, `cmd.exe`, `conhost.exe`). The attacker also executed a number of benign\u2011looking system processes (e.g., `svchost.exe`, `usocoreworker.exe`) that were likely used to mask the activity.\n\nThe lateral\u2011movement attempt was short\u2011lived; the DC did not report any service creation or persistence mechanisms. However, the presence of a custom executable (`GruntHTTP.exe`) and the use of `sc.exe` to query a critical service (IKEEXT) indicate a potential exploitation attempt. No evidence of successful compromise or persistence was found, but the activity warrants further investigation and monitoring of the user account and the involved hosts.",
+ "input_tokens": 23961,
+ "output_tokens": 488,
+ "seconds": 8.3,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 22\u202fOct\u202f2020, WORKSTATION5**\n\nOn 22\u202fOct\u202f2020 at 03:52\u202fUTC, a series of anomalous events were recorded on the workstation **WORKSTATION5**. The activity began with a normal log\u2011off (Event\u202f1102) and a system shutdown (Event\u202f104). Immediately thereafter, a chain of process creations and registry accesses was observed:\n\n1. **Explorer.exe** was launched by **svchost.exe** (Event\u202f10) and performed registry writes under the user hive (`HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`).  \n2. **PowerShell.exe** was spawned by **svchost.exe** (Event\u202f10) and loaded numerous system DLLs (Event\u202f7 series).  \n3. **cmd.exe** was executed via **mshta.exe** (Event\u202f1) with the command `calc.exe` (Event\u202f4688).  \n4. A **HTA** file (`T1218.005.hta`) was launched from the user\u2019s Startup folder, indicating persistence via the \u201cHTA\u201d technique (ATT&CK T1218.005).  \n5. The HTA was executed by **mshta.exe**, which in turn loaded a large number of system DLLs (over 200 `ImageLoaded` events) and accessed registry keys under `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings` and `HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace`.  \n6. The HTA ultimately launched **cmd.exe** to run `calc.exe`, a benign-looking payload used as a proof\u2011of\u2011concept or to confirm execution.\n\nThe event sequence shows a classic \u201cHTA \u2192 mshta.exe \u2192 PowerShell \u2192 cmd.exe\u201d chain, often used for obfuscated execution and persistence. The extensive DLL loading and registry writes suggest the attacker was preparing the environment for a more malicious payload or establishing persistence. No clear exfiltration or lateral movement was detected in this window, but the presence of the HTA in the Startup folder and the use of `mshta.exe` warrant a deeper investigation of the user\u2019s profile and potential malicious scripts.  \n\n**Recommendations**\n\n- Verify the integrity of the HTA file and its contents.  \n- Scan the user profile and Startup folder for other malicious artifacts.  \n- Monitor for additional `mshta.exe` or `cmd.exe` executions.  \n- Review the registry keys modified for persistence or privilege escalation.  \n- Consider disabling HTA execution or enforcing AppLocker rules if not required.",
+ "input_tokens": 25835,
+ "output_tokens": 563,
+ "seconds": 9.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518213907",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 20\u202fSep\u202f2020**\n\nOn 20\u202fSep\u202f2020, two workstations (WORKSTATION5 and WORKSTATION6) in the Theshire domain exhibited a coordinated lateral\u2011movement and persistence activity. The first observable action was a series of Sysmon registry\u2011write events (Event\u202f12) from svchost.exe on WORKSTATION5, targeting HKU and HKLM keys related to StorageSense, VFUProvider, and TCP/IP parameters. Shortly after, a PowerShell session on WORKSTATION5 executed a `Compare\u2011Object` command (Event\u202f4103) and then removed a variable named \u201cpacket\u201d (Event\u202f4103). \n\nAt 21:39:25, a PowerShell\u2011initiated WMI call on WORKSTATION5 created a new XML task file (`pshell.xml`) in `C$\\Windows\\Tasks` on WORKSTATION6 (Event\u202f4103, 4103). The file was written with ASCII encoding (Event\u202f4103) and then executed via `MSBuild.exe` (Event\u202f4688, 4688) under the user **THESHIRE\\pgustavo**. The execution chain involved `wmiprvse.exe` (Event\u202f10, 10) and `cmd.exe` (Event\u202f1, 1) with extensive DLL loading (Events\u202f7). \n\nThe attacker leveraged the `MSBuild.exe` tool to run arbitrary PowerShell code from the task file, a known persistence technique. The process chain shows privilege escalation: `wmiprvse.exe` (SYSTEM) spawned `cmd.exe` (LOCAL SERVICE) which then launched `MSBuild.exe` as the target user. \n\nSecurity logs confirm registry access (Event\u202f4656, 4663) to the LSA key, and file\u2011share access (Event\u202f5140, 5145) to the C$ share. The activity culminated in a SMB connection from WORKSTATION5 to WORKSTATION6 (Event\u202f3). \n\n**Key Indicators**\n\n- Sysmon registry writes (Event\u202f12) on WORKSTATION5.\n- PowerShell WMI calls creating `pshell.xml` on WORKSTATION6.\n- Execution of `MSBuild.exe` via `wmiprvse.exe`/`cmd.exe`.\n- LSA registry access and SMB share enumeration.\n- Use of legitimate Microsoft binaries (MSBuild, cmd, wmiprvse) for malicious payload delivery.\n\n**Recommended Actions**\n\n1. Isolate WORKSTATION5 and WORKSTATION6 pending forensic analysis.\n2. Verify integrity of `pshell.xml` and any scheduled tasks created.\n3. Review and harden WMI permissions; restrict `wmiprvse.exe` execution.\n4. Audit MSBuild usage and enforce application whitelisting.\n5. Conduct a full endpoint scan for additional persistence mechanisms.",
+ "input_tokens": 25150,
+ "output_tokens": 607,
+ "seconds": 9.5,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

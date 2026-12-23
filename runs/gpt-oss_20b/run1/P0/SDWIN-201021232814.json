@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (10\u202fOct\u202f2020)**  \n\nAt 11:28\u202f08\u202fUTC the security log on WORKSTATION5 was cleared (Event\u202f1102). Immediately after, the system rebooted (Event\u202f104). Sysmon captured a burst of activity:  \n\n* **svchost.exe** created a file in the EventLog data folder (Event\u202f11).  \n* **Explorer.exe** accessed the registry key `HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched` and logged a value for `cmd.exe` (Events\u202f12\u201113).  \n* Multiple **conhost.exe** and **cmd.exe** processes were spawned by Explorer with various access rights (Events\u202f10\u201113).  \n* A **reg.exe** process was launched by the user **wardog** to query `HKLM\\Software\\Microsoft\\Internet Explorer\\svcVersion` (Event\u202f4688). The command executed via `reg.exe` (Event\u202f1) and the registry key was accessed and modified (Events\u202f4658,\u202f4656,\u202f4663).  \n* The reg.exe process loaded a full set of system DLLs (Events\u202f7\u20119).  \n* PowerShell was launched from Explorer (Events\u202f10\u201113).  \n* UserAssist registry entries were updated with binary data, indicating command\u2011line activity (Events\u202f14\u201116,\u202f17,\u202f18,\u202f22,\u202f23,\u202f24,\u202f25,\u202f26,\u202f27,\u202f28,\u202f29,\u202f30,\u202f31,\u202f32,\u202f33,\u202f34,\u202f35,\u202f36,\u202f37,\u202f38,\u202f39,\u202f40,\u202f41,\u202f42).  \n\nThe pattern shows a user\u2011initiated registry query that triggered a chain of process creations (cmd, reg, PowerShell) and registry modifications. No known malicious binaries were detected; all hashes match legitimate Windows components. However, the rapid creation of cmd and PowerShell sessions from Explorer, coupled with registry writes to Internet Explorer settings, could indicate an attempt to modify browser configuration or exfiltrate data.  \n\n**Recommended actions:**  \n1. Verify the legitimacy of the `svcVersion` query and the subsequent registry writes.  \n2. Correlate with other hosts for similar `reg.exe` activity.  \n3. Monitor for additional PowerShell or cmd sessions originating from Explorer.  \n4. Review the UserAssist entries for suspicious command\u2011line patterns.",
+ "input_tokens": 4923,
+ "output_tokens": 533,
+ "seconds": 4.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 25,
+ "done_reason": "stop"
+}

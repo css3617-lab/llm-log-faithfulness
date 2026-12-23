@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2023-07-19 09:02:17: PowerShell is invoked on DC01.pandalab.com, indicating potential malicious activity.\n* 2023-07-19 09:02:18: Sysmon events indicate that svchost.exe and explorer.exe are being used to access and modify system files and registry keys.\n* 2023-07-19 09:02:19: RuntimeBroker.exe is loaded, which is a known malicious process.\n* 2023-07-19 09:02:23: cmd.exe is launched, and various system files and registry keys are accessed and modified.\n* 2023-07-19 09:02:24: conhost.exe is launched, and various system files and registry keys are accessed and modified.\n* 2023-07-19 09:02:37: ntdsutil.exe is launched, and various system files and registry keys are accessed and modified.\n\n**Affected hosts and accounts:**\n\n* DC01.pandalab.com\n* Administrator account\n\n**Attack steps:**\n\n1. PowerShell is invoked on DC01.pandalab.com, indicating potential malicious activity.\n2. Sysmon events indicate that svchost.exe and explorer.exe are being used to access and modify system files and registry keys.\n3. RuntimeBroker.exe is loaded, which is a known malicious process.\n4. cmd.exe is launched, and various system files and registry keys are accessed and modified.\n5. conhost.exe is launched, and various system files and registry keys are accessed and modified.\n6. ntdsutil.exe is launched, and various system files and registry keys are accessed and modified.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is invoked on DC01.pandalab.com, indicating potential malicious activity.\n* T1059: System files and registry keys are accessed and modified using svchost.exe, explorer.exe, and cmd.exe.\n* T1056: RuntimeBroker.exe is loaded, which is a known malicious process.\n* T1055: System files and registry keys are accessed and modified using conhost.exe.\n* T1055: System files and registry keys are accessed and modified using ntdsutil.exe.\n\n**Indicators:**\n\n* PowerShell invocation on DC01.pandalab.com\n* Sysmon events indicating access and modification of system files and registry keys\n* RuntimeBroker.exe loaded on DC01.pandalab.com\n* cmd.exe and conhost.exe launched on DC01.pandalab.com\n* ntdsutil.exe launched on DC01.pandalab.com\n* Various system files and registry keys accessed and modified\n\n**Recommended checks:**\n\n* Review PowerShell logs for suspicious activity\n* Investigate Sysmon events for access and modification of system files and registry keys\n* Check for RuntimeBroker.exe on DC01.pandalab.com\n* Review cmd.exe and conhost.exe logs for suspicious activity\n* Investigate ntdsutil.exe logs for access and modification of system files and registry keys\n* Review system files and registry keys for modifications",
+ "input_tokens": 25210,
+ "output_tokens": 645,
+ "seconds": 15.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

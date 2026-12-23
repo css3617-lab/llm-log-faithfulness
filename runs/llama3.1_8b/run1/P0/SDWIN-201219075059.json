@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here is a summary of the incident in 250 words or less:\n\nMultiple suspicious events have been detected on WORKSTATION5 and WORKSTATION6. On WORKSTATION5, a process named \"consent.exe\" was launched by the system, and it loaded various DLLs, including crypt32.dll, bcrypt.dll, and rsaenh.dll. The process also accessed various registry keys, including HKU\\S-1-5-21-3786818125-2382361537-3207726629-1104\\Software\\Microsoft\\SystemCertificates\\CA\\Certificates.\n\nOn WORKSTATION6, a process named \"usocoreworker.exe\" was launched by the system, and it loaded various DLLs, including ntdll.dll, kernel32.dll, and win32u.dll. The process also accessed various registry keys, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler.\n\nBoth processes appear to be related to Windows Update and may be indicative of a malicious activity. Further investigation is required to determine the root cause of these events and to identify any potential security risks.\n\nIt is recommended to review the system logs and network traffic to determine the source of these events and to identify any potential security risks. Additionally, it may be necessary to take steps to prevent similar events from occurring in the future, such as updating the system to the latest version of Windows or disabling any unnecessary services.",
+ "input_tokens": 24971,
+ "output_tokens": 296,
+ "seconds": 11.0,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

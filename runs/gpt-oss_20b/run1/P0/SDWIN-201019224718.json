@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 WORKSTATION5 (10\u202fOct\u202f2020)**  \n\nA single user session (user\u202f*wardog*) on WORKSTATION5 shows a coordinated set of actions that strongly indicate a post\u2011exploitation persistence mechanism.  \n\n1. **Event 1102 (E0001)** \u2013 Security log cleared, a common cover\u2011up step.  \n2. **Registry persistence (E0004, E0038\u2011E0045)** \u2013 `reg.exe` is used to add a `UserInitMprLogonScript` registry value pointing to `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat`. The command is executed under the user context and the registry key is written with full access.  \n3. **Execution of the payload (E0020, E0057\u2011E0058)** \u2013 The temporary batch file is launched via `cmd.exe` (E0020) and later a PowerShell instance is spawned from Explorer (E0057\u2011E0058).  \n4. **File creation and cleanup (E0021, E0023, E0024, E0055)** \u2013 The batch file is written to the Temp folder, and a prefetch file for `REG.EXE` is created, indicating execution.  \n5. **System activity (E0011\u2011E0016, E0018\u2011E0022, E0031\u2011E0034)** \u2013 Multiple `conhost.exe`, `cmd.exe`, and `svchost.exe` processes are spawned with elevated access, reflecting the attacker\u2019s attempts to maintain persistence and evade detection.  \n6. **UserAssist and ActivityDataModel entries (E0007\u2011E0010, E0019, E0022)** \u2013 Binary data is written to UserAssist and ActivityDataModel registry keys, a known technique to hide malicious activity.  \n7. **Additional suspicious activity (E0037, E0046\u2011E0054)** \u2013 Loading of system DLLs by `reg.exe` and creation of a temporary batch file in the user\u2019s Temp directory.  \n\n**Conclusion**  \nThe logs show a classic \u201clogon\u2011script\u201d persistence technique: a registry key is added to run a malicious batch file on user logon. The attacker then launches PowerShell to execute further payloads. The activity is confined to a single workstation and user, but the persistence mechanism could allow repeated execution across reboots. Immediate containment (removal of the registry key, deletion of the batch file, and user account review) and forensic imaging of the host are recommended.",
+ "input_tokens": 6545,
+ "output_tokens": 543,
+ "seconds": 5.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

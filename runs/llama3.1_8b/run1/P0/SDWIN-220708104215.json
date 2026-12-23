@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220708104215",
+ "prompt": "P0",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nA suspicious activity has been detected on the host \"Pedro01\". The activity started at 2022-08-04 07:50:46.211 and continued until 2022-08-04 08:36:53.351.\n\n**Key Events**\n\n1. **Initial Activity**: The activity started with a series of events related to the Windows Sysmon service, including event IDs 12 and 13, which indicate registry access and modification.\n2. **PowerShell Activity**: At 2022-08-04 07:51:12.852, a PowerShell script was executed, which indicates potential malicious activity.\n3. **File Access**: The host accessed various files, including `payload.exe`, which is a known malicious file.\n4. **System Calls**: The host made several system calls, including `CreateProcess` and `CreateThread`, which are indicative of malicious activity.\n5. **Registry Modifications**: The host modified the registry, including setting the value of `HKLM\\System\\CurrentControlSet\\Services\\EventLog\\Start` to 4.\n6. **Process Creation**: The host created several processes, including `cmd.exe`, `conhost.exe`, and `reg.exe`, which are indicative of malicious activity.\n\n**Suspicious Files**\n\n1. `payload.exe`: A known malicious file.\n2. `cmd.exe`: A legitimate file, but its usage in this context is suspicious.\n3. `conhost.exe`: A legitimate file, but its usage in this context is suspicious.\n4. `reg.exe`: A legitimate file, but its usage in this context is suspicious.\n\n**Recommendations**\n\n1. Investigate the source of the malicious file `payload.exe`.\n2. Review the PowerShell script executed at 2022-08-04 07:51:12.852 to determine its purpose and potential impact.\n3. Monitor the host for further suspicious activity.\n4. Consider taking remediation steps to prevent future occurrences.",
+ "input_tokens": 24878,
+ "output_tokens": 404,
+ "seconds": 12.2,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

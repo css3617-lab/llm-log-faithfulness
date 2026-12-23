@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201023020513",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 23\u202fOct\u202f2020, WORKSTATION5**\n\nAt 02:04:59\u202fUTC the Windows Security log (Event\u202f1102) shows the Security\u2011log was cleared. Immediately after, Sysmon records a series of process creations and registry accesses that indicate a malicious PowerShell session was launched by the user **wardog**.\n\n1. **Process chain**  \n   * `svchost.exe` (System32) spawns `explorer.exe` (Event\u202f10).  \n   * `explorer.exe` launches `powershell.exe` (Event\u202f10).  \n   * PowerShell loads a custom DLL (`T1218-2.dll`) from `C:\\ProgramData` (Event\u202f11).  \n   * PowerShell then executes `Register\u2011CimProvider.exe` (Event\u202f4688) with the DLL as a parameter, creating a CIM provider that can persist and execute code.\n\n2. **Registry activity**  \n   * PowerShell writes to HKLM\\SOFTWARE\\Microsoft\\Tracing and HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL, indicating attempts to modify system logging and TLS settings.  \n   * Multiple writes to HKU\\<user>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage and HKU\\<user>\\AppModel\\SystemAppData show the attacker is manipulating user\u2011specific settings, likely to evade detection.\n\n3. **Network activity**  \n   * PowerShell opens outbound HTTPS connections to `github.com` and `raw.githubusercontent.com` (Event\u202f22), downloading the malicious DLL from a public repository.  \n   * The connections are from the workstation\u2019s internal IP (192.168.2.5) to external IPs 140.82.113.4 and 151.101.208.133.\n\n4. **Persistence**  \n   * The attacker registers a CIM provider via `Register\u2011CimProvider.exe`, which is a known technique for persistence and privilege escalation.  \n   * The provider DLL is loaded into the PowerShell process and later into `Register\u2011CimProvider.exe`, allowing the attacker to maintain a foothold.\n\n5. **Cleanup**  \n   * The attacker deletes the PowerShell executable and the DLL from the system after execution, leaving minimal forensic footprints.\n\n**Conclusion**  \nThis activity represents a classic \u201cT1218 \u2013 Signed Binary Proxy Execution\u201d attack, using PowerShell to download and register a malicious CIM provider for persistence. The attacker leveraged legitimate Windows components (svchost, explorer, PowerShell) to avoid raising immediate alarms. Immediate containment should include:\n\n* Terminate the PowerShell and Register\u2011CimProvider processes.  \n* Remove the `T1218-2.dll` and any related registry keys.  \n* Block outbound HTTPS to the identified GitHub domains.  \n* Conduct a full host integrity check and review for other persistence mechanisms.",
+ "input_tokens": 25746,
+ "output_tokens": 608,
+ "seconds": 9.6,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

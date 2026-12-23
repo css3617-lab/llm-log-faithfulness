@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 19\u202fDec\u202f2020**\n\nOn 19\u202fDec\u202f2020 a series of anomalous events were recorded on two workstations (WORKSTATION5 and WORKSTATION6) in the Theshire domain. The activity began at 06:59\u202fUTC with a burst of 5158 events on WORKSTATION6, indicating a large number of file\u2011system or registry accesses. Within seconds a PowerShell process was launched on WORKSTATION5 (Event\u202fE0002) and immediately spawned a child process (csrss.exe \u2192 powershell.exe) that executed a script named *MonitorKnowledgeDiscovery.vbs* (Event\u202fE0108). The script was launched under the SYSTEM account, suggesting privilege escalation or a scheduled task.\n\nThe most significant activity occurred at 07:00\u202f03\u202fUTC when a Wireshark binary (dumpcap.exe) was executed from the user *pgustavo* on WORKSTATION5 (Event\u202fE0020). The process opened a network capture on the Npcap device, created a temporary pcapng file in the user\u2019s Temp folder (Event\u202fE0096), and loaded an extensive list of system DLLs (over 100 *ImageLoaded* events). This indicates a full packet capture session, likely for exfiltration or reconnaissance.\n\nConcurrent with the capture, a number of registry and file\u2011access events were logged (Event\u202fE0010, E0011, E0012, etc.), including modifications to the Windows Script Host registry keys and environment variables. The presence of *conhost.exe* and *cscript.exe* processes, along with the loading of *amsi.dll* and *vbscript.dll*, suggests an attempt to bypass AMSI and execute malicious scripts.\n\nThe activity culminated in the creation of a Prefetch file for dumpcap (Event\u202fE0103) and a subsequent execution of *cscript.exe* under SYSTEM, likely to clean up or further manipulate the environment.\n\n**Key Indicators**\n\n- PowerShell execution from csrss \u2192 powershell (privilege escalation)\n- Execution of Wireshark\u2019s dumpcap with Npcap device (network capture)\n- Creation of temporary pcapng file in user Temp folder\n- Extensive DLL loading (potential for code injection)\n- Script execution under SYSTEM (possible persistence or cleanup)\n\n**Recommended Actions**\n\n1. **Containment** \u2013 Isolate WORKSTATION5 and WORKSTATION6 from the network.\n2. **Forensics** \u2013 Acquire full disk images, analyze the pcapng file for exfiltrated data, and inspect the *MonitorKnowledgeDiscovery.vbs* script.\n3. **Threat Hunting** \u2013 Search for similar PowerShell and Wireshark usage across the domain.\n4. **Patch & Harden** \u2013 Ensure AMSI, Windows Defender, and Npcap are up\u2011to\u2011date; review group policies for script execution.\n5. **Incident Response** \u2013 Coordinate with the threat intelligence team to determine if the activity matches known adversary behaviors.",
+ "input_tokens": 25590,
+ "output_tokens": 634,
+ "seconds": 9.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

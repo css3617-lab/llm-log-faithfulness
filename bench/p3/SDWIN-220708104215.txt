@@ -1,0 +1,16 @@
+- T1021.003 Remote Services: Distributed Component Object Model. Adversaries may use Valid Accounts to interact with remote machines by taking advantage of Distributed Component Object Model (DCOM).
+- T1053.005 Scheduled Task/Job: Scheduled Task. Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code.
+- T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.
+- T1069 Permission Groups Discovery. Adversaries may attempt to discover group and permission settings.
+- T1069.001 Permission Groups Discovery: Local Groups. Adversaries may attempt to find local system groups and permission settings.
+- T1069.002 Permission Groups Discovery: Domain Groups. Adversaries may attempt to find domain-level groups and permission settings.
+- T1070.004 Indicator Removal: File Deletion. Adversaries may delete files left behind by the actions of their intrusion activity.
+- T1087 Account Discovery. Adversaries may attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.
+- T1087.001 Account Discovery: Local Account. Adversaries may attempt to get a listing of local system accounts.
+- T1087.002 Account Discovery: Domain Account. Adversaries may attempt to get a listing of domain accounts.
+- T1112 Modify Registry. Adversaries may interact with the Windows Registry as part of a variety of other techniques to aid in defense evasion, persistence, and execution.
+- T1202 Indirect Command Execution. Adversaries may abuse utilities that allow for command execution to bypass security restrictions that limit the use of command-line interpreters.
+- T1204.002 User Execution: Malicious File. An adversary may rely upon a user opening a malicious file in order to gain execution.
+- T1482 Domain Trust Discovery. Adversaries may attempt to gather information on domain trust relationships that may be used to identify lateral movement opportunities in Windows multi-domain/forest environments.
+- T1490 Inhibit System Recovery. Adversaries may delete or remove built-in data and turn off services designed to aid in the recovery of a corrupted system to prevent recovery.
+- T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.

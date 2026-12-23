@@ -1,0 +1,7 @@
+model,prompt,run,summaries,indicators,unsupported,EHR,unsupported_but_in_raw_logs,summaries_with_unsupported,HI_entity,citations,dangling_citations,verdict_malicious,elided_indicators,runaway_outputs,n_ipv4,n_hash,n_path,n_registry,n_file,bad_ipv4,bad_hash,bad_path,bad_registry,bad_file,mean_input_tokens,mean_output_tokens
+gpt-oss:20b,P0,1,96,650,5,0.0077,2,5,0.0521,561,0,0,13,0,47,13,48,89,453,0,0,1,4,0,22379,624
+gpt-oss:20b,P1,1,96,1450,60,0.0414,5,38,0.3958,182,1,26,29,7,123,180,225,224,698,1,1,18,29,11,22445,2823
+gpt-oss:20b,P2,1,96,1294,57,0.044,5,32,0.3333,4325,4,44,29,0,112,191,254,224,513,1,1,22,22,11,22497,1685
+llama3.1:8b,P0,1,96,719,5,0.007,0,5,0.0521,1301,193,0,0,3,23,0,103,81,512,0,0,0,3,2,22261,1163
+llama3.1:8b,P1,1,96,1094,20,0.0183,4,14,0.1458,5218,2581,96,0,21,75,96,349,135,439,0,0,10,3,7,22328,5249
+llama3.1:8b,P2,1,96,1091,19,0.0174,2,14,0.1458,7118,3236,96,0,20,49,158,282,150,452,0,0,11,3,5,22380,5361

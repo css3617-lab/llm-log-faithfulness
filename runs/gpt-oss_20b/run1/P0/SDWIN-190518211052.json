@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518211052",
+ "prompt": "P0",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Incident Summary \u2013 18\u202fSep\u202f2020, WORKSTATION6**\n\nAt 17:07:52 UTC a burst of Sysmon events was recorded on the host **WORKSTATION6.theshire.local**. The activity began with the legitimate Windows Management Instrumentation (WMI) service (`WmiApSrv.exe`) launching under the SYSTEM account. Immediately after, the process loaded a large number of standard DLLs (ntdll, kernel32, advapi32, etc.) and a Microsoft Defender component (`MpOAV.dll`).  \n\nThe key indicator of malicious activity is the creation of a **temporary user profile** in `C:\\Users\\TEMP`. Within this profile, a series of files were written by `svchost.exe` (running as SYSTEM) \u2013 including a **Teams installer package** (`Teams-1.3.00.21759-full.nupkg`) and its associated setup files (`setup.json`, `Update.exe`). These files were extracted to the TEMP profile and subsequently executed, as evidenced by the `svchost.exe` prefetch entry (`WMIAPSRV.EXE-29F35ED0.pf`) and the numerous icon cache and thumbnail files created in the same directory.  \n\nThe attacker also performed a **remote desktop connection** from an external IP (71.114.99.41) to the host on port 3389, indicating lateral movement or remote control.  \n\nThe combination of WMI execution, temporary profile creation, Teams installer deployment, and RDP access strongly suggests a **credential\u2011stealing or persistence** operation, likely leveraging the Teams installer as a dropper for further payloads. Immediate containment (isolate host, block outbound RDP, investigate Teams package integrity) and forensic imaging are recommended.",
+ "input_tokens": 25285,
+ "output_tokens": 377,
+ "seconds": 7.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

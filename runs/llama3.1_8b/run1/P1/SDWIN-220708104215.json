@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-220708104215",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2022-08-04 07:50:46: Initial suspicious activity detected on host Pedro01, with the first event indicating a potential malware execution.\n* 2022-08-04 07:51:04: The attacker attempts to access the registry, specifically the EventLog key, which is a common tactic for malware to evade detection.\n* 2022-08-04 08:20:07: The attacker continues to execute malicious commands, including PowerShell scripts, which are used to gather information and potentially escalate privileges.\n* 2022-08-04 08:20:45: The attacker attempts to execute a malicious payload, which is likely a malware dropper.\n* 2022-08-04 08:20:52: The attacker executes a PowerShell script that attempts to gather information about the system and potentially escalate privileges.\n\n**Affected hosts and accounts:**\n\n* Host: Pedro01\n* User: PEDRO01\\IT01-Pedro\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on host Pedro01, with the first event indicating a potential malware execution.\n2. The attacker attempts to access the registry, specifically the EventLog key.\n3. The attacker continues to execute malicious commands, including PowerShell scripts.\n4. The attacker attempts to execute a malicious payload, which is likely a malware dropper.\n5. The attacker executes a PowerShell script that attempts to gather information about the system and potentially escalate privileges.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious commands.\n* T1082: PowerShell is used to gather information about the system.\n* T1106: The attacker attempts to access the registry, specifically the EventLog key.\n* T1204: The attacker executes a malicious payload, which is likely a malware dropper.\n\n**Indicators:**\n\n* Process names: payload.exe, PowerShell_ISE.exe, reg.exe, cmd.exe, conhost.exe\n* File paths: C:\\Users\\IT01-Pedro\\Downloads\\payload.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\conhost.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\EventLog\n* IP addresses: None\n* Hashes: Various hashes are present in the event logs, including SHA1, MD5, and SHA256 hashes.\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's registry for any unauthorized changes.\n* Run a full system scan to detect and remove any malware.\n* Review the system's network traffic for any suspicious activity.\n* Check the system's user accounts for any unauthorized changes.",
+ "input_tokens": 24945,
+ "output_tokens": 586,
+ "seconds": 14.4,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

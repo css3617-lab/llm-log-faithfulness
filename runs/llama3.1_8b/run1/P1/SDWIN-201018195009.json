@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* The incident started on 2020-10-18 23:49:40.854 with a Sysmon event (E0016) indicating a process creation of svchost.exe.\n* The next few minutes saw a series of Sysmon events (E0017-E0029) indicating process creations and accesses to various registry keys and files.\n* At 23:50:04.073, a Sysmon event (E0024) indicated a process creation of Raccine.exe, which is a known malware.\n* The malware continued to execute and access various registry keys and files, with the last Sysmon event (E0106) indicating a process creation of WindowsPowerShell\\v1.0\\powershell.exe at 23:50:07.338.\n\n**Affected hosts and accounts:**\n\n* The affected host is WORKSTATION5.\n* The affected account is wardog.\n\n**Attack steps:**\n\n1. The attacker created a process of svchost.exe (E0016).\n2. The attacker accessed various registry keys and files (E0017-E0029).\n3. The attacker created a process of Raccine.exe (E0024), which is a known malware.\n4. The malware continued to execute and access various registry keys and files.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Execution of malicious code (E0024)\n* T1082: System API calls (E0025-E0029)\n* T1083: File and directory discovery (E0024-E0029)\n* T1084: Network service discovery (E0024-E0029)\n* T1085: Process discovery (E0024-E0029)\n* T1086: API hashing (E0063)\n* T1087: File and directory discovery (E0089)\n* T1088: Network service discovery (E0089)\n* T1089: System service discovery (E0089)\n* T1090: Remote access tools (E0024-E0029)\n\n**Indicators:**\n\n* Process names: Raccine.exe, svchost.exe, WindowsPowerShell\\v1.0\\powershell.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475, HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed\\CTLs, HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed\\CRLs, HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed\\Certificates, HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\CTLs, HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\CRLs, HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\Certificates\n* IP addresses: None\n* Hashes: SHA1=7662A8D2F23C3474DEC6EF8E2B0365B0B86714EE, MD5=F68AF942FD7CCC0E7BAB1A2335D2AD26, SHA256=11064E9EDC605BD5B0C0A505538A0D5FD7DE53883AF342F091687CAE8628ACD0, IMPHASH=F27A7FC3A53E74F45BE370131953896A\n\n**Recommended checks:**\n\n* Review the system logs for any suspicious activity.\n* Check for any malware infections on the affected host.\n* Verify the integrity of the system files and registry keys.\n* Check for any unauthorized access to the system.",
+ "input_tokens": 12520,
+ "output_tokens": 783,
+ "seconds": 11.8,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

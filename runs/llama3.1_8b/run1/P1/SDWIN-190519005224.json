@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P1",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 07:45:15:427 - Initial suspicious activity detected on WORKSTATION6\n* 2020-09-22 07:45:16:447 - Activity escalated on WORKSTATION5 and MORDORDC\n* 2020-09-22 07:45:17:652 - PowerShell commands executed on MORDORDC\n* 2020-09-22 07:45:18:916 - Sysmon events detected on WORKSTATION6\n* 2020-09-22 07:45:20:136 - Security events detected on MORDORDC\n* 2020-09-22 07:45:22:798 - Sysmon events detected on WORKSTATION6\n* 2020-09-22 07:45:29:848 - Sysmon events detected on WORKSTATION5\n* 2020-09-22 07:45:36:944 - PowerShell commands executed on WORKSTATION5\n* 2020-09-22 07:45:37:109 - PowerShell commands executed on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* Various domain accounts (e.g. WORKSTATION5$, MORDORDC$)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION6\n2. Activity escalated on WORKSTATION5 and MORDORDC\n3. PowerShell commands executed on MORDORDC to install and configure DNS client\n4. Sysmon events detected on WORKSTATION6 indicating potential lateral movement\n5. Security events detected on MORDORDC indicating potential privilege escalation\n6. PowerShell commands executed on WORKSTATION5 to execute various malicious scripts\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious scripts\n* T1059.002: PowerShell is used to execute malicious scripts with elevated privileges\n* T1059.003: PowerShell is used to execute malicious scripts with remote access\n* T1059.004: PowerShell is used to execute malicious scripts with network access\n* T1059.005: PowerShell is used to execute malicious scripts with system access\n\n**Indicators:**\n\n* Process names: svchost.exe, PowerShell.exe, sihost.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\sihost.exe\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.39.5\n* Hashes: SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F, MD5=9D1E318E09783AFBBF2F51D6E9950662, SHA256=48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8\n\n**Recommended checks:**\n\n* Review PowerShell command history on MORDORDC and WORKSTATION5\n* Investigate Sysmon events on WORKSTATION6 and WORKSTATION5\n* Review security events on MORDORDC and WORKSTATION5\n* Check for any suspicious network activity on WORKSTATION5 and WORKSTATION6\n* Review system logs for any signs of lateral movement or privilege escalation",
+ "input_tokens": 18066,
+ "output_tokens": 752,
+ "seconds": 13.1,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

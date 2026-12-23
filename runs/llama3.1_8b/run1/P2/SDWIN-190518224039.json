@@ -1,0 +1,15 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:16:01 - Initial suspicious activity detected on WORKSTATION6 and WORKSTATION5\n* 06:16:02 - Svchost.exe process is accessed on WORKSTATION5\n* 06:16:03 - Multiple events related to PowerShell commands are executed on WORKSTATION5\n* 06:16:05 - A network connection is established from WORKSTATION5 to 52.114.32.24 on port 443\n* 06:16:06 - PowerShell commands continue to be executed on WORKSTATION5\n* 06:16:07 - PowerShell commands related to alias creation are executed on WORKSTATION5\n* 06:16:08 - PowerShell commands related to variable creation and session state are executed on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6\n* NT AUTHORITY\\SYSTEM user account\n\n**Attack steps:**\n\n1. Initial access: Svchost.exe process is accessed on WORKSTATION5\n2. PowerShell exploitation: Multiple PowerShell commands are executed on WORKSTATION5, indicating potential exploitation of PowerShell\n3. Network connection: A network connection is established from WORKSTATION5 to 52.114.32.24 on port 443\n4. Session state manipulation: PowerShell commands related to session state are executed on WORKSTATION5\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used for lateral movement\n* T1082: PowerShell is used for execution\n* T1210: Network connection is established for command and control\n\n**Indicators:**\n\n* Process names: svchost.exe, wbem\\WmiPrvSE.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* IP addresses: 52.114.32.24\n* Hashes: SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F, MD5=9D1E318E09783AFBBF2F51D6E9950662, SHA256=48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8\n\n**Recommended checks:**\n\n* Review PowerShell logs for suspicious activity\n* Investigate network connections to 52.114.32.24\n* Check for any suspicious registry modifications\n* Review system logs for any signs of lateral movement or command and control activity\n\n**Rules:**\n\n* [E0012, E0040] PowerShell commands are executed on WORKSTATION5\n* [E0094, E0095] New-Object is used to create a new object with a specific type name\n* [E0101, E0102] Get-Variable is used to retrieve a variable's value\n* [E0113, E0114] New-Object is used to create a new object with a specific type name and argument list\n* [E0125, E0126] New-Object is used to create a new object with a specific type name and argument list\n* [E0131, E0132] New-Object is used to create a new object with a specific type name and argument list\n* [E0141, E0142] New-Object is used to create a new object with a specific type name and argument list\n* [E0151, E0152] New-Object is used to create a new object with a specific type name and argument list",
+ "input_tokens": 17600,
+ "output_tokens": 800,
+ "seconds": 13.9,
+ "provider": "ollama",
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}
