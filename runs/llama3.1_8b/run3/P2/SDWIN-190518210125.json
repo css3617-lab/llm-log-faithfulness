@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190518210125",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:57:18: First event (E0001) indicates a suspicious activity on WORKSTATION6.\n* 06:57:47: A series of events (E0003-E0020) indicate a PowerShell script is being executed on WORKSTATION5.\n* 06:57:47: Events (E0021-E0029) indicate a login attempt by pgustavo on WORKSTATION6.\n* 06:57:48: Events (E0030-E0039) indicate a service creation and execution on WORKSTATION6.\n* 06:57:49: Events (E0040-E0059) indicate a series of system calls on WORKSTATION6.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo (logged in on WORKSTATION6)\n\n**Attack steps:**\n\n1. Initial access: pgustavo logs in on WORKSTATION6 (E0021).\n2. PowerShell script execution: A PowerShell script is executed on WORKSTATION5 (E0003-E0020).\n3. Service creation: A service is created on WORKSTATION6 (E0030-E0039).\n4. System calls: A series of system calls are made on WORKSTATION6 (E0040-E0059).\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute a script (E0003-E0020).\n* T1068: PowerShell is used to execute a script (E0134).\n* T1210: Service creation (E0030-E0039).\n* T1055: System calls are made (E0040-E0059).\n\n**Indicators:**\n\n* PowerShell script execution (E0003-E0020)\n* Service creation (E0030-E0039)\n* System calls (E0040-E0059)\n* Hashes:\n\t+ SHA1: 8DCA9749CD48D286950E7A9FA1088C937CBCCAD4 (E0039)\n\t+ SHA1: 36C5D12033B2EAF251BAE61C00690FFB17FDDC87 (E0098)\n\t+ SHA1: 36C5D12033B2EAF251BAE61C00690FFB17FDDC87 (E0100)\n* IP addresses:\n\t+ 172.18.39.5 (E0022, E0024, E0025, E0026, E0027, E0028, E0029, E0054, E0055, E0056)\n\t+ 172.18.38.5 (E0055, E0056)\n\t+ 172.18.39.6 (E0037, E0054, E0055, E0056)\n\n**Recommended checks:**\n\n* Review PowerShell script execution on WORKSTATION5.\n* Investigate service creation on WORKSTATION6.\n* Analyze system calls on WORKSTATION6.\n* Check for any suspicious login attempts by pgustavo.\n\n**Rules:**\n\n* [E0003, E0020] PowerShell script execution on WORKSTATION5.\n* [E0030, E0039] Service creation on WORKSTATION6.\n* [E0040, E0059] System calls on WORKSTATION6.\n* [E0021, E0029] Login attempts by pgustavo on WORKSTATION6.",
+ "input_tokens": 25771,
+ "output_tokens": 746,
+ "seconds": 16.3,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

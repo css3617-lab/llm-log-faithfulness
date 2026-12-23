@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-28 07:19:03: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-28 07:19:09: PowerShell.exe is launched and accesses various registry keys and certificates\n* 2020-10-28 07:19:13: GuestAgent.exe is launched and accesses the registry\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with svchost.exe accessing various system files and registry keys.\n2. PowerShell.exe is launched and accesses various registry keys and certificates, including Microsoft.SystemCertificates\\Disallowed and Microsoft.EnterpriseCertificates\\Disallowed.\n3. GuestAgent.exe is launched and accesses the registry.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to access and modify registry keys and certificates.\n* T1082: System API is used to access and modify system files and registry keys.\n* T1210: Registry key access is used to access and modify registry keys.\n\n**Indicators:**\n\n* Process names: PowerShell.exe, GuestAgent.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-10-08_063613\\GuestAgent\\WindowsAzureGuestAgent.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings\n* Hashes: SHA1=67433EEBE552A4A81915BF2CFD855053265E5D70, MD5=53733CF420070BC40564FB6DA27204BD, SHA256=7582BC9469898ACF9182A253A7CA9851D98F7FA7D138FC0F71D5229997235B5A\n\n**Recommended checks:**\n\n* Review PowerShell execution history to determine if PowerShell.exe was launched manually or by another process.\n* Investigate the GuestAgent.exe process to determine its purpose and if it is legitimate.\n* Review the registry keys accessed by PowerShell.exe to determine if any malicious activity occurred.\n* Check for any suspicious files or processes on WORKSTATION5.\n\n**Rules:**\n\n* Monitor PowerShell.exe execution and access to registry keys and certificates [E0012, E0040].\n* Monitor GuestAgent.exe execution and access to the registry [E0055].\n* Monitor svchost.exe access to system files and registry keys [E0001, E0002].",
+ "input_tokens": 6011,
+ "output_tokens": 624,
+ "seconds": 7.6,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

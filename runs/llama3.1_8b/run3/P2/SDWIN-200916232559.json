@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-17 03:39:36: Initial suspicious activity on WORKSTATION5\n* 2020-09-17 03:40:01: Mimikatz executable is launched on WORKSTATION5\n* 2020-09-17 03:40:04: Mimikatz attempts to dump credentials from MORDORDC\n* 2020-09-17 03:40:37: Successful login to MORDORDC from WORKSTATION5\n* 2020-09-17 03:40:38: System access is granted to MORDORDC\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6 (indirectly affected)\n\n**Attack steps:**\n\n1. Initial suspicious activity on WORKSTATION5 (E0001)\n2. Mimikatz executable is launched on WORKSTATION5 (E0010)\n3. Mimikatz attempts to dump credentials from MORDORDC (E0057)\n4. Successful login to MORDORDC from WORKSTATION5 (E0146)\n5. System access is granted to MORDORDC (E0148)\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Remote Services (E0141, E0142)\n* T1055: Process Injection (E0010, E0057)\n* T1003: OS Credential Dumping (E0057)\n* T1210: Exploitation of Remote Services (E0141, E0142)\n* T1204: User Execution (E0057)\n\n**Indicators:**\n\n* Mimikatz executable (C:\\Users\\pgustavo\\Downloads\\mimikatz_trunk\\x64\\mimikatz.exe)\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: SHA1=8DCA9749CD48D286950E7A9FA1088C937CBCCAD4, MD5=D7AB69FAD18D4A643D84A271DFC0DBDF, SHA256=FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5, IMPHASH=272245E2988E1E430500B852C4FB5E18\n\n**Recommended checks:**\n\n* Review system logs for similar activity\n* Check for any other suspicious processes or executables on WORKSTATION5\n* Verify the integrity of MORDORDC's system and credentials\n* Review network traffic for any suspicious activity\n\n**Rules:**\n\n* Rule 1: Monitor for suspicious activity on WORKSTATION5 [E0001, E0010]\n* Rule 2: Monitor for Mimikatz executable on WORKSTATION5 [E0057]\n* Rule 3: Monitor for successful login to MORDORDC from WORKSTATION5 [E0146]\n* Rule 4: Monitor for system access granted to MORDORDC [E0148]",
+ "input_tokens": 25975,
+ "output_tokens": 676,
+ "seconds": 15.8,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

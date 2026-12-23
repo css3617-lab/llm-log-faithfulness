@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:** The incident occurred on July 22, 2020, at approximately 04:18:47 UTC.\n\n**Affected hosts and accounts:** The affected hosts are WORKSTATION5.mordor.local, WORKSTATION6.mordor.local, and MORDORDC.mordor.local. The affected accounts are MORDORDC$, pgustavo, and WEC$.\n\n**Attack steps:**\n\n1. The attacker used PowerShell to execute a series of commands, including `Get-Random`, `New-Object`, and `Set-ItemProperty`. These commands were used to create a malicious script that was executed in the background.\n2. The attacker used the `svchost.exe` process to execute the malicious script. The `svchost.exe` process is a legitimate Windows process, but it was used in this case to evade detection.\n3. The attacker modified the Windows registry to create a new key under `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run`. This key was used to execute the malicious script at startup.\n4. The attacker used the `WindowsPowerShell\\v1.0\\powershell.exe` process to execute the malicious script. This process was used to execute the script in a hidden window.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute a series of commands to create a malicious script.\n* T1059.002: The `svchost.exe` process is used to execute the malicious script.\n* T1059.003: The Windows registry is modified to create a new key under `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run`.\n* T1059.004: The `WindowsPowerShell\\v1.0\\powershell.exe` process is used to execute the malicious script.\n\n**Indicators:**\n\n* Process names: `powershell.exe`, `svchost.exe`\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\svchost.exe`\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run`\n* IP addresses: `172.18.38.5`, `172.18.38.6`\n* Hashes: Not observed\n\n**Recommended checks:**\n\n* Review the Windows event logs for any suspicious activity.\n* Check the Windows registry for any modifications to the `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run` key.\n* Review the system files for any modifications or changes.\n* Check the network traffic for any suspicious activity.\n\n**Rules:**\n\n* Monitor for PowerShell execution with a high frequency of commands [E0002, E0003, E0004].\n* Monitor for `svchost.exe` execution with a high frequency of commands [E0006, E0007, E0008].\n* Monitor for registry modifications to the `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run` key [E0013, E0014, E0015].\n* Monitor for network traffic with suspicious IP addresses [E0006, E0007, E0008].",
+ "input_tokens": 9294,
+ "output_tokens": 664,
+ "seconds": 9.0,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

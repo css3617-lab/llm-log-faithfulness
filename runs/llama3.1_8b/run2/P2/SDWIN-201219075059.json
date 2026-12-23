@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-12-19 07:50:07: First suspicious activity detected on WORKSTATION5.theshire.local, with svchost.exe attempting to launch powershell.exe.\n* 2020-12-19 07:50:10: usocoreworker.exe is launched on WORKSTATION6.theshire.local, and begins loading various DLLs.\n* 2020-12-19 07:50:13: consent.exe is launched on WORKSTATION5.theshire.local, and begins loading various DLLs.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* pgustavo (user account on WORKSTATION5.theshire.local)\n\n**Attack steps:**\n\n1. Initial compromise: svchost.exe on WORKSTATION5.theshire.local attempts to launch powershell.exe, which is likely a malicious payload.\n2. Execution of usocoreworker.exe: usocoreworker.exe is launched on WORKSTATION6.theshire.local, and begins loading various DLLs. This is likely a malicious payload designed to evade detection.\n3. Execution of consent.exe: consent.exe is launched on WORKSTATION5.theshire.local, and begins loading various DLLs. This is likely a malicious payload designed to evade detection.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code execution (usocoreworker.exe and consent.exe)\n* T1059.002: Executable code execution (powershell.exe)\n* T1210: Exploitation of privileged accounts (svchost.exe and consent.exe)\n* T1212: Exploitation of trusted relationships (usocoreworker.exe and consent.exe)\n\n**Indicators:**\n\n* Process names: usocoreworker.exe, consent.exe, powershell.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\usocoreworker.exe, C:\\Windows\\System32\\consent.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\ActiveUpdateSessions\n* IP addresses: None\n* Hashes: Various DLL hashes loaded by usocoreworker.exe and consent.exe\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check for any malicious files or processes on the system.\n* Verify the integrity of the system's registry keys.\n* Check for any suspicious network activity.\n\n**Rules:**\n\n* Rule 1: Monitor for svchost.exe attempting to launch powershell.exe [E0001, E0002]\n* Rule 2: Monitor for usocoreworker.exe loading various DLLs [E0015, E0016, E0017]\n* Rule 3: Monitor for consent.exe loading various DLLs [E0085, E0086]\n* Rule 4: Monitor for registry key modifications [E0012, E0013, E0136, E0137, E0138]\n* Rule 5: Monitor for suspicious network activity [E0145]",
+ "input_tokens": 25090,
+ "output_tokens": 682,
+ "seconds": 15.2,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 23:49:40:854: Sysmon events start being generated on WORKSTATION5\n* 23:50:00:007: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:04:073: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:838: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:900: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:916: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:947: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:05:963: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:06:010: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:06:119: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:06:213: Sysmon events continue to be generated on WORKSTATION5\n* 23:50:07:338: Sysmon events continue to be generated on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. The attacker accessed the system using the wardog account.\n2. The attacker attempted to dump the LSASS process using rundll32.exe.\n3. The attacker accessed various registry keys and files on the system.\n4. The attacker accessed various system processes, including svchost.exe, explorer.exe, and powershell.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: System binary proxy execution (rundll32.exe used to dump LSASS process)\n* T1082: System API/Account Discovery (access to various registry keys and files)\n* T1083: File and Directory Discovery (access to various system processes)\n* T1055: Process Injection (powershell.exe used to access registry keys)\n\n**Indicators:**\n\n* Process names: rundll32.exe, svchost.exe, explorer.exe, powershell.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp\n* Registry keys: \\Device\\HarddiskVolume2\\Windows\\System32\\lsass.exe, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review system binary proxy execution (T1059.001) for suspicious activity\n* Review system API/account discovery (T1082) for suspicious activity\n* Review file and directory discovery (T1083) for suspicious activity\n* Review process injection (T1055) for suspicious activity\n\n**Rules:**\n\n* Monitor for system binary proxy execution (T1059.001) [E0088, E0092, E0093]\n* Monitor for system API/account discovery (T1082) [E0007, E0008, E0010, E0011]\n* Monitor for file and directory discovery (T1083) [E0052, E0053, E0054, E0055, E0056, E0057, E0058, E0059, E0060, E0061, E0062, E0063]\n* Monitor for process injection (T1055) [E0102, E0103, E0104, E0105, E0106]",
+ "input_tokens": 12572,
+ "output_tokens": 798,
+ "seconds": 11.4,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

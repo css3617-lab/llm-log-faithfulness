@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-08-06 07:56:22: A series of events occur on WORKSTATION5 and WORKSTATION6, indicating a potential security incident.\n* 2020-08-06 07:56:29: The incident escalates with multiple events on WORKSTATION6, including DNS and SMB connections to suspicious IP addresses.\n* 2020-08-06 07:56:32: The incident peaks with a large number of events on WORKSTATION6, indicating a potential malware outbreak.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC (a domain controller)\n\n**Attack steps:**\n\n1. Initial compromise: The attackers likely exploited a vulnerability to gain access to WORKSTATION5 and WORKSTATION6.\n2. Lateral movement: The attackers moved laterally to MORDORDC, a domain controller, to gain access to sensitive information.\n3. Malware deployment: The attackers deployed malware on WORKSTATION6, which was detected by Sysmon.\n4. Data exfiltration: The attackers exfiltrated data from WORKSTATION6 to a suspicious IP address.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: SMB/Windows Admin Shares (multiple events on WORKSTATION6)\n* T1047: Windows Remote Management (multiple events on WORKSTATION6)\n* T1052: Input Validation (multiple events on WORKSTATION6)\n* T1053: Scheduled Task/Job (multiple events on WORKSTATION6)\n* T1055: Process Injection (multiple events on WORKSTATION6)\n* T1056: API Monitoring (multiple events on WORKSTATION6)\n\n**Indicators:**\n\n* Process names: svchost.exe, dns.exe\n* File paths: C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json, C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\n* IP addresses: 172.18.39.5, 52.114.158.91, 13.107.252.10\n* Hashes: SHA1=C3D8C0EF09655C3FD46B79250C56C73C521359CB, MD5=9D9EEBCD25847591B574D5717B67D7E9, SHA256=B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6\n\n**Recommended checks:**\n\n* Review the event logs for any suspicious activity on WORKSTATION5 and WORKSTATION6.\n* Investigate the malware deployed on WORKSTATION6 and its potential impact on the network.\n* Review the registry keys and file paths accessed by the malware.\n* Check for any suspicious IP addresses or hashes in the network traffic.\n\n**Rules:**\n\n* [E0012, E0040]: Monitor for svchost.exe accessing registry keys related to DiagTrack.\n* [E0052, E0053]: Monitor for svchost.exe accessing the lsass.exe process.\n* [E0104, E0105]: Monitor for suspicious login attempts to WORKSTATION6.\n* [E0144, E0145]: Monitor for svchost.exe accessing SMB shares on WORKSTATION6.",
+ "input_tokens": 19889,
+ "output_tokens": 750,
+ "seconds": 14.3,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

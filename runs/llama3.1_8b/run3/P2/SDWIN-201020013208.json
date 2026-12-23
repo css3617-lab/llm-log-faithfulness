@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 05:31:50: A series of events indicate a potential malware infection on WORKSTATION5.\n* 2020-10-20 05:31:51: The malware appears to be interacting with various system processes, including svchost.exe, explorer.exe, and powershell.exe.\n* 2020-10-20 05:32:00: The malware continues to interact with system processes, including svchost.exe and powershell.exe.\n* 2020-10-20 05:32:01: The malware appears to be attempting to modify system settings, including registry keys and file paths.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. The malware appears to have infected WORKSTATION5 on 2020-10-20 05:31:50.\n2. The malware interacted with various system processes, including svchost.exe, explorer.exe, and powershell.exe.\n3. The malware attempted to modify system settings, including registry keys and file paths.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code execution (powershell.exe loaded with various DLLs)\n* T1082: System API (registry keys and file paths modified)\n* T1060: File and directory discovery (malware interacting with system processes and files)\n\n**Indicators:**\n\n* Process names: svchost.exe, explorer.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\Explorer.EXE, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n* Hashes: SHA1, MD5, SHA256 (various hashes associated with DLLs loaded by powershell.exe)\n\n**Recommended checks:**\n\n* Review system logs for any suspicious activity on WORKSTATION5.\n* Run a full system scan to detect and remove any malware.\n* Verify that system settings and registry keys have not been modified.\n* Review user accounts and permissions to ensure that wardog has not been compromised.\n\n**Rules:**\n\n* Monitor system logs for any suspicious activity on WORKSTATION5 [E0001, E0002, E0003].\n* Detect and remove any malware on WORKSTATION5 [E0004, E0005].\n* Verify that system settings and registry keys have not been modified [E0006, E0007].\n* Review user accounts and permissions to ensure that wardog has not been compromised [E0008, E0009].",
+ "input_tokens": 7805,
+ "output_tokens": 597,
+ "seconds": 8.5,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

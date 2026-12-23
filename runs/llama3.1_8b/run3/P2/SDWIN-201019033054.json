@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 07:30:42: Sysmon events indicate that PsExec.exe was executed from the user's downloads folder.\n* 2020-10-19 07:30:46: PsExec.exe loaded various system DLLs, including ntdll.dll, kernel32.dll, and user32.dll.\n* 2020-10-19 07:30:46: PsExec.exe created a service named PSEXESVC with the display name \"PSEXESVC\".\n* 2020-10-19 07:30:46: PsExec.exe executed reg.exe from the system32 folder.\n* 2020-10-19 07:30:46: reg.exe executed from the system32 folder loaded various system DLLs, including ntdll.dll, kernel32.dll, and user32.dll.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. PsExec.exe was executed from the user's downloads folder.\n2. PsExec.exe loaded various system DLLs, including ntdll.dll, kernel32.dll, and user32.dll.\n3. PsExec.exe created a service named PSEXESVC with the display name \"PSEXESVC\".\n4. PsExec.exe executed reg.exe from the system32 folder.\n5. reg.exe executed from the system32 folder loaded various system DLLs, including ntdll.dll, kernel32.dll, and user32.dll.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code loaded via dynamic link library (DLL) (PsExec.exe loaded various system DLLs)\n* T1059.002: Executable code loaded via registry (PsExec.exe created a service named PSEXESVC with the display name \"PSEXESVC\")\n* T1059.003: Executable code loaded via Windows Management Instrumentation (WMI) (PsExec.exe executed reg.exe from the system32 folder)\n\n**Indicators:**\n\n* Process names: PsExec.exe, reg.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe, C:\\windows\\PSEXESVC.exe\n* Registry keys: HKLM\\security\\policy\\secrets\n* IP addresses: None\n* Hashes: Various system DLL hashes\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's registry for any suspicious entries.\n* Verify that the PsExec.exe and reg.exe processes are legitimate and not malicious.\n\n**Rules:**\n\n* [E0013, E0045]: Monitor for PsExec.exe executing reg.exe from the system32 folder.\n* [E0014, E0046]: Monitor for reg.exe executing from the system32 folder loading various system DLLs.\n* [E0015, E0047]: Monitor for PsExec.exe creating a service named PSEXESVC with the display name \"PSEXESVC\".",
+ "input_tokens": 26553,
+ "output_tokens": 640,
+ "seconds": 15.4,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

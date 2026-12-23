@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190518221344",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-07-22 04:00:48: Initial suspicious activity on MORDORDC.mordor.local\n* 2020-07-22 04:00:49: Suspicious activity on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:01: Suspicious activity on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:03: PowerShell commands executed on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:04: Suspicious activity on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:06: Notepad.exe executed on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:09: Suspicious activity on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:11: Suspicious activity on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:23: Suspicious activity on WORKSTATION5.mordor.local\n* 2020-07-22 04:01:24: Suspicious activity on WORKSTATION6.mordor.local\n\n**Affected hosts and accounts:**\n\n* MORDORDC.mordor.local\n* WORKSTATION5.mordor.local\n* WORKSTATION6.mordor.local\n* User: pgustavo\n\n**Attack steps:**\n\n1. Initial suspicious activity on MORDORDC.mordor.local (E0001)\n2. Suspicious activity on WORKSTATION5.mordor.local (E0002-E0018)\n3. PowerShell commands executed on WORKSTATION5.mordor.local (E0035-E0059)\n4. Notepad.exe executed on WORKSTATION5.mordor.local (E0100-E0117)\n5. Suspicious activity on WORKSTATION5.mordor.local (E0120-E0132)\n6. Suspicious activity on WORKSTATION6.mordor.local (E0136-E0159)\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious commands (E0035-E0059)\n* T1082: PowerShell is used to execute malicious commands (E0035-E0059)\n* T1210: Notepad.exe is executed to execute malicious code (E0100-E0117)\n* T1210: Notepad.exe is executed to execute malicious code (E0100-E0117)\n* T1210: Notepad.exe is executed to execute malicious code (E0100-E0117)\n\n**Indicators:**\n\n* Process names: svchost.exe, notepad.exe, taskhostw.exe\n* File paths: C:\\windows\\system32\\svchost.exe, C:\\windows\\system32\\notepad.exe, C:\\windows\\system32\\taskhostw.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent\\ClientState\\WOSC\\LastRefreshAttempted\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review PowerShell command execution on WORKSTATION5.mordor.local\n2. Review Notepad.exe execution on WORKSTATION5.mordor.local\n3. Review suspicious activity on WORKSTATION6.mordor.local\n4. Review registry key modifications on WORKSTATION5.mordor.local and WORKSTATION6.mordor.local\n\n**Rules:**\n\n1. Monitor PowerShell command execution on WORKSTATION5.mordor.local [E0035-E0059]\n2. Monitor Notepad.exe execution on WORKSTATION5.mordor.local [E0100-E0117]\n3. Monitor suspicious activity on WORKSTATION6.mordor.local [E0136-E0159]\n4. Monitor registry key modifications on WORKSTATION5.mordor.local and WORKSTATION6.mordor.local [E0124]",
+ "input_tokens": 23113,
+ "output_tokens": 891,
+ "seconds": 17.3,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

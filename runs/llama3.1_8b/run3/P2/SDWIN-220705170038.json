@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:00:36: Multiple events occur on the host, indicating a potential security incident.\n* 02:00:36-02:00:38: The host experiences a series of events related to the loading of various DLLs, including `dllhost.exe`, `msedge.exe`, and `svchost.exe`.\n* 02:00:38-02:01:09: The host continues to experience events related to the loading of DLLs, as well as events related to the creation and deletion of files and directories.\n\n**Affected hosts and accounts:**\n\n* Hostname: DESKTOP-CQF82L6\n* User: DESKTOP-CQF82L6\\pedro\n\n**Attack steps:**\n\n1. The host experiences a series of events related to the loading of various DLLs, including `dllhost.exe`, `msedge.exe`, and `svchost.exe`.\n2. The host creates and deletes files and directories, including `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\d9d716ac-fdde-4669-a009-b555ce02e8a4.tmp` and `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Session Storage\\LOG`.\n3. The host experiences events related to the creation and deletion of files and directories in the `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data` directory.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: DLL search order hijacking (loading of `dllhost.exe` and `msedge.exe`)\n* T1059.002: DLL search order hijacking (loading of `svchost.exe`)\n* T1059.003: DLL search order hijacking (loading of various DLLs)\n* T1059.004: DLL search order hijacking (loading of `dllhost.exe` and `msedge.exe`)\n\n**Indicators:**\n\n* Process names: `dllhost.exe`, `msedge.exe`, `svchost.exe`\n* File paths: `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\d9d716ac-fdde-4669-a009-b555ce02e8a4.tmp`, `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Session Storage\\LOG`\n* Registry keys: `HKU\\S-1-5-21-2073674718-3587034731-622476709-1001`, `HKU\\S-1-5-21-2073674718-3587034731-622476709-1001_Classes`\n* IP addresses: None\n* Hashes: Various hashes associated with the loaded DLLs\n\n**Recommended checks:**\n\n* Review the host's event logs for any suspicious activity.\n* Investigate the loaded DLLs and their associated hashes.\n* Check the host's registry for any suspicious keys or values.\n* Review the host's file system for any suspicious files or directories.\n\n**Rules:**\n\n* Rule 1: Monitor for DLL search order hijacking attempts (loading of `dllhost.exe` and `msedge.exe`) [E0001, E0002, E0003]\n* Rule 2: Monitor for DLL search order hijacking attempts (loading of `svchost.exe`) [E0004, E0005, E0006]\n* Rule 3: Monitor for creation and deletion of files and directories in the `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data` directory [E0090, E0091, E0092]\n* Rule 4: Monitor for events related to the creation and deletion of files and directories in the `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data` directory [E0105, E0106, E0107]",
+ "input_tokens": 24935,
+ "output_tokens": 819,
+ "seconds": 16.9,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

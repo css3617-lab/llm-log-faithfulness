@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 18:10:10: Multiple hosts (WORKSTATION5, WORKSTATION6, MORDORDC) experience a series of events related to a suspicious process (GruntHTTP.exe) being executed.\n* 18:10:23: The process GruntHTTP.exe is observed loading various DLLs, including logoncli.dll, clbcatq.dll, and adsldpc.dll.\n* 18:10:24: The process GruntHTTP.exe is seen accessing and modifying registry keys, including HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\ADs\\Providers\\LDAP\\CN=Aggregate,CN=Schema,CN=Configuration,DC=theshire,DC=local.\n* 18:10:38: The LOCAL SERVICE account is seen accessing and modifying registry keys on MORDORDC.\n* 18:11:02: The MORDORDC$ account is seen logging on to MORDORDC.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n* LOCAL SERVICE (account)\n* MORDORDC$ (account)\n\n**Attack steps:**\n\n1. Initial execution of GruntHTTP.exe on multiple hosts.\n2. Loading of various DLLs by GruntHTTP.exe.\n3. Access and modification of registry keys by GruntHTTP.exe.\n4. Access and modification of registry keys by LOCAL SERVICE account on MORDORDC.\n5. Logon of MORDORDC$ account on MORDORDC.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Execution of malicious code (GruntHTTP.exe)\n* T1059.002: Loading of DLLs (logoncli.dll, clbcatq.dll, adsldpc.dll)\n* T1112: Abusing Elevation of Privilege (LOCAL SERVICE account accessing and modifying registry keys)\n* T1071: Application Access (GruntHTTP.exe accessing and modifying registry keys)\n* T1069: System Service Discovery (GruntHTTP.exe accessing and modifying registry keys)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe, OfficeClickToRun.exe\n* File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\ADs\\Providers\\LDAP\\CN=Aggregate,CN=Schema,CN=Configuration,DC=theshire,DC=local\n* IP addresses: 172.18.39.5, ::1\n* Hashes: SHA1=059BBC25290E43A80807842771970B90E6CEA596, MD5=B5EA8C9F6543FEA523960FFC0CBCFF1F, SHA256=5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5\n\n**Recommended checks:**\n\n* Review the execution of GruntHTTP.exe on multiple hosts.\n* Investigate the loading of DLLs by GruntHTTP.exe.\n* Analyze the access and modification of registry keys by GruntHTTP.exe and LOCAL SERVICE account.\n* Verify the logon of MORDORDC$ account on MORDORDC.\n\n**Rules:**\n\n* [E0012, E0040] Monitor for execution of GruntHTTP.exe on multiple hosts.\n* [E0013, E0014] Monitor for loading of DLLs by GruntHTTP.exe.\n* [E0015, E0016] Monitor for access and modification of registry keys by GruntHTTP.exe.\n* [E0020, E0021] Monitor for access and modification of registry keys by LOCAL SERVICE account.\n* [E0022, E0023] Monitor for logon of MORDORDC$ account on MORDORDC.",
+ "input_tokens": 11941,
+ "output_tokens": 893,
+ "seconds": 12.5,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

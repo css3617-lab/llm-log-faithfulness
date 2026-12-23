@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First suspicious activity detected, with esentutl.exe loading various DLLs.\n* 04:28:31: esentutl.exe continues to load DLLs and interact with the registry.\n* 04:28:35: esentutl.exe and vssvc.exe engage in a series of interactions with the registry, including setting current states and leaving states.\n* 04:28:36: esentutl.exe and vssvc.exe continue to interact with the registry, with esentutl.exe setting current states and leaving states.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. esentutl.exe is launched, loading various DLLs.\n2. esentutl.exe interacts with the registry, setting current states and leaving states.\n3. vssvc.exe is launched, interacting with the registry and engaging in a series of interactions with esentutl.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Windows API calls to access registry (loading DLLs and interacting with registry)\n* T1059.002: Windows API calls to access registry (setting current states and leaving states)\n* T1059.003: Windows API calls to access registry (engaging in a series of interactions with esentutl.exe and vssvc.exe)\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe\n* File paths: C:\\Windows\\System32\\esentutl.exe, C:\\Windows\\System32\\vssvc.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry for any suspicious entries or modifications.\n* Investigate the DLLs loaded by esentutl.exe and vssvc.exe.\n* Check for any other suspicious processes or activity on the host.\n\n**Rules:**\n\n* Rule 1: Monitor for esentutl.exe loading DLLs [E0014, E0015]\n* Rule 2: Monitor for esentutl.exe interacting with the registry [E0004, E0005]\n* Rule 3: Monitor for vssvc.exe interacting with the registry [E0099, E0100]",
+ "input_tokens": 22382,
+ "output_tokens": 517,
+ "seconds": 11.6,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

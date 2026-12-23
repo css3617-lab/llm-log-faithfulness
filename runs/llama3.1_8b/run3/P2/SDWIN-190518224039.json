@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:16:01 - Initial suspicious activity detected on WORKSTATION6 and WORKSTATION5\n* 06:16:02 - Svchost.exe process is accessed on WORKSTATION5\n* 06:16:03 - Svchost.exe process is accessed multiple times on WORKSTATION5, with various registry keys and file paths being accessed\n* 06:16:05 - A network connection is established from WORKSTATION5 to 52.114.32.24 on port 443\n* 06:16:06 - PowerShell commands are executed on WORKSTATION5, including Set-Alias and Get-Variable\n* 06:16:07 - PowerShell commands continue to be executed on WORKSTATION5, including New-Object and Where-Object\n* 06:16:08 - PowerShell commands continue to be executed on WORKSTATION5, including Set-Alias and Get-ChildItem\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6\n* NT AUTHORITY\\SYSTEM user account\n\n**Attack steps:**\n\n1. Initial access: Svchost.exe process is accessed on WORKSTATION5\n2. Privilege escalation: PowerShell commands are executed on WORKSTATION5, including Set-Alias and Get-Variable\n3. Command and control: Network connection is established from WORKSTATION5 to 52.114.32.24 on port 443\n4. Data exfiltration: PowerShell commands continue to be executed on WORKSTATION5, including New-Object and Where-Object\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious commands\n* T1071.001: Network connection is established to a command and control server\n* T1082: PowerShell is used to execute malicious commands\n* T1210: Network connection is established to a command and control server\n\n**Indicators:**\n\n* Process names: svchost.exe, wbem\\WmiPrvSE.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\LastSuccessfulUploadTime\n* IP addresses: 52.114.32.24\n* Hashes: SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F, SHA256=48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8\n\n**Recommended checks:**\n\n* Review PowerShell command history on WORKSTATION5\n* Investigate network connections to 52.114.32.24\n* Review registry keys accessed by Svchost.exe process\n* Check for any suspicious files or processes on WORKSTATION5\n\n**Rules:**\n\n* [E0012, E0040]: PowerShell commands are executed on WORKSTATION5, including Set-Alias and Get-Variable\n* [E0094, E0095]: PowerShell commands are executed on WORKSTATION5, including New-Object and Where-Object\n* [E0149, E0150]: Network connection is established from WORKSTATION5 to 52.114.32.24 on port 443",
+ "input_tokens": 17600,
+ "output_tokens": 746,
+ "seconds": 12.6,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

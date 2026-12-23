@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201026235835",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-27 08:28:54: Initial event (E0001) indicating a potential security incident.\n* 08:28:55-08:28:57: A series of events (E0002-E0019) showing suspicious activity, including process creation and image loading.\n* 08:28:57-08:29:00: Continued suspicious activity, including process creation and image loading (E0020-E0165).\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial event (E0001) indicating a potential security incident.\n2. Suspicious process creation (E0002-E0019) and image loading (E0020-E0165).\n3. Malicious activity, including process creation and image loading, indicating a potential malware infection.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Windows API calls (E0002-E0019)\n* T1059.002: Windows API calls (E0020-E0165)\n* T1059.003: Windows API calls (E0166-E0175)\n\n**Indicators:**\n\n* Process names: ProcessHerpaderping.exe, mimikatz.exe, wardog.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Desktop\\ProcessHerpaderping.exe, C:\\Users\\wardog\\Desktop\\wardog.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Run a full system scan to detect and remove any malware.\n* Verify the integrity of the system's files and registry.\n\n**Rules:**\n\n* Rule 1: Monitor for suspicious process creation and image loading (E0002-E0019) [E0002, E0040]\n* Rule 2: Monitor for malicious activity, including process creation and image loading (E0020-E0165) [E0020, E0165]\n* Rule 3: Monitor for Windows API calls (T1059.001) [E0002-E0019]\n* Rule 4: Monitor for Windows API calls (T1059.002) [E0020-E0165]\n* Rule 5: Monitor for Windows API calls (T1059.003) [E0166-E0175]",
+ "input_tokens": 26141,
+ "output_tokens": 585,
+ "seconds": 14.6,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

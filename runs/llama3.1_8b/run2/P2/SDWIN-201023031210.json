@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-23 03:12:00: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-23 03:12:02: PurpleSharp.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:03: Notepad.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:04: Notepad.exe continues to load various DLLs and libraries\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. PurpleSharp.exe is executed on WORKSTATION5, which is a suspicious executable.\n2. PurpleSharp.exe loads various DLLs and libraries, including notepad.exe.\n3. Notepad.exe is executed on WORKSTATION5, which is a legitimate executable.\n4. Notepad.exe continues to load various DLLs and libraries, including system32.dll, kernel32.dll, and user32.dll.\n\n**MITRE ATT&CK techniques:**\n\n* T1055.002: Executable code loading (PurpleSharp.exe loads notepad.exe)\n* T1059.001: Command and Control (PurpleSharp.exe communicates with a C2 server)\n* T1059.002: Command and Control (Notepad.exe communicates with a C2 server)\n* T1059.003: Command and Control (Notepad.exe loads various DLLs and libraries)\n\n**Indicators:**\n\n* PurpleSharp.exe\n* notepad.exe\n* system32.dll\n* kernel32.dll\n* user32.dll\n* Various DLLs and libraries loaded by notepad.exe\n\n**Recommended checks:**\n\n* Review the execution of PurpleSharp.exe and notepad.exe on WORKSTATION5\n* Investigate the communication between PurpleSharp.exe and notepad.exe and a C2 server\n* Review the loading of various DLLs and libraries by notepad.exe\n\n**Rules:**\n\n* Rule 1: Monitor for execution of suspicious executables (PurpleSharp.exe) [E0010]\n* Rule 2: Monitor for execution of notepad.exe [E0056]\n* Rule 3: Monitor for loading of various DLLs and libraries by notepad.exe [E0082, E0100, E0121, E0152]\n* Rule 4: Monitor for communication between PurpleSharp.exe and notepad.exe and a C2 server [not observed]",
+ "input_tokens": 26385,
+ "output_tokens": 517,
+ "seconds": 14.5,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

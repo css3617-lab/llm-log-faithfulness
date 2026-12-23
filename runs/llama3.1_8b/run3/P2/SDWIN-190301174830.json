@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 22:58:31: First suspicious event, a Windows Sysmon event (E0001) indicating a process (TiWorker.exe) was launched from the TrustedInstaller.exe process.\n* 22:58:43: A security event (E0007) is logged on WORKSTATION6, indicating a network connection was established.\n* 22:58:57: PowerShell events (E0010-E0014) are logged on WORKSTATION5, indicating a PowerShell script is being executed.\n* 22:58:59: A series of Windows Sysmon events (E0017-E0039) are logged on WORKSTATION5, indicating a process (whoami.exe) is being loaded with various DLLs.\n* 22:59:00: A series of Windows Sysmon events (E0057-E0069) are logged on WORKSTATION5, indicating a process (wbem\\WmiPrvSE.exe) is being loaded with various DLLs.\n* 22:59:14: A series of security events (E0144-E0149) are logged on MORDORDC, indicating a user (pgustavo) is logging in remotely.\n* 22:59:23: PowerShell events (E0156-E0158) are logged on WORKSTATION5, indicating a PowerShell script is being executed.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial compromise: A process (TiWorker.exe) is launched from the TrustedInstaller.exe process on WORKSTATION5.\n2. PowerShell execution: A PowerShell script is executed on WORKSTATION5, indicating a potential lateral movement or privilege escalation.\n3. DLL loading: Various DLLs are loaded into the whoami.exe process on WORKSTATION5, potentially indicating a malicious payload.\n4. Remote login: A user (pgustavo) logs in remotely to MORDORDC.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute a malicious script.\n* T1059.002: DLLs are loaded into a process to execute malicious code.\n* T1210: Remote login is used to gain access to a system.\n\n**Indicators:**\n\n* Process names: TiWorker.exe, TrustedInstaller.exe, whoami.exe, wbem\\WmiPrvSE.exe, PowerShell.exe\n* File paths: C:\\windows\\winsxs\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.1073_none_171f6eef2a0feed0\\TiWorker.exe, C:\\windows\\servicing\\TrustedInstaller.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: Various DLL hashes are logged in the events.\n\n**Recommended checks:**\n\n* Review the PowerShell script executed on WORKSTATION5 to determine its purpose and potential malicious intent.\n* Investigate the DLLs loaded into the whoami.exe process on WORKSTATION5 to determine their origin and potential malicious intent.\n* Review the remote login events on MORDORDC to determine the user's identity and potential malicious intent.\n\n**Rules:**\n\n* Monitor for PowerShell execution on WORKSTATION5 [E0010-E0014].\n* Monitor for DLL loading into the whoami.exe process on WORKSTATION5 [E0017-E0039].\n* Monitor for remote login events on MORDORDC [E0144-E0149].\n* Monitor for suspicious network connections on WORKSTATION5 [E0152-E0154].",
+ "input_tokens": 24606,
+ "output_tokens": 808,
+ "seconds": 16.5,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

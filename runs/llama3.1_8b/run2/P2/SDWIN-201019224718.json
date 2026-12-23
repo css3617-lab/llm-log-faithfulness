@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: First suspicious activity detected, with multiple Sysmon events indicating potential malware activity.\n* 2020-10-20 02:46:44: Malware appears to be executing, with multiple processes being launched.\n* 2020-10-20 02:46:54: Malware continues to execute, with multiple processes being launched and registry keys being modified.\n* 2020-10-20 02:47:08: Malware attempts to modify the registry, specifically the UserInitMprLogonScript key.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. Malware is executed on WORKSTATION5, with multiple processes being launched.\n2. Malware attempts to modify the registry, specifically the UserInitMprLogonScript key.\n3. Malware attempts to launch multiple processes, including cmd.exe, reg.exe, and powershell.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code execution (multiple instances)\n* T1082: System API (registry modification)\n* T1055: Process injection (multiple instances)\n* T1056: Input capture (registry modification)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, powershell.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry for any suspicious modifications.\n* Review the system for any additional malware or suspicious activity.\n* Check for any network connections to suspicious IP addresses.\n\n**Rules:**\n\n* Create a rule to monitor for registry modifications to the UserInitMprLogonScript key [E0042, E0053].\n* Create a rule to monitor for executable code execution by reg.exe [E0040, E0041].\n* Create a rule to monitor for process injection by reg.exe [E0046].",
+ "input_tokens": 6579,
+ "output_tokens": 479,
+ "seconds": 6.4,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

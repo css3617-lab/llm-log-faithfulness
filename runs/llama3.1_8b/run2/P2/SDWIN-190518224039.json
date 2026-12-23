@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 06:16:01.919: Initial suspicious activity detected on WORKSTATION6 and WORKSTATION5.\n* 06:16:02.933: WORKSTATION5 starts executing PowerShell commands.\n* 06:16:08.054: WORKSTATION5 executes a series of PowerShell commands, including setting aliases and creating new objects.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6\n* NT AUTHORITY\\SYSTEM user account\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION6 and WORKSTATION5.\n2. WORKSTATION5 starts executing PowerShell commands.\n3. WORKSTATION5 executes a series of PowerShell commands, including setting aliases and creating new objects.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious commands.\n* T1082: PowerShell is used to create new objects and set aliases.\n* T1210: The attacker uses PowerShell to execute a series of commands to gather information and create new objects.\n\n**Indicators:**\n\n* Process names: svchost.exe, lsass.exe, wbem\\WmiPrvSE.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\lsass.exe, C:\\windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\LastSuccessfulUploadTime\n* IP addresses: 172.18.39.5, 52.114.32.24\n* Hashes: CB0FED80A33581425BBEA334D9185F63C5EE315F, 9D1E318E09783AFBBF2F51D6E9950662, 48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8\n\n**Recommended checks:**\n\n* Review PowerShell logs for suspicious activity.\n* Investigate the execution of PowerShell commands on WORKSTATION5.\n* Check for any suspicious registry keys or file paths.\n* Review network traffic for any suspicious connections.\n\n**Rules:**\n\n* [E0012, E0040]: PowerShell is used to execute malicious commands.\n* [E0149]: PowerShell is used to create new objects and set aliases.\n* [E0155]: The attacker uses PowerShell to execute a series of commands to gather information and create new objects.",
+ "input_tokens": 17600,
+ "output_tokens": 571,
+ "seconds": 10.8,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

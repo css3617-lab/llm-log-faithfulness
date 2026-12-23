@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 08:45:31: Initial suspicious activity detected on WORKSTATION5, with multiple events related to Windows PowerShell and Sysmon.\n* 2020-10-21 08:45:32-08:45:35: PowerShell.exe is loaded and executed multiple times, with various DLLs and libraries being loaded.\n* 2020-10-21 08:45:35-08:45:41: PowerShell.exe continues to execute, with multiple events related to registry access, file access, and process creation.\n* 2020-10-21 08:45:41: sc.exe is executed, with a command line argument to configure the Fax service.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events related to Windows PowerShell and Sysmon.\n2. PowerShell.exe is loaded and executed multiple times, with various DLLs and libraries being loaded.\n3. PowerShell.exe continues to execute, with multiple events related to registry access, file access, and process creation.\n4. sc.exe is executed, with a command line argument to configure the Fax service.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious code.\n* T1059.002: DLLs and libraries are loaded into PowerShell.exe.\n* T1059.003: Registry access is attempted.\n* T1059.004: File access is attempted.\n* T1059.005: Process creation is attempted.\n* T1543.003: PowerShell is used to execute a command.\n\n**Indicators:**\n\n* PowerShell.exe is loaded and executed multiple times.\n* Various DLLs and libraries are loaded into PowerShell.exe.\n* Registry access is attempted.\n* File access is attempted.\n* Process creation is attempted.\n* sc.exe is executed with a command line argument to configure the Fax service.\n\n**Recommended checks:**\n\n* Review PowerShell.exe execution and DLL loading events.\n* Investigate registry access and file access events.\n* Review process creation events.\n* Check for suspicious command line arguments in sc.exe execution.\n\n**Rules:**\n\n* [E0012, E0040]: PowerShell.exe is executed multiple times, with various DLLs and libraries being loaded.\n* [E0041, E0042]: Registry access is attempted.\n* [E0043, E0044]: File access is attempted.\n* [E0045, E0046]: Process creation is attempted.\n* [E0047, E0048]: sc.exe is executed with a command line argument to configure the Fax service.",
+ "input_tokens": 24690,
+ "output_tokens": 565,
+ "seconds": 14.0,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 09:02:17: PowerShell commands are executed on the DC01 host, indicating potential malicious activity.\n* 09:02:18: Sysmon events indicate that svchost.exe is accessing the registry, which may be related to the PowerShell commands.\n* 09:02:19: Explorer.exe and RuntimeBroker.exe are loaded, and several DLLs are loaded into memory.\n* 09:02:24: cmd.exe and conhost.exe are executed, and several DLLs are loaded into memory.\n* 09:02:37: ntdsutil.exe is executed, and several DLLs are loaded into memory.\n\n**Affected hosts and accounts:**\n\n* Host: DC01.pandalab.com\n* Accounts: Administrator, NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n\n1. Initial access: PowerShell commands are executed on the DC01 host, indicating potential malicious activity.\n2. Privilege escalation: Sysmon events indicate that svchost.exe is accessing the registry, which may be related to the PowerShell commands.\n3. Lateral movement: Explorer.exe and RuntimeBroker.exe are loaded, and several DLLs are loaded into memory.\n4. Execution: cmd.exe and conhost.exe are executed, and several DLLs are loaded into memory.\n5. Data exfiltration: ntdsutil.exe is executed, and several DLLs are loaded into memory.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: PowerShell is used to execute malicious commands.\n* T1082: System information discovery is performed using Sysmon events.\n* T1060: Execution of malicious DLLs is observed.\n* T1003: Data is exfiltrated using ntdsutil.exe.\n\n**Indicators:**\n\n* Process names: PowerShell, svchost.exe, Explorer.exe, RuntimeBroker.exe, cmd.exe, conhost.exe, ntdsutil.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\Explorer.exe, C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\ntdsutil.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review PowerShell command logs for suspicious activity.\n2. Investigate Sysmon events for potential privilege escalation.\n3. Monitor process creation and DLL loading for suspicious activity.\n4. Review ntdsutil.exe logs for potential data exfiltration.\n\n**Rules:**\n\n1. Monitor PowerShell command logs for suspicious activity [E0002, E0003].\n2. Investigate Sysmon events for potential privilege escalation [E0005, E0006].\n3. Monitor process creation and DLL loading for suspicious activity [E0012, E0013].\n4. Review ntdsutil.exe logs for potential data exfiltration [E0112, E0113].",
+ "input_tokens": 25262,
+ "output_tokens": 642,
+ "seconds": 15.6,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

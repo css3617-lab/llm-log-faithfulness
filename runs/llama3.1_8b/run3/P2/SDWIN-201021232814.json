@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 11:28:08: The incident started with a security event (E0001) on WORKSTATION5.\n* 2020-10-21 11:28:11: The attacker accessed the registry (E0017, E0020, E0021) and performed various actions (E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. The attacker accessed the registry (E0017, E0020, E0021) to perform malicious actions.\n2. The attacker accessed various registry keys (E0014, E0015, E0016) and performed actions on them.\n3. The attacker accessed the Windows PowerShell (E0040, E0041) and performed actions on it.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Scheduled Task/Job (E0017, E0020, E0021)\n* T1082: System API (E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029)\n* T1083: File and Directory Discovery (E0014, E0015, E0016)\n* T1055: Process Injection (E0040, E0041)\n\n**Indicators:**\n\n* Process names: reg.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer, HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n* IP addresses: not observed\n* Hashes: SHA1=A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE, MD5=A094E2B38D3DD864B07580D243CB6E43, SHA256=C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2, IMPHASH=CE4BD072766253F6A267D0284CA82002\n\n**Recommended checks:**\n\n* Review the registry access and modifications made by the attacker (E0017, E0020, E0021).\n* Investigate the Windows PowerShell access and actions performed by the attacker (E0040, E0041).\n* Check for any scheduled tasks or jobs created by the attacker (T1059.001).\n* Review the system API calls made by the attacker (T1082).\n\n**Rules:**\n\n* Monitor registry access and modifications (E0017, E0020, E0021) [E0017, E0020, E0021].\n* Monitor Windows PowerShell access and actions (E0040, E0041) [E0040, E0041].\n* Monitor scheduled tasks and jobs (T1059.001) [E0017, E0020, E0021].\n* Monitor system API calls (T1082) [E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029].",
+ "input_tokens": 4964,
+ "output_tokens": 735,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

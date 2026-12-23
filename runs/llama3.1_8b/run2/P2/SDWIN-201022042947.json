@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P2",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 08:29:51: The incident started with a suspicious event (E0001) on MORDORDC.theshire.local, where svchost.exe accessed a file named \"lastalive0.dat\" in the EventLog directory.\n* 2020-10-22 08:29:53: A series of events (E0002-E0006) on MORDORDC.theshire.local show svchost.exe accessing various registry keys and values, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default.\n* 2020-10-22 08:29:53: On WORKSTATION5.theshire.local, a suspicious event (E0007) shows cmd.exe loading sechost.dll, which is a known malicious DLL.\n* 2020-10-22 08:29:53: A series of events (E0008-E0016) on WORKSTATION5.theshire.local show PurpleSharp.exe being executed, loading various DLLs, and accessing registry keys and values.\n\n**Affected hosts and accounts:**\n\n* MORDORDC.theshire.local\n* WORKSTATION5.theshire.local\n* pgustavo (username)\n\n**Attack steps:**\n\n1. Initial access: svchost.exe accessed a suspicious file on MORDORDC.theshire.local (E0001).\n2. Privilege escalation: svchost.exe accessed registry keys and values on MORDORDC.theshire.local (E0002-E0006).\n3. Malware execution: cmd.exe loaded sechost.dll on WORKSTATION5.theshire.local (E0007).\n4. Malware execution: PurpleSharp.exe was executed on WORKSTATION5.theshire.local, loading various DLLs and accessing registry keys and values (E0008-E0016).\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Executable code loaded via Dynamic Linker (E0007)\n* T1110.003: Command and Control (PurpleSharp.exe executed on WORKSTATION5.theshire.local)\n* T1558.003: Impersonation (svchost.exe accessed registry keys and values on MORDORDC.theshire.local)\n* T1135: Defense Evasion (svchost.exe accessed registry keys and values on MORDORDC.theshire.local)\n* T1021.006: Masquerading (svchost.exe accessed registry keys and values on MORDORDC.theshire.local)\n\n**Indicators:**\n\n* Process names: svchost.exe, cmd.exe, PurpleSharp.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry keys and values accessed by svchost.exe on MORDORDC.theshire.local.\n* Investigate the execution of PurpleSharp.exe on WORKSTATION5.theshire.local.\n* Check for any suspicious files or processes on MORDORDC.theshire.local and WORKSTATION5.theshire.local.\n\n**Rules:**\n\n* Monitor svchost.exe accessing registry keys and values on MORDORDC.theshire.local [E0002-E0006]\n* Monitor cmd.exe loading sechost.dll on WORKSTATION5.theshire.local [E0007]\n* Monitor PurpleSharp.exe execution on WORKSTATION5.theshire.local [E0008-E0016]",
+ "input_tokens": 23621,
+ "output_tokens": 776,
+ "seconds": 16.4,
+ "provider": "ollama",
+ "seed": 2,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}
