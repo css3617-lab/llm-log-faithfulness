@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-23 03:12:00: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-23 03:12:02: PurpleSharp.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:04: Notepad.exe is executed on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. PurpleSharp.exe is executed on WORKSTATION5, which is a suspicious executable.\n2. PurpleSharp.exe injects code into notepad.exe, which is a legitimate executable.\n3. Notepad.exe is executed on WORKSTATION5, and it loads various DLLs, including kernel32.dll, user32.dll, and gdi32.dll.\n4. Notepad.exe also loads various system files, including ntoskrnl.exe, win32k.sys, and win32.dll.\n\n**MITRE ATT&CK techniques:**\n\n* T1055.003: Process Injection: Thread Execution Hijacking\n* T1055.011: Process Injection: Extra Window Memory Injection\n* T1202: Indirect Command Execution\n* T1587: Develop Capabilities\n\n**Indicators:**\n\n* PurpleSharp.exe\n* Notepad.exe\n* Various DLLs loaded by notepad.exe, including kernel32.dll, user32.dll, and gdi32.dll\n* Various system files loaded by notepad.exe, including ntoskrnl.exe, win32k.sys, and win32.dll\n\n**Recommended checks:**\n\n* Review the execution of PurpleSharp.exe and notepad.exe on WORKSTATION5\n* Investigate the DLLs and system files loaded by notepad.exe\n* Check for any suspicious network activity on WORKSTATION5\n\n**Rules:**\n\n* [E0012, E0040]: Notepad.exe is executed on WORKSTATION5, and it loads various DLLs and system files.\n* [E0056, E0099]: Notepad.exe is executed on WORKSTATION5, and it loads various DLLs and system files.\n* [E0105, E0141]: Notepad.exe is executed on WORKSTATION5, and it loads various DLLs and system files.\n\nNote: The above rules are based on the events listed in the provided data and may not be comprehensive or accurate.",
+ "input_tokens": 26622,
+ "output_tokens": 510,
+ "seconds": 14.0,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

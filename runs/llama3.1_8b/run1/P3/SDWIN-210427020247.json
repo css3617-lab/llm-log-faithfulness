@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-210427020247",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2021-04-27 04:07:34:160 - Multiple events occur on ADFS01.blacksmith.local, indicating a potential security incident.\n* 04:07:36:129 - A WindowsAzureGuestAgent.exe process is created, which may be a sign of a malicious activity.\n* 04:07:58:691 - A SenseCncProxy.exe process is created, which is a known malicious process associated with Windows Defender Advanced Threat Protection (ATP).\n* 04:08:00:024 - A svchost.exe process is created, which may be a sign of a malicious activity.\n* 04:08:10:591 - A svchost.exe process is created, which may be a sign of a malicious activity.\n* 04:08:12:240 - Multiple security events occur on ADFS01.blacksmith.local, indicating a potential security incident.\n\n**Affected hosts and accounts:**\n\n* ADFS01.blacksmith.local\n* LOCAL SERVICE\n* ADFS01$\n\n**Attack steps:**\n\n1. An unknown process (E0098) connects to a remote IP address (40.65.232.222) on port 443.\n2. A WindowsAzureGuestAgent.exe process is created (E0035), which may be a sign of a malicious activity.\n3. A SenseCncProxy.exe process is created (E0036), which is a known malicious process associated with Windows Defender ATP.\n4. A svchost.exe process is created (E0099), which may be a sign of a malicious activity.\n5. Multiple security events occur on ADFS01.blacksmith.local (E0107, E0108), indicating a potential security incident.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Windows Service Execution (E0035)\n* T1059.002: Windows Service Execution (E0099)\n* T1059.003: Windows Service Execution (E0104)\n* T1059.004: Windows Service Execution (E0115)\n* T1059.005: Windows Service Execution (E0116)\n\n**Indicators:**\n\n* Process names: WindowsAzureGuestAgent.exe, SenseCncProxy.exe, svchost.exe\n* File paths: C:\\WindowsAzure\\Packages\\GuestAgent\\WindowsAzureGuestAgent.exe, C:\\Program Files\\Windows Defender Advanced Threat Protection\\SenseCncProxy.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WinTrust\\Trust Providers\\Software Publishing\n* IP addresses: 40.65.232.222\n* Hashes: SHA1=E7E0AC65109C0E982E906613FAC83A7A61967984, SHA1=7A0E7A1C6D3574AAFCB032F2C72E35078034CA61\n\n**Recommended checks:**\n\n1. Review the WindowsAzureGuestAgent.exe process and its behavior.\n2. Investigate the SenseCncProxy.exe process and its association with Windows Defender ATP.\n3. Review the svchost.exe process and its behavior.\n4. Check the registry keys and values related to the Software Publishing trust provider.\n5. Investigate the unknown process (E0098) and its connection to the remote IP address.\n\n**Rules:**\n\n* Rule 1: Monitor WindowsAzureGuestAgent.exe process creation [E0035]\n* Rule 2: Monitor SenseCncProxy.exe process creation [E0036]\n* Rule 3: Monitor svchost.exe process creation [E0099]\n* Rule 4: Monitor registry key changes related to Software Publishing trust provider [E0011]\n* Rule 5: Monitor unknown process connections to remote IP addresses [E0098]",
+ "input_tokens": 17505,
+ "output_tokens": 793,
+ "seconds": 13.3,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

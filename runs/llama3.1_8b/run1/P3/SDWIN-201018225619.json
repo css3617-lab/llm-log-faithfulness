@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:56:05: The incident begins with a series of events related to the execution of the Outflank-Dumpert.exe process.\n* 02:56:06: The process attempts to access various registry keys and system files.\n* 02:56:07: The process attempts to access the LSASS process memory.\n* 02:56:11: The process attempts to access various system files and registry keys.\n* 02:56:14: The process creates a dump file and attempts to access the LSASS process memory.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. The Outflank-Dumpert.exe process is executed.\n2. The process attempts to access various registry keys and system files.\n3. The process attempts to access the LSASS process memory.\n4. The process creates a dump file.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.001: OS Credential Dumping: LSASS Memory (attempt to access LSASS process memory)\n* T1588.002: Obtain Capabilities: Tool (execution of Outflank-Dumpert.exe)\n* T1685: Disable or Modify Tools (attempt to access and modify system files and registry keys)\n\n**Indicators:**\n\n* Process name: Outflank-Dumpert.exe\n* File paths:\n\t+ C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe\n\t+ C:\\Windows\\Temp\\dumpert.dmp\n* Registry keys:\n\t+ HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n\t+ HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\n* IP addresses: None\n* Hashes:\n\t+ SHA1: 98B13ABB701577AC88E360D702BB89160B50E378\n\t+ SHA1: A4A7343F1879C37FB6F22BCA23F633A36BFEDFAB\n\t+ SHA256: D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0\n\n**Recommended checks:**\n\n* Review the execution of the Outflank-Dumpert.exe process and its attempts to access system files and registry keys.\n* Verify the integrity of the LSASS process and its memory.\n* Check for any suspicious network activity related to the execution of the Outflank-Dumpert.exe process.\n\n**Rules:**\n\n* Monitor for execution of Outflank-Dumpert.exe [E0011]\n* Monitor for attempts to access LSASS process memory [E0005, E0006]\n* Monitor for attempts to access system files and registry keys [E0013-E0034]\n* Monitor for creation of dump files [E0055]\n* Monitor for suspicious network activity related to the execution of Outflank-Dumpert.exe [not observed]",
+ "input_tokens": 7996,
+ "output_tokens": 692,
+ "seconds": 8.3,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

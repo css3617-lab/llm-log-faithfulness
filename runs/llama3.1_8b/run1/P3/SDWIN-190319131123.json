@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 02:13:38: Initial suspicious activity detected on WORKSTATION6\n* 2020-09-22 02:14:13: PowerShell commands and scripts executed on WORKSTATION6\n* 2020-09-22 02:14:15: WMI activity detected on WORKSTATION6\n* 2020-09-22 02:14:17: System certificate access detected on WORKSTATION6\n* 2020-09-22 02:14:23: Logon and file access detected on MORDORDC\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6 (multiple events)\n* WORKSTATION5 (1 event)\n* MORDORDC (2 events)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION6, indicating potential lateral movement.\n2. PowerShell commands and scripts executed on WORKSTATION6, suggesting potential exploitation of vulnerabilities.\n3. WMI activity detected on WORKSTATION6, indicating potential data exfiltration.\n4. System certificate access detected on WORKSTATION6, suggesting potential exploitation of certificate vulnerabilities.\n5. Logon and file access detected on MORDORDC, indicating potential lateral movement and data exfiltration.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.001 OS Credential Dumping: LSASS Memory (multiple events)\n* T1033 System Owner/User Discovery (multiple events)\n* T1053.005 Scheduled Task/Job: Scheduled Task (multiple events)\n* T1059.001 Command and Scripting Interpreter: PowerShell (multiple events)\n* T1087.001 Account Discovery: Local Account (multiple events)\n* T1201 Password Policy Discovery (multiple events)\n* T1202 Indirect Command Execution (multiple events)\n* T1531 Account Access Removal (multiple events)\n* T1550 Use Alternate Authentication Material (multiple events)\n* T1550.002 Use Alternate Authentication Material: Pass the Hash (multiple events)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, wbem\\wmiprvse.exe\n* File paths: C:\\Windows\\System32\\sppsvc.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\wbem\\wmiprvse.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate, HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\CA\n* IP addresses: 172.18.38.5, fe80::9582:39e0:356b:ef4e\n* Hashes: multiple hashes detected in the events\n\n**Recommended checks:**\n\n1. Review PowerShell command history on WORKSTATION6.\n2. Investigate WMI activity on WORKSTATION6.\n3. Check system certificate access on WORKSTATION6.\n4. Review logon and file access on MORDORDC.\n5. Check for potential lateral movement and data exfiltration.\n\n**Rules:**\n\n1. [E0012, E0040] PowerShell commands and scripts executed on WORKSTATION6.\n2. [E0027, E0031] WMI activity detected on WORKSTATION6.\n3. [E0121, E0132] System certificate access detected on WORKSTATION6.\n4. [E0171, E0172] Logon and file access detected on MORDORDC.",
+ "input_tokens": 24269,
+ "output_tokens": 733,
+ "seconds": 15.3,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

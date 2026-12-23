@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 11:28:08: The incident started with a series of events related to software discovery and registry access.\n* 2020-10-21 11:28:11: The attacker executed a series of reg queries to access the registry, including accessing the Internet Explorer settings.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. The attacker attempted to discover software installed on the system (T1518.001).\n2. The attacker accessed the registry to gather information about the system (T1016).\n3. The attacker executed a series of reg queries to access the registry, including accessing the Internet Explorer settings (T1016).\n\n**MITRE ATT&CK techniques:**\n\n* T1518.001: Software Discovery\n* T1016: System Network Configuration Discovery\n* T1016: System Network Configuration Discovery (multiple instances)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n1. Review the system's software inventory to identify any suspicious software.\n2. Investigate the registry access to determine what information was accessed.\n3. Review the system's network configuration to determine if any suspicious network activity occurred.\n\n**Rules:**\n\n1. Monitor reg.exe and cmd.exe processes for suspicious activity [E0017, E0018].\n2. Monitor registry access for suspicious activity [E0032, E0033].\n3. Monitor system network configuration for suspicious activity [not observed].\n\nNote: The candidate ATT&CK techniques suggested by the detection rules that fired on these events may be incomplete or wrong.",
+ "input_tokens": 5020,
+ "output_tokens": 419,
+ "seconds": 5.6,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

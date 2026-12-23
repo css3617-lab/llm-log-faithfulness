@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 03:03:01: Initial suspicious activity on WORKSTATION6 and WORKSTATION5, with multiple processes loading various DLLs.\n* 2020-09-22 03:03:02: Rubeus.exe is executed on WORKSTATION6, attempting to access Kerberos tickets.\n* 2020-09-22 03:03:05: Rubeus.exe is executed on WORKSTATION5, attempting to access Kerberos tickets.\n* 2020-09-22 03:03:06: LSASS.exe is accessed on WORKSTATION5, potentially indicating an attempt to dump credentials.\n* 2020-09-22 03:03:08: Rubeus.exe is executed on WORKSTATION6, attempting to access Kerberos tickets.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* WORKSTATION5\n* THESHIRE\\wardog (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity on WORKSTATION6 and WORKSTATION5, with multiple processes loading various DLLs.\n2. Rubeus.exe is executed on WORKSTATION6, attempting to access Kerberos tickets.\n3. Rubeus.exe is executed on WORKSTATION5, attempting to access Kerberos tickets.\n4. LSASS.exe is accessed on WORKSTATION5, potentially indicating an attempt to dump credentials.\n5. Rubeus.exe is executed on WORKSTATION6, attempting to access Kerberos tickets.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.001 OS Credential Dumping: LSASS Memory (attempt to dump credentials from LSASS.exe)\n* T1053.005 Scheduled Task/Job: Scheduled Task (not observed in the events)\n* T1055 Process Injection (not observed in the events)\n* T1202 Indirect Command Execution (not observed in the events)\n* T1531 Account Access Removal (not observed in the events)\n* T1550 Use Alternate Authentication Material (attempt to access Kerberos tickets using Rubeus.exe)\n* T1550.002 Use Alternate Authentication Material: Pass the Hash (attempt to access Kerberos tickets using Rubeus.exe)\n* T1558 Steal or Forge Kerberos Tickets (attempt to access Kerberos tickets using Rubeus.exe)\n\n**Indicators:**\n\n* Rubeus.exe\n* Various DLLs loaded by Rubeus.exe (e.g. ole32.dll, crypt32.dll, etc.)\n* LSASS.exe accessed on WORKSTATION5\n* Kerberos tickets accessed on WORKSTATION6 and WORKSTATION5\n\n**Recommended checks:**\n\n* Review Kerberos ticket usage and access on WORKSTATION6 and WORKSTATION5.\n* Investigate the execution of Rubeus.exe on WORKSTATION6 and WORKSTATION5.\n* Review LSASS.exe access on WORKSTATION5.\n* Check for any scheduled tasks or jobs on WORKSTATION6 and WORKSTATION5.\n\n**Rules:**\n\n* Monitor for execution of Rubeus.exe on WORKSTATION6 and WORKSTATION5 [E0074, E0121]\n* Monitor for access to Kerberos tickets on WORKSTATION6 and WORKSTATION5 [E0071, E0124]\n* Monitor for LSASS.exe access on WORKSTATION5 [E0057]\n* Monitor for scheduled tasks or jobs on WORKSTATION6 and WORKSTATION5 [not observed in the events]",
+ "input_tokens": 26399,
+ "output_tokens": 733,
+ "seconds": 16.6,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

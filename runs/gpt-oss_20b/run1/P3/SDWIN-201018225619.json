@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P3",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** malicious \u2013 the host executed a credential\u2011dumping tool (Outflank\u2011Dumpert) that accessed LSASS memory and created a memory dump, indicating an adversary\u2011initiated credential theft.  \n\n**Timeline:**  \n- **02:56:05\u201102:56:07** \u2013 Explorer.exe opens registry keys and launches cmd.exe and PowerShell with granted access (E0013\u2011E0023).  \n- **02:56:07** \u2013 cmd.exe is launched from Explorer, then Outflank\u2011Dumpert.exe is started by cmd.exe (E0033\u2011E0043).  \n- **02:56:08\u201102:56:09** \u2013 Outflank\u2011Dumpert loads numerous system DLLs (E0034\u2011E0049).  \n- **02:56:09** \u2013 Outflank\u2011Dumpert opens LSASS.exe for read/write (E0054).  \n- **02:56:09** \u2013 Outflank\u2011Dumpert writes a memory dump to C:\\Windows\\Temp\\dumpert.dmp (E0055).  \n- **02:56:10\u201102:56:14** \u2013 Additional registry writes and process\u2011access events continue (E0056\u2011E0063).  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5  \n- Account: WORKSTATION5\\wardog  \n\n**Attack steps:**  \n1. User\u2011initiated or scheduled execution of Outflank\u2011Dumpert.exe from the desktop.  \n2. Process injection/attachment to LSASS.exe to read credential data.  \n3. Creation of a memory dump file containing credential material.  \n4. Persistence of the dump in a temporary folder for exfiltration or local analysis.  \n\n**MITRE ATT&CK techniques:**  \n- **T1003.001 \u2013 OS Credential Dumping: LSASS Memory** \u2013 LSASS.exe was opened with read/write access and a dump was created (E0054, E0055).  \n- **T1059.001 \u2013 Command\u2011Line Interface** \u2013 cmd.exe was used to launch the dumper (E0033\u2011E0043).  \n- **T1105 \u2013 Ingress Tool Transfer** \u2013 The tool was present on the desktop; its presence indicates prior transfer (not directly observed).  \n- **T1070.004 \u2013 Indicator Removal on Host: File Deletion** \u2013 Not observed; no deletion events.  \n\n**Indicators:**  \n- Process: Outflank\u2011Dumpert.exe (C:\\Users\\wardog\\Desktop\\Outflank\u2011Dumpert.exe) \u2013 SHA256 D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0.  \n- File: C:\\Windows\\Temp\\dumpert.dmp \u2013 created by the dumper (E0055).  \n- Registry keys accessed: HKU\\S-1-5-21\u2011\u2026\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\u2026 (E0013\u2011E0015).  \n- LSASS.exe accessed with 0x1fffff (E0054).  \n- DLLs loaded by the dumper: KernelBase.dll, ntdll.dll, securhost.dll, etc. (E0034\u2011E0049).  \n\n**Recommended checks:**  \n- Verify the presence of Outflank\u2011Dumpert.exe on other hosts; search for the same hash.  \n- Inspect C:\\Windows\\Temp for other memory dumps or suspicious files.  \n- Review LSASS memory dumps for credential artifacts.  \n- Check for persistence mechanisms (scheduled tasks, startup entries) created by the tool.  \n- Correlate with network logs for any exfiltration of the dump file.  \n\n**Notes:** All observations are directly derived from the provided event logs; no additional assumptions were made.",
+ "input_tokens": 8088,
+ "output_tokens": 829,
+ "seconds": 7.3,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

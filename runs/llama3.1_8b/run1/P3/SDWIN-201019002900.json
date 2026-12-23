@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First suspicious activity detected, with esentutl.exe loading various DLLs.\n* 04:28:31: esentutl.exe continues to load DLLs and interact with the registry.\n* 04:28:35: VSS (Volume Shadow Service) is activated, and various VSS-related events are detected.\n* 04:28:36: esentutl.exe continues to interact with the registry and VSS.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial execution of esentutl.exe, which loads various DLLs.\n2. Interaction with the registry, specifically with the VSS-related keys.\n3. Activation of VSS and subsequent events related to VSS operations.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.002 OS Credential Dumping: Security Account Manager (SAM) database is accessed.\n* T1003.003 OS Credential Dumping: NTDS (Active Directory domain database) is accessed.\n* T1105 Ingress Tool Transfer: esentutl.exe is loaded and executed.\n* T1218 System Binary Proxy Execution: esentutl.exe uses trusted binaries (DLLs) to execute malicious content.\n* T1490 Inhibit System Recovery: VSS is activated, and various VSS-related events are detected.\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\esentutl.exe, C:\\Windows\\System32\\vssvc.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\n* IP addresses: None\n* Hashes: Various DLL hashes are loaded by esentutl.exe.\n\n**Recommended checks:**\n\n1. Review the VSS-related events to determine if any malicious activity is occurring.\n2. Investigate the esentutl.exe process to determine its origin and purpose.\n3. Check the registry for any suspicious or malicious entries.\n\n**Rules:**\n\n1. Monitor for suspicious VSS-related events [E0062, E0063, E0064, ...].\n2. Monitor for esentutl.exe loading various DLLs [E0014, E0015, E0016, ...].\n3. Monitor for VSS activation and subsequent events [E0090, E0091, E0092, ...].",
+ "input_tokens": 22612,
+ "output_tokens": 546,
+ "seconds": 12.0,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

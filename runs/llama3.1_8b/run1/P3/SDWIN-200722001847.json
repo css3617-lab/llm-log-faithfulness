@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:** The incident occurred on July 22, 2020, between 04:18:47 and 04:19:34.\n\n**Affected hosts and accounts:** The affected hosts are WORKSTATION5, WORKSTATION6, and MORDORDC. The affected accounts are MORDORDC$, pgustavo, and WEC$.\n\n**Attack steps:**\n\n1. The attacker used PowerShell to execute malicious commands on WORKSTATION5, including creating a new process and modifying the registry.\n2. The attacker used the Windows Sysmon tool to execute malicious commands on MORDORDC, including creating new processes and modifying the registry.\n3. The attacker used the Windows Sysmon tool to execute malicious commands on WORKSTATION6, including creating new processes and modifying the registry.\n4. The attacker used the Windows Sysmon tool to execute malicious commands on WORKSTATION5, including creating new processes and modifying the registry.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.\n* T1531 Account Access Removal. Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.\n* T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder. Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key.\n\n**Indicators:**\n\n* Process names: powershell.exe, svchost.exe, dns.exe, lsass.exe\n* File paths: C:\\Windows\\System32\\dns.exe, C:\\Windows\\System32\\lsass.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.38.5, 172.18.38.6\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n* Review the PowerShell logs for suspicious activity.\n* Review the Windows Sysmon logs for suspicious activity.\n* Check the registry for any suspicious modifications.\n* Check the file system for any suspicious files or directories.\n\n**Rules:**\n\n* [E0012, E0040] Monitor for PowerShell execution on WORKSTATION5.\n* [E0033] Monitor for svchost.exe execution on WORKSTATION5.\n* [E0041] Monitor for svchost.exe execution on MORDORDC.\n* [E0069] Monitor for powershell.exe execution on WORKSTATION5.\n* [E0071] Monitor for powershell.exe execution on WORKSTATION5.\n* [E0085] Monitor for Microsoft.ActiveDirectory.WebServices.exe execution on MORDORDC.",
+ "input_tokens": 9418,
+ "output_tokens": 614,
+ "seconds": 9.2,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:12:57:963 - Multiple events occur, indicating potential malicious activity\n* 04:13:00:010 - Sysmon events indicate potential process injection\n* 04:13:01:072 - Sysmon events indicate potential registry access\n* 04:13:01:576 - Sysmon events indicate potential DLL loading\n* 04:13:03:806 - Security event indicates potential privilege escalation\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Accounts: Not specified\n\n**Attack steps:**\n\n1. Potential process injection (E0010, E0011)\n2. Potential registry access (E0012, E0013)\n3. Potential DLL loading (E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034)\n4. Potential privilege escalation (E0036)\n\n**MITRE ATT&CK techniques:**\n\n1. T1059.001: Process injection (E0010, E0011)\n2. T1082: System API (E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034)\n3. T1134: Accessing Application Window and Desktop (E0012, E0013)\n4. T1136: Create or Modify System Process (E0036)\n\n**Indicators:**\n\n* Process names: svchost.exe, WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe, backgroundTaskHost.exe, WindowsPowerShell\\v1.0\\powershell.exe, conhost.exe, ctfmon.exe, Explorer.EXE\n* File paths: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe, C:\\windows\\Explorer.EXE, C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\System32\\conhost.exe, C:\\windows\\System32\\ctfmon.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:00000000004902B2\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review system logs for potential malicious activity\n2. Investigate potential process injection and registry access\n3. Verify DLL loading and potential privilege escalation\n4. Review system configuration and security settings\n\n**Rules:**\n\n1. Monitor for potential process injection [E0010, E0011]\n2. Monitor for potential registry access [E0012, E0013]\n3. Monitor for potential DLL loading [E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034]\n4. Monitor for potential privilege escalation [E0036]",
+ "input_tokens": 4382,
+ "output_tokens": 742,
+ "seconds": 7.8,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

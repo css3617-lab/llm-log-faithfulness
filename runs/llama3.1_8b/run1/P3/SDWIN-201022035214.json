@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 03:52:01: First event indicating potential malicious activity\n* 2020-10-22 03:52:05: Multiple events indicating execution of malicious code (powershell.exe, mshta.exe)\n* 2020-10-22 03:52:06: Final event indicating execution of calc.exe\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial event (E0001) indicates potential malicious activity\n2. Execution of powershell.exe (E0010) with suspicious arguments\n3. Execution of mshta.exe (E0063) with suspicious arguments\n4. Execution of calc.exe (E0151) with suspicious arguments\n\n**MITRE ATT&CK techniques:**\n\n* T1053.005 Scheduled Task/Job: Scheduled Task (not observed)\n* T1055.011 Process Injection: Extra Window Memory Injection (not observed)\n* T1059 Command and Scripting Interpreter (observed)\n* T1059.001 Command and Scripting Interpreter: PowerShell (observed)\n* T1059.005 Command and Scripting Interpreter: Visual Basic (not observed)\n* T1059.007 Command and Scripting Interpreter: JavaScript (not observed)\n* T1112 Modify Registry (not observed)\n* T1202 Indirect Command Execution (not observed)\n* T1204.002 User Execution: Malicious File (observed)\n* T1218 System Binary Proxy Execution (observed)\n* T1218.005 System Binary Proxy Execution: Mshta (observed)\n\n**Indicators:**\n\n* Process names: powershell.exe, mshta.exe, calc.exe\n* File paths: C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review the execution of powershell.exe and mshta.exe to determine the source of the malicious code\n2. Investigate the creation of the T1218.005.hta file in the startup folder\n3. Review the registry keys modified by the malicious code\n\n**Rules:**\n\n1. [E0012, E0040] PowerShell execution with suspicious arguments\n2. [E0063, E0151] Mshta.exe execution with suspicious arguments\n3. [E0151] Calc.exe execution with suspicious arguments",
+ "input_tokens": 26216,
+ "output_tokens": 578,
+ "seconds": 14.7,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

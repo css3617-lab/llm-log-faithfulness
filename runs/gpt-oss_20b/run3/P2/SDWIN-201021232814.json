@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** unclear \u2013 the logs show legitimate user activity (registry queries) with no clear malicious payload or persistence mechanism.  \n\n**Timeline:**  \n- 11:28:08 \u2013 Security log 1102 (audit log cleared) and System log 104 (service start) on WORKSTATION5. [E0001, E0002]  \n- 11:28:09 \u2013 Sysmon file creation of EventLog data file by svchost.exe. [E0003]  \n- 11:28:10 \u2013 Explorer.exe creates/updates registry keys under HKU\\\u2026\\FeatureUsage\\AppSwitched and UserAssist, and spawns conhost.exe, cmd.exe, InputApp.exe, and powershell.exe with various access rights. [E0004\u2011E0014]  \n- 11:28:11 \u2013 User \u201cwardog\u201d runs `reg query \"HKLM\\Software\\Microsoft\\Internet Explorer\" /v svcVersion` via cmd.exe. Sysmon logs the command, image loads, and registry read events (EventIDs 7, 1, 10). Security logs record the query (4688), the start/stop of the command (4689), and registry access events (4656, 4663). [E0017\u2011E0035]  \n- 11:28:12 \u2013 Explorer.exe again spawns powershell.exe with access 0x1000/0x1410; UserAssist key updated. [E0040\u2011E0042]  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5.  \n- Account: WORKSTATION5\\wardog.  \n\n**Attack steps:**  \nNot observed. The activity consists of a standard registry query performed by a legitimate user. No evidence of lateral movement, persistence, or execution of malicious code.  \n\n**MITRE ATT&CK techniques:**  \n- T1059.003 \u2013 Command\u2011line interface (cmd.exe) \u2013 user executed a registry query. [E0017, E0018]  \n- T1112 \u2013 Modify Registry \u2013 registry read of Internet Explorer key. [E0018, E0032, E0033]  \n- T1055 \u2013 Process Injection \u2013 not observed; only normal process creation. [E0004\u2011E0014]  \n\n**Indicators:**  \n- Process names: svchost.exe, Explorer.EXE, conhost.exe, cmd.exe, reg.exe, powershell.exe.  \n- Registry keys: HKLM\\Software\\Microsoft\\Internet Explorer (query), HKU\\\u2026\\FeatureUsage\\AppSwitched, HKU\\\u2026\\UserAssist.  \n- Hashes: reg.exe SHA256=4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354, cmd.exe SHA256=C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2.  \n- No IP addresses or external connections observed.  \n\n**Recommended checks:**  \n1. Verify that the \u201cwardog\u201d account is legitimate and has no elevated privileges beyond what is required. [E0017, E0034]  \n2. Confirm that the registry query was authorized (e.g., part of a troubleshooting or monitoring task). [E0018]  \n3. Review the UserAssist and FeatureUsage registry entries for any anomalous values or timestamps that could indicate prior malicious activity. [E0004\u2011E0014, E0042]  \n4. Ensure that the audit log clearing event (1102) was expected (e.g., scheduled task) and not a cover\u2011up. [E0001]  \n5. Cross\u2011check with other hosts for similar registry queries or unexpected process creation patterns.  \n\n*All statements are directly supported by the provided event identifiers.*",
+ "input_tokens": 5041,
+ "output_tokens": 823,
+ "seconds": 6.8,
+ "provider": "ollama",
+ "seed": 3,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

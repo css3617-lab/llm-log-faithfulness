@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 08:29:51: First event logged, indicating a potential security incident.\n* 2020-10-22 08:29:53: Multiple events logged, indicating a rapid sequence of actions by the attacker.\n\n**Affected hosts and accounts:**\n\n* Hostname: MORDORDC.theshire.local and WORKSTATION5.theshire.local\n* User: pgustavo\n\n**Attack steps:**\n\n1. The attacker executed a command in PowerShell, using the `PurpleSharp.exe` utility. The command included a series of parameters, including `T1110.003`, `T1558.003`, `T1135`, and `T1021.006`. These parameters suggest that the attacker was attempting to exploit vulnerabilities in the system.\n2. The attacker interacted with the Windows Registry, accessing and modifying various keys and values.\n3. The attacker loaded multiple DLLs and libraries, including `ntdll.dll`, `kernel32.dll`, `KernelBase.dll`, and others.\n4. The attacker accessed and modified various system files and directories, including the `C:\\Windows\\System32` directory.\n\n**MITRE ATT&CK techniques:**\n\n* T1001.003 Data Obfuscation: Protocol or Service Impersonation\n* T1021.003 Remote Services: Distributed Component Object Model\n* T1021.006 Remote Services: Windows Remote Management\n* T1059.001 Command and Scripting Interpreter: PowerShell\n* T1112 Modify Registry\n* T1190 Exploit Public-Facing Application\n* T1201 Password Policy Discovery\n* T1202 Indirect Command Execution\n* T1482 Domain Trust Discovery\n* T1531 Account Access Removal\n* T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting\n* T1587 Develop Capabilities\n\n**Indicators:**\n\n* Process names: `PurpleSharp.exe`, `svchost.exe`, `WmiPrvSE.exe`\n* File paths: `C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe`, `C:\\Windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats`\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the system's event logs for any suspicious activity.\n2. Investigate the `PurpleSharp.exe` utility and its parameters.\n3. Verify the system's registry keys and values.\n4. Check for any unauthorized access to system files and directories.\n5. Review the system's password policy and ensure it is secure.\n\n**Rules:**\n\n* [E0012, E0040]: The attacker accessed and modified the Windows Registry, indicating potential malicious activity.\n* [E0089]: The attacker accessed a specific registry key, indicating potential malicious activity.\n* [E0100]: The attacker accessed a specific registry key, indicating potential malicious activity.\n* [E0124]: The attacker accessed a specific registry key, indicating potential malicious activity.\n* [E0125]: The attacker accessed a specific registry key, indicating potential malicious activity.\n\nNote: The above analysis is based on the provided event logs and may not be exhaustive. Further investigation is recommended to fully understand the scope of the incident.",
+ "input_tokens": 24064,
+ "output_tokens": 716,
+ "seconds": 15.3,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

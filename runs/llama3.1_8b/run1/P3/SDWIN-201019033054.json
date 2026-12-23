@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 07:30:42: Sysmon events start being generated on WORKSTATION5\n* 2020-10-19 07:30:46: PsExec.exe is executed by wardog\n* 2020-10-19 07:30:46: PsExec.exe loads various DLLs and libraries\n* 2020-10-19 07:30:46: PSEXESVC.exe is created and started by PsExec.exe\n* 2020-10-19 07:30:46: PSEXESVC.exe loads various DLLs and libraries\n* 2020-10-19 07:30:46: reg.exe is executed by PSEXESVC.exe\n* 2020-10-19 07:30:46: reg.exe loads various DLLs and libraries\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. PsExec.exe is executed by wardog, which loads various DLLs and libraries.\n2. PsExec.exe creates and starts PSEXESVC.exe.\n3. PSEXESVC.exe loads various DLLs and libraries.\n4. PSEXESVC.exe executes reg.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.002 OS Credential Dumping: Security Account Manager (SAM) database is accessed by PsExec.exe.\n* T1003.004 OS Credential Dumping: LSA Secrets (PSEXESVC.exe accesses LSA secrets).\n* T1003.005 OS Credential Dumping: Cached Domain Credentials (PSEXESVC.exe accesses cached domain credentials).\n* T1021 Remote Services: PsExec.exe uses remote services to execute commands.\n* T1021.002 Remote Services: SMB/Windows Admin Shares (PSEXESVC.exe uses SMB to interact with remote network shares).\n* T1569 System Services: PSEXESVC.exe abuses system services to execute commands.\n* T1569.002 System Services: Service Execution (PSEXESVC.exe executes malicious commands).\n* T1587.001 Develop Capabilities: Malware (PsExec.exe and PSEXESVC.exe are malware).\n* T1588.002 Obtain Capabilities: Tool (PsExec.exe and PSEXESVC.exe are tools used to obtain capabilities).\n\n**Indicators:**\n\n* PsExec.exe and PSEXESVC.exe are executed by wardog.\n* Various DLLs and libraries are loaded by PsExec.exe and PSEXESVC.exe.\n* reg.exe is executed by PSEXESVC.exe.\n\n**Recommended checks:**\n\n* Review the execution of PsExec.exe and PSEXESVC.exe by wardog.\n* Investigate the loading of various DLLs and libraries by PsExec.exe and PSEXESVC.exe.\n* Review the execution of reg.exe by PSEXESVC.exe.\n\n**Rules:**\n\n* [E0013, E0045] PsExec.exe loads various DLLs and libraries.\n* [E0014, E0046] PSEXESVC.exe loads various DLLs and libraries.\n* [E0015, E0047] reg.exe is executed by PSEXESVC.exe.",
+ "input_tokens": 26904,
+ "output_tokens": 679,
+ "seconds": 16.0,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

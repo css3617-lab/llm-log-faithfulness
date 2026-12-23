@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-200806030120",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-08-06 07:01:21:407 - First event logged on MORDORDC.theshire.local\n* 2020-08-06 07:01:36:503 - Multiple events logged on MORDORDC.theshire.local, indicating a large number of DLLs being loaded by WmiPrvSE.exe\n* 2020-08-06 07:01:37:581 - Events logged on MORDORDC.theshire.local, indicating access to various registry keys and certificates\n* 2020-08-06 07:01:38:784 - Event logged on WORKSTATION5.theshire.local, indicating the execution of GruntHTTP.exe\n\n**Affected hosts and accounts:**\n\n* MORDORDC.theshire.local\n* WORKSTATION5.theshire.local\n* User sbeavers (WORKSTATION6.theshire.local)\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to MORDORDC.theshire.local, likely through a compromised account or vulnerability.\n2. DLL loading: The attacker loaded a large number of DLLs into memory using WmiPrvSE.exe, which is a legitimate Windows process.\n3. Registry access: The attacker accessed various registry keys, including those related to certificates and trusted people.\n4. PowerShell execution: The attacker executed PowerShell scripts, including those related to Desired State Configuration (DSC) and Server Manager.\n5. Execution of GruntHTTP.exe: The attacker executed GruntHTTP.exe on WORKSTATION5.theshire.local.\n\n**MITRE ATT&CK techniques:**\n\n* T1021.003: Remote Services: Distributed Component Object Model (DCOM)\n* T1059.001: Command and Scripting Interpreter: PowerShell\n* T1087: Account Discovery\n* T1531: Account Access Removal\n* T1055: Process Injection (indicated by the loading of DLLs into memory)\n\n**Indicators:**\n\n* Process names: WmiPrvSE.exe, GruntHTTP.exe\n* File paths: C:\\Windows\\System32\\wbem\\WmiPrvSE.exe, C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\TrustedPeople\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the security logs on MORDORDC.theshire.local and WORKSTATION5.theshire.local for any suspicious activity.\n2. Investigate the compromised account or vulnerability that allowed the attacker to gain access to MORDORDC.theshire.local.\n3. Review the PowerShell scripts executed on MORDORDC.theshire.local to determine their purpose and potential impact.\n4. Check for any malware or suspicious files on WORKSTATION5.theshire.local.\n5. Review the registry access and changes made by the attacker on MORDORDC.theshire.local.\n\n**Rules:**\n\n* Monitor for suspicious PowerShell script execution on MORDORDC.theshire.local [E0110, E0111, E0112]\n* Monitor for registry access and changes on MORDORDC.theshire.local [E0085, E0086, E0087]\n* Monitor for process injection on MORDORDC.theshire.local [E0123, E0124]\n* Monitor for execution of GruntHTTP.exe on WORKSTATION5.theshire.local [E0153, E0154]",
+ "input_tokens": 22787,
+ "output_tokens": 747,
+ "seconds": 15.5,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

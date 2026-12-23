@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 22:58:31: First suspicious activity detected on WORKSTATION5 (E0001)\n* 22:58:43: Suspicious activity detected on WORKSTATION6 (E0007)\n* 22:58:59: PowerShell commands executed on WORKSTATION5 (E0009-E0018)\n* 22:59:00: WMI activity detected on WORKSTATION5 (E0061-E0079)\n* 22:59:00: WMI activity detected on WORKSTATION6 (E0103)\n* 22:59:14: PowerShell commands executed on WORKSTATION5 (E0156-E0158)\n* 22:59:29: PowerShell commands executed on WORKSTATION5 (E0160-E0163)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (multiple events)\n* WORKSTATION6 (E0007, E0103)\n* MORDORDC (E0144-E0149)\n\n**Attack steps:**\n\n1. Initial access: An attacker gained access to WORKSTATION5 and WORKSTATION6 (E0001, E0007).\n2. PowerShell execution: The attacker executed PowerShell commands on WORKSTATION5 (E0009-E0018).\n3. WMI activity: The attacker accessed WMI on WORKSTATION5 (E0061-E0079) and WORKSTATION6 (E0103).\n4. PowerShell execution (again): The attacker executed PowerShell commands on WORKSTATION5 (E0156-E0158).\n5. PowerShell execution (again): The attacker executed PowerShell commands on WORKSTATION5 (E0160-E0163).\n\n**MITRE ATT&CK techniques:**\n\n* T1003.006 OS Credential Dumping: DCSync (E0001, E0007)\n* T1033 System Owner/User Discovery (E0009-E0018)\n* T1059.001 Command and Scripting Interpreter: PowerShell (E0009-E0018, E0156-E0158, E0160-E0163)\n* T1087.001 Account Discovery: Local Account (E0009-E0018)\n* T1531 Account Access Removal (E0144-E0149)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, WmiPrvSE.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: Various hashes associated with the executed PowerShell commands and WMI activity\n\n**Recommended checks:**\n\n1. Review PowerShell execution logs for suspicious activity.\n2. Investigate WMI activity on WORKSTATION5 and WORKSTATION6.\n3. Check for any suspicious registry modifications.\n4. Review network traffic for any suspicious connections.\n5. Verify the integrity of WORKSTATION5 and WORKSTATION6.\n\n**Rules:**\n\n1. Monitor PowerShell execution logs for suspicious activity [E0009-E0018, E0156-E0158, E0160-E0163].\n2. Monitor WMI activity on WORKSTATION5 and WORKSTATION6 [E0061-E0079, E0103].\n3. Monitor network traffic for any suspicious connections [E0152-E0154].\n4. Monitor registry modifications for suspicious activity [E0144-E0149].\n5. Monitor system logs for any suspicious activity [E0001, E0007].",
+ "input_tokens": 24813,
+ "output_tokens": 777,
+ "seconds": 32.4,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

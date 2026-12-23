@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-20 01:17:07: A series of events occur on WORKSTATION5, including registry access and file execution.\n* 2020-09-20 01:18:00: Events occur on WORKSTATION6, including registry access and file execution.\n* 2020-09-20 01:18:13: Events occur on WORKSTATION5, including process creation and execution.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* Local Service account\n* MORDORDC$ account\n* SYSTEM account\n* THESHIRE\\pgustavo account\n\n**Attack steps:**\n\n1. The attacker accessed the registry on WORKSTATION5, modifying values in the HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry key.\n2. The attacker executed a PowerShell script on WORKSTATION5, which accessed the registry and executed a series of commands.\n3. The attacker accessed the registry on WORKSTATION6, modifying values in the HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Usage key.\n4. The attacker executed a series of processes on WORKSTATION5, including cmd.exe, conhost.exe, and InstallUtil.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001: Command and Scripting Interpreter (PowerShell)\n* T1218.010: System Binary Proxy Execution (Regsvr32)\n* T1218.011: System Binary Proxy Execution (Rundll32)\n* T1490: Inhibit System Recovery\n* T1531: Account Access Removal\n* T1564.003: Hide Artifacts (Hidden Window)\n\n**Indicators:**\n\n* Process names: cmd.exe, conhost.exe, InstallUtil.exe, svchost.exe\n* File paths: C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe, C:\\ProgramData\\GruntHTTP.dll\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry, HKU\\S-1-5-20\\Software\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Usage\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review the registry access and file execution events on WORKSTATION5 and WORKSTATION6.\n2. Investigate the PowerShell script executed on WORKSTATION5.\n3. Review the process creation and execution events on WORKSTATION5.\n4. Check for any suspicious network activity.\n\n**Rules:**\n\n1. [E0012, E0040]: Monitor registry access and file execution events on WORKSTATION5 and WORKSTATION6.\n2. [E0111, E0112]: Monitor process creation and execution events on WORKSTATION5.\n3. [E0159, E0160]: Monitor process creation and execution events on WORKSTATION5.",
+ "input_tokens": 24505,
+ "output_tokens": 642,
+ "seconds": 14.7,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

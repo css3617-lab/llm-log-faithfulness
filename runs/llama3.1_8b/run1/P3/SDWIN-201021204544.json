@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 08:45:31: Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malicious activity.\n* 2020-10-21 08:45:32-08:45:35: PowerShell.exe is executed multiple times, with various DLLs being loaded. This suggests an attempt to execute malicious payloads.\n* 2020-10-21 08:45:35-08:45:41: Multiple system services are modified, including the Fax service, which is configured to run a malicious executable.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malicious activity.\n2. PowerShell.exe is executed multiple times, with various DLLs being loaded.\n3. System services are modified, including the Fax service, which is configured to run a malicious executable.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001 Command and Scripting Interpreter: PowerShell\n* T1543.003 Create or Modify System Process: Windows Service\n* T1548 Abuse Elevation Control Mechanism\n* T1569.002 System Services: Service Execution\n* T1574.011 Hijack Execution Flow: Services Registry Permissions Weakness\n\n**Indicators:**\n\n* PowerShell.exe being executed multiple times\n* Various DLLs being loaded by PowerShell.exe\n* System services being modified, including the Fax service\n* Malicious executables being run\n\n**Recommended checks:**\n\n1. Review system service configurations to ensure they are not modified maliciously.\n2. Monitor PowerShell.exe execution and DLL loading to detect potential malicious activity.\n3. Implement additional security measures to prevent elevation of privileges.\n\n**Rules:**\n\n1. Monitor PowerShell.exe execution and DLL loading: [E0012, E0040]\n2. Monitor system service configurations: [E0014, E0171]\n3. Monitor execution of malicious executables: [E0090, E0091]",
+ "input_tokens": 24867,
+ "output_tokens": 435,
+ "seconds": 13.1,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

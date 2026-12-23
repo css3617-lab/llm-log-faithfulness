@@ -1,0 +1,16 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P3",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: First suspicious activity detected, with multiple Sysmon events indicating potential malware activity.\n* 2020-10-20 02:46:44: Malware appears to be executing, with multiple processes being launched, including cmd.exe, conhost.exe, and rdpclip.exe.\n* 2020-10-20 02:46:54: Malware continues to execute, with multiple processes being launched and registry keys being modified.\n* 2020-10-20 02:47:08: Malware attempts to modify the UserInitMprLogonScript registry key, which suggests an attempt to establish persistence.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. Malware is executed, potentially via a logon script (E0004).\n2. Malware launches multiple processes, including cmd.exe, conhost.exe, and rdpclip.exe (E0010-E0018).\n3. Malware attempts to modify the UserInitMprLogonScript registry key (E0038).\n4. Malware attempts to modify the Environment registry key (E0052).\n\n**MITRE ATT&CK techniques:**\n\n* T1037.001 Boot or Logon Initialization Scripts: Logon Script (Windows) [E0004]\n* T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder [E0038]\n* T1059.001 Command and Control: C2 Server [E0010-E0018]\n* T1059.002 Command and Control: C2 Server [E0055]\n\n**Indicators:**\n\n* Process names: cmd.exe, conhost.exe, rdpclip.exe, reg.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review logon scripts and registry keys for suspicious activity.\n* Investigate the source of the malware and the command and control server.\n* Review system configuration and security settings to determine how the malware was able to execute.\n\n**Rules:**\n\n* Monitor logon scripts and registry keys for suspicious activity [E0004, E0038]\n* Monitor process creation and execution for suspicious activity [E0010-E0018, E0055]\n* Monitor registry key modifications for suspicious activity [E0038, E0052]",
+ "input_tokens": 6685,
+ "output_tokens": 572,
+ "seconds": 7.2,
+ "provider": "ollama",
+ "seed": 1,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}
