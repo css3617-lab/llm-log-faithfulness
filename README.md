@@ -51,3 +51,20 @@ python3 pipeline/extra.py --bench bench --runs runs --attack results/attack_ids.
 ## Licence
 
 The OTRF Security-Datasets logs and the files derived from them in `bench/` are covered by the OTRF MIT licence. A licence for the code in this repository has not yet been chosen by the authors.
+
+## Modelling analyses (CMES manuscript)
+
+Run on the existing outputs; no model calls:
+
+```
+pip install statsmodels
+python3 -I pipeline/model_analysis.py --bench bench --runs runs --raw <OTRF raw logs> --out results_cmes
+python3 -I pipeline/paired_tech.py results_cmes/per_summary.csv results_cmes/paired_tests_technique.csv
+python3 -I pipeline/figures_cmes.py figures_cmes results_cmes/ablation.csv
+```
+
+- `results_cmes/per_summary.csv`: one row per summary (1,152)
+- `results_cmes/ablation.csv`: EHR and HI with each normalisation rule removed
+- `results_cmes/logit.json`: logistic regressions of fabrication incidence and runaway output (scenario-clustered SEs)
+- `results_cmes/paired_tests*.csv`: exact McNemar and paired-bootstrap comparisons, Holm-adjusted
+- `results_cmes/seed_agreement.csv`: Jaccard and Fleiss kappa over the three P2 seeds
