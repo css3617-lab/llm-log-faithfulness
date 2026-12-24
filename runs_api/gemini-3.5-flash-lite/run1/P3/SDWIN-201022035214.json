@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0001, E0063, E0066, E0154]\n\n**Timeline:**\n* 2020-10-22 03:52:01: Audit and system logs were cleared [E0001, E0002].\n* 2020-10-22 03:52:02 - 03:52:05: PowerShell process activity and DLL loads occurred [E0003, E0018].\n* 2020-10-22 03:52:05: PowerShell created an HTA file in the user Startup directory [E0063].\n* 2020-10-22 03:52:05 - 03:52:06: `mshta.exe` executed the HTA file and spawned `cmd.exe` running `calc.exe` [E0064, E0066, E0154].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Accounts: wardog, WORKSTATION5$ [E0038, E0064]\n\n**Attack steps:**\n* Security and system event logs were cleared to hinder analysis [E0001, E0002].\n* PowerShell wrote a malicious HTA payload to the Windows Startup folder for persistence [E0063].\n* `mshta.exe` was executed via PowerShell to process the HTA file [E0066].\n* `mshta.exe` spawned `cmd.exe` to execute `calc.exe` [E0154].\n\n**MITRE ATT&CK techniques:**\n* T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder: A file was written to the Startup directory [E0063].\n* T1218.005 System Binary Proxy Execution: Mshta: `mshta.exe` was used to execute an HTA payload [E0066].\n* T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell was used to drop the payload and launch execution [E0063, E0066].\n\n**Indicators:**\n* Process names: `powershell.exe`, `mshta.exe`, `cmd.exe`, `calc.exe`, `SecurityHealthService.exe` [E0010, E0011, E0066, E0154]\n* File paths: `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta` [E0063]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched` [E0004]\n* IP addresses: not observed\n* Hashes: SHA1 `9414EC114C3389E0A7BC2FD986E00946E1A2A299`, MD5 `3929147A2A34B0902152C7D0F241B02A` (associated with `IPHLPAPI.DLL`) [E0018]; SHA1 `99A0A1B05E60A5F1FC8A068F953F0510E0230EFA`, MD5 `7C5C45D9F45694521548E99BA5D4E535` (associated with `mshta.exe`) [E0066]\n\n**Recommended checks:**\n* Inspect the Startup folder on WORKSTATION5 for unauthorized persistence mechanisms [E0063].\n* Investigate the cause of the cleared event logs [E0001, E0002].",
+ "input_tokens": 35502,
+ "output_tokens": 2639,
+ "seconds": 7.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1669,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

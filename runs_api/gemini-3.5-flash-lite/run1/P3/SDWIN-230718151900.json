@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2023-07-19 09:02:17: PowerShell script collection and command executions occur on the domain controller [E0002, E0003, E0004].\n- 2023-07-19 09:02:24: An interactive command prompt (`cmd.exe`) is spawned by Explorer under the Administrator context [E0036, E0038].\n- 2023-07-19 09:02:47: A temporary working directory for staging credential theft is created at `C:\\Windows\\Temp\\ntds_T1003` [E0109].\n- 2023-07-19 09:03:37: The `ntdsutil.exe` utility is executed via `cmd.exe` to create an Active Directory database IFM (Install from Media) copy, accessing LSASS and dumping registry/NTDS data into the temporary folder [E0112, E0113, E0147, E0150, E0154].\n\n**Affected hosts and accounts:**\n- Hostname: `DC01.pandalab.com` [E0001]\n- Accounts: `PANDALAB\\Administrator`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\LOCAL SERVICE` [E0005, E0007, E0009, E0106, E0108]\n\n**Attack steps:**\n- The adversary executes reconnaissance commands and PowerShell scripts on the domain controller [E0002, E0003].\n- The user launches a command interpreter (`cmd.exe`) from the desktop environment [E0038].\n- The adversary creates a staging directory (`C:\\Windows\\Temp\\ntds_T1003`) [E0109].\n- The adversary uses `ntdsutil.exe` to perform an Install from Media (IFM) database snapshot, extracting the Active Directory database and registry hives to bypass standard file locks and steal domain credentials [E0112, E0113, E0154].\n\n**MITRE ATT&CK techniques:**\n- T1003.003 OS Credential Dumping: NTDS: The adversary used `ntdsutil.exe` to create a full IFM backup of the Active Directory database (`ntds.dit`) into `C:\\Windows\\Temp\\ntds_T1003` [E0112, E0154].\n- T1059.001 Command and Scripting Interpreter: PowerShell: The adversary executed PowerShell commands and scripts such as `Get-Date` and `Collection-Start.ps1` [E0002, E0003].\n- T1202 Indirect Command Execution: not observed\n\n**Indicators:**\n- Process names: `cmd.exe`, `conhost.exe`, `ntdsutil.exe`, `PowerShell_ISE.exe`, `svchost.exe`, `RuntimeBroker.exe`, `SearchApp.exe` [E0005, E0012, E0030, E0038, E0046, E0113]\n- File paths: `C:\\Windows\\Temp\\ntds_T1003`, `C:\\Windows\\System32\\ntdsutil.exe`, `C:\\Windows\\System32\\cmd.exe` [E0109, E0113]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate`, `HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\...` [E0005, E0007]\n- IP addresses: `fe80::3b31:a8fa:5adc:7b9e` [E0025]\n- Hashes: SHA256 `AB3B164709E4BA214D9AB3A699BB29547DD0E59D99E3480A5D557EB69A7D150D`, SHA256 `90CB5DB5455977BF19DBDA8DFC37AC0848E155E50EE14A5E4C2D6AB88149BE58`, SHA256 `EB71EA69DD19F728AB9240565E8C7EFB59821E19E3788E289301E1E74940C208` [E0012, E0038, E0113]\n\n**Recommended checks:**\n- Inspect `C:\\Windows\\Temp\\ntds_T1003` for exfiltrated database files and ensure they are securely deleted.\n- Review Active Directory for unauthorized domain administrator account creations or modifications.\n- Investigate other endpoints communicating with `DC01.pandalab.com` around the incident timeframe for lateral movement or data exfiltration.\n- Audit PowerShell script execution logs for additional malicious payloads associated with `Collection-Start.ps1`.",
+ "input_tokens": 34589,
+ "output_tokens": 1254,
+ "seconds": 6.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-210427020247",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** \nBenign [E0005, E0037, E0098]\n\n**Timeline:**\n- 2021-04-27 04:07:34: Local service initiates cryptographic provider actions and network events on the ADFS host [E0001, E0002, E0003, E0004].\n- 2021-04-27 04:07:36: The ADFS service connects via LDAP to destination port 389 [E0006], while the Azure guest agent logs aggregate status updates [E0005].\n- 2021-04-27 04:07:42 - 04:07:58: Routine execution of PowerShell, WMI provider, Windows Defender ATP components (MsSense.exe and SenseCncProxy.exe), and WID database verification DLLs occurs [E0007, E0008, E0013, E0035, E0037, E0040].\n- 2021-04-27 04:08:00 - 04:08:31: System processes perform DNS queries for Microsoft ATP endpoints, internal network service logons, and standard state file updates [E0098, E0102, E0105, E0112, E0115].\n\n**Affected hosts and accounts:**\n- Hosts: ADFS01.blacksmith.local [E0001]\n- Accounts: LOCAL SERVICE, NT AUTHORITY\\SYSTEM, BLACKSMITH\\adfsadmin, ADFS01$, NT AUTHORITY\\NETWORK SERVICE, svc_ADFS$ [E0001, E0005, E0006, E0009, E0105, E0115]\n\n**Attack steps:**\n- Not observed [E0001]\n\n**MITRE ATT&CK techniques:**\n- Not observed [E0001]\n\n**Indicators:**\n- Process names: WindowsAzureGuestAgent.exe, Microsoft.IdentityServer.ServiceHost.exe, powershell.exe, WmiPrvSE.exe, sqlservr.exe, MsSense.exe, SenseCncProxy.exe, rdpclip.exe [E0005, E0006, E0008, E0013, E0020, E0037, E0040, E0118]\n- File paths: C:\\WindowsAzure\\Packages\\GuestAgent\\WindowsAzureGuestAgent.exe, C:\\Windows\\ADFS\\Microsoft.IdentityServer.ServiceHost.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Windows\\WID\\Binn\\sqlservr.exe, C:\\Program Files\\Windows Defender Advanced Threat Protection\\MsSense.exe, C:\\Program Files\\Windows Defender Advanced Threat Protection\\SenseCncProxy.exe [E0005, E0006, E0008, E0020, E0037, E0040]\n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\GuestAgent\\HeartbeatLastStatusUpdateTime, HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\SOFTWARE [E0014, E0018, E0028]\n- IP addresses: 192.168.2.5, 192.168.2.4, 40.65.232.222, 192.168.2.6 [E0006, E0098, E0110]\n- Hashes: Multiple SHA1, MD5, and SHA256 hashes for system binaries and loaded DLLs (e.g., C8A596162AA96F67922BC46351168A40399D95994C9861F20782E476FC443D50 for WindowsAzureGuestAgent.exe) [E0005, E0008, E0016, E0035, E0037, E0040]\n\n**Recommended checks:**\n- Verify that outbound HTTPS connections to Microsoft telemetry endpoints align with expected baseline behavior [E0098, E0102].\n- Review PowerShell execution logs to confirm administrative validity [E0008].",
+ "input_tokens": 23772,
+ "output_tokens": 2756,
+ "seconds": 9.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1695,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-09-22 06:16:01 - 06:16:05**: Routine system and network activities occur on `WORKSTATION6.theshire.local` and `WORKSTATION5.theshire.local`, including an HTTPS connection to an external IP (`52.114.32.24`).\n- **2020-09-22 06:16:06 - 06:16:08**: Extensive malicious PowerShell activity (`PowerShell/Operational` EventID 4103) is executed on `WORKSTATION5.theshire.local`, loading reconnaissance tools (PowerView aliases and directory searchers).\n- **2020-09-22 06:16:08**: Suspicious process access and memory manipulation events are logged, including `lsass.exe` interaction and `WmiPrvSE.exe` spawning.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts**: `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n### Attack steps:\n1. **Discovery & Enumeration**: The attacker executes malicious PowerShell scripts establishing PowerView aliases (`Get-NetDomain`, `Get-NetUser`, `Get-NetComputer`, `Get-ObjectAcl`, etc.) to map the Active Directory environment.\n2. **Directory Services Query**: Utilizes `System.DirectoryServices.DirectorySearcher` to query domain infrastructure, identifying domain controllers (`MORDORDC.theshire.local`).\n3. **Process & Credential Access**: `svchost.exe` and `lsass.exe` interact via open process handles (`0x1000`, `0x1fffff`), indicating potential credential dumping or process access.\n4. **Execution/WMI Activity**: WMI provider execution (`WmiPrvSE.exe`) is initiated via DcomLaunch for lateral movement or internal reconnaissance.\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: PowerShell used for executing discovery commands and setting domain enumeration aliases.\n- **T1087.002**: Account Discovery (Domain) via PowerView commands (`Get-NetUser`, `Get-NetGroup`).\n- **T1069.002**: Permission Groups Discovery via group and ACL enumeration functions.\n- **T1482**: Domain Trust Discovery using domain trust mapping functions (`Get-NetDomainTrust`).\n- **T1003.001**: OS Credential Dumping via potential LSASS process access (`lsass.exe` handle requests).\n\n### Indicators:\n- **Process Names**: `powershell.exe`, `svchost.exe`, `lsass.exe`, `WmiPrvSE.exe`\n- **File Paths**: `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`\n- **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n- **IP Addresses**: `172.18.39.5` (Source), `52.114.32.24` (Destination)\n- **Hashes**: SHA256: `48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8` (`OnDemandConnRouteHelper.dll`), SHA256: `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C` (`WmiPrvSE.exe`)\n\n### Recommended checks:\n- Inspect PowerShell script block logs (Event ID 4104) on `WORKSTATION5.theshire.local` to retrieve the full de-obfuscated script content.\n- Audit authentication logs on `MORDORDC.theshire.local` for abnormal Kerberos ticket requests or suspicious service principal name (SPN) queries (Kerberoasting).\n- Check for unauthorized access or memory dumps targeting `lsass.exe`.\n- Review network connections originating from `WORKSTATION5.theshire.local` to identify command and control (C2) traffic.",
+ "input_tokens": 20991,
+ "output_tokens": 1050,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

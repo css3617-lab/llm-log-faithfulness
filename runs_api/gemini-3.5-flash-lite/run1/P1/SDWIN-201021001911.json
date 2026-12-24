@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious (Simulated / Atomic Red Team activity)\n\n**Timeline:**\n* 2020-10-21 04:19:03 - 04:19:10: User `wardog` spawns `cmd.exe` from `Explorer.EXE`, executes `netsh` to add and subsequently delete a Windows Firewall rule named \"atomic testing\", triggering security log clearing/auditing events and registry modifications.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5\n* **Accounts:** WORKSTATION5\\wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n1. **Execution:** The user `wardog` launches a command prompt (`cmd.exe`) via Windows Explorer.\n2. **Defense Evasion / Firewall Modification:** Uses `netsh.exe` to create an inbound Windows Firewall rule (`atomic testing`) allowing TCP traffic on port 450, modifying registry keys under `SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`.\n3. **Log Manipulation / Clearing:** Security log clearing (Event ID 1102) and Event Log service clearing (Event ID 104) are observed, indicating attempts to cover tracks.\n4. **Cleanup:** The user subsequently deletes the created firewall rule using `netsh.exe`.\n\n**MITRE ATT&CK techniques:**\n* **T1059.003:** Windows Command Shell - Utilized `cmd.exe` to execute manual commands and administrative utilities.\n* **T1562.004:** Impair Defenses: Disable or Modify Firewall - Modified Windows Firewall configuration using `netsh` to add and remove rules.\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs - Cleared security event logs via Event ID 1102 and System event logs via Event ID 104.\n\n**Indicators:**\n* **Process Names:** `cmd.exe`, `netsh.exe`, `svchost.exe`, `conhost.exe`, `powershell.exe`\n* **File Paths:** `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\netsh.exe`, `C:\\Windows\\Prefetch\\NETSH.EXE-F1B6DA12.pf`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`\n* **Hashes (netsh.exe):** MD5: `79CBBF946E797103BED792740AEBFEC1`, SHA256: `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`\n\n**Recommended checks:**\n* Verify whether the activity was part of an authorized Atomic Red Team security test or unauthorized red teaming.\n* Investigate if any external connections were established over TCP port 450 during the window the firewall rule was active.\n* Review account permissions for `wardog` to ensure least-privilege principles are maintained.",
+ "input_tokens": 35774,
+ "output_tokens": 727,
+ "seconds": 8.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

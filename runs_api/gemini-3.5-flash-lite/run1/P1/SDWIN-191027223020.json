@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-09-20 01:17:07 - 01:17:16:** Routine background activity including Office telemetry updates, desktop wallpaper indexing on `WORKSTATION5`, and service/registry enumeration on domain controller `MORDORDC`.\n- **2020-09-20 01:17:19:** The file `GruntHTTP.exe` writes a payload (`GruntHTTP.dll`) to `C:\\ProgramData\\` on `WORKSTATION5`.\n- **2020-09-20 01:18:00 - 01:18:01:** Windows Delivery Optimization and Office Click-to-Run telemetry/swarm activities occur across workstations.\n- **2020-09-20 01:18:13:** `GruntHTTP.exe` executes `cmd.exe` to invoke `InstallUtil.exe`, executing the dropped `GruntHTTP.dll` via the .NET Framework for sideloading/evasion.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `THESHIRE\\pgustavo`, `LOCAL SERVICE`, `SYSTEM`, `MORDORDC$`\n\n**Attack steps:**\n1. **Staging:** The attacker drops a malicious payload (`GruntHTTP.dll`) from the user's desktop to `C:\\ProgramData\\` on `WORKSTATION5`.\n2. **Execution:** The primary executable (`GruntHTTP.exe`) spawns `cmd.exe` and `conhost.exe`.\n3. **Defense Evasion / Living off the Land:** `InstallUtil.exe` is utilized to execute the malicious .NET DLL, bypassing traditional binary execution restrictions.\n4. **Reconnaissance / Credential Access Activity:** Concurrently, domain controller logs show `MORDORDC$` interacting with LSA and environment registry keys, indicating potential internal discovery or enumeration.\n\n**MITRE ATT&CK techniques:**\n- **T1218.004:** `InstallUtil` was used to execute arbitrary code via a .NET assembly (`GruntHTTP.dll`).\n- **T1106:** Native API / process execution observed via command-line invocation from `GruntHTTP.exe` to `cmd.exe`.\n- **T1003.001:** Potential LSA/registry enumeration observed on the domain controller (`MORDORDC`) via security events accessing LSA and environment keys.\n\n**Indicators:**\n- **Process names:** `GruntHTTP.exe`, `InstallUtil.exe`, `cmd.exe`, `conhost.exe`, `OfficeClickToRun.exe`\n- **File paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\GruntHTTP.dll`, `C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe`\n- **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n- **Hashes:** \n  - `GruntHTTP.exe` / `cmd.exe` sample SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n  - `InstallUtil.exe` wrapper SHA256: `9E8EB9A066BCC4DCC56AED56B73688922B5F921901938D8C02817D5390543585`\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent lateral movement.\n- Investigate user account `THESHIRE\\pgustavo` for compromised credentials or unauthorized desktop tool usage (Cobalt Strike artifact indicators associated with \"Grunt\").\n- Search the environment for other instances of `GruntHTTP.dll` or suspicious usage of `InstallUtil.exe`.\n- Review authentication and network logs originating from `MORDORDC` around 01:17 for signs of compromise.",
+ "input_tokens": 32080,
+ "output_tokens": 999,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

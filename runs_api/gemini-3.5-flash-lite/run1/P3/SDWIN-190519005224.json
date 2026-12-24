@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious [E0134]\n\nTimeline:\n- 2020-09-22 07:45:15 to 07:45:37, multiple hosts including WORKSTATION5, WORKSTATION6, and MORDORDC exhibit process activity, registry modifications, and PowerShell execution [E0001, E0004, E0073].\n\nAffected hosts and accounts:\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0002, E0004]\n- Accounts: MORDORDC$, WORKSTATION5$, NT AUTHORITY\\NETWORK SERVICE [E0005, E0103, E0119]\n\nAttack steps:\n- Svchost accessed lsass and created pipes on Workstation5 [E0003, E0100].\n- PowerShell scripts executed on MORDORDC and Workstation5, setting aliases and performing discovery commands like PowerView/ActiveDirectory module mappings [E0012, E0134].\n- Network connections established from Workstation5 to external IP addresses [E0119].\n\nMITRE ATT&CK techniques:\n- T1053.005 Scheduled Task/Job: Scheduled Task: not observed\n- T1059.001 Command and Scripting Interpreter: PowerShell: Observed via PowerShell script block and module logging [E0012, E0044]\n- T1069 Permission Groups Discovery: not observed\n- T1069.001 Permission Groups Discovery: Local Groups: not observed\n- T1069.002 Permission Groups Discovery: Domain Groups: not observed\n- T1087 Account Discovery: not observed\n- T1087.001 Account Discovery: Local Account: not observed\n- T1087.002 Account Discovery: Domain Account: not observed\n- T1201 Password Policy Discovery: not observed\n- T1482 Domain Trust Discovery: not observed\n- T1531 Account Access Removal: not observed\n\nIndicators:\n- Process names: svchost.exe, lsass.exe, wmiprvse.exe, WindowsAzureGuestAgent.exe, sihost.exe, ApplicationFrameHost.exe [E0001, E0003, E0096, E0073, E0107, E0111]\n- File paths: C:\\windows\\system32\\svchost.exe, C:\\windows\\system32\\lsass.exe, C:\\Windows\\System32\\OnDemandConnRouteHelper.dll, C:\\Windows\\System32\\FWPUCLNT.DLL, C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat [E0001, E0003, E0113, E0115, E0074]\n- Registry keys: HKU\\S-1-5-19\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Wpad, \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN, HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VolatileNotifications\\41C64E6DA3C83055 [E0001, E0005, E0030]\n- IP addresses: 13.107.4.50, 172.18.39.5 [E0119]\n- Hashes: MD5=9D1E318E09783AFBBF2F51D6E9950662, SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F, SHA256=48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8 [E0113]\n\nRecommended checks:\n- Inspect PowerShell script block logs for malicious payloads associated with the defined aliases [E0134].\n- Review network connections originating from WORKSTATION5 to external destinations [E0119].",
+ "input_tokens": 21780,
+ "output_tokens": 1020,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

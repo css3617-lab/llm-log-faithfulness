@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200807103913",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-08-07 14:39:14:** DFSR replication activity and named pipe access to `\\lsass` observed on `MORDORDC`.\n* **2020-08-07 14:39:18:** Scheduled task creation (`SvcRestartTask`) initiated on `WORKSTATION6`.\n* **2020-08-07 14:39:32 - 14:40:07:** Obfuscated PowerShell execution, system discovery, and Mimikatz execution on `WORKSTATION5`.\n* **2020-08-07 14:41:15 - 14:41:40:** Network authentication and IPC$ share access across domain controllers and workstations.\n\n**Affected hosts and accounts:**\n* **Hosts:** `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n* **Accounts:** `pgustavo`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `WORKSTATION6$`, `WEC$`\n\n**Attack steps:**\n1. An attacker executed an encoded, obfuscated PowerShell script on `WORKSTATION5`.\n2. Performed system discovery using `whoami.exe /user` and WMI queries.\n3. Dumped credentials using embedded Mimikatz functionality, accessing LSASS process memory and SAM registry hives.\n4. Established persistence or execution mechanisms via scheduled task modifications on `WORKSTATION6`.\n5. Utilized SMB and IPC$ shares for lateral movement and administrative share enumeration across the domain.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used to execute obfuscated commands and load malicious payloads.\n* **T1003.001:** OS Credential Dumping via direct LSASS process memory access and Mimikatz.\n* **T1033:** System Owner/User Discovery via `whoami.exe` execution.\n* **T1053.005:** Scheduled Task/Job creation for system persistence or execution.\n* **T1021.002:** Remote Services (SMB/IPC$) used for lateral movement and remote interaction.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `whoami.exe`, `dfsrs.exe`, `sppsvc.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}`\n* **IP addresses:** `172.18.38.5`, `172.18.39.5`, `172.18.39.6`, `172.18.38.6`\n* **Hashes:** SHA256: `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD` (whoami.exe)\n\n**Recommended checks:**\n* Isolate `WORKSTATION5` and `WORKSTATION6` immediately to prevent further lateral movement.\n* Decode and analyze the full PowerShell command-line payload from `WORKSTATION5`.\n* Reset credentials for user `pgustavo` and any accounts whose hashes may have been compromised via LSASS.\n* Audit domain controllers for abnormal Kerberos ticket requests (Pass-the-Ticket/Golden Ticket activity).",
+ "input_tokens": 30775,
+ "output_tokens": 2196,
+ "seconds": 8.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1313,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

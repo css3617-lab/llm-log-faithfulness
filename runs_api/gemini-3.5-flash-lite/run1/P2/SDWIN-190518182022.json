@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518182022",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0011, E0138]\n\n**Timeline:**\n* 2020-09-04 20:09:40: svchost.exe accessed `lastalive0.dat` [E0001].\n* 2020-09-04 20:09:55: Explorer.EXE updated registry keys and created a shortcut for a VBS file [E0002, E0003, E0046].\n* 2020-09-04 20:09:55: WScript.exe executed `launcher.vbs` from the user desktop [E0011, E0131].\n* 2020-09-04 20:09:57: WScript.exe spawned PowerShell with an encoded command before terminating [E0138, E0143].\n* 2020-09-04 20:09:57: PowerShell spawned conhost.exe [E0148].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5.theshire.local [E0001]\n* Account: THESHIRE\\pgustavo [E0011]\n\n**Attack steps:**\n* A VBScript launcher file was executed via WScript.exe [E0011, E0131].\n* WScript.exe accessed Windows Script Host registry settings and loaded script execution DLLs [E0052, E0103].\n* WScript.exe spawned PowerShell with an encoded command line execution [E0138].\n* PowerShell spawned conhost.exe for console handling [E0148].\n\n**MITRE ATT&CK techniques:**\n* T1059.005: WScript.exe executed a VBScript file (`launcher.vbs`) [E0011].\n* T1059.001: PowerShell executed an encoded command line [E0138].\n\n**Indicators:**\n* Process names: svchost.exe, Explorer.EXE, smartscreen.exe, WScript.exe, csrss.exe, DllHost.exe, MsMpEng.exe, powershell.exe, conhost.exe, lsass.exe [E0001, E0002, E0008, E0011, E0013, E0085, E0106, E0138, E0148, E0124]\n* File paths: `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Users\\pgustavo\\Desktop\\launcher.vbs`, `C:\\Users\\pgustavo\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\launcher.lnk`, `C:\\Windows\\Prefetch\\WSCRIPT.EXE-52CF1F0C.pf` [E0001, E0011, E0046, E0147]\n* Registry keys: `HKU\\S-1-5-21-2079883792-3656946353-945924832-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\ApplicationAssociationToasts`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings` [E0002, E0052]\n* IP addresses: not observed\n* Hashes: WScript.exe (MD5: `563EDAE37876138FDFF47F3E7A9A78FD`), PowerShell.exe (MD5: `CDA48FC75952AD12D99E526D0B6BF70A`), conhost.exe (MD5: `C5E9B1D1103EDCEA2E408E9497A5A88F`) [E0011, E0138, E0148]\n\n**Recommended checks:**\n* Inspect the contents of `C:\\Users\\pgustavo\\Desktop\\launcher.vbs` [E0011].\n* Decode the PowerShell command-line payload to identify malicious intent [E0138].\n* Review network traffic from WORKSTATION5.theshire.local for outbound connections following the PowerShell execution [E0138].",
+ "input_tokens": 33908,
+ "output_tokens": 3353,
+ "seconds": 9.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2322,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

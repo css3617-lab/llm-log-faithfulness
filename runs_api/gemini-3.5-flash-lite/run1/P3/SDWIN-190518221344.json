@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518221344",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-07-22 04:00:48 \u2013 04:00:53: Normal background host and registry activity occurs across multiple workstations and domain controllers [E0001, E0002, E0032].\n- 2020-07-22 04:01:03 \u2013 04:01:04: PowerShell executes commands inspecting processes, resolving paths, and loading libraries like `launcher.dll` [E0037, E0038, E0050].\n- 2020-07-22 04:01:04: WMI activity and process access occur, including `lsass.exe` accessing `svchost.exe` and PowerShell opening a handle to `notepad.exe` [E0043, E0063, E0073].\n- 2020-07-22 04:01:04 \u2013 04:01:08: `WmiPrvSe.exe` loads service-related DLLs, and `notepad.exe` loads managed/unmanaged components and malicious libraries including `launcher.dll` and PowerShell hosting infrastructure [E0064, E0077, E0127].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local`, `MORDORDC.mordor.local` [E0001, E0002, E0032]\n- Accounts: `MORDOR\\pgustavo`, `WORKSTATION6$` [E0113, E0166]\n\n**Attack steps:**\n- An administrative or user script executes PowerShell commands to parse data structures, inspect running processes, and reference `launcher.dll` [E0035, E0037, E0038].\n- PowerShell reads the file contents of `C:\\windows\\system32\\launcher.dll` [E0050].\n- Access is requested to `lsass.exe` [E0063].\n- WMI provider (`WmiPrvSe.exe`) loads various service and domain controller DLLs (`netapi32.dll`, `samcli.dll`, `dsrole.dll`) [E0065, E0066, E0071].\n- PowerShell injects code into or creates a remote thread within `notepad.exe`, loading `launcher.dll` and initializing a PowerShell runspace host named `PSHost.*.notepad` [E0074, E0077, E0127].\n- Script policy tests create temporary files under the user profile [E0100, E0101].\n\n**MITRE ATT&CK techniques:**\n- T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell command invocations and policy tests are observed executing on the host [E0035, E0100].\n- T1055 Process Injection: PowerShell opens handles to `notepad.exe` and creates a remote thread to load payloads [E0073, E0074].\n- T1055.001 Process Injection: Dynamic-link Library Injection: `notepad.exe` loads `launcher.dll` directly following process injection activity [E0077].\n- T1087 Account Discovery: WMI provider loads account management and domain controller discovery DLLs such as `samcli.dll` and `dsrole.dll` [E0066, E0071].\n\n**Indicators:**\n- Process names: `powershell.exe`, `notepad.exe`, `wmiprvse.exe`, `lsass.exe`, `backgroundTaskHost.exe` [E0006, E0063, E0064, E0073, E0074]\n- File paths: `C:\\windows\\system32\\launcher.dll`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*` [E0038, E0100, E0101]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKU\\S-1-5-21-...` [E0033, E0102]\n- IP addresses: not observed\n- Hashes: MD5 `2C64882B63E15E9466D2E6C91B3C3CB1` (`launcher.dll`), SHA256 `D3E76A2735DA0A7B81F18378B272876BF07E38D852691D1984C79D4FD56D8414` (`launcher.dll`) [E0077]\n\n**Recommended checks:**\n- Inspect the full contents of script block logs around timestamp 2020-07-22 04:01:03 for additional PowerShell payload details [E0035].\n- Investigate the provenance and execution chain of `C:\\windows\\system32\\launcher.dll` [E0038].\n- Review user activity for `MORDOR\\pgustavo` to identify potential compromise or unauthorized tooling [E0113].",
+ "input_tokens": 31011,
+ "output_tokens": 1254,
+ "seconds": 8.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

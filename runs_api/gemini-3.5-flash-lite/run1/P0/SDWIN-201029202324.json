@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn incident occurred on `WORKSTATION5.theshire.local` involving user `THESHIRE\\pgustavo` on October 29, 2020, starting around 08:23:17 UTC. \n\nKey stages of the activity include:\n* **Log Clearing:** A Security log clear event was recorded (EventID 1102), often indicative of an attacker attempting to cover their tracks.\n* **Execution:** A command prompt (`cmd.exe`) was launched from `Explorer.EXE`, leading to the execution of `C:\\ProgramData\\SharpView.exe` with the command: `SharpView.exe Get-ObjectAcl -SamAccountName \"Domain Admins\"`. \n* **Tool Profile:** `SharpView` (a .NET port of PowerView used for Active Directory enumeration) loaded various .NET runtime assemblies, cryptography, and directory services DLLs (`System.DirectoryServices.ni.dll`).\n* **Active Directory Enumeration:** The tool performed DNS queries for LDAP services (`_ldap._tcp...`) targeting domain controller `MORDORDC.THESHIRE.LOCAL` (IP `172.18.38.5`) and established an LDAP network connection over port 389. It also created schema cache files locally (`MORDORDC.THESHIRE.LOCAL.sch`).\n\n**Conclusion:** \nThis activity represents internal reconnaissance and Active Directory enumeration using SharpView to query Access Control Lists (ACLs) for \"Domain Admins,\" preceded by potential log-clearing activity.",
+ "input_tokens": 29110,
+ "output_tokens": 338,
+ "seconds": 5.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

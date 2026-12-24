@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200609225055",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: unclear\n\n### Timeline:\n- **2020-06-10 02:50:56 - 02:50:58**: Normal system activity begins on `WORKSTATION6` and `MORDORDC`, including Cortana/Search indexing and Windows Time synchronization (`LastKnownGoodTime`).\n- **2020-06-10 02:51:01**: WMI provider execution (`WmiPrvSE.exe`) loading system DLLs on `MORDORDC`.\n- **2020-06-10 02:51:03**: Security event queries occur on `MORDORDC` regarding local administrators and sensitive group/user objects (SAM object enumeration/enumeration of built-in groups).\n- **2020-06-10 02:51:05**: WMI compilation activity (`wmiprvse.exe` compiling MOF files) and process creation for `sppsvc.exe` on `MORDORDC`.\n- **2020-06-10 02:51:06 - 02:51:07**: Background task host execution and registry/work item updates on `WORKSTATION6`.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION6.mordor.local`, `MORDORDC.mordor.local`, `WORKSTATION5.mordor.local`\n- **Accounts**: `sbeavers`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `MORDORDC$`\n\n### Attack steps:\n1. **Reconnaissance / Account Discovery**: The domain controller (`MORDORDC$`) queries sensitive local/domain groups (`Administrators`, Enterprise/Domain Admins) and SAM user objects via security event logging (Event IDs 4799, 4661), potentially indicating enumeration of privileged groups.\n2. **Windows Management Instrumentation (WMI) Activity**: `WmiPrvSE.exe` initializes and compiles MOF files, which can be leveraged for persistence or system profiling.\n\n### MITRE ATT&CK techniques:\n- **T1033**: System Owner/User Discovery \u2013 Enumeration of local accounts and user properties on `MORDORDC`.\n- **T1069.002**: Permission Groups Discovery \u2013 Querying local/domain administrator groups (Event ID 4799, 4661).\n- **T1047**: Windows Management Instrumentation \u2013 Use of `WmiPrvSE.exe` to execute and compile MOF structures.\n\n### Indicators:\n- **Process Names**: `SearchUI.exe`, `svchost.exe`, `WmiPrvSE.exe`, `wmiprvse.exe`, `sppsvc.exe`, `backgroundTaskHost.exe`\n- **File Paths**: `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\windows\\system32\\sppsvc.exe`, `C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe`\n- **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime`\n- **IP Addresses**: `172.18.38.5`, `192.168.5.2`, `40.90.4.4`, `172.18.39.6`\n- **Hashes**: `10CCDF79BAE9D400824CBFE7585903C7E0151C3AF042AB6DDD2A9FDF76ECE3E5` (tscfgwmi.dll), `AA097FD0386A42779F2B6CA23BDAEBBCA99C589B477E0C7AC63C2678214D242E` (sppsvc.exe)\n\n### Recommended checks:\n- Review process execution ancestry for `wmiprvse.exe` on `MORDORDC` to check if a parent process was an unexpected script (e.g., PowerShell, cmd).\n- Inspect authentication logs around 02:51:03 to determine if user `sbeavers` or another account interacted with `MORDORDC`.\n- Verify whether the SAM object queries align with known administrative tooling or unauthorized enumeration.",
+ "input_tokens": 34102,
+ "output_tokens": 1030,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Benign [E0001-E0157].\n\n**Timeline:** \n2020-12-19 from 07:50:07 to 07:50:13 [E0001, E0157].\n\n**Affected hosts and accounts:** \nHosts include WORKSTATION5.theshire.local and WORKSTATION6.theshire.local [E0001, E0002]. Accounts include THESHIRE\\pgustavo, NT AUTHORITY\\SYSTEM, WORKSTATION5$, and WORKSTATION6$ [E0005, E0010, E0014, E0085].\n\n**Attack steps:** \nNo malicious attack steps were observed; the logs show routine system operations, including Windows Update orchestration tasks via usocoreworker.exe, PowerShell profile initialization, and execution of the UAC consent prompt [E0001, E0005, E0015, E0085].\n\n**MITRE ATT&CK techniques:** \n* T1059.001: PowerShell execution was observed on WORKSTATION5 [E0002, E0005].\n\n**Indicators:** \n* Process names: svchost.exe, powershell.exe, conhost.exe, csrss.exe, usocoreworker.exe, Explorer.EXE, consent.exe, MsMpEng.exe [E0001, E0002, E0003, E0004, E0015, E0011, E0085, E0145].\n* File paths: C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-Interactive, C:\\ProgramData\\USOShared\\Logs\\System\\UsoCoreWorker.a8360933-1083-4c39-8170-27e1cbc42aa8.1.etl [E0001, E0002, E0005, E0044].\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3786818125-2382361537-3207726629-1104\\\\Device\\HarddiskVolume2\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler [E0009, E0012].\n* IP addresses: not observed [E0001-E0157].\n* Hashes: SHA256 F850ADCB0C90A0A7FD42A6E9363C53C4DD3782A4405CE5DE4290E7773016F5A7 and CDA2E89279FF56A47A345F2373E08C6FF07708C35E94B291BA9939606DDD2C4F [E0005, E0015].\n\n**Recommended checks:** \nNot observed [E0001-E0157].",
+ "input_tokens": 34125,
+ "output_tokens": 3010,
+ "seconds": 10.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2171,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

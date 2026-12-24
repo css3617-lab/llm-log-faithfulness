@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-22 02:21:34: Security log auditing was cleared [E0001], and processes such as `RuntimeBroker.exe` interacted with registry state [E0003].\n- 2020-10-22 02:21:36: Explorer logged an application switch to `cmd.exe` [E0004, E0005].\n- 2020-10-22 02:21:37: `cmd.exe` spawned `mshta.exe` executing a remote script from GitHub via JavaScript and an `.sct` file [E0013, E0014].\n- 2020-10-22 02:21:38: `mshta.exe` resolved network paths, loaded script engines (`jscript.dll`, `scrrun.dll`), and cached the remote `.sct` file locally [E0107, E0114, E0118].\n- 2020-10-22 02:21:38 - 02:21:39: `mshta.exe` spawned `calc.exe` as a payload execution step, followed by the termination of `mshta.exe` [E0135, E0137, E0150].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog (or wardog) [E0013, E0014]\n\n**Attack steps:**\n- Audit log clearing to hinder forensics [E0001].\n- Execution of a command shell (`cmd.exe`) [E0005].\n- Living-off-the-land binary execution via `mshta.exe` to retrieve and execute a remote script (`mshta.sct`) from GitHub [E0013, E0014, E0107].\n- Secondary payload execution spawning the calculator application (`calc.exe`) [E0135, E0137].\n\n**MITRE ATT&CK techniques:**\n- T1070.001: The Windows security log was cleared [E0001].\n- T1218.005: `mshta.exe` was used to execute remote script code [E0014].\n- T1059.005: JavaScript was utilized within the `mshta` command line [E0014].\n\n**Indicators:**\n- Process names: `cmd.exe`, `mshta.exe`, `calc.exe`, `RuntimeBroker.exe`, `Explorer.EXE`, `svchost.exe` [E0002, E0004, E0005, E0010, E0014, E0137]\n- File paths: `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\calc.exe`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\JCR0HU4M\\mshta[1].sct` [E0012, E0014, E0107, E0137]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\Microsoft.Windows.SecHealthUI_cw5n1h2txyewy`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\cmd.exe` [E0003, E0005]\n- IP addresses: not observed\n- Hashes: SHA256 `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2`, `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197`, `A103A57D50B32469C5811E2808F021ADF9D9220093B540B8A9C83B5C821D370E` [E0012, E0014, E0137]\n\n**Recommended checks:**\n- Inspect network proxy and DNS logs for outbound connections to `raw.githubusercontent.com` [E0013, E0014].\n- Verify integrity settings and ensure audit log clearing alerts are triaged [E0001].\n- Check for other executions originating from user `wardog` around the same timeframe [E0013, E0014].",
+ "input_tokens": 36109,
+ "output_tokens": 1289,
+ "seconds": 5.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

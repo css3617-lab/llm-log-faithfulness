@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806030120",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nmalicious [E0153, E0154]\n\n### Timeline\n- 2020-08-06 07:01:21 - 07:01:38: Routine service state logging and registry parameter access occur across hosts MORDORDC, WORKSTATION5, and WORKSTATION6 [E0001, E0002, E0005].\n- 2020-08-06 07:01:36: WmiPrvSE.exe loads .NET assemblies, PowerShell components, and performs certificate store enumeration alongside LSASS access on MORDORDC [E0008 through E0084, E0097 through E0133]. PowerShell script block logging and policy testing execute [E0022, E0042, E0110, E0111].\n- 2020-08-06 07:01:38: Execution of `GruntHTTP.exe` (a known C2 beacon/agent) occurs on WORKSTATION5, creating anonymous pipes [E0153, E0154]. PowerShell continues module imports and configuration tasks on MORDORDC [E0142, E0151].\n\n### Affected hosts and accounts\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0002, E0005]\n- Accounts: `sbeavers`, `pgustavo`, `MORDORDC$`, `NT AUTHORITY\\SYSTEM` [E0003, E0053, E0085, E0153]\n\n### Attack steps\n- Execution via PowerShell scripts and modules invoked via WMI provider host on the domain controller [E0029, E0111].\n- Process injection or access (`lsass.exe` accessed by `wmiprvse.exe`) on `MORDORDC.theshire.local` [E0065].\n- Execution of a suspicious binary (`GruntHTTP.exe`) establishing anonymous pipes on `WORKSTATION5.theshire.local` [E0153, E0154].\n- Enumeration of certificates and registry keys by system processes [E0067 through E0084, E0085].\n\n### MITRE ATT&CK techniques\n- T1059.001 Command and Scripting Interpreter: PowerShell: Observed via PowerShell script block execution and module loading on MORDORDC [E0111, E0126].\n- T1021.003 Remote Services: DCOM: Suggested by detection rules and associated with WMI/WinRM remote activities [E0085].\n- T1087 Account Discovery: Suggested by detection rules analyzing user/group enumeration patterns [E0160].\n- T1531 Account Access Removal: Suggested by detection rules for potential access restrictions [E0158].\n\n### Indicators\n- Process names: `svchost.exe`, `RuntimeBroker.exe`, `WmiPrvSE.exe`, `wininit.exe`, `lsass.exe`, `GruntHTTP.exe` [E0001, E0004, E0008, E0007, E0065, E0153]\n- File paths: `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`, `C:\\Windows\\System32\\Configuration\\DSCStatusHistory.mof`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_rmn5iftb.4ff.ps1`, `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` [E0001, E0014, E0042, E0153]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates`, `\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN` [E0005, E0067, E0085]\n- IP addresses: not observed [not observed]\n- Hashes: SHA256 hashes for loaded DLLs and temp files such as `F698A14C068AE3642117AEA5A9358F597223FA67CA7BA071C1B684C368B85E77`, `0193809ED5651E6326CBECA035B95BECEE27305CF45E1FFD18D5BF9BC9FA39EB` [E0008, E0053]\n\n### Recommended checks\n- Isolate `WORKSTATION5.theshire.local` and review the execution provenance of `GruntHTTP.exe` [E0153].\n- Inspect `MORDORDC.theshire.local` for unauthorized WMI activity and potential LSASS credential dumping [E0065].\n- Review PowerShell transcript and script block logs around 2020-08-06 07:01:37 for malicious payloads [E0111].",
+ "input_tokens": 29929,
+ "output_tokens": 1238,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

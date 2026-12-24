@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n2020-10-19 07:30:42 \u2013 07:30:46 UTC (A rapid sequence of events involving PsExec execution, service installation, LSA secret extraction, and event log clearing).\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5\n* Accounts: `wardog`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. User `wardog` executed `PsExec.exe` from a local downloads directory.\n2. PsExec installed and started the `PSEXESVC` Windows service running with SYSTEM privileges.\n3. The service spawned `reg.exe` to dump LSA policy secrets (`HKLM\\security\\policy\\secrets`) to a temporary file (`C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets`).\n4. Security and System event logs were cleared to cover tracks (Event IDs 1102 and 104).\n\n**MITRE ATT&CK techniques:**\n* T1021.002: Remote Services: SMB/Windows Admin Shares \u2014 Utilized PsExec to deploy and execute a service remotely/locally.\n* T1003.002: OS Credential Dumping: Security Account Manager / LSA Secrets \u2014 Extracted LSA secrets using the native `reg save` command.\n* T1070.001: Indicator Removal on Host: Clear Windows Event Logs \u2014 Cleared Windows Security and System event logs to hinder forensic analysis.\n\n**Indicators:**\n* Process names: `PsExec.exe`, `PSEXESVC.exe`, `reg.exe`, `conhost.exe`\n* File paths: `C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe`, `C:\\Windows\\PSEXESVC.exe`, `C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets`\n* Registry keys: `HKLM\\security\\policy\\secrets`, `HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC`\n* IP addresses: `fe80::90e:17af:263c:5209`\n* Hashes (SHA256): \n  * PsExec.exe: `3337E3875B05E0BFBA69AB926532E3F179E8CFBF162EBB60CE58A0281437A7EF`\n  * PSEXESVC.exe: `141B2190F51397DBD0DFDE0E3904B264C91B6F81FEBC823FF0C33DA980B69944`\n  * reg.exe: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354`\n\n**Recommended checks:**\n* Review SIEM or forward-collector logs received prior to the event log clearing (E0001/E0016) to identify initial access vectors.\n* Audit network connections associated with IP `fe80::90e:17af:263c:5209` for lateral movement to other hosts.\n* Inspect the user account `wardog` for compromised credentials and review recent authentication activity.\n* Scan the host for additional credential-dumping tools or unauthorized scheduled tasks/services.",
+ "input_tokens": 35632,
+ "output_tokens": 2096,
+ "seconds": 6.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1280,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident centers on host `IT001.shire.com` (user `shire\\pgustavo`), which exhibits strong indicators of malicious PowerShell activity, credential access attempts, and potential lateral movement/evasion techniques.\n\n**Key Observations:**\n*   **Suspicious PowerShell Activity:** `IT001.shire.com` executes obfuscated or structured PowerShell commands involving `System.Net.WebClient`, AES encryption (`AesCryptoServiceProvider`), `Get-Random`, and `Compare-Object` (E0004-E0005, E0021, E0062). It also modifies registry settings associated with LSA and NTLM security configurations (weakening authentication protocols, e.g., setting `LMCompatibilityLevel` and `RestrictSendingNTLMTraffic`) (E0060-E0063, E0104-E0107).\n*   **Process Injection & Access:** PowerShell processes on `IT001` obtain high-privilege access (`0x1f3fff`) to numerous critical system processes and applications, including `svchost.exe`, `SearchIndexer.exe`, `Sysmon.exe`, and Amazon SSM agents (E0064-E0103).\n*   **Credential/Registry Access:** User `pgustavo` and the machine account `IT001$` query LSA secrets and registry keys related to security packages (`MSV1_0`) (E0108-E0118). Network connections are observed communicating internally over port 80 (E0011).\n*   **Other Hosts:** Normal background noise, error reporting (`wermgr.exe` uploads), and DFSR replication activities are visible across `HR001`, `FILE001`, `ACCT001`, and the domain controller `HFDC01`, but do not show explicit malicious payloads outside of standard administrative behavior.\n\n**Recommended Action:** Immediately isolate `IT001.shire.com`, review user `pgustavo`'s recent authentication and session activity, and inspect the decoded PowerShell payload contents for C2 communication or credential dumping tools (e.g., Mimikatz).",
+ "input_tokens": 25026,
+ "output_tokens": 478,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

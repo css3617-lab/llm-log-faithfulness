@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-21 11:28:08: Audit log clearing and event log service state changes are recorded [E0001, E0002, E0003].\n- 2020-10-21 11:28:10: Explorer spawns or interacts with command shell, PowerShell, and utility processes via process access and registry tracking [E0004, E0005, E0006, E0007, E0008, E0009, E0010, E0011, E0012, E0013, E0014, E0015, E0016].\n- 2020-10-21 11:28:11: Execution of `reg.exe` to query Internet Explorer version information, followed by DLL loads and registry auditing events [E0017, E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039].\n- 2020-10-21 11:28:12: Continued PowerShell process access and UserAssist tracking [E0040, E0041, E0042].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog (also referenced as wardog) [E0017, E0019, E0030]\n\n**Attack steps:**\n- Clearing of event logs and modification of event log service states [E0001, E0002, E0003].\n- Process interaction and execution artifacts associated with command prompt and PowerShell via Explorer [E0005, E0011, E0014].\n- Software discovery by querying the registry for Internet Explorer version details using `reg.exe` [E0017, E0019].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: Execution of PowerShell commands and interaction with `powershell.exe` [E0011, E0040]\n- T1070.001: Clearing of Windows security and system event logs [E0001, E0002]\n- T1518: Querying registry keys via `reg.exe` to discover installed software versions [E0019]\n\n**Indicators:**\n- Process names: `svchost.exe`, `Explorer.EXE`, `conhost.exe`, `cmd.exe`, `InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe`, `powershell.exe`, `reg.exe`, `csrss.exe` [E0003, E0004, E0006, E0008, E0010, E0011, E0019, E0021]\n- File paths: `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\windows\\Explorer.EXE`, `C:\\windows\\system32\\conhost.exe`, `C:\\windows\\system32\\cmd.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\reg.exe` [E0003, E0004, E0006, E0008, E0011, E0019]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer`, `\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Internet Explorer` [E0004, E0017, E0032]\n- IP addresses: not observed\n- Hashes: SHA256 `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2`, MD5 `A094E2B38D3DD864B07580D243CB6E43`, SHA1 `A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE` (`sechost.dll`); SHA256 `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354`, MD5 `601BDDF7691C5AF626A5719F1D7E35F1`, SHA1 `EB3B03616EEE42F16D0703F64DE23E7E34FE8524` (`reg.exe`) [E0018, E0019]\n\n**Recommended checks:**\n- Inspect host WORKSTATION5 for additional unauthorized log clearing activities or tampering with event log services [E0001, E0002].\n- Review process execution history for user `wardog` to identify the parent scripts or initial access vectors leading to `cmd.exe` and PowerShell execution [E0011, E0019].\n- Check for follow-on discovery commands or lateral movement attempts originating from WORKSTATION5 [E0019].",
+ "input_tokens": 6489,
+ "output_tokens": 1496,
+ "seconds": 4.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

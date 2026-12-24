@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-18 23:49:40: Background service and process activity occurs on the host, including registry and process access events [E0016].\n- 2020-10-18 23:50:04: PowerShell execution is observed, interacting with the system and loading management assemblies [E0025, E0037, E0063].\n- 2020-10-18 23:50:05 - 23:50:06: PowerShell spawns `rundll32.exe` to execute `comsvcs.dll` for dumping LSASS memory to a file in the user's temp directory [E0009, E0066, E0088, E0098].\n- 2020-10-18 23:50:06: The `rundll32.exe` process terminates after completing the memory dump [E0103].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Accounts: wardog, WORKSTATION5$ [E0001, E0009, E0014]\n\n**Attack steps:**\n- A user account executes PowerShell on the endpoint [E0025, E0066].\n- PowerShell invokes `rundll32.exe` to load `comsvcs.dll` with the `MiniDump` argument targeting the PID of `lsass.exe` [E0009].\n- The utility accesses `lsass.exe` process memory and creates a memory dump file at the specified temporary path [E0088, E0098].\n\n**MITRE ATT&CK techniques:**\n- T1003.001 OS Credential Dumping: LSASS Memory: Observed via `comsvcs.dll` called by `rundll32.exe` to dump LSASS process memory [E0009, E0098].\n- T1036 Masquerading: Not observed.\n- T1059.001 Command and Scripting Interpreter: PowerShell: Observed through PowerShell execution preceding the process spawn [E0025, E0066].\n- T1218.011 System Binary Proxy Execution: Rundll32: Observed via `rundll32.exe` being used to execute `comsvcs.dll` functionality [E0009, E0066].\n\n**Indicators:**\n- Process names: `powershell.exe`, `rundll32.exe`, `lsass.exe`, `comsvcs.dll` [E0003, E0009, E0025, E0066]\n- File paths: `C:\\Windows\\System32\\rundll32.exe`, `C:\\windows\\System32\\comsvcs.dll`, `C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\lsass.exe` [E0003, E0009, E0025]\n- Registry keys: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475` [E0007, E0010, E0019]\n- IP addresses: Not observed\n- Hashes: SHA1 hashes for `rundll32.exe` (`7662A8D2F23C3474DEC6EF8E2B0365B0B86714EE`), `imagehlp.dll`, `comsvcs.dll`, and related system binaries as logged in Sysmon EventID 7 events [E0066, E0068, E0078]\n\n**Recommended checks:**\n- Inspect the user's temporary directory for the presence of `lsass-comsvcs.dmp` or other unexpected dump files [E0088].\n- Review authentication logs for any anomalous lateral movement or credential abuse originating from the `wardog` account.\n- Investigate the parent PowerShell script content to determine how the execution was initiated.",
+ "input_tokens": 16644,
+ "output_tokens": 1054,
+ "seconds": 5.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

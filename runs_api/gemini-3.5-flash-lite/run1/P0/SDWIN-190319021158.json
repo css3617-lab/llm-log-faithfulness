@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nOn September 21, 2020, between 23:35:34 and 23:36:10, suspicious post-compromise reconnaissance activity was detected originating from user `pgustavo` on host `WORKSTATION5.theshire.local`. \n\n**Key Activity Timeline:**\n*   **Obfuscated Execution:** PowerShell executed an encoded command (`-enc`) leveraging .NET cryptography (`AesCryptoServiceProvider`), suggesting payload unpacking or communication decryption.\n*   **Discovery & Enumeration:** The PowerShell process spawned `net.exe` and `net1.exe` to execute domain enumeration (`net user /domain`). \n*   **Domain Controller Targeting:** Activity quickly propagated to the domain controller (`MORDORDC.theshire.local`). Logs show Kerberos ticket requests (Event 4769), network logon (LogonType 3), IPC$ administrative share access, and explicit queries against the SAM domain database (`samr` pipe access and Event 4661), confirming active Active Directory enumeration.\n*   **Noise:** Routine background processes (Azure Network Watcher agent and Office ClickToRun telemetry) were also logged during the tail end of the window.\n\n**Analyst Recommendation:**\n1.  Isolate `WORKSTATION5.theshire.local` from the network.\n2.  Decode the PowerShell base64 payload to identify specific toolsets (e.g., PowerView/BloodHound).\n3.  Audit account `pgustavo` for unauthorized access or lateral movement across the domain.",
+ "input_tokens": 30405,
+ "output_tokens": 1275,
+ "seconds": 5.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 940,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

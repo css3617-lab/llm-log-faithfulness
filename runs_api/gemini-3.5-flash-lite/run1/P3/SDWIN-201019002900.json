@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- On 2020-10-19 at 04:28:25, `cmd.exe` was launched via `Explorer.EXE` by user `wardog` on `WORKSTATION5` [E0011, E0012, E0013].\n- At 04:28:31, `esentutl.exe` was executed via command line by user `wardog` to copy the SAM registry hive using volume shadow copies (`esentutl.exe /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM`) [E0007, E0019].\n- Between 04:28:31 and 04:28:36, Volume Shadow Copy Service (`vssvc.exe`) operations, snapshot creation, and registry modifications occurred to facilitate the file copy [E0039 through E0194].\n\n**Affected hosts and accounts:**\n- Hostname: `WORKSTATION5` [E0001]\n- Accounts: `wardog`, `WORKSTATION5$` [E0001, E0002]\n\n**Attack steps:**\n- The user `wardog` launched `cmd.exe` from `Explorer.EXE` [E0011, E0019].\n- The user accessed the Local Security Authority (LSA) registry keys [E0004, E0005].\n- The built-in utility `esentutl.exe` was used with the `/vss` and `/y` switches to copy the SAM hive from `C:\\windows/system32/config/SAM` to `C:\\ProgramData\\SAM` via volume shadow copy [E0007, E0019].\n- Volume Shadow Copy Service (`vssvc.exe`) activity and associated diagnostic registry keys were invoked to interact with the snapshot [E0063, E0079].\n\n**MITRE ATT&CK techniques:**\n- T1003.002 OS Credential Dumping: Security Account Manager: `esentutl.exe` was used to copy the SAM registry hive for credential access [E0007, E0019].\n- T1003.003 OS Credential Dumping: NTDS: not observed\n- T1105 Ingress Tool Transfer: not observed\n- T1218 System Binary Proxy Execution: `esentutl.exe` was utilized to perform unauthorized actions via a signed binary [E0007, E0019].\n- T1490 Inhibit System Recovery: not observed\n\n**Indicators:**\n- Process names: `cmd.exe`, `esentutl.exe`, `vssvc.exe`, `SearchIndexer.exe`, `csrss.exe`, `conhost.exe` [E0007, E0017, E0018, E0021, E0059, E0068]\n- File paths: `C:\\windows\\system32\\cmd.exe`, `C:\\Windows\\System32\\esentutl.exe`, `C:\\windows/system32/config/SAM`, `C:\\ProgramData\\SAM`, `C:\\windows\\system32\\vssvc.exe` [E0007, E0011, E0015, E0019, E0059]\n- Registry keys: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\cmd.exe`, `HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\\` [E0004, E0012, E0062]\n- IP addresses: not observed\n- Hashes: SHA1 `84D6F989C265677627306E01E5A2525E39B176B1`, MD5 `A9DF466F89B546452C955C6DFC91BF0F`, SHA256 `8A0BF768502C8006CEAC62E3F1564E6893595170A4601E89B0F67C574EC98C41` (for `esentutl.exe`) [E0015]\n\n**Recommended checks:**\n- Inspect `C:\\ProgramData\\SAM` for the presence of the copied SAM database file and remove it immediately.\n- Review user account `wardog` activity for further unauthorized access or lateral movement.\n- Check for other executions of `esentutl.exe` across the enterprise.",
+ "input_tokens": 28557,
+ "output_tokens": 1188,
+ "seconds": 5.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

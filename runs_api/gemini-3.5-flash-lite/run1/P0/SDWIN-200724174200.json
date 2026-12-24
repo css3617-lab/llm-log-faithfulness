@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\n* **Source Host:** `WORKSTATION5.theshire.local` (User: `THESHIRE\\pgustavo`)\n* **Target Host:** `WORKSTATION6.theshire.local` (172.18.39.6)\n* **Activity:** Lateral Movement via WMI / PowerShell\n\n**Timeline of Events:**\n1. **Execution:** At `01:43:50`, user `pgustavo` executed a custom or tooling binary named `MoveWMI.exe` from their Desktop on `WORKSTATION5`, targeting the remote IP address `172.18.39.6` (`WORKSTATION6`). This was invoked via PowerShell (`E0002`, `E0100`).\n2. **Registry & WMI Activity:** Simultaneous registry interactions and WMI service staging occurred. `WORKSTATION6` recorded WMI activity initializing (`E0057`) followed by the spawning of `WmiPrvSE.exe` (`E0058`) and modifications to CIMOM and HKCR registry keys (`E0041`, `E0087`). \n3. **Authentication & Network:** Kerberos ticket requests (`4769`) were observed against the domain controller (`MORDORDC`) for `WORKSTATION6$` (`E0116`), alongside internal network traffic over SMB and RPC ports between the two workstations (`E0128`).\n4. **Persistence/Execution Artifacts:** Prefetch files (`.pf`) were created on both hosts for `MoveWMI.exe` and `WMIPrvSE.exe` (`E0136`, `E0138`). Shortly after, WMI consumer process `scrcons.exe` was spawned on `WORKSTATION6`, indicating potential WMI-based event consumer execution or persistence setup (`E0148`).\n\n**SOC Recommendation:** \nIsolate `WORKSTATION5` and `WORKSTATION6` immediately. Investigate the provenance and hash of `MoveWMI.exe` (`SHA256: 794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288`), and audit WMI permanent event subscriptions on `WORKSTATION6` for unauthorized persistence.",
+ "input_tokens": 35049,
+ "output_tokens": 536,
+ "seconds": 2.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

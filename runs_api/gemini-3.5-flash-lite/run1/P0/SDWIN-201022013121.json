@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022013121",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary: WORKSTATION5**\n\n* **Initial Activity:** The incident on host `WORKSTATION5` begins with potential defense evasion via event log clearing (Security Event ID 1102, System Event ID 104) executed by user `wardog`.\n* **Execution & Staging:** Windows Explorer (`Explorer.EXE`) launches **PowerShell** (`powershell.exe`). PowerShell performs network reconnaissance (resolving internal/external domains like `github.com`), initiates outbound HTTPS connections to external IPs, and writes a control panel applet file to disk (`C:\\ProgramData\\calc.cpl`).\n* **Lateral Movement / Local Applet Execution:** PowerShell then spawns `control.exe` to execute the malicious `.cpl` file (`\"C:\\windows\\system32\\control.exe\" C:\\ProgramData\\calc.cpl`). \n* **Process Injection & Squatting:** `control.exe` subsequently spawns `rundll32.exe` (both 64-bit and 32-bit variants via SysWOW64) to process `calc.cpl` using standard execution techniques (e.g., `Shell32.dll,Control_RunDLL`). Throughout this chain, process access events (Sysmon Event ID 10) indicate potential process injection/access between `svchost.exe`, `control.exe`, and `rundll32.exe` with high privileges (`0x1fffff`).\n\n**Analyst Recommendation:** \nIsolate `WORKSTATION5`. Investigate the user context (`wardog`), inspect the contents of `C:\\ProgramData\\calc.cpl` for malicious payloads, and review outbound network connections made by PowerShell for potential C2 activity.",
+ "input_tokens": 35601,
+ "output_tokens": 372,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

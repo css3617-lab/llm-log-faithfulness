@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-29 08:23:17: Explorer interacts with PowerShell and clears security logs [E0001, E0007].\n- 2020-10-29 08:23:19: Command prompt (`cmd.exe`) execution is recorded via AppSwitched and process interaction [E0010, E0011].\n- 2020-10-29 08:23:20: `SharpView.exe` is executed by user `pgustavo` via `cmd.exe` with the argument `Get-ObjectAcl -SamAccountName \"Domain Admins\"` [E0014, E0015].\n- 2020-10-29 08:23:21 - 08:23:22: `SharpView.exe` loads .NET assemblies, creates temporary files, performs LDAP queries, and communicates over network port 389 [E0046, E0084, E0134, E0136].\n- 2020-10-29 08:23:21: `SharpView.exe` terminates [E0132].\n\n**Affected hosts and accounts:**\n- Hostname: `WORKSTATION5.theshire.local` [E0001]\n- Account: `THESHIRE\\pgustavo` [E0015]\n\n**Attack steps:**\n- Execution of commands and scripts via command interpreter [E0011, E0015].\n- Clearing of Windows event logs to hinder analysis [E0007].\n- Discovery of Active Directory objects and access control lists (ACLs) targeting \"Domain Admins\" using SharpView [E0014, E0015].\n- Network and LDAP enumeration against a domain controller (`172.18.38.5`) [E0134, E0136].\n\n**MITRE ATT&CK techniques:**\n- T1059 Command and Scripting Interpreter: Adversaries may abuse command and script interpreters to execute commands, scripts, or binaries [E0011].\n- T1069.002 Permission Groups Discovery: Domain Groups: Adversaries may attempt to find domain-level groups and permission settings [E0014].\n- T1033 System Owner/User Discovery: Adversaries may attempt to identify the primary user or logged-in user on a system [E0015].\n- T1049 System Network Connections Discovery: Adversaries may attempt to get a listing of network connections [E0136].\n- T1135 Network Share Discovery: Adversaries may look for folders and drives shared on remote systems [not observed].\n- T1482 Domain Trust Discovery: Adversaries may attempt to gather information on domain trust relationships [not observed].\n- T1490 Inhibit System Recovery: Adversaries may delete or remove built-in data and turn off recovery services [E0007].\n- T1001.003 Data Obfuscation: Protocol or Service Impersonation: Adversaries may impersonate legitimate protocols to disguise C2 [not observed].\n\n**Indicators:**\n- Process names: `powershell.exe`, `cmd.exe`, `SharpView.exe`, `lsass.exe` [E0001, E0011, E0015, E0090]\n- File paths: `C:\\ProgramData\\SharpView.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\ba9ea7344a4a5f591d6e5dc32a13494b\\6c9254b82dc34bf3bcc88fa65afa41d3.dll` [E0015, E0084]\n- Registry keys: `HKU\\S-1-5-21-3140987116-517580383-2541594433-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\...` [E0004]\n- IP addresses: Source `172.18.39.5`, Destination `172.18.38.5` (port 389) [E0136]\n- Hashes: MD5 `9E603A578175982BFB507A733BD0B0E0`, SHA256 `2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593` (SharpView.exe) [E0015]\n\n**Recommended checks:**\n- Inspect domain controller logs for unusual LDAP queries originating from `WORKSTATION5.theshire.local`.\n- Review authentication and privilege escalation attempts for user `pgustavo`.\n- Check for persistence mechanisms or further lateral movement from `WORKSTATION5.theshire.local`.",
+ "input_tokens": 29593,
+ "output_tokens": 1208,
+ "seconds": 9.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

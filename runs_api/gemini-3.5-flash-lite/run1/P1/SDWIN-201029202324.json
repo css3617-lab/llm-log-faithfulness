@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-29 08:23:17: User activity observed via PowerShell interaction and UserAssist/Shell bag registry updates.\n* 2020-10-29 08:23:18: Security log clearance attempted (`EventID=1102`).\n* 2020-10-29 08:23:19 - 08:23:20: Execution of `cmd.exe` followed by the launch of `SharpView.exe` executing domain enumeration commands.\n* 2020-10-29 08:23:20 - 08:23:23: `SharpView.exe` loads .NET assemblies, queries Active Directory via LDAP (port 389) against the domain controller, and writes cache files.\n\n**Affected hosts and accounts:**\n* **Host:** `WORKSTATION5.theshire.local` (IP: `172.18.39.5`)\n* **Account:** `THESHIRE\\pgustavo`\n* **Target Domain Controller:** `MORDORDC.THESHIRE.LOCAL` (IP: `172.18.38.5`)\n\n**Attack steps:**\n1. **Defense Evasion:** An audit log clearing event (`EventID=1102`) occurs, attempting to wipe security event logs.\n2. **Execution:** The user launches the command shell (`cmd.exe`) which subsequently executes `SharpView.exe` (a .NET port of PowerView) from `C:\\ProgramData\\`.\n3. **Discovery:** `SharpView.exe` executes commands such as `Get-ObjectAcl -SamAccountName \"Domain Admins\"` to query Access Control Lists for privileged groups.\n4. **Network Connection:** The tool performs DNS lookups and establishes LDAP connections over TCP port 389 to query the domain controller (`MORDORDC.THESHIRE.LOCAL`).\n\n**MITRE ATT&CK techniques:**\n* **T1078 - Valid Accounts:** `THESHIRE\\pgustavo` was used to authenticate and execute enumeration commands on the workstation.\n* **T1070.001 - Indicator Removal on Host: Clear Windows Event Logs:** Security log clearance detected via EventID 1102.\n* **T1059.003 - Command and Scripting Interpreter: Windows Command Shell:** Execution of commands via `cmd.exe`.\n* **T1087.002 - Account Discovery: Domain Account:** Enumeration of domain objects and accounts via SharpView.\n* **T1069.002 - Permission Groups Discovery: Domain Groups:** Querying object ACLs for high-privilege groups like \"Domain Admins\".\n* **T1018 - Remote System Discovery:** LDAP queries performed to discover domain controllers and network resources.\n\n**Indicators:**\n* **Process Names:** `SharpView.exe`, `cmd.exe`, `powershell.exe`\n* **File Paths:** `C:\\ProgramData\\SharpView.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\SchCache\\MORDORDC.THESHIRE.LOCAL.sch`\n* **IP Addresses:** `172.18.39.5` (Source), `172.18.38.5` (Destination Domain Controller)\n* **File Hashes (SharpView.exe):** \n  * MD5: `9E603A578175982BFB507A733BD0B0E0`\n  * SHA1: `7372893A8D936DFBADD279C95F43B29EF0E408F0`\n  * SHA256: `2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` from the network to prevent further internal reconnaissance or lateral movement.\n* Investigate account `THESHIRE\\pgustavo` for signs of compromise, credential dumping, or unauthorized privilege escalation.\n* Review Active Directory audit logs around 08:23 UTC for abnormal LDAP queries or modifications made to Domain Admin object ACLs.\n* Scan other endpoints for the presence of `SharpView.exe` using the provided file hashes.",
+ "input_tokens": 29184,
+ "output_tokens": 1044,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

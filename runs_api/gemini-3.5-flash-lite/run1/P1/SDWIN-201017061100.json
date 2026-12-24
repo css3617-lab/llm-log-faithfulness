@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201017061100",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-18 06:17:00 \u2013 06:17:02:** User `wardog` interacts with applications and launches `cmd.exe` from `Explorer.EXE`.\n* **2020-10-18 06:17:03:** `cmd.exe` spawns `WMIC.exe` to execute an XSL script hosted remotely via GitHub. `WMIC.exe` resolves `raw.githubusercontent.com`, performs an outbound HTTPS connection, accesses local system internals/registry, and interacts with `lsass.exe`.\n* **2020-10-18 06:17:06:** Execution concludes with the termination of `calc.exe`.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5\n* **Accounts:** WORKSTATION5\\wardog, SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. **Execution:** The user launches `cmd.exe`, which subsequently executes `WMIC.exe` pointing to a remote XSL transformation script (Atomic Red Team test pattern).\n2. **Defense Evasion / Living off the Land:** `WMIC.exe` is leveraged to execute script code via a remote URL (`wmicscript.xsl`), bypassing standard script execution blocks.\n3. **Discovery & Access:** The process queries local network configurations, certificate stores, and registry keys, while exhibiting suspicious process access to `lsass.exe`.\n\n**MITRE ATT&CK techniques:**\n* **T1220:** XSL Script Processing - `WMIC.exe` was used with the `/FORMAT` parameter to fetch and execute a remote XSL script.\n* **T1047:** Windows Management Instrumentation - Utilized `wmic` command-line utility for execution.\n* **T1003.001:** OS Credential Dumping: LSASS Memory - Observed `WMIC.exe` interacting with `lsass.exe` with suspicious access masks.\n\n**Indicators:**\n* **Process Names:** `WMIC.exe`, `cmd.exe`, `calc.exe`, `wmiprvse.exe`\n* **File Paths:** `C:\\Windows\\System32\\wbem\\WMIC.exe`, `C:\\Windows\\System32\\calc.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap`\n* **IP Addresses / Domains:** `151.101.248.133`, `raw.githubusercontent.com`\n* **Hashes (WMIC.exe):** MD5: `29B7D02A3B5F670B5AF2DAF008810863`, SHA256: `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72`\n\n**Recommended checks:**\n* Inspect network proxy or firewall logs for outbound connections from `WORKSTATION5` to `151.101.248.133` or `raw.githubusercontent.com`.\n* Review endpoint security alerts for potential credential dumping activity stemming from PID interactions with `lsass.exe`.\n* Audit user `wardog` activity for unauthorized execution of administrative utilities and scripts.",
+ "input_tokens": 34403,
+ "output_tokens": 794,
+ "seconds": 5.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

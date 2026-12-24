@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220708104215",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious\n\nTimeline:\n- 2022-08-04 07:51:04: An event log access attempt is made by user pedro [E0008].\n- 2022-08-04 07:51:04: The payload execution attempts to modify the EventLog service start type in the registry [E0009].\n- 2022-08-04 07:51:12 - 07:51:16: PowerShell is used to query event logs using Get-WinEvent [E0012, E0013, E0015, E0016].\n- 2022-08-04 08:20:54: The executable payload spawns `cmd.exe` and `conhost.exe` [E0034, E0044].\n- 2022-08-04 08:21:07 - 08:21:16: The command line utility `reg.exe` is executed to disable the EventLog service by setting its Start value to 4 [E0103, E0105, E0120].\n- 2022-08-04 08:21:24 - 08:21:33: PowerShell runs commands to query application and security logs [E0126, E0132, E0133].\n- 2022-08-04 08:36:50: The payload executes and loads .NET CLR and Windows Defender modules [E0154, E0158, E0162].\n\nAffected hosts and accounts:\n- Hostname: Pedro01 [E0001]\n- Accounts: PEDRO01\\IT01-Pedro, PEDRO01\\pedro, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\LOCAL SERVICE [E0001, E0004, E0009, E0014]\n\nAttack steps:\n- An executable payload located in the user's downloads folder executed and spawned command interpreters (`cmd.exe` and `conhost.exe`) [E0034, E0044].\n- The attacker or payload modified the Windows registry to disable the EventLog service by setting its Start parameter to 4 [E0009, E0103, E0120].\n- PowerShell scripts were executed to query event logs across Application and Security channels [E0015, E0016, E0132, E0133].\n- The payload loaded common .NET runtime libraries and scanned system components [E0158, E0162].\n\nMITRE ATT&CK techniques:\n- T1059.001: PowerShell execution was observed querying event logs and running script blocks [E0012, E0128].\n- T1562.001: The EventLog service start configuration was modified via the registry to disable logging [E0009, E0120].\n- T1204.002: A malicious payload executed from the user downloads directory (`payload.exe`) [E0034].\n- T1070.001: PowerShell and utilities were used to clear or query event logs to impair defenses [E0015, E0016].\n\nIndicators:\n- Process names: `payload.exe`, `cmd.exe`, `conhost.exe`, `reg.exe`, `PowerShell_ISE.exe` [E0009, E0034, E0044, E105, E0028]\n- File paths: `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\reg.exe` [E0009, E0034, E0105]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\EventLog\\Start`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0009, E0014]\n- IP addresses: not observed\n- Hashes: SHA256 `D0CEB18272966AB62B8EDFF100E9B4A6A3CB5DC0F2A32B2B18721FEA2D9C09A5` (payload.exe/cmd), SHA256 `B211C25BF0B10A82B47E9D8DA12155AAD95CFF14CEBDA7C4ACB35A94B433DDFB` (reg.exe) [E0034, E0105]\n\nRecommended checks:\n- Isolate host Pedro01 from the network for forensic analysis.\n- Investigate the source and delivery mechanism of `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`.\n- Review Active Directory logs for any lateral movement or credential access from user accounts `pedro` and `IT01-Pedro`.\n- Verify if the EventLog service has been successfully re-enabled and check for missing event log gaps during the incident window.",
+ "input_tokens": 33468,
+ "output_tokens": 1245,
+ "seconds": 5.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

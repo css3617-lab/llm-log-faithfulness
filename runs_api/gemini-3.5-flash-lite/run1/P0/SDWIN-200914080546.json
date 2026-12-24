@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nThis incident involves lateral movement and local account creation executed from `WORKSTATION5.theshire.local` by user `THESHIRE\\pgustavo`. \n\n**Key Activity Timeline:**\n1. **PowerShell Execution & Obfuscation:** At `12:06:02`, `WORKSTATION5` executed an encoded PowerShell command (Event ID 4103) leveraging WMI. \n2. **Remote Process Creation (WMI):** PowerShell invoked `WMIC.exe` to execute a remote process creation command against a peer host, `WORKSTATION6.theshire.local` (Event ID 1). \n3. **Backdoor Account Creation:** The remote command executed `net.exe` on `WORKSTATION6` to create a local backdoor account with administrative intent: `net user /add backdoor paw0rd1` (subsequently referenced with a variation `pa$$w0rd1` in PowerShell logs).\n4. **Supporting Artifacts:** Domain controller and workstation logs show typical supporting activities, including local ADWS/LSASS queries on `MORDORDC` and DLL loads associated with WMI (`WmiPrvSE.exe`) and command shell execution (`conhost.exe`).\n\n**SOC Recommendation:**\n* Isolate `WORKSTATION5` and `WORKSTATION6` immediately.\n* Review user `THESHIRE\\pgustavo`'s session for compromised credentials.\n* Audit and disable the newly created `backdoor` user account across the domain.\n* Analyze the captured PowerShell encoded payload for further malicious artifacts.",
+ "input_tokens": 35046,
+ "output_tokens": 343,
+ "seconds": 6.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

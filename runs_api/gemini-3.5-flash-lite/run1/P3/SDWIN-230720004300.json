@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0085, E0094]\n\n**Timeline:**\n- 2023-07-19 05:32:49: PowerShell operational logs show command invocations including `Get-Date` and `Collection-Start.ps1` [E0002, E0003, E0004].\n- 2023-07-19 05:32:58 - 05:33:01: Windows Explorer creates `launcher.exe` on the Administrator desktop and executes it [E0020, E0076].\n- 2023-07-19 05:33:01: Execution of SmartScreen and subsequent process creation of an encoded PowerShell script (`powershell -noP -sta -w 1 -enc ...`) along with `conhost.exe` [E0022, E0085, E0094, E0098, E0105].\n\n**Affected hosts and accounts:**\n- Hostname: DC01.pandalab.com [E0001]\n- Accounts: PANDALAB\\Administrator, NT AUTHORITY\\SYSTEM, DC01$ [E0005, E0021, E0082]\n\n**Attack steps:**\n- Execution of initial PowerShell commands and scripts [E0002, E0003].\n- Dropping and execution of a binary named `launcher.exe` via Explorer [E0020, E0076].\n- Execution of an obfuscated PowerShell script with AMSI bypass techniques (`-enc`) spawned by the launcher [E0085, E0094].\n- Spawning of `conhost.exe` to support the command-line interface [E0098, E0105].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell commands and encoded scripts were executed [E0002, E0085, E0094].\n- T1204.002: A user executed `launcher.exe` from the desktop [E0076].\n- T1140: PowerShell script utilized AMSI bypass and encoded command strings [E0085, E0094].\n- T1202: Use of built-in binaries like `conhost.exe` for command execution support [E0098, E0105].\n\n**Indicators:**\n- Process names: `launcher.exe`, `powershell.exe`, `smartscreen.exe`, `conhost.exe`, `svchost.exe`, `Explorer.EXE` [E0005, E0022, E0076, E0082, E0094, E0098]\n- File paths: `C:\\Users\\Administrator\\Desktop\\launcher.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\Windows\\System32\\smartscreen.exe` [E0020, E0076, E0094, E0105]\n- Registry keys: `HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\Microsoft.Windows.Explorer`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0005, E0093]\n- IP addresses: not observed\n- Hashes: SHA256 `019507275D0317C6093114C69FE0EE8BF5FA4D78141653C9BADB7FD2A7FCF8AA` (smartscreen.exe), SHA256 `5F87065D21D607C0464287824156447BD0E475485824F40856E3EEE777D07E2F` (`launcher.exe`), SHA256 `1C84C8632C5269F24876ED9F49FA810B49F77E1E92E8918FC164C34B020F9A94` (powershell.exe) [E0022, E0076, E0094]\n\n**Recommended checks:**\n- Inspect the contents of `C:\\Users\\Administrator\\Desktop\\launcher.exe` and decode the base64 PowerShell command payload to identify malicious intent [E0020, E0085].\n- Review process tree and network connections originating from `DC01.pandalab.com` around `2023-07-19 05:33:01` for potential C2 communications [E0001, E0085].\n- Check for persistence mechanisms established via scheduled tasks or registry run keys following the execution of `launcher.exe` [E0076].",
+ "input_tokens": 34471,
+ "output_tokens": 1242,
+ "seconds": 6.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

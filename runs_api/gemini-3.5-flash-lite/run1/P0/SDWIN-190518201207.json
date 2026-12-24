@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nA security incident involving potential internal reconnaissance and domain enumeration was detected originating from host `WORKSTATION6.theshire.local` under the user context `THESHIRE\\sbeavers`. \n\n**Key Activity Timeline & Findings:**\n* **PowerShell Execution & Reconnaissance:** At `08:09:16`, obfuscated PowerShell commands (`-enc`) were executed on `WORKSTATION6`, leading to the execution of native discovery tools (`net.exe` and `net1.exe`) querying domain privileges via the command `net group \"Domain Admins\" /domain`.\n* **LSASS Interaction:** Sysmon logs capture `net1.exe` interacting with local security authority processes (`lsass.exe`) and accessing named pipes (`\\lsass`), indicative of credential harvesting or enumeration techniques.\n* **Active Directory & SAM-R Enumeration:** Following the local commands, user `sbeavers` authenticated to the Domain Controller (`MORDORDC.theshire.local`, IP `172.18.38.5`) from `WORKSTATION6` (`172.18.39.6`) via SMB (Logon Type 3). Event logs indicate access to the `IPC$` share and the `samr` relative target, typical of remote Security Account Manager database querying (often associated with tools like BloodHound or enum4linux).\n* **Domain Controller Activity:** Earlier logs show normal replication/service activity on the DC (`MORDORDC`), but coincided with SYSVOL policy reads (`gpt.ini`) around `08:08:50`.\n\n**Analyst Recommendation:**\nIsolate `WORKSTATION6.theshire.local`, review the full PowerShell script block logs for user `sbeavers`, and investigate potential credential compromise or unauthorized enumeration tools (e.g., BloodHound collectors) running in the environment.",
+ "input_tokens": 28674,
+ "output_tokens": 551,
+ "seconds": 7.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 152,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

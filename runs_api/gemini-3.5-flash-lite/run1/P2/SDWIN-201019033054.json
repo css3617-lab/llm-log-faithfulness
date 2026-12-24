@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict**: malicious [E0003, E0013]\n\n**Timeline**:\n* Events occurred between 2020-10-19 07:30:42 and 2020-10-19 07:30:46 [E0018, E0167].\n\n**Affected hosts and accounts**:\n* Host: WORKSTATION5 [E0001]\n* Accounts: wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM [E0003, E0008, E0102]\n\n**Attack steps**:\n* User wardog initiated PsExec to execute a command line utility locally [E0003, E0029].\n* An IPC share connection was established involving IP address fe80::90e:17af:263c:5209 [E0011, E0012].\n* The PSEXESVC service was created, installed, and executed under system privileges [E0007, E0102].\n* The `reg.exe` tool was utilized to save LSA security policy secrets to a temporary directory file [E0013, E0147].\n* The security audit log was cleared [E0001].\n\n**MITRE ATT&CK techniques**:\n* T1021.002: Remote Services: SMB/Windows Admin Shares was used via PsExec service deployment [E0003, E0007].\n* T1003.004: OS Credential Dumping: LSA Secrets via registry hive dumping using `reg save` [E0003, E0013].\n* T1070.001: Indicator Removal on Host via clearing of the Security event log [E0001].\n\n**Indicators**:\n* Process names: PsExec.exe, PSEXESVC.exe, reg.exe, conhost.exe, cmd.exe, services.exe [E0003, E0010, E0013, E0014, E0087]\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets, C:\\Windows\\PSEXESVC.exe, C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe [E0003, E0010, E0024]\n* Registry keys: HKLM\\security\\policy\\secrets, HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC [E0003, E0087]\n* IP addresses: fe80::90e:17af:263c:5209 [E0011]\n* Hashes: MD5=27304B246C7D5B4E149124D5F93C5B01 (PsExec.exe), MD5=75B55BB34DAC9D02740B9AD6B6820360 (PSEXESVC.exe) [E0029, E0102]\n\n**Recommended checks**:\n* Audit network traffic originating from the IPv6 address for potential lateral movement [E0011].\n* Check for further unauthorized access or credential compromise given the LSA secrets dump [E0013].\n* Investigate the circumstances surrounding the cleared security event log [E0001].",
+ "input_tokens": 35689,
+ "output_tokens": 3452,
+ "seconds": 9.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2655,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

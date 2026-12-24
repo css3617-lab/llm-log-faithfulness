@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2022-09-22 08:22:31 - 08:22:32:** Background noise and routine telemetry observed on `WORKSTATION6` (Office ClickToRun, service prefetch).\n* **2022-09-22 08:22:43:** PowerShell execution begins on `WORKSTATION5` under user `pgustavo`, initializing AES encryption and utility structures.\n* **2022-09-22 08:22:44:** PowerShell invokes `csc.exe` and `cvtres.exe` to compile dynamic C# code (`swetvsln`, `avdbqyi5`, `tbj1ab1i`), adjusts process privileges, accesses LSASS (`AccessMask=0x1f3fff`), and queries SAM registry keys (`HKLM:\\SAM`).\n* **2022-09-22 08:22:48:** PowerShell outputs extracted credential hashes (SAM/bootkey extraction).\n* **2022-09-22 08:22:52 - 08:23:28:** Routine task scheduling and service activity on `WORKSTATION6` and `MORDORDC`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution & Obfuscation:** PowerShell executed encoded scripts to perform in-memory compilation via `csc.exe`.\n2. **Defense Evasion / Privilege Escalation:** Adjusted token privileges using custom C# code to enable administrative access capabilities.\n3. **Credential Dumping:** Accessed `lsass.exe` and queried the SAM registry hive (`HKLM:\\SAM`) to extract account hashes (NTLM hash for user `wardog` observed in output).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used to execute malicious scripts and commands.\n* **T1143 / T1027:** Use of encoded commands and temporary file compilation (`csc.exe`).\n* **T1003.001:** LSASS memory access for credential theft.\n* **T1003.002:** SAM database querying to extract local account credentials.\n* **T1134:** Access token manipulation/privilege adjustment via `AdjPriv`.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `csc.exe`, `cvtres.exe`, `lsass.exe`\n* **File paths:** `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\swetvsln\\`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\avdbqyi5\\`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\tbj1ab1i\\`\n* **Registry keys:** `HKLM:\\SAM\\SAM\\Domains\\Account`, `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa\\`\n* **IP addresses:** None external (Localhost `::1` noted on DC)\n* **Hashes:** \n  * `csc.exe` SHA256: `C5270C0D8718C66382240DB538F9BACDED8DB55424768C2D942A6210B96B2720`\n  * `cvtres.exe` SHA256: `1FE531EAC592B480AA4BD16052B909C3431434F17E7AE163D248355558CE43A6`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` immediately.\n* Force a password reset for user `pgustavo` and the compromised account `wardog`.\n* Review Active Directory authentication logs for lateral movement originating from `WORKSTATION5`.\n* Inspect endpoint detection tools for other instances of `csc.exe` spawned by `powershell.exe`.",
+ "input_tokens": 28600,
+ "output_tokens": 993,
+ "seconds": 7.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

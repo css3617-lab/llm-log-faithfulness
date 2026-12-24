@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn incident occurred on **WORKSTATION5** under the user context `wardog` on October 22, 2020, starting at 12:21:33 UTC. \n\n**Key Stages of the Attack:**\n1. **Defense Evasion / Audit Clearing:** The session began with the clearing of audit logs (Security Event ID 1102) and the System log (Event ID 104), indicating an attempt to cover tracks.\n2. **Initial Access / Staging:** PowerShell (`powershell.exe`) was launched via Explorer. It performed DNS queries to `github.com` and `raw.githubusercontent.com` and established an outbound HTTPS connection (Port 443) to GitHub infrastructure (IP `140.82.112.4`), likely downloading a malicious payload.\n3. **Payload Dropping & Execution (Living off the Land):** PowerShell dropped a Compiled HTML Help file (`C:\\ProgramData\\T1218.001.chm`) and subsequently executed it using the Windows HTML Help executable (`hh.exe`). \n4. **Command & Control / Post-Exploitation:** The HTML Help process spawned the command interpreter (`cmd.exe /c calc.exe`), which initialized `conhost.exe`. This chain demonstrates process masquerading and potential execution via HTML Help (MITRE ATT&CK T1218.001).\n\n**Recommendation:** Isolate `WORKSTATION5`, review PowerShell script block logs for the exact commands executed, and investigate the retrieval source on GitHub.",
+ "input_tokens": 35620,
+ "output_tokens": 342,
+ "seconds": 19.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

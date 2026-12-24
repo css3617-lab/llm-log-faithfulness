@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident spans multiple hosts within `theshire.local` between 16:16:10 and 16:16:57 on 2020-09-20, primarily focusing on `WORKSTATION6`, alongside brief activity on `MORDORDC` and `WORKSTATION5`.\n\n1. **Host Activity (`WORKSTATION6` - User `sbeavers`):**\n   - **Office Click-to-Run Execution:** At 16:16:39, a scheduled task triggered `OfficeC2RClient.exe` (`/frequentupdate SCHEDULEDTASK`) running under `NT AUTHORITY\\SYSTEM` (E0019\u2013E0020). This process performed extensive registry and file activity, including loading DLLs and opening handle accesses (E0021-E0085), which is typical behavior for Microsoft Office update/telemetry routines.\n   - **Log Creation & Deletion/Drop:** Sysmon recorded a file deletion (EventID 23) of a temporary log file (`WORKSTATION6-20200920-1216.log`) by the same Office process at 16:16:45 (E0117).\n   - **Standard Background Operations:** Routine Service Host (`svchost.exe`) and Azure Guest Agent activities occurred concurrently, modifying network and delivery optimization registry keys.\n\n2. **Domain Controller Activity (`MORDORDC`):**\n   - At 16:16:43, the DC logged a network logon (LogonType 3) and file share access to `SYSVOL` by its own computer account (`MORDORDC$`), accessing Group Policy template files (`gpt.ini`) (E0113\u2013E0116), indicative of standard Group Policy processing.\n\n3. **PowerShell Activity (`WORKSTATION5`):**\n   - At 16:16:57, PowerShell operational logs captured command invocations (`Compare-Object`, `Remove-Variable`, `Get-Random`, and `New-Object` instantiating byte arrays) (E0149\u2013E0153). This indicates script execution, which should be inspected further to rule out malicious payload generation or obfuscated command execution.\n\n**Conclusion:** \nThe activity on `WORKSTATION6` appears to be legitimate Microsoft Office Click-to-Run background updating, and `MORDORDC` shows normal GPC activity. However, the PowerShell script block/module activity on `WORKSTATION5` warrants secondary review to confirm the intent of the executed commands.",
+ "input_tokens": 30837,
+ "output_tokens": 571,
+ "seconds": 3.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

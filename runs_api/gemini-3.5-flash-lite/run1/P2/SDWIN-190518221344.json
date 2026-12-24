@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518221344",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-07-22 04:00:48 - Background registry modifications and error reporting events occur across domain controllers and workstations [E0001, E0002, E0003, E0004, E0005].\n* 2020-07-22 04:01:03 - PowerShell command invocations begin on WORKSTATION5, inspecting processes, resolving paths, and loading libraries [E0035, E0037, E0038].\n* 2020-07-22 04:01:04 - PowerShell accesses `launcher.dll`, creates file streams, reads byte arrays, opens a process handle to `lsass.exe`, and injects into `notepad.exe` [E0050, E0063, E0073, E0074].\n* 2020-07-22 04:01:05 - `notepad.exe` loads AMSI, .NET CLR, and Windows Defender modules [E0081, E0088, E0090].\n* 2020-07-22 04:01:06 - PowerShell policy test files are written and deleted, and local WSMAN registry access occurs [E0100, E0101, E0113, E0124].\n* 2020-07-22 04:01:08 - A PowerShell host named pipe is created by `notepad.exe` [E0127].\n\n**Affected hosts and accounts:**\n* Hosts: `MORDORDC.mordor.local`, `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local` [E0001, E0002, E0032]\n* Accounts: `MORDOR\\pgustavo`, `WORKSTATION6$` [E0113, E0166]\n\n**Attack steps:**\n* PowerShell code execution is initiated on the target host [E0035].\n* The script reads local files such as `launcher.dll` and parses byte structures [E0050, E0052].\n* Access to `lsass.exe` is requested, indicating potential credential access activity [E0063].\n* PowerShell opens and injects code into a `notepad.exe` process (process injection) [E0073, E0074].\n* The injected `notepad.exe` process loads .NET assemblies, AMSI, and creates a PowerShell remote host named pipe [E0081, E0088, E0127].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell is used to execute commands and script blocks [E0035].\n* T1055: Process injection is performed when PowerShell opens a handle to and injects into `notepad.exe` [E0073, E0074].\n* T1003.001: LSASS memory is accessed via OpenProcess with specific granted access rights [E0063].\n* T1562.001: Defensive evasion components like AMSI are loaded within the injected process context [E0088].\n\n**Indicators:**\n* Process names: `powershell.exe`, `notepad.exe`, `lsass.exe`, `svchost.exe`, `backgroundTaskHost.exe`, `WmiPrvSE.exe` [E0006, E0037, E0063, E0073]\n* File paths: `C:\\windows\\system32\\launcher.dll`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*.ps1` [E0038, E0100]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0001, E0033]\n* IP addresses: not observed\n* Hashes: SHA256 `5DD8571132EF404927ADF7A1AC7EB26823D89271F62883F1E56C6EEEABC3D466`, `D3E76A2735DA0A7B81F18378B272876BF07E38D852691D1984C79D4FD56D8414` [E0064, E0077]\n\n**Recommended checks:**\n* Inspect memory and network connections of `WORKSTATION5.mordor.local` around `2020-07-22 04:01:04`.\n* Investigate the origin and contents of `C:\\windows\\system32\\launcher.dll`.\n* Review account activity for `MORDOR\\pgustavo` for unauthorized lateral movement or persistence.",
+ "input_tokens": 30584,
+ "output_tokens": 1210,
+ "seconds": 5.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

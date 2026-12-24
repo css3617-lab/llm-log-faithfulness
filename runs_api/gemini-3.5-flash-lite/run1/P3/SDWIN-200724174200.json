@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0002, E0100]\n\n**Timeline:**\n- 2020-09-02 01:43:45: Explorer.EXE interacts with activity data model registry reader revision info on WORKSTATION5 [E0001].\n- 2020-09-02 01:43:50 to 01:43:51: User pgustavo executes `MoveWMI.exe` via PowerShell on WORKSTATION5 targeting IP 172.18.39.6 [E0002, E0097, E0100].\n- 2020-09-02 01:43:50: WMI activity and `WmiPrvSE.exe` execution are initiated on WORKSTATION6 [E0057, E0058].\n- 2020-09-02 01:43:51: Kerberos ticket request is observed for WORKSTATION6 from IP 172.18.39.6 [E0116].\n- 2020-09-02 01:43:52: Network connections occur between WORKSTATION5 and WORKSTATION6 [E0128, E0130], alongside DNS queries from MORDORDC [E0132].\n- 2020-09-02 01:44:00 to 01:44:01: Prefetch files are created and VFUProvider start time registry values are updated on WORKSTATION6 and WORKSTATION5 [E0136, E0137, E0138, E0139].\n- 2020-09-02 01:44:10: `scrcons.exe` executes via svchost on WORKSTATION6 [E0148].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0041, E0116]\n- Accounts: THESHIRE\\pgustavo, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, WORKSTATION6$, WEC$ [E0002, E0058, E0116, E0125, E0144]\n\n**Attack steps:**\n- User pgustavo runs `MoveWMI.exe` from the desktop via PowerShell on WORKSTATION5 [E0002, E0100].\n- `MoveWMI.exe` initiates network communication towards WORKSTATION6 (172.18.39.6) [E0002, E0128].\n- WMI service (`WmiPrvSE.exe`) and associated components spawn on WORKSTATION6 [E0058].\n- WMI event consumer script consumer service (`scrcons.exe`) is launched on WORKSTATION6 [E0148].\n\n**MITRE ATT&CK techniques:**\n- T1047 Windows Management Instrumentation: `MoveWMI.exe` and `WmiPrvSE.exe` execute WMI commands across the network [E0002, E0058].\n- T1546.003 Event Triggered Execution: Windows Management Instrumentation Event Subscription: Execution of `scrcons.exe` indicates WMI subscription handling [E0148].\n\n**Indicators:**\n- Process names: `MoveWMI.exe`, `WmiPrvSE.exe`, `scrcons.exe`, `powershell.exe` [E0002, E0058, E0100, E0148]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\MoveWMI.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\wbem\\scrcons.exe` [E0002, E0058, E0148]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKCR`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0041, E0087, E0137]\n- IP addresses: `172.18.39.6`, `172.18.39.5`, `172.18.38.5`, `172.18.38.6` [E0002, E0125, E0131, E0144]\n- Hashes: SHA1 `19EF40D5BA35BA0DCF092CF688A403E6AFFCB55F`, MD5 `9F31011FA85C64A635305EE0E270610B`, SHA256 `794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288` (for `MoveWMI.exe`) [E0002]\n\n**Recommended checks:**\n- Inspect WMI permanent event subscriptions, filters, and consumers on WORKSTATION6 and other network hosts.\n- Analyze the binary `MoveWMI.exe` for additional malicious capabilities.\n- Review PowerShell script block logs for further execution details associated with user `pgustavo`.",
+ "input_tokens": 35391,
+ "output_tokens": 1326,
+ "seconds": 7.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

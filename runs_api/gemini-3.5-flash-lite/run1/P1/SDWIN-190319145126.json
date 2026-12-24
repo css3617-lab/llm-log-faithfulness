@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-09-22 02:39:11**: PowerShell is used to execute `Rubeus.exe` from a user desktop with an encoded command, passing an RC4 key for user `pgustavo` with the `/ptt` (pass-the-ticket) flag.\n- **2020-09-22 02:39:13 - 02:39:14**: `Rubeus.exe` loads necessary .NET assemblies and DLLs, interacts with `lsass.exe` to manipulate Kerberos tickets, and creates a process execution log.\n- **2020-09-22 02:39:14**: A Kerberos TGT request (Event 4768) is observed on the Domain Controller (`MORDORDC`) for user `pgustavo` originating from `WORKSTATION6`.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION6.theshire.local` (source), `MORDORDC.theshire.local` (domain controller)\n- **Accounts**: `THESHIRE\\wardog` (executing user), `pgustavo` (target user for ticket injection)\n\n### Attack steps:\n1. **Execution**: An attacker uses PowerShell with an encoded command and explicit parameters to execute the `Rubeus` tool from a user desktop.\n2. **Credential Theft / Kerberos Manipulation**: `Rubeus` interacts with `lsass.exe` and performs a Pass-the-Ticket attack (`/ptt`) using a provided RC4 hash to forge or inject a Kerberos Ticket Granting Ticket (TGT) for the `pgustavo` account into the current session.\n3. **Authentication**: The host requests service tickets using the injected credentials against the domain controller.\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: Command and Scripting Interpreter: PowerShell, justified by the execution of obfuscated/encoded PowerShell commands to launch tooling.\n- **T1550.003**: Use Alternate Authentication Material: Pass the Ticket, justified by the use of `Rubeus` with the `/ptt` flag to inject Kerberos tickets into memory.\n- **T1003.001**: OS Credential Dumping: LSASS Memory, justified by `Rubeus.exe` accessing `lsass.exe` process memory (Sysmon Event ID 10 with high privileges).\n\n### Indicators:\n- **Process Names**: `powershell.exe`, `Rubeus.exe`, `lsass.exe`\n- **File Paths**: `C:\\users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\Prefetch\\RUBEUS.EXE-E94514FC.pf`\n- **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`\n- **IP Addresses**: `172.18.39.6`\n- **Hashes (Rubeus.exe)**: MD5: `30FE511DD46BAB0635913CEC84C93BF5`, SHA1: `0E0158AA6D98C276E144268EF3C62768B84DEF96`, SHA256: `16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC`\n\n### Recommended checks:\n- Inspect `WORKSTATION6` for additional unauthorized tools or scripts located in user desktop or temp directories.\n- Review Active Directory logs for abnormal authentication activity or privilege escalation involving the `pgustavo` and `wardog` accounts.\n- Check for lateral movement originating from `WORKSTATION6` around the timestamp of the incident.\n- Enable PowerShell Script Block Logging (Event ID 4104) for deeper visibility into executed payloads if not already fully configured.",
+ "input_tokens": 34584,
+ "output_tokens": 926,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

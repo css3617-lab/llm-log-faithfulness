@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **05:32:49**: PowerShell script execution initialized (`Collection-Start.ps1`).\n- **05:32:58**: `launcher.exe` is dropped onto the Administrator desktop via `Explorer.EXE`.\n- **05:33:01**: SmartScreen and `launcher.exe` execute, followed rapidly by an obfuscated PowerShell command containing AMSI bypass strings, spawning `conhost.exe`.\n\n### Affected hosts and accounts:\n- **Hosts**: `DC01.pandalab.com`\n- **Accounts**: `PANDALAB\\Administrator`, `NT AUTHORITY\\SYSTEM`\n\n### Attack steps:\n1. **Execution**: The threat actor utilized PowerShell to execute an initial collection script (`Collection-Start.ps1`).\n2. **Artifact Drop**: A binary named `launcher.exe` was dropped to the Administrator desktop.\n3. **Process Launch**: `launcher.exe` was executed, which in turn spawned an encoded PowerShell script.\n4. **Defense Evasion**: The invoked PowerShell command included an AMSI (Antimalware Scan Interface) bypass string to hinder security monitoring and analysis.\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: PowerShell was used to execute command-line scripts and run encoded payloads.\n- **T1562.001**: An AMSI bypass technique was embedded within the PowerShell script to impair defensive tools.\n- **T1204.002**: The user executed a malicious file (`launcher.exe`) from the desktop.\n\n### Indicators:\n- **Process Names**: `launcher.exe`, `powershell.exe`, `smartscreen.exe`, `conhost.exe`\n- **File Paths**: `C:\\Users\\Administrator\\Desktop\\launcher.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n- **Registry Keys**: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n- **Hashes**: \n  - `launcher.exe` (SHA256): `5F87065D21D607C0464287824156447BD0E475485824F40856E3EEE777D07E2F`\n  - `powershell.exe` (SHA256): `1C84C8632C5269F24876ED9F49FA810B49F77E1E92E8918FC164C34B020F9A94`\n\n### Recommended checks:\n- Inspect the full content of `Collection-Start.ps1` and the decoded PowerShell command block for additional malicious functions or C2 callbacks.\n- Isolate `DC01.pandalab.com` to prevent potential lateral movement from a compromised Domain Controller.\n- Review Active Directory logs for abnormal privilege escalation or authentication events originating from the Administrator account around 05:33 UTC.",
+ "input_tokens": 34025,
+ "output_tokens": 697,
+ "seconds": 5.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

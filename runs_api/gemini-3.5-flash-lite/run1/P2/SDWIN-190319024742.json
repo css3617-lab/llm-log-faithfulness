@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0035, E0081]\n\n**Timeline:**\n- 2020-09-21 07:15:27 - 07:15:30: PowerShell activity observed on WORKSTATION5 involving object construction, web client use, and decryption routines [E0002, E0004, E0016, E0017, E0018, E0019].\n- 2020-09-21 07:15:45 - 07:15:47: PowerShell writes a base64 encoded payload to the registry and creates a scheduled task named `MordorSchtask` configured to execute hidden PowerShell commands [E0029, E0031, E0035, E0087].\n- 2020-09-21 07:17:09: Domain controller activity showing SYSVOL share access and policy file reads [E0127, E0128, E0129].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0005, E0013]\n- Accounts: `pgustavo`, `MORDORDC$`, `WORKSTATION5$`, `WORKSTATION6$` [E0007, E0008, E0025, E0035, E0131]\n\n**Attack steps:**\n- Execution of PowerShell commands to initialize .NET web clients and perform string manipulation [E0002, E0004, E0019].\n- Writing a base64 encoded payload into the user registry under `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion` with the name `debug` [E0029, E0031].\n- Creating a scheduled task (`MordorSchtask`) using `schtasks.exe` to decode and execute the registry-stored payload via `powershell.exe -NonI -W hidden` [E0035, E0081].\n- Domain controller interaction including network logins and SYSVOL policy enumeration [E0008, E0127, E0128].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell is used to execute obfuscated commands and payloads [E0002, E0035].\n- T1536.002 (Scheduled Task/Job: Scheduled Task): A scheduled task named `MordorSchtask` is created to ensure persistence and execute hidden commands [E0035, E0087].\n- T1112 (Modification): Payload data is written to the Windows Registry under `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion` [E0029, E0031].\n\n**Indicators:**\n- Process names: `powershell.exe`, `schtasks.exe`, `svchost.exe`, `TiWorker.exe`, `TrustedInstaller.exe` [E0001, E0021, E0022, E0035]\n- File paths: `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\schtasks.exe`, `C:\\Windows\\System32\\Tasks\\MordorSchtask` [E0001, E0035, E0077]\n- Registry keys: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MordorSchtask` [E0001, E0031, E0063]\n- IP addresses: `fe80::9582:39e0:356b:ef4e`, `::1`, `172.18.38.5` [E0008, E0020, E0125]\n- Hashes: MD5: `003D681048A63B9862C299F30492CFDF`, SHA1: `2CA6101525953606730412294C36D415FEE06B18`, SHA256: `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4`, IMPHASH: `E59000FC08C43F1D70C9403E04909313` [E0035]\n\n**Recommended checks:**\n- Inspect the contents of the registry value `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug` on `WORKSTATION5` [E0031].\n- Examine the scheduled task `MordorSchtask` for unauthorized execution parameters [E0035].\n- Review PowerShell script block logs for additional un-obfuscated commands associated with user `pgustavo` [E0035].",
+ "input_tokens": 18921,
+ "output_tokens": 1312,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

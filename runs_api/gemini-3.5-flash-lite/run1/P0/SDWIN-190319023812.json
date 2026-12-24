@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident involves suspicious PowerShell activity, registry persistence setup, and potential domain controller reconnaissance or credential access across two hosts: `WORKSTATION5.theshire.local` and `MORDORDC.theshire.local`.\n\n1. **Workstation Activity (`WORKSTATION5`)**: \n   - PowerShell executes obfuscated or encoded commands involving byte arrays and string comparison (E0001\u2013E0005).\n   - Persistence is established via the registry. An encoded PowerShell payload is written to `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Debug` (E0003, E0033), and a Run key (`Updater`) is configured to launch a hidden PowerShell window executing the stored payload upon logon: `powershell -Win Hidden -enc $x` (E0035).\n\n2. **Domain Controller Activity (`MORDORDC`)**:\n   - Concurrently, `MORDORDC` exhibits activity associated with PowerShell Desired State Configuration (DSC), loading various modules (`xActiveDirectory`, `xNetworking`, etc.) (E0109\u2013E0158).\n   - Sysmon and Security logs show `WmiPrvSE.exe` loading .NET assemblies, interacting with LSA (`lsass.exe` open handle with access `0x1478` via E0065, suggesting credential access/dumping), and extensively enumerating local certificate stores in the registry (E0067\u2013E0106).\n\n**SOC Recommendation:**\nIsolate `WORKSTATION5` immediately to disrupt the persistence mechanism and inspect the user's registry hive for malicious payloads. Review the activity on `MORDORDC` around `WmiPrvSE.exe` and `lsass.exe` to rule out unauthorized credential access or DCSync-related behavior.",
+ "input_tokens": 29523,
+ "output_tokens": 395,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

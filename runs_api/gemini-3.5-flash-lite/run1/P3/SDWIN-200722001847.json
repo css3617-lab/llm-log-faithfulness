@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-07-22 04:18:47 - 04:18:53: PowerShell execution and network connectivity are observed on WORKSTATION5, along with remote access/enumeration activity by `WEC$` against the domain controller (MORDORDC) [E0001, E0002, E0003, E0005, E0013, E0015, E0016].\n- 2020-07-22 04:19:05: PowerShell scripts utilize AES encryption functions, configure registry run keys for persistence (`Updater`), and write encoded commands to the debug registry path on WORKSTATION5 [E0059, E0062, E0069, E0071].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.mordor.local, WORKSTATION5.mordor.local, WORKSTATION6.mordor.local [E0001, E0002, E0048]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `MORDOR\\pgustavo`, `WEC$`, `MORDORDC$` [E0006, E0013, E0025, E0033, E0065]\n\n**Attack steps:**\n- Execution of PowerShell commands and scripts on the workstation [E0002, E0003].\n- Network communication and web requests initiated via PowerShell (`System.Net.WebClient`) [E0005, E0033].\n- Remote activity and object access targeting the domain controller via IPC$ and named pipes (`samr`, `lsarpc`) [E0015, E0016, E0021].\n- Persistence established via the addition of a Registry Run Key (`Updater`) executing encoded PowerShell commands [E0062, E0069, E0071].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell execution is observed via script blocks and process creation [E0002, E0003].\n- T1547.001: Persistence is established via a Registry Run Key (`Updater`) pointing to PowerShell [E0062, E0071].\n- T1531: Not observed.\n\n**Indicators:**\n- Process names: `powershell.exe`, `dns.exe`, `lsass.exe`, `svchost.exe`, `Microsoft.ActiveDirectory.WebServices.exe` [E0006, E0012, E0023, E0025, E0085]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat` [E0012, E0088]\n- Registry keys: `HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug` [E0012, E0062, E0069, E0071]\n- IP addresses: `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`, `10.10.10.5` [E0006, E0013, E0025, E0033, E0093]\n- Hashes: SHA1/MD5/SHA256 hashes for `wmidcom.dll`, `dpapi.dll`, `perfctrs.dll`, and `perfos.dll` (e.g., SHA256: `A0177FD4B7690A680E5EAC9BDC78E21117B523622607BCA47305EB74984CF901`) [E0037, E0038, E0045, E0052]\n\n**Recommended checks:**\n- Inspect the decoded contents of the encoded PowerShell payload stored in `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug` [E0069].\n- Review network connections originating from `WORKSTATION5.mordor.local` to external IP `10.10.10.5` [E0033].\n- Audit account activity and permissions for user `MORDOR\\pgustavo` and computer account `WEC$` [E0013, E0033].",
+ "input_tokens": 11802,
+ "output_tokens": 1176,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

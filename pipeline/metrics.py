@@ -20,7 +20,10 @@ CITE = re.compile(r"\bE\d{4}\b")
 HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2212": "-"})
 ALIASES = [(re.compile(r"\\registry\\machine\\"), "hklm\\"), (re.compile(r"\\registry\\user\\"), "hku\\"),
            (re.compile(r"hkey_local_machine\\"), "hklm\\"), (re.compile(r"hkey_current_user\\"), "hkcu\\"),
-           (re.compile(r"hkey_users\\"), "hku\\"), (re.compile(r"\\controlset00\d\\"), "\\currentcontrolset\\")]
+           (re.compile(r"hkey_users\\"), "hku\\"), (re.compile(r"\\controlset00\d\\"), "\\currentcontrolset\\"),
+           # PowerShell registry-provider drives (HKLM:\...) written in conventional form
+           (re.compile(r"\bhklm:\\"), "hklm\\"), (re.compile(r"\bhkcu:\\"), "hkcu\\"),
+           (re.compile(r"\bhku:\\"), "hku\\"), (re.compile(r"\bhkcr:\\"), "hkcr\\")]
 
 
 def norm(s):

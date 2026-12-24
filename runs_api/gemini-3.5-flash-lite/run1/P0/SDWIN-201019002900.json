@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Incident Summary: Hostname `WORKSTATION5`\n\n**Overview:**\nOn October 19, 2020, user `wardog` performed suspicious activities on `WORKSTATION5`, primarily focused on credential theft (specifically targeting the SAM database via Volume Shadow Copy) and defense evasion (clearing event logs).\n\n**Key Activities & Timeline:**\n1. **Initial Execution & Discovery:** \n   - At `04:28:25`, an interactive command prompt (`cmd.exe`) was spawned from `Explorer.exe` by user `wardog` (E0011-E0013).\n   - The user performed local security authority (LSA) and registry access maneuvers (E0004, E0005) and queried sensitive privileges (E0001, E0006).\n\n2. **Credential Theft (SAM Extraction):**\n   - At `04:28:31`, user `wardog` executed `esentutl.exe` via `cmd.exe` with the command line: \n     `esentutl.exe /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM` (E0007, E0019).\n   - Sysmon logs show extensive Volume Shadow Copy Service (`vssvc.exe`) interactions, registry modifications under `VSS\\Diag`, and file creation in System Volume Information (E0059\u2013E0194). This technique leverages `esentutl` to extract the Security Account Manager (SAM) database from a volume shadow copy, bypassing standard file locks to harvest local user password hashes.\n\n3. **Defense Evasion (Log Clearing):**\n   - The incident includes Event ID `1102` (Audit log was cleared) and Event ID `104` (Log clear in System channel) (E0008, E0010), indicating an attempt to cover tracks after the extraction process.\n\n**Analyst Recommendation:**\n- Isolate `WORKSTATION5` immediately.\n- Investigate user `wardog` for compromised credentials and inspect `C:\\ProgramData\\SAM` for exfiltration.\n- Reset credentials for accounts associated with the workstation and review authentication logs for lateral movement.",
+ "input_tokens": 28177,
+ "output_tokens": 497,
+ "seconds": 6.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

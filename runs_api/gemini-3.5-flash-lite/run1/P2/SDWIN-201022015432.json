@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022015432",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-10-22 01:54:20**: Audit logs and event logs are cleared on the system [E0001, E0002].\n- **2020-10-22 01:54:21**: PowerShell is launched via Explorer [E0006, E0007].\n- **2020-10-22 01:54:22**: PowerShell drops an INF file (`T1218.003_uacbypass.inf`) into `C:\\ProgramData\\` [E0040].\n- **2020-10-22 01:54:23**: PowerShell performs DNS queries for GitHub and initiates HTTPS network connections to external IPs [E0042, E0043, E0044, E0045].\n- **2020-10-22 01:54:23 - 01:54:24**: PowerShell executes `cmstp.exe` leveraging the INF file for a UAC bypass, spawning `DllHost.exe` and ultimately spawning `cmd.exe` [E0046, E0047, E0116, E0167].\n\n### Affected hosts and accounts:\n- **Host**: WORKSTATION5 [E0001]\n- **Accounts**: wardog, WORKSTATION5$ [E0022, E0044, E0113]\n\n### Attack steps:\n1. Clearing of event and security logs to hinder investigation [E0001, E0002].\n2. Execution of PowerShell via Windows Explorer [E0006, E0007].\n3. Creation of a malicious configuration/INF file (`T1218.003_uacbypass.inf`) in `C:\\ProgramData\\` by PowerShell [E0040].\n4. Network connections established to GitHub domains to retrieve payload data [E0042, E0043, E0044, E0045].\n5. Abuse of `cmstp.exe` via command-line execution referencing the dropped INF file to perform a UAC bypass [E0046, E0047].\n6. Execution of `cmd.exe` spawned through `DllHost.exe` as a result of the bypass technique [E0116, E0167].\n\n### MITRE ATT&CK techniques:\n- **T1070.001**: Indicator Removal on Host: Clear Windows Event Logs [E0001, E0002]\n- **T1059.001**: Command and Scripting Interpreter: PowerShell [E0007]\n- **T1218.003**: Signed Binary Proxy Execution: CMSTP [E0047]\n- **T1548.002**: Abuse Elevation Control Mechanism: Bypass User Account Control [E0047]\n\n### Indicators:\n- **Process names**: `powershell.exe`, `cmstp.exe`, `DllHost.exe`, `cmd.exe`, `MsMpEng.exe` [E0007, E0047, E0117, E0167, E0011]\n- **File paths**: `C:\\ProgramData\\T1218.003_uacbypass.inf`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\cmstp.exe`, `C:\\windows\\system32\\DllHost.exe`, `c:\\windows\\system32\\cmd.exe` [E0040, E0007, E0047, E0117, E0167]\n- **Registry keys**: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\Tracing` [E0006, E0019]\n- **IP addresses**: `140.82.113.3`, `151.101.248.133`, `192.168.2.5` [E0044, E0045]\n- **Domains**: `github.com`, `raw.githubusercontent.com` [E0042, E0043]\n- **Hashes**: SHA1 `C19C2835D20D4B86849321132D7D7E0D724AB80C` (cmstp.exe), SHA1 `8DCA9749CD48D286950E7A9FA1088C937CBCCAD4` (cmd.exe), SHA1 `30A89E38CAF7A4C9AA7D7047C366DF215D4724EF` (dllhost.exe) [E0047, E0167, E0117]\n\n### Recommended checks:\n- Inspect network traffic originating from WORKSTATION5 to external IP addresses for data exfiltration or secondary payload downloads [E0044, E0045].\n- Review endpoint activity for additional commands executed via the spawned `cmd.exe` instance [E0167].\n- Audit domain controller logs for concurrent authentication activity associated with the account `wardog` [E0044].",
+ "input_tokens": 34760,
+ "output_tokens": 1338,
+ "seconds": 5.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious [E0002, E0027]\n\n### Timeline:\n- 2020-10-21 04:19:03: `Explorer.EXE` spawns `cmd.exe` [E0017, E0019].\n- 2020-10-21 04:19:04: `cmd.exe` executes `netsh.exe` to add an inbound firewall rule named \"atomic testing\" for TCP port 450, modifying the registry [E0002, E0027, E0107].\n- 2020-10-21 04:19:07: Service control manager spawns `svchost.exe` running Group Policy client (`gpsvc`) [E0121].\n- 2020-10-21 04:19:09: `cmd.exe` executes `netsh.exe` to delete the previously created firewall rule [E0013, E0161].\n- 2020-10-21 04:19:10: `Explorer.EXE` initializes PowerShell (`powershell.exe`) [E0164].\n\n### Affected hosts and accounts:\n- **Hosts:** WORKSTATION5 [E0001]\n- **Accounts:** WORKSTATION5\\wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM [E0002, E0006, E0121]\n\n### Attack steps:\n- An interactive command prompt is launched via Explorer [E0017, E0019].\n- The user modifies Windows Firewall settings using `netsh` to add an inbound allow rule for testing purposes [E0002, E0027, E107].\n- The firewall rule is subsequently deleted using `netsh` [E0013, E0161].\n- PowerShell is initiated from Explorer [E0164].\n\n### MITRE ATT&CK techniques:\n- T1059.003: Command and Scripting Interpreter: Windows Command Shell was used to execute `netsh` commands [E0002, E0027].\n- T1562.004: Impair Defenses: Disable or Modify Firewall was used to add and remove firewall rules [E0002, E0013].\n\n### Indicators:\n- **Process names:** `cmd.exe`, `netsh.exe`, `svchost.exe`, `powershell.exe`, `Explorer.EXE`, `conhost.exe` [E0002, E0010, E0017, E0027, E0164]\n- **File paths:** `C:\\windows\\system32\\cmd.exe`, `C:\\Windows\\System32\\netsh.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\Explorer.EXE`, `C:\\Windows\\Prefetch\\NETSH.EXE-F1B6DA12.pf` [E0002, E0010, E0016, E0027, E0109, E0164]\n- **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched` [E0016, E0106]\n- **IP addresses:** not observed\n- **Hashes:** \n  - `netsh.exe` SHA256: `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`, MD5: `79CBBF946E797103BED792740AEBFEC1` [E0027]\n  - `cmd.exe` SHA256 loaded DLL: `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2` [E0020]\n\n### Recommended checks:\n- Investigate the scope and intent of the PowerShell execution following the `netsh` activity [E0164].\n- Review account activity for `WORKSTATION5\\wardog` to check for other unauthorized configuration changes [E0002].\n\n### Rules: not observed",
+ "input_tokens": 35831,
+ "output_tokens": 1160,
+ "seconds": 6.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

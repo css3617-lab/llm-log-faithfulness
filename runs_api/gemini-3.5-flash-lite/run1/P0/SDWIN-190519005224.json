@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident spans multiple internal hosts (`WORKSTATION5`, `WORKSTATION6`, and domain controller `MORDORDC.theshire.local`) on September 22, 2020, starting around 07:45:15 UTC. The telemetry indicates potential credential harvesting, followed by suspicious administrative activity and reconnaissance using PowerShell.\n\n**Key Observations:**\n* **Credential Access / LSASS Interaction:** `WORKSTATION5` exhibits suspicious ProcessAccess (Sysmon EventID 10) where `svchost.exe` accesses `lsass.exe` with `0x3000` permissions, followed by pipe creation (`\\lsass`) and handle activity, strongly suggesting process injection or credential dumping attempts.\n* **Domain Reconnaissance & PowerShell Activity:** `MORDORDC` and later `WORKSTATION5` show extensive PowerShell activity (EventID 4103/4104). Notably, `WORKSTATION5` executes script blocks that set numerous aliases mapping to PowerView/Active Directory enumeration functions (e.g., `Get-NetDomain`, `Get-NetUser`, `Get-NetComputer`, `Find-InterestingDomainAcl`), indicating active internal reconnaissance.\n* **Registry & Certificate Access:** `MORDORDC` logs multiple security events (EventID 4656/4673) where the computer account accesses sensitive registry keys, including WSMAN and root certificate stores.\n* **Lateral Movement / Authentication:** `WORKSTATION5` authenticates to the domain controller (`MORDORDC`) via Kerberos (EventID 4769) and establishes a network logon (EventID 4624/5140 to `IPC$`), coinciding with the remote PowerShell and management activities.\n\n**Analyst Recommendation:** \nIsolate `WORKSTATION5` immediately. Review the specific PowerShell script block contents for downloaded payloads, check for compromised user accounts, and investigate potential token manipulation or lateral movement originating from `WORKSTATION5`.",
+ "input_tokens": 21272,
+ "output_tokens": 430,
+ "seconds": 2.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

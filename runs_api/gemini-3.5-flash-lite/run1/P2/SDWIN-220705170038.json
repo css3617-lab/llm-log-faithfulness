@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: benign [E0001]\n\n### Timeline:\n* **2022-07-05 02:00:36 - 02:00:41**: Routine system operations, background application activity logging (`svchost.exe`, `sihost.exe`), Microsoft Edge browser processes initializing renderers/utilities and performing local certificate and cache file updates, and DCOM-triggered `dllhost.exe` execution [E0001 through E0151].\n* **2022-07-05 02:01:09**: System event logged [E0152].\n\n### Affected hosts and accounts:\n* **Host**: `DESKTOP-CQF82L6` [E0001]\n* **Accounts**: `NT AUTHORITY\\SYSTEM`, `DESKTOP-CQF82L6\\pedro` [E0001, E0012]\n\n### Attack steps:\n* Not observed (normal host activity and browser operations only) [E0001-E0152].\n\n### MITRE ATT&CK techniques:\n* Not observed [E0001-E0152].\n\n### Indicators:\n* **Process names**: `svchost.exe`, `Explorer.EXE`, `msedge.exe`, `RuntimeBroker.exe`, `dllhost.exe`, `sihost.exe` [E0001, E0012, E0017, E0032, E0039, E0081]\n* **File paths**: `C:\\Windows\\system32\\svchost.exe`, `C:\\Windows\\Explorer.EXE`, `C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe`, `C:\\Windows\\System32\\RuntimeBroker.exe`, `C:\\Windows\\SysWOW64\\dllhost.exe`, `C:\\Windows\\system32\\sihost.exe`, `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\` [E0001, E0012, E0014, E0032, E0039, E0081, E0085]\n* **Registry keys**: `HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager\\`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\` [E0001, E0032]\n* **IP addresses**: Not observed [E0001-E0152]\n* **Hashes**: Multiple standard Windows and Microsoft Edge binary file hashes (e.g., `494B7E2E452A875C11DE6AE4EA9B7760B1AFE23E160638313E1CCEFBDFADDDC8`, `0F8BD0FBC1D6BE6647EACC4DD43CE31946D2030E7483B958D5082297885ACB55`) [E0014, E0017]\n\n### Recommended checks:\n* Review baseline monitoring to confirm normal background application activity for `DESKTOP-CQF82L6` [E0001].",
+ "input_tokens": 32945,
+ "output_tokens": 818,
+ "seconds": 6.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

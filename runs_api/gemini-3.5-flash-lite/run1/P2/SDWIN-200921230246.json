@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict**: malicious [E0074]\n\n**Timeline**:\n- At 03:03:01, `svchost.exe` creates a file and modifies registry keys on `WORKSTATION6` and `WORKSTATION5` [E0001, E0002, E0003].\n- At 03:03:02, `WmiPrvSE.exe` executes on `WORKSTATION5`, loads various DLLs, and opens a handle to `lsass.exe` [E0004 through E0034].\n- Between 03:03:04 and 03:03:06, `WORKSTATION5` performs network queries, local group enumeration, IPC share access on the domain controller, and network connections to `MORDORDC` [E0042 through E0060].\n- At 03:03:08, PowerShell executes and spawns `Rubeus.exe` on `WORKSTATION6`, which subsequently spawns `cmd.exe` and `conhost.exe` before terminating [E0071, E0074, E0121, E0149, E0151].\n\n**Affected hosts and accounts**:\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0003, E0049]\n- Accounts: `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `THESHIRE\\wardog` [E0004, E0043, E0045, E0074]\n\n**Attack steps**:\n- Windows Management Instrumentation (WMI) is used to spawn `WmiPrvSE.exe` and interact with `lsass.exe` [E0004, E0034].\n- Local account and group enumeration is performed on `WORKSTATION5` [E0045, E0046, E0054, E0055, E0056].\n- Domain controller interaction includes accessing IPC$ shares and querying domain objects [E0049, E0051, E0053].\n- PowerShell executes encoded commands and invokes `Rubeus.exe` to request a TGT with explicit parameters [E0071, E0074, E0114].\n- Command prompt and console host processes are spawned from the tool execution context [E0121, E0149].\n\n**MITRE ATT&CK techniques**:\n- T1059.001: PowerShell execution is observed via script block and module logging activity [E0071, E0114].\n- T1003.001: Accessing `lsass.exe` indicates potential credential dumping [E0034].\n- T1047: Use of WMI via `WmiPrvSE.exe` for execution [E0004].\n- T1069.001: Local groups and users enumeration [E0045, E0046, E0054].\n- T1558.003: Execution of Rubeus to request Kerberos tickets (`asktgt`) [E0074].\n\n**Indicators**:\n- Process names: `WmiPrvSE.exe`, `Rubeus.exe`, `cmd.exe`, `conhost.exe`, `sppsvc.exe` [E0004, E0074, E0120, E0121, E0149]\n- File paths: `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`, `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe` [E0001, E0074]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0002, E0118]\n- IP addresses: `172.18.39.5`, `172.18.39.255`, `172.18.38.5` [E0043, E0044, E0057]\n- Hashes: SHA256 `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C` (`WmiPrvSE.exe`), SHA256 `16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC` (`Rubeus.exe`), SHA256 `7567E455BA5F511680E68E38B416173A3D8744CBD172180A50EE2364BD3551F6` (`sppsvc.exe`), SHA256 `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` (`cmd.exe`), SHA256 `BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69` (`conhost.exe`) [E0004, E0074, E0120, E0121, E0149]\n\n**Recommended checks**:\n- Investigate user `sbeavers` and `wardog` activity on `WORKSTATION6`.\n- Inspect memory and process activity on `WORKSTATION5` for further post-exploitation tools.\n- Review Active Directory logs for anomalous Kerberos ticket requests originating from `WORKSTATION6`.",
+ "input_tokens": 35427,
+ "output_tokens": 1482,
+ "seconds": 5.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

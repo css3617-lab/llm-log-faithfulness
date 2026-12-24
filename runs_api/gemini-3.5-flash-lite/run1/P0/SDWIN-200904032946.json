@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn incident occurred on `WORKSTATION5.theshire.local` involving user `pgustavo`, indicating a **User Account Control (UAC) Bypass** via the `fodhelper.exe` technique to execute malicious PowerShell payloads with elevated privileges.\n\n**Key Observations:**\n1. **PowerShell Activity:** PowerShell (`powershell.exe`) was invoked to manipulate the registry, specifically targeting `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command`.\n2. **Persistence / Payload Dropping:** The attacker stored an encoded PowerShell command payload into the registry under `HKCU:\\Software\\Microsoft\\Windows\\Update` and configured the `ms-settings` handler to silently launch it.\n3. **UAC Bypass (`fodhelper.exe`):** The script launched `fodhelper.exe` (E0121). Because `fodhelper` is a trusted auto-elevation binary that checks the registry for custom shell commands without properly validating integrity, it automatically loaded the attacker's defined command in the context of high integrity, spawning a secondary hidden PowerShell session.\n4. **Process & Access Injection:** Sysmon logs captured multiple process accesses (`EventID=10`), image loads (`EventID=7`), and consent prompt interactions (`consent.exe`) associated with the elevation attempt.\n\n**Conclusion:**\nThis is a confirmed UAC bypass attempt using the native Windows utility `fodhelper.exe` combined with registry hijacking and encoded PowerShell execution. Immediate triage should focus on isolating `WORKSTATION5.theshire.local`, reviewing the decoded contents of the PowerShell payload, and checking user `pgustavo`'s recent activity.",
+ "input_tokens": 33433,
+ "output_tokens": 349,
+ "seconds": 6.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

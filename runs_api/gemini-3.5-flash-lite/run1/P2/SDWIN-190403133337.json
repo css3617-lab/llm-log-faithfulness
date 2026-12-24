@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-22 03:28:44 to 03:29:10: Scheduled task creation for software protection and PowerShell activity writing `wlbsctrl.dll` to System32 on WORKSTATION5 and WORKSTATION6 [E0005, E0006, E0030, E0032].\n- 2020-09-22 03:29:23 to 03:29:57: Network connections, DC access, and SMB communication between WORKSTATION6 and MORDORDC [E0036, E0039, E00113].\n- 2020-09-22 03:30:03 to 03:30:12: Domain controller directory service events and process execution of `SDXHelper.exe` on WORKSTATION5 [E00116, E00122].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0036]\n- Accounts: `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`, `pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE` [E0022, E0036, E0039, E0059, E0122, E0134]\n\n**Attack steps:**\n- Scheduled task creation targeting software protection paths via `svchost.exe` [E0005, E0006].\n- PowerShell script execution utilizing byte arrays and file writing to drop `wlbsctrl.dll` in the System32 directory [E0030, E0031, E0032].\n- Network reconnaissance or lateral movement attempts involving SMB and IPC shares between workstations and the domain controller [E0112, E0113].\n- Accessing Active Directory objects and directory services from the domain controller [E0116, E0118].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell execution was observed via command invocations involving byte arrays and comparison objects [E0029, E0030, E0031].\n- T1053.005: Scheduled task creation and modification keys were added via `svchost.exe` [E0005, E0006].\n- T1543.003: Windows service creation or manipulation was observed via `camsvc` execution [E0059].\n- T1021.002: Remote SMB connections and IPC share access occurred between hosts and the domain controller [E0112, E0113].\n\n**Indicators:**\n- Process names: `powershell.exe`, `sppsvc.exe`, `svchost.exe`, `SDXHelper.exe`, `WmiPrvSE.exe` [E0002, E0032, E0059, E0107, E0122]\n- File paths: `C:\\Windows\\System32\\wlbsctrl.dll`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-D2CCCC85.pf` [E0032, E0106]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0005, E0027]\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `13.107.4.50` [E0036, E0039, E0110, E0113]\n- Hashes: MD5 `4B179D7C6AA9424831847BA6BACDB260`, MD5 `EC602D0F56D2AA6EFECE28EF041F379B`, MD5 `B2D526BAADCAD753CE70957911768E5C` [E0002, E0003, E0122]\n\n**Recommended checks:**\n- Inspect the contents and origin of `C:\\Windows\\System32\\wlbsctrl.dll` for potential DLL hijacking or malicious payloads [E0032].\n- Review PowerShell script block logs around `2020-09-22 03:29:08` for de-obfuscation and full command payloads [E0030].\n- Audit scheduled tasks on `WORKSTATION5` and `WORKSTATION6` for unauthorized persistence mechanisms [E0005, E0006].\n- Analyze network traffic between `172.18.39.6` and `172.18.38.5` over port 445 for unauthorized lateral movement [E0113].",
+ "input_tokens": 30727,
+ "output_tokens": 1281,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

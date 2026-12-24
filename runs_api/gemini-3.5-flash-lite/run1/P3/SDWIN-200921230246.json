@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0034, E0074]\n\n### Timeline\n* **2020-09-22 03:03:01 \u2013 03:03:02**: Svchost updates registry keys and WmiPrvSE.exe spawns on WORKSTATION5, loading various DLLs and accessing LSASS memory [E0001, E0002, E0003, E0004, E0034].\n* **2020-09-22 03:03:04 \u2013 03:03:07**: WORKSTATION5 performs local queries, network name resolutions, local group enumeration, and communicates via IPC$ and LDAP with the domain controller MORDORDC [E0042, E0045, E0046, E0049, E0051, E0053, E0059, E0060].\n* **2020-09-22 03:03:08**: PowerShell executes on WORKSTATION6, launching the Rubeus tool to request a Kerberos ticket, which subsequently spawns cmd.exe [E0071, E0074, E0114, E0121].\n\n### Affected hosts and accounts\n* **Hosts**: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0004, E0049]\n* **Accounts**: NT AUTHORITY\\NETWORK SERVICE, WORKSTATION5$, NT AUTHORITY\\SYSTEM, THESHIRE\\wardog, pgustavo [E0004, E0031, E0043, E0074]\n\n### Attack steps\n* WmiPrvSE.exe was executed on WORKSTATION5 [E0004].\n* WmiPrvSE.exe opened a handle to LSASS.exe on WORKSTATION5 to access process memory [E0034].\n* WORKSTATION5 enumerated local groups (Administrators, Remote Desktop Users) and local accounts (DefaultAccount, Guest, WDAGUtilityAccount) [E0045, E0046, E0054, E0055, E0056].\n* WORKSTATION5 connected to the domain controller MORDORDC via IPC$ share, SAM database queries, and LDAP/SMB ports [E0049, E0051, E0053, E0059, E0060].\n* PowerShell on WORKSTATION6 invoked an encoded command to execute Rubeus.exe for requesting a TGT for user pgustavo using an RC4 hash [E0071, E0074, E0114].\n* Rubeus spawned a new command shell (`cmd.exe`) on WORKSTATION6 [E0121].\n\n### MITRE ATT&CK techniques\n* **T1003.001**: WmiPrvSE.exe accessed LSASS process memory to harvest credentials [E0034].\n* **T1059.001**: PowerShell was used to execute encoded commands and launch Rubeus [E0071, E0114].\n* **T1558**: Rubeus was used to request a Kerberos ticket-granting ticket (TGT) [E0074].\n* **T1087.001**: Local accounts and groups were queried on the endpoint [E0045, E0046, E0054, E0055, E0056].\n\n### Indicators\n* **Process Names / File Paths**: `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\System32\\cmd.exe` [E0004, E0074, E0121]\n* **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0002]\n* **IP Addresses**: `172.18.39.5`, `172.18.39.255`, `172.18.38.5` [E0043, E0044, E0057]\n* **Hashes**: SHA1 `51B8646308EE0B68AD1F7F1291B85395434DE49A` (WmiPrvSE.exe), SHA1 `0E0158AA6D98C276E144268EF3C62768B84DEF96` (Rubeus.exe) [E0004, E0074]\n\n### Recommended checks\n* Audit PowerShell script block and operational logs on WORKSTATION6 for further malicious script executions [E0071, E0114].\n* Inspect process creation and access logs on WORKSTATION5 to determine the trigger of the WmiPrvSE-to-LSASS interaction [E0004, E0034].\n* Review domain controller authentication logs for anomalous ticket requests associated with user `pgustavo` [E0074].",
+ "input_tokens": 35918,
+ "output_tokens": 2563,
+ "seconds": 7.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1311,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

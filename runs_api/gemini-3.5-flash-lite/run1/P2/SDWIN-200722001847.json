@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious [E0003, E0071]\n\n### Timeline:\n- **2020-07-22 04:18:47 - 04:18:51:** PowerShell activity executes commands involving sleep, random generation, web requests, and registry manipulation on WORKSTATION5 [E0002, E0003, E0004, E0005, E0012]. Simultaneously, the WEC$ account performs network logons and object queries against the domain controller MORDORDC [E0013, E0017, E0018, E0020].\n- **2020-07-22 04:18:53 - 04:19:01:** PowerShell establishes network connections to an external/internal IP on port 80 from WORKSTATION5 [E0033], while background system tasks and time synchronizations occur [E0044, E0047].\n- **2020-07-22 04:19:05:** PowerShell executes crypto operations and writes an encoded payload and persistence mechanism into the Windows Run registry key on WORKSTATION5 [E0059, E0062, E0069, E0071].\n\n### Affected hosts and accounts:\n- **Hosts:** MORDORDC.mordor.local, WORKSTATION5.mordor.local, WORKSTATION6.mordor.local [E0001, E0002, E0048]\n- **Accounts:** NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, WEC$, MORDORDC$, pgustavo [E0006, E0013, E0033, E0065, E0080]\n\n### Attack steps:\n- PowerShell commands are executed using web clients and random input generation on the workstation [E0003, E0004, E0005, E0011].\n- The WEC$ account authenticates to the domain controller and accesses IPC$ shares and SAM objects [E0013, E0015, E0016, E0017, E0018, E0020].\n- PowerShell performs cryptographic functions using AES services [E0059].\n- Persistence is established via the Run registry key pointing to a base64-encoded PowerShell command [E0062, E0069, E0071].\n\n### MITRE ATT&CK techniques:\n- T1059.001: PowerShell execution is observed via script blocks and command invocations [E0003].\n- T1547.001: Registry run keys are modified to ensure persistence via an updater payload [E0062, E0071].\n- T1003.001: LSASS access and related pipe/memory operations are recorded on the domain controller [E0023, E0024, E0026].\n- T1087.002: Domain groups and user objects are queried via directory service enumeration [E0017, E0018, E0020].\n\n### Indicators:\n- **Process names:** powershell.exe, dns.exe, svchost.exe, lsass.exe, WmiPrvSE.exe, Microsoft.ActiveDirectory.WebServices.exe [E0006, E0012, E0023, E0025, E0064, E0084]\n- **File paths:** C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe [E0012]\n- **Registry keys:** HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\, HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections [E0012, E0071]\n- **IP addresses:** 172.18.38.5, 172.18.38.6, 172.18.39.5, 10.10.10.5 [E0006, E0013, E0025, E0033]\n- **Hashes:** SHA1=4C7308C2A323D850C3E5DCB88A32A1C7DF9CBE4F (wmidcom.dll), SHA1=C50FDD4A17CA9451C66413BA04ED2CC79883AD16 (dpapi.dll), SHA1=F81D76B9C3499F8712FA6398554C10D389103930 (perfctrs.dll), SHA1=3A839A656D9DCEDFCDFDF58AC4D923E387E671B9 (perfos.dll) [E0037, E0038, E0045, E0052]\n\n### Recommended checks:\n- Inspect the decoded contents of the registry key `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug` and the scheduled tasks or services on WORKSTATION5 [E0069, E0071].\n- Review network traffic destined for `10.10.10.5` originating from `172.18.39.5` [E0033].\n- Audit account activity for `WEC$` and `pgustavo` for unauthorized credential dumping or lateral movement [E0013, E0033].",
+ "input_tokens": 11669,
+ "output_tokens": 1390,
+ "seconds": 9.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

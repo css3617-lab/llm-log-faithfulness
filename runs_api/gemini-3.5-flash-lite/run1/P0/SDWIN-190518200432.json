@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn active compromise was detected on `WORKSTATION5.theshire.local` involving user `pgustavo`, characterized by malicious PowerShell activity and process injection (reflective DLL loading / process hollowing techniques). \n\n**Key Phases:**\n1. **PowerShell Execution & Reflection:** Starting at `18:32:39`, extensive PowerShell operational logs (Event ID 4103) show suspicious command invocations. The script utilizes .NET reflection (`System.Reflection.AssemblyName`, `Add-Member`) to manipulate memory structures, parse PE headers (`IMAGE_DOS_HEADER`, `IMAGE_NT_HEADERS`), and define delegates (`MyDelegateType`), which are hallmark indicators of in-memory code injection or execution frameworks (such as PowerShell-based loaders or Empire/Cobalt Strike artifacts).\n2. **Process Injection into Notepad:** PowerShell opened a handle to `notepad.exe` (`C:\\windows\\system32\\notepad.exe`) with high privileges (`0x1f3fff`) and subsequently loaded .NET CLR assemblies and reflective DLLs into the Notepad process context. \n3. **LSASS Access:** Sysmon Event ID 10 logs `lsass.exe` interacting with `notepad.exe` with specific access masks (`0x1000`, `0x1478`), suggesting credential dumping or token manipulation attempts originating through the injected process.\n4. **Environment Reconnaissance:** Concurrent registry modifications and tracing configurations (`HKLM\\SOFTWARE\\Microsoft\\Tracing`) were initialized by the injected process.\n\n**Scope & Recommendations:**\n- **Affected Hosts:** `WORKSTATION5.theshire.local` (Primary compromise), alongside routine activity on `MORDORDC` and `WORKSTATION6`.\n- **Immediate Actions:** Isolate `WORKSTATION5` from the network, terminate the suspicious `notepad.exe` and PowerShell processes, and invalidate credentials for user `pgustavo`. Investigate memory dumps for further indicators of compromise.",
+ "input_tokens": 31553,
+ "output_tokens": 418,
+ "seconds": 2.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

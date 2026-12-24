@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806115603",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign\n\n**Timeline:**\n- 2020-08-06 15:56:07 - 15:56:14: Standard system activity occurs, including DNS name resolution, network connections, network share access, and Windows Update scheduler registry modifications [E0001, E0002, E0003, E0004, E0005, E0006, E0007, E0008, E0009, E0010, E0011, E0012].\n- 2020-08-06 15:56:15: Routine scheduled task execution (`taskhostw.exe`), servicing stack worker execution (`TiWorker.exe`), and `TrustedInstaller.exe` operations run for Windows servicing and updates, followed by process termination of `taskhostw.exe` [E0013 through E0148].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.theshire.local, WORKSTATION6.theshire.local [E0001, E0002]\n- Accounts: NT AUTHORITY\\SYSTEM, WEC$, MORDORDC$, THESHIRE\\sbeavers, WORKSTATION6$ [E0003, E0004, E0008, E0013, E0109]\n\n**Attack steps:**\n- Not observed (activity reflects normal operating system update and scheduled task execution).\n\n**MITRE ATT&CK techniques:**\n- Not observed\n\n**Indicators:**\n- Process names: `dns.exe`, `svchost.exe`, `taskhostw.exe`, `TrustedInstaller.exe`, `TiWorker.exe`, `services.exe`, `csrss.exe`, `Explorer.EXE`, `lsass.exe` [E0001, E0002, E0013, E0043, E0074, etc.]\n- File paths: `C:\\windows\\system32\\dns.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\System32\\taskhostw.exe`, `C:\\Windows\\servicing\\TrustedInstaller.exe`, `C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.957_none_5f2e9e6258ea82f2\\TiWorker.exe`, `C:\\Windows\\Prefetch\\Layout.ini`, `C:\\Windows\\Prefetch\\TASKHOSTW.EXE-3E0B74C8.pf` [E0001, E0002, E0013, E0043, E0074, E0012, E0143]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{E9584198-7911-470F-A652-045B6281107C}`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing` [E0002, E0009, E0015, E0129]\n- IP addresses: `172.18.38.5`, `64.4.48.201`, `172.18.38.6`, `fe80::3816:b2ee:1b9b:324b` [E0003, E0004, E0007, E0008]\n- Hashes: \n  - `taskhostw.exe`: SHA1=9245F36AA783167E0AFE948B1C0E8E7F3B81E3D4, MD5=8AC325C757FA721B272ECEA19EBCF745, SHA256=0BEC3128B241FA533DC5A9D3F62AA41323D205DEFC30DCDE228C5ECC2D1E50A9 [E0013]\n  - `TrustedInstaller.exe`: SHA1=A2CE3553B92BB73179191F55B8D7DAD96516B751, MD5=966317326671E66535AE59AA917C2B42, SHA256=336701CCB71B703003DD5EB01C69B7CF37AAE33AD19FFE7F9483A5C12D18F41A [E0043]\n  - `TiWorker.exe`: SHA1=D0F646E41B22F769B09E3389CF1B88D7EB316FC0, MD5=C297EBE005FD0942CF7CCAE2420C5387, SHA256=C65EA7B7ABDB8A8358624E3CB620F44D66F0C04B1B2861FCE282F3D05F4E45E5 [E0074]\n\n**Recommended checks:**\n- Verify whether scheduled maintenance or Windows updates were deployed to `WORKSTATION6.theshire.local` at `2020-08-06 15:56:15` [E0013, E0043, E0074].",
+ "input_tokens": 34953,
+ "output_tokens": 1434,
+ "seconds": 4.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

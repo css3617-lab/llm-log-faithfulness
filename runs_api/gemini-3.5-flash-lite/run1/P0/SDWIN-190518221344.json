@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518221344",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident, observed on `WORKSTATION5.mordor.local` under user `MORDOR\\pgustavo` around 04:01:03 UTC, indicates potential process injection and reflective DLL loading activity associated with a tool or malware component (`launcher.dll`).\n\n**Key Observations:**\n* **PowerShell Activity:** PowerShell (`EventID 4103`) executed suspicious commands interacting with `launcher.dll` located in `C:\\windows\\system32\\`. Operations included resolving paths, reading file streams into byte arrays, and manipulating memory addresses (`New-Object System.IO.FileStream`, `System.Runtime.InteropServices.HandleRef`).\n* **Process Access & Thread Creation:** PowerShell obtained high-privilege handles (`0x1f3fff`) to `notepad.exe` (`Sysmon EventID 10`) and subsequently created a remote thread inside it (`EventID 8`). \n* **DLL Side-Loading / Injection:** `notepad.exe` was observed loading `launcher.dll` from `C:\\Windows\\System32\\` along with various .NET and cryptography-related assemblies (`Sysmon EventID 7`).\n* **Discovery & WMI:** Prior to the injection, WMI provider activity (`WmiPrvSE.exe`) loaded enumeration libraries (`samcli.dll`, `srvcli.dll`, `netapi32.dll`) and queried the operating system, suggesting local reconnaissance.\n* **Named Pipes:** A PowerShell-related named pipe (`\\PSHost[...]`) was created by `notepad.exe`, further confirming post-exploitation or C2 framework communication (such as Cobalt Strike or similar offensive tooling).\n\n**Analyst Recommendation:**\nIsolate `WORKSTATION5.mordor.local` immediately. Collect memory from the affected host, investigate the provenance of `launcher.dll`, and review surrounding network connections and authentication logs for user `pgustavo`.",
+ "input_tokens": 30453,
+ "output_tokens": 409,
+ "seconds": 5.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

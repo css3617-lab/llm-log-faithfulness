@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319020729",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident involves suspicious host activity originating on `WORKSTATION5.theshire.local` under user `THESHIRE\\pgustavo`, followed by reconnaissance and lateral movement involving `WORKSTATION6.theshire.local` and the domain controller (`MORDORDC.theshire.local`).\n\n**Key Stages:**\n1. **Execution & Discovery (Workstation5):** PowerShell execution involving encoded commands is observed. This leads to the spawning of native discovery utilities (`net.exe` and `net1.exe`), executing `net user` to enumerate local accounts. Process injection/access events (Sysmon Event ID 10) are recorded between PowerShell, `net.exe`, and system processes.\n2. **Reconnaissance & Lateral Movement (Workstation6):** Activity shifts to `WORKSTATION6`, where WMI (`WmiPrvSE.exe`) is utilized for local system discovery and enumeration of sensitive groups (e.g., Administrators, Remote Desktop Users, Builtin, and SAM groups via Event IDs 4661, 4798, and 4799). \n3. **Domain Interaction:** `WORKSTATION6` communicates with the domain controller (`MORDORDC`) over SMB (`IPC$`), Kerberos (port 88), LDAP (port 389), and RPC (port 135), querying Active Directory objects and requesting service tickets (`WORKSTATION6$` Kerberos TGS-REQ). \n\n**SOC Recommendation:**\nIsolate `WORKSTATION5` and `WORKSTATION6` immediately. Investigate the PowerShell encoded payload executed by user `pgustavo` and review domain controller logs for potential credential dumping or lateral movement originating from `WORKSTATION6`.",
+ "input_tokens": 33784,
+ "output_tokens": 374,
+ "seconds": 2.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

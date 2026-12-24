@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: Malicious (Simulated / Attack Testing)\n\n### Timeline:\n* **08:45:31**: Audit log clearing observed (EventID 1102 / 104).\n* **08:45:33**: The `sc.exe` utility modifies the `Fax` service binary path to execute PowerShell (`T1543.003 Test`).\n* **08:45:35**: The `Fax` service is started, triggering PowerShell execution under `NT AUTHORITY\\NETWORK SERVICE` and registry/LSA queries.\n* **08:45:41**: The `Fax` service configuration is reverted back to the legitimate binary (`fxssvc.exe`).\n\n### Affected Hosts and Accounts:\n* **Host**: WORKSTATION5\n* **Accounts**: `wardog`, `WORKSTATION5$`, `NT AUTHORITY\\NETWORK SERVICE`\n\n### Attack Steps:\n1. **Defense Evasion**: Clears Windows Security and System event logs to cover tracks.\n2. **Persistence / Privilege Escalation**: Modifies an existing Windows service (`Fax`) image path to point to a malicious PowerShell command.\n3. **Execution**: Starts the modified `Fax` service, causing the Service Control Manager to execute PowerShell.\n4. **Discovery / Reconnaissance**: Performs registry and LSA access queries via the spawned PowerShell process.\n5. **Cleanup**: Reverts the `Fax` service configuration back to its original path (`fxssvc.exe`).\n\n### MITRE ATT&CK Techniques:\n* **T1070.001**: Indicator Removal on Host: Clear Windows Event Logs (Cleared security and system logs).\n* **T1543.003**: Create or Modify System Process: Windows Service (Modified the Fax service binary path).\n* **T1059.001**: Command and Scripting Interpreter: PowerShell (Executed PowerShell commands via service startup).\n* **T1003.001**: OS Credential Dumping: LSASS Memory (Observed LSASS and LSA registry hive access attempts).\n\n### Indicators:\n* **Process Names**: `sc.exe`, `powershell.exe`, `fxssvc.exe`, `cmd.exe`\n* **File Paths**: `C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\WINDOWS\\system32\\fxssvc.exe`\n* **Registry Keys**: `HKLM\\System\\CurrentControlSet\\Services\\Fax\\ImagePath`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **Hashes (PowerShell)**: MD5: `CDA48FC75952AD12D99E526D0B6BF70A`, SHA256: `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53`\n* **Hashes (SC)**: MD5: `E46C638010C25479F66BACBE8596CA76`, SHA256: `39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A`\n\n### Recommended Checks:\n* Investigate user `wardog` for unauthorized administrative activity or potential compromise.\n* Review full PowerShell script block logs (Event ID 4104) around 08:45:35 to determine the exact payload executed.\n* Check for persistence mechanisms or secondary payloads dropped on `WORKSTATION5`.",
+ "input_tokens": 32961,
+ "output_tokens": 864,
+ "seconds": 7.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

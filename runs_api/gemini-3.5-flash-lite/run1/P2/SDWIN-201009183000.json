@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0001-E0121]\n\n**Timeline:**\n- On 2020-10-09 at 22:30:01.973, standard system applications and processes such as Cortana (`SearchUI.exe`), Windows Logon (`winlogon.exe`), Microsoft Edge, and background tasks initiated routine DLL loads, registry configurations, and file creation activities across the host [E0001, E0002, E0003, E0014, E0078].\n- Between 22:30:01.976 and 22:30:02.065, `winlogon.exe` and `MicrosoftEdge.exe` updated user-specific registry hives relating to password expiry notifications and Edge extension configurations [E0007, E0008, E0015].\n- At 22:30:02.015, `wlrmdr.exe` executed under user `wardog` with standard process parameters, followed by standard process termination at 22:30:02.161 [E0024, E0025, E0026, E0121].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0013]\n- Accounts: `WORKSTATION5\\wardog` [E0024]\n\n**Attack steps:**\n- Not observed [E0001-E0121]\n\n**MITRE ATT&CK techniques:**\n- T1201: Password Policy Discovery was observed via registry queries checking password expiry notification settings [E0007, E0008].\n\n**Indicators:**\n- Process names: `SearchUI.exe`, `winlogon.exe`, `MicrosoftEdge.exe`, `wlrmdr.exe`, `backgroundTaskHost.exe`, `svchost.exe`, `StartMenuExperienceHost.exe`, `csrss.exe` [E0001, E0003, E0013, E0014, E0024, E0026, E0029, E0078]\n- File paths: `C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe`, `C:\\windows\\system32\\winlogon.exe`, `C:\\Windows\\System32\\wlrmdr.exe`, `C:\\windows\\system32\\backgroundTaskHost.exe` [E0001, E0003, E0024, E0078]\n- Registry keys: `HKU\\S-1-5-21-1966984447-233561266-573182232-500\\Software\\Microsoft\\Windows\\Winlogon\\PasswordExpiryNotification`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0007, E0008, E0013]\n- IP addresses: Not observed [E0001-E0121]\n- Hashes: SHA1 `A41B65A11638C58B99039B5099D4229E33761541`, MD5 `7EBFDCF78039F8A62E76687F29973FDE`, SHA256 `DC80D03DBCBB7D276E6D14EC19EAF6A31C6BE4EEFE8562FDF086BF73DF3BE5F6` (associated with `SearchUI.exe` loading `OneCoreCommonProxyStub.dll`) [E0001]\n\n**Recommended checks:**\n- Not observed [E0001-E0121]",
+ "input_tokens": 29766,
+ "output_tokens": 946,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

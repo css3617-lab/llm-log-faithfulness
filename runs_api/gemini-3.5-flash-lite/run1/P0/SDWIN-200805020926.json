@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident details malicious activity originating from user `pgustavo` on host `WORKSTATION5.theshire.local`, involving the execution of a C2 implant (`GruntHTTP.exe`) and subsequent post-exploitation activities targeting the domain controller (`MORDORDC.theshire.local`).\n\n* **Initial Execution & Discovery:** At `06:10:03`, `GruntHTTP.exe` executed from the desktop of user `pgustavo`. The process loaded various system DLLs and performed enumeration (e.g., DNS queries for `MORDORDC`, Active Directory and Kerberos traffic).\n* **Credential Access / LSASS Interaction:** Sysmon Event ID 10 logs show `GruntHTTP.exe` accessing `lsass.exe` with process access rights (`0x1478` and `0x1000`) at `06:10:04`, indicating attempted or successful credential dumping.\n* **Lateral Movement & Authentication:** Following the execution, network connections and network logons (Event ID 4624, LogonType 3) were observed from `WORKSTATION5` (IP `172.18.39.5`) to the domain controller (`MORDORDC`, IP `172.18.38.5`) using both user credentials and computer accounts (`WEC$`, `WORKSTATION5$`, `WORKSTATION6$`). \n* **Domain Reconnaissance & Access:** The activity triggered Kerberos ticket requests (EventID 4769), object access events on the LSA registry keys, and directory service accesses on the DC, consistent with adversary techniques like DCSync or domain enumeration.\n\n**Recommended Actions:**\n1. Isolate `WORKSTATION5.theshire.local` from the network immediately.\n2. Terminate the `GruntHTTP.exe` process and preserve artifacts.\n3. Force a password reset for user `pgustavo` and any compromised service/computer accounts.\n4. Investigate potential lateral movement to `WORKSTATION6` and `MORDORDC`.",
+ "input_tokens": 26214,
+ "output_tokens": 448,
+ "seconds": 2.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

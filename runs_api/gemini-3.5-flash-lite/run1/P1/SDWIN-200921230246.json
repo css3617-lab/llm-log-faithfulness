@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **03:03:01 - 03:03:02:** Host WORKSTATION5 and WORKSTATION6 record suspicious registry and service state modifications. Shortly after, WMI execution (`WmiPrvSE.exe`) is spawned on WORKSTATION5, followed by LSASS access and local user/group enumeration.\n* **03:03:05 - 03:03:06:** WORKSTATION5 queries local administrators and remote groups, communicates with the domain controller (`MORDORDC`) over IPC$, and queries Active Directory domain objects. Network connections from LSASS to the DC are observed.\n* **03:03:08:** On WORKSTATION6, PowerShell executes an encoded command invoking `Rubeus.exe` to request a TGT (`asktgt`) for user `pgustavo` using an RC4 hash, spawning a command prompt (`cmd.exe`).\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local\n* **Accounts:** NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\SYSTEM, WORKSTATION5$, THESHIRE\\wardog, sbeavers, pgustavo\n\n**Attack steps:**\n1. **Reconnaissance:** Enumerated local user accounts, local groups (Administrators, Remote Desktop Users), and domain information via WMI and security account manager queries.\n2. **Discovery & Access:** Accessed LSASS memory and performed network enumeration against the domain controller over SMB, LDAP, and RPC.\n3. **Credential Access / Kerberoasting / Abuse:** Executed Rubeus via PowerShell on WORKSTATION6 to request a Kerberos Ticket Granting Ticket (TGT) for a specific user account using a known RC4 hash (Pass-the-Hash / Kerberos ticket manipulation).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used to execute encoded attack commands and launch Rubeus.\n* **T1003.001:** LSASS memory access observed via WMI/system processes for credential harvesting.\n* **T1087.001:** Local account and group enumeration performed on WORKSTATION5.\n* **T1558.003:** Rubeus executed to request Kerberos TGTs (`asktgt`).\n* **T1078:** Use of valid domain accounts (`pgustavo`, `wardog`) for lateral activity.\n\n**Indicators:**\n* **Process Names:** `WmiPrvSE.exe`, `Rubeus.exe`, `cmd.exe`, `powershell.exe`, `sppsvc.exe`\n* **File Paths:** `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n* **IP Addresses:** `172.18.39.5` (WORKSTATION5), `172.18.38.5` (MORDORDC)\n* **Hashes (Rubeus.exe):** MD5=`30FE511DD46BAB0635913CEC84C93BF5`, SHA256=`16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC`\n\n**Recommended checks:**\n* Inspect `WORKSTATION6` for residual artifacts or execution history associated with `sbeavers` and `Rubeus.exe`.\n* Review Active Directory logs for abnormal Kerberos ticket requests (Event ID 4768/4769) involving user `pgustavo`.\n* Check domain controller logs for signs of lateral movement or DCSync activity originating from `WORKSTATION5` or `WORKSTATION6`.\n* Audit endpoint controls to restrict the execution of unauthorized binaries like Rubeus from user desktop directories.",
+ "input_tokens": 35370,
+ "output_tokens": 960,
+ "seconds": 4.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

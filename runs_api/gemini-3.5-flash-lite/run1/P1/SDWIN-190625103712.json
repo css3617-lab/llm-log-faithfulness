@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190625103712",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2021-09-22 08:11:23:** `MORDORDC` logs a network logon and SYSVOL access from an IPv6 address (`fe80::9582:39e0:356b:ef4e`).\n- **2021-09-22 08:11:29:** Account `WEC$` from IP `172.18.38.6` accesses and modifies group policy objects (`GPT.INI`, `GptTmpl.inf`, `Registry.pol`) on `MORDORDC`'s SYSVOL share.\n- **2021-09-22 08:11:33 - 08:11:39:** PowerShell executes suspicious encoded commands and utility comparisons on `WORKSTATION5`.\n- **2021-09-22 08:11:39:** `whoami.exe /user` is executed via an obfuscated PowerShell parent process on `WORKSTATION5` under user `pgustavo`.\n- **2021-09-22 08:11:41:** WMI activity (`WmiPrvSE.exe`) is spawned on `WORKSTATION5` for internal enumeration (`Win32_Processor`).\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts:** `pgustavo`, `MORDORDC$`, `WEC$`\n\n**Attack steps:**\n1. **Lateral Movement / Domain Access:** Interaction with the domain controller (`MORDORDC`) via SYSVOL share modifications, indicative of Group Policy manipulation or DCShadow/abuse.\n2. **Execution:** Execution of obfuscated PowerShell scripts and commands on `WORKSTATION5`.\n3. **Discovery:** Running `whoami.exe /user` and querying WMI objects (`Win32_Processor`) to gather system and user context information.\n\n**MITRE ATT&CK techniques:**\n- **T1078 - Valid Accounts:** Authenticated activity observed using domain computer accounts (`MORDORDC$`, `WEC$`).\n- **T1484.001 - Domain Policy Modification:** Modification of GPO files via SYSVOL on the domain controller.\n- **T1059.001 - Command and Scripting Interpreter: PowerShell:** Execution of encoded PowerShell payloads and command invocations.\n- **T1033 - System Owner/User Discovery:** Execution of `whoami.exe /user` to identify the current user context.\n- **T1047 - Windows Management Instrumentation:** Use of `WmiPrvSE.exe` and PowerShell WMI cmdlets to query system hardware.\n\n**Indicators:**\n- **Process Names:** `powershell.exe`, `whoami.exe`, `SDXHelper.exe`, `WmiPrvSE.exe`, `OfficeClickToRun.exe`\n- **File Paths:** `C:\\Windows\\SYSVOL\\`, `C:\\Windows\\System32\\whoami.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`\n- **IP Addresses:** `172.18.38.6`, `fe80::9582:39e0:356b:ef4e`\n- **Hashes (whoami.exe):** SHA256 `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD`, MD5 `2EEEEC89E705F73FFBCAE014E1828788`\n- **Hashes (SDXHelper.exe):** SHA256 `5B04471F7162572404F78A3629CCCD9AEB0F38233CF6DFF3FDF0F8F746B8BFFE`, MD5 `B2D526BAADCAD753CE70957911768E5C`\n\n**Recommended checks:**\n- Inspect the full PowerShell script block logs (Event ID 4104) for the decoded content of the obfuscated payload executed around `08:11:39`.\n- Review Active Directory Group Policy changes made around the timestamp to verify if unauthorized modifications occurred.\n- Investigate host `172.18.38.6` (`WEC$`) for potential compromise or misuse of service credentials.\n- Check for persistence mechanisms established on `WORKSTATION5` via scheduled tasks or registry run keys following the WMI and Office helper process executions.",
+ "input_tokens": 31680,
+ "output_tokens": 1112,
+ "seconds": 4.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nThis incident involves suspicious activities spanning two hosts: `WORKSTATION5.theshire.local` and the domain controller `MORDORDC.theshire.local`.\n\n1. **Workstation Activity (`WORKSTATION5.theshire.local`)**:\n   - At `20:43:27`, user `THESHIRE\\pgustavo` executes suspicious PowerShell commands involving WMI persistence setup (Events E0028\u2013E0036).\n   - Sysmon events indicate WMI event consumer/filter creation (`__EventFilter`, `CommandLineEventConsumer`, and `__FilterToConsumerBinding` in `root\\subscription`), pointing to a WMI-based persistence mechanism (often used for lateral movement or maintaining access).\n\n2. **Domain Controller Activity (`MORDORDC.theshire.local`)**:\n   - Concurrently, suspicious activity occurs on the Domain Controller (`MORDORDC$`), involving service installation (`NetSetupSvc`) and WMI provider execution (`WmiPrvSE.exe`).\n   - Security logs show potential enumeration and access to sensitive objects, including SAM user/group properties (Administrators, Domain Admins) via EventID 4661 and 4799 (Events E0056\u2013E0059).\n\n**IOCs / Key Artifacts**:\n- **Hosts**: `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`\n- **User**: `THESHIRE\\pgustavo`\n- **Techniques**: WMI Persistence (`root\\subscription`), Active Directory Enumeration / SAM Object Access.\n\n**Recommendations**:\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n- Review PowerShell script block logs (Event ID 4104) around `20:43:27` to extract the full WMI payload.\n- Investigate user account `pgustavo` for compromise and check `MORDORDC` for newly created WMI event filters/consumers or unauthorized scheduled tasks/services.",
+ "input_tokens": 34757,
+ "output_tokens": 449,
+ "seconds": 6.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

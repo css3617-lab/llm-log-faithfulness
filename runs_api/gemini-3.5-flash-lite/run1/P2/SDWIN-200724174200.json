@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0002, E0100]\n\n**Timeline:**\n- 2020-09-02 01:43:45: Explorer.EXE modified an activity data model registry key on WORKSTATION5 [E0001].\n- 2020-09-02 01:43:50 - 01:43:51: User pgustavo executed `MoveWMI.exe` from PowerShell on WORKSTATION5 targeting IP 172.18.39.6, loading various .NET and system DLLs, and interacting with LSASS [E0002, E0003, E0005-E0040, E0042-E0056, E0097, E0098, E0099, E0100, E0101, E0103-E0114].\n- 2020-09-02 01:43:50 - 01:43:52: WORKSTATION6 spawned `WmiPrvSE.exe`, loaded WMI and system DLLs, accessed registry objects, performed Kerberos authentication against MORDORDC, and created prefetch files [E0041, E0057-E0096, E0116, E0121-E0124, E0131, E0136, E0137].\n- 2020-09-02 01:43:52: Network connections and name resolution traffic occurred between WORKSTATION5, WORKSTATION6, and MORDORDC [E0125-E0130, E0132-E0135].\n- 2020-09-02 01:44:05 - 01:44:06: TrustedInstaller and TiWorker activities occurred on WORKSTATION6, alongside WEC$ logon events on MORDORDC [E0140-E0147].\n- 2020-09-02 01:44:10 - 01:44:11: `scrcons.exe` executed via WMI embedding on WORKSTATION6 [E0148-E0159].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0002, E0041, E0116]\n- Accounts: THESHIRE\\pgustavo, WORKSTATION6$, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, WEC$ [E0002, E0058, E0116, E0123, E0144]\n\n**Attack steps:**\n- Execution of a custom or tool binary (`MoveWMI.exe`) via PowerShell [E0002, E0100].\n- Lateral movement or remote interaction utilizing WMI (`WmiPrvSE.exe`) across workstations [E0058, E0096].\n- Process injection or open handle access to LSASS and other system processes by administrative and system images [E0094, E0095, E0099, E0101].\n- Execution of WMI consumer consumers (`scrcons.exe`) for persistent event consumption [E0148].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was used to execute commands and binaries [E0002, E0100].\n- T1047: Windows Management Instrumentation was utilized via WmiPrvSE and MoveWMI [E0002, E0058].\n- T1003.001: LSASS memory was accessed or queried with high privileges [E0094, E0095, E0099, E0101].\n- T1546.003: WMI event subscription components such as scrcons.exe were executed [E0148].\n\n**Indicators:**\n- Process names: `MoveWMI.exe`, `powershell.exe`, `WmiPrvSE.exe`, `scrcons.exe`, `TiWorker.exe`, `TrustedInstaller.exe` [E0002, E0058, E0141, E0143, E0148]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\MoveWMI.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\wbem\\scrcons.exe` [E0002, E0058, E0148]\n- Registry keys: `HKU\\S-1-5-21-2019960434-1190728558-3003945901-1104\\...`, `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKCR` [E0001, E0041, E0087]\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `172.18.38.6`, `192.175.48.42` [E0125, E0128, E0131, E0133, E0144]\n- Hashes: SHA1 `19EF40D5BA35BA0DCF092CF688A403E6AFFCB55F`, MD5 `9F31011FA85C64A635305EE0E270610B`, SHA256 `794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288` [E0002]\n\n**Recommended checks:**\n- Inspect the binary `MoveWMI.exe` for malicious capabilities and verify its origin on WORKSTATION5 [E0002].\n- Review WMI persistent event subscriptions and filters on WORKSTATION6 to ensure no malicious persistence remains [E0148].\n- Investigate authentication logs on MORDORDC for anomalous ticket requests originating from WORKSTATION6 [E0116].",
+ "input_tokens": 35180,
+ "output_tokens": 1571,
+ "seconds": 8.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

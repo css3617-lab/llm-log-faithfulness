@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019232515",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001-E0163]\n\n**Timeline:**\n- 2020-10-21 09:40:38: Security and System event logs were cleared on the host [E0001, E0002].\n- 2020-10-21 09:40:42 to 09:40:49: PowerShell activity occurred, including registry lookups, DNS queries to GitHub, outbound network connections, creation of `C:\\ProgramData\\T1055.dll`, and the spawning of Notepad [E0003-E0066].\n- 2020-10-21 09:40:56: Mavinject.exe executed via PowerShell to inject `C:\\ProgramData\\T1055.dll` into the Notepad process [E0122-E0160].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog [E0017, E0036, E0066]\n\n**Attack steps:**\n- Audit and system logs were cleared to impede investigation [E0001, E0002].\n- PowerShell resolved GitHub domains and communicated with external IP addresses [E0033, E0034, E0036, E0037].\n- PowerShell wrote a file named `C:\\ProgramData\\T1055.dll` [E0035].\n- PowerShell spawned `C:\\windows\\system32\\notepad.exe` [E0066].\n- PowerShell executed `mavinject.exe` to inject `C:\\ProgramData\\T1055.dll` into `notepad.exe` [E0122, E0155, E0159].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was used to execute commands and spawn child processes [E0066].\n- T1218.013: Mavinject.exe was used for proxy execution to inject payloads [E0122].\n- T1055.001: A dynamic-link library (`C:\\ProgramData\\T1055.dll`) was injected into another running process [E0155, E0159].\n\n**Indicators:**\n- Process names: `powershell.exe`, `notepad.exe`, `mavinject.exe`, `Sysmon.exe`, `rdpclip.exe`, `svchost.exe`, `csrss.exe` [E0006, E0038, E0039, E0066, E0068, E0123]\n- File paths: `C:\\ProgramData\\T1055.dll`, `C:\\Archive\\CLIP-*` [E0035, E0038]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\...`, `HKLM\\SOFTWARE\\Microsoft\\.NETFramework` [E0003, E0017]\n- IP addresses: Source `192.168.2.5`, Destinations `140.82.121.4` and `151.101.208.133` [E0036, E0037]\n- Hashes: Various file and module hashes are present in the logs (e.g., SHA256 `AD1C5309AA873F6A284EABE382812868E20C3D3D64197F3E6EF9D015EA060CAA` for IPHLPAPI.DLL) [E0006]\n\n**Recommended checks:**\n- Review network traffic logs for additional connections to external IP addresses `140.82.121.4` and `151.101.208.133` [E0036, E0037].\n- Inspect the file system for any secondary payloads dropped alongside `C:\\ProgramData\\T1055.dll` [E0035].\n- Investigate the root cause of the cleared Security and System event logs [E0001, E0002].",
+ "input_tokens": 35099,
+ "output_tokens": 4091,
+ "seconds": 10.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3037,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

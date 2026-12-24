@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806012009",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-08-06 05:20:14 - 05:20:20: Routine service state updates across hosts (`WORKSTATION5`, `MORDORDC`, `WORKSTATION6`).\n* 2020-08-06 05:20:26: Execution of a suspicious executable (`GruntHTTP.exe`) from user desktop on `WORKSTATION5`, creating named pipes and network connections.\n* 2020-08-06 05:20:46: Lateral movement indicators and service control manager access (`svcctl`) originating from `WORKSTATION5` to `WORKSTATION6` under account `pgustavo`.\n* 2020-08-06 05:21:00 - 05:21:20: Active Directory Web Services and domain controller activity on `MORDORDC`, followed by `dsregcmd.exe` execution and process injection/access attempts against `lsass.exe`.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local\n* **Accounts:** pgustavo, MORDORDC$, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. **Execution:** The binary `GruntHTTP.exe` (indicative of Covenant C2) is executed from a user profile on `WORKSTATION5`.\n2. **Discovery & Lateral Movement:** The compromised account `pgustavo` authenticates to `WORKSTATION6` via network logon and interacts with the Service Control Manager (`svcctl`) over IPC$.\n3. **Credential Access / Defense Evasion:** `dsregcmd.exe` is launched on the Domain Controller (`MORDORDC`) and interacts with `lsass.exe` to access sensitive credentials or perform cloud domain join discovery.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** Command and Scripting Interpreter: PowerShell / Command Line (inferred via C2 payload execution like GruntHTTP).\n* **T1570:** Lateral Tool Transfer (moving activity between workstation 5 and 6).\n* **T1003.001:** OS Credential Dumping: LSASS Memory (observed via access to `lsass.exe` during `dsregcmd.exe` execution).\n* **T1021.002:** Remote Services: SMB/Windows Admin Shares (accessed via IPC$ and `svcctl`).\n* **T1078:** Valid Accounts (use of user `pgustavo` and computer accounts for lateral movement).\n\n**Indicators:**\n* **Process Names:** `GruntHTTP.exe`, `dsregcmd.exe`, `conhost.exe`, `Microsoft.ActiveDirectory.WebServices.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\System\\CurrentControlSet\\Control\\CloudDomainJoin\\Diagnostics`\n* **IP Addresses:** `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `13.107.4.50`\n* **Hashes:** \n  * GruntHTTP.exe (Not explicitly hashed in logs, but check binary on disk)\n  * `wmidcom.dll` SHA256: `A0177FD4B7690A680E5EAC9BDC78E21117B523622607BCA47305EB74984CF901`\n  * `dsregcmd.exe` SHA256: `D5C2940F0F94354E4ADF8238185ECDBA91137656A634D336D9E81C7D23A5E96E`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5`, `WORKSTATION6`, and `MORDORDC` immediately.\n* Inspect `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` and pull its full hash for enterprise-wide hunting.\n* Review authentication logs around 05:20:46 for abnormal lateral movement by user `pgustavo`.\n* Audit Active Directory for newly created accounts or modifications made around the timestamp of the incident.\n* Check for persistence mechanisms (scheduled tasks, services) established by `GruntHTTP.exe`.",
+ "input_tokens": 33121,
+ "output_tokens": 1075,
+ "seconds": 4.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201017061100",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- At 2020-10-18 06:17:00.010, `svchost.exe` interacted with registry keys related to VFUProvider on `WORKSTATION5` [E0022, E0023].\n- At 2020-10-18 06:17:02.055, `Explorer.EXE` opened `cmd.exe` with process access `0x1400` [E0024].\n- Around the same time, user `wardog` executed `calc.exe` and `WMIC.exe` utilizing an external XSL script URL [E0008, E0020, E0026].\n- At 2020-10-18 06:17:03.482, `WMIC.exe` initiated an outbound HTTPS connection to an external IP address [E0081].\n- At 2020-10-18 06:17:03.625, `WMIC.exe` performed a DNS query for `raw.githubusercontent.com` [E0126].\n- At 2020-10-18 06:17:06.085, the calculator process terminated [E0176].\n\n### Affected hosts and accounts:\n- Hostname: `WORKSTATION5` [E0001]\n- Accounts: `wardog`, `WORKSTATION5$`, `SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE` [E0001, E0003, E0026, E0088]\n\n### Attack steps:\n- The user `wardog` executed a calculator application and launched a command interpreter session [E0007, E0008, E0024].\n- The system executed `WMIC.exe` passing a remote XSL stylesheet via command line (`wmic process list /FORMAT:...`) to execute script content [E0020, E0026].\n- `WMIC.exe` resolved DNS and connected to an external IP address over port 443 to retrieve the remote resource [E0081, E0126].\n- Process injection or access behaviors occurred involving `lsass.exe`, `csrss.exe`, `svchost.exe`, and `wmiprvse.exe` with elevated access masks [E0014, E0029, E0051, E0087].\n\n### MITRE ATT&CK techniques:\n- T1202: Indirect Command Execution via WMIC utilizing a remote XSL stylesheet file [E0020, E0026].\n- T1003.001: OS Credential Dumping: LSASS Memory via process access requests targeting `lsass.exe` [E0014, E0051].\n- T1027: Obfuscated Files or Information via remote script loading through command line arguments [E0020, E0026].\n\n### Indicators:\n- Process names: `calc.exe`, `WMIC.exe`, `cmd.exe`, `wmiprvse.exe`, `lsass.exe`, `svchost.exe` [E0008, E0026, E0088, E0130]\n- File paths: `C:\\Windows\\System32\\calc.exe`, `C:\\Windows\\System32\\wbem\\WMIC.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe` [E0008, E0026, E0088]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKU\\...`, `HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL` [E0023, E0155, E0172]\n- IP addresses: `192.168.2.5`, `151.101.248.133` [E0081]\n- Hashes: SHA256 `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72` (WMIC.exe), SHA256 `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C` (WmiPrvSE.exe) [E0026, E0088]\n\n### Recommended checks:\n- Investigate network traffic to destination IP `151.101.248.133` and review proxy/firewall logs for connections to `raw.githubusercontent.com`.\n- Audit process creation logs for abnormal usage of `wmic.exe` referencing remote URLs or XSL scripts.\n- Review memory dump access attempts targeting `lsass.exe` on `WORKSTATION5`.\n\n### Rules:\n- Not observed.",
+ "input_tokens": 34460,
+ "output_tokens": 1224,
+ "seconds": 6.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

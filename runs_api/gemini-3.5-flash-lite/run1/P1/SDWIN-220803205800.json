@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220803205800",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2022-08-03 04:02:32 - 04:19:07**: PowerShell activities execute event log queries (Get-WinEvent) searching for recent log entries.\n- **2022-08-03 04:43:15**: `payload.exe` executes from `C:\\Users\\IT01-Pedro\\Downloads\\`, creating temporary script policy test files and a PowerShell host named pipe (`PSHost.*`).\n- **2022-08-03 04:43:34**: PowerShell executes base64-encoded commands to create the registry key `HKLM:\\SYSTEM\\CurrentControlSet\\Control\\MiniNt`.\n- **2022-08-03 07:22:43**: `reg.exe` is launched via `cmd.exe` to explicitly add the `MiniNt` registry key.\n- **2022-08-03 07:30:05**: System time changes and scheduled tasks execute (`taskhostw.exe`), indicating persistence or post-exploitation setup.\n\n### Affected hosts and accounts:\n- **Host**: Pedro01\n- **Accounts**: `PEDRO01\\IT01-Pedro`, `PEDRO01\\pedro`, `NT AUTHORITY\\SYSTEM`\n\n### Attack steps:\n1. **Execution**: The user downloads and executes an unauthorized binary (`payload.exe`), which spawns PowerShell runspaces and creates named pipes (`PSHost.*`).\n2. **Defense Evasion / Environment Discovery**: PowerShell scripts query Windows event logs to check for recent auditing or monitoring activity.\n3. **Persistence / Privilege Escalation setup**: The attacker creates the `MiniNt` registry key (`HKLM:\\SYSTEM\\CurrentControlSet\\Control\\MiniNt`) using both PowerShell and `reg.exe`, a known technique often associated with Windows PE environments or bypassing security controls.\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: PowerShell used to execute base64-encoded commands (`IEX ([System.Text.Encoding]::UTF8.GetString(...))`).\n- **T1562.001**: Impair Defenses (querying event logs via PowerShell to check monitoring status).\n- **T1112**: Modify Registry (`HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt` created via `reg.exe` and PowerShell).\n- **T1204.002**: User Execution of a malicious file (`payload.exe` from Downloads).\n\n### Indicators:\n- **Process Names**: `payload.exe`, `reg.exe`, `taskhostw.exe`\n- **File Paths**: `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`, `C:\\Users\\pedro\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*`\n- **Registry Keys**: `HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt`, `HKLM\\SYSTEM\\ControlSet001\\Control\\MiniNt`\n- **Hashes (payload.exe)**: \n  - MD5: `D17FE0A3F47BE24A6453E9EF58C94641`\n  - SHA256: `96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7`\n\n### Recommended checks:\n- Isolate host `Pedro01` from the network immediately for forensic imaging.\n- Review full PowerShell script block logging (Event ID 4104) for the entirety of `pedro`'s session to decode any additional payloads.\n- Inspect scheduled tasks and startup locations on `Pedro01` for persistence mechanisms tied to the `MiniNt` registry modification.\n- Search enterprise environment for executions of `payload.exe` using the provided SHA256 hash.",
+ "input_tokens": 28979,
+ "output_tokens": 908,
+ "seconds": 22.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

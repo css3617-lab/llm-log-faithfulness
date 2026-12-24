@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-22 07:45:15 - 07:45:17: Suspicious svchost process access (LSASS injection attempt) on `WORKSTATION5`, followed by PowerShell script executions and certificate store access on `MORDORDC`.\n- 2020-09-22 07:45:20 - 07:45:22: WMI provider execution (`wmiprvse.exe`), network authentication, and IPC$ administrative share access from `WORKSTATION5` to `MORDORDC`.\n- 2020-09-22 07:45:29 - 07:45:37: `WORKSTATION5` loads routing/firewall DLLs, performs outbound HTTP connections, and executes PowerShell commands mapping to PowerView/Active Directory enumeration aliases (e.g., `Get-NetUser`, `Get-NetComputer`, `Get-DomainGroup`).\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `WORKSTATION5$`, `MORDORDC$` (Machine accounts)\n\n**Attack steps:**\n1. **Credential Access:** `WORKSTATION5` attempts process access against `lsass.exe` via `svchost.exe` (EventID 10 with access `0x3000`).\n2. **Discovery & Execution:** Execution of PowerShell scripts on the Domain Controller (`MORDORDC`) and `WORKSTATION5`.\n3. **Active Directory Enumeration:** `WORKSTATION5` executes advanced PowerShell commands defining PowerView aliases (`Get-NetDomain`, `Get-NetUser`, `Find-InterestingDomainAcl`), indicating internal reconnaissance.\n4. **Lateral Movement / Authentication:** `WORKSTATION5` authenticates to `MORDORDC` over SMB (`IPC$`) using Kerberos tickets.\n\n**MITRE ATT&CK techniques:**\n- **T1003.001:** OS Credential Dumping: LSASS Memory (Process access granted to `lsass.exe` to dump credentials).\n- **T1059.001:** Command and Scripting Interpreter: PowerShell (Extensive PowerShell script block and module logging showing command execution).\n- **T1087.002:** Account Discovery: Domain Account (PowerShell aliases set for domain user/group enumeration like `Get-NetUser`).\n- **T1021.002:** Remote Services: SMB/Windows Administrative Shares (`WORKSTATION5` connecting to `MORDORDC` via IPC$).\n\n**Indicators:**\n- Process names: `svchost.exe`, `lsass.exe`, `wmiprvse.exe`, `sihost.exe`, `ApplicationFrameHost.exe`\n- File paths: `C:\\windows\\System32\\lsass.exe`, `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`, `C:\\Windows\\System32\\FWPUCLNT.DLL`\n- Registry keys: `HKU\\S-1-5-19\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Wpad`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates`\n- IP addresses: `172.18.39.5`, `13.107.4.50`\n- Hashes: SHA256: `48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8` (OnDemandConnRouteHelper.dll), SHA256: `BFD0137D9615A3C2B02FF8E1B5B33221A8F7DEEC573AC27CDCDAE68DEA72CD95` (FWPUCLNT.DLL)\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement or credential harvesting.\n- Review full PowerShell transcript logs on `WORKSTATION5` and `MORDORDC` for executed payloads associated with the PowerView aliases.\n- Investigate authentication logs on `MORDORDC` for potential pass-the-hash or ticket-granting ticket abuse originating from `WORKSTATION5`.",
+ "input_tokens": 21346,
+ "output_tokens": 1025,
+ "seconds": 5.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

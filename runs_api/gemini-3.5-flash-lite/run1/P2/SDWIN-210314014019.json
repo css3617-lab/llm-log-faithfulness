@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-210314014019",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0003, E0006]\n\n**Timeline:**\n* 2021-03-14 01:39:33: Exchange search service index status is updated [E0001]. Sysmon creates an archive file [E0002] and PowerShell executes [E0003].\n* 2021-03-14 01:39:37: Network connections occur locally on host between Exchange worker and replication processes via port 64327 [E0004, E0005].\n* 2021-03-14 01:39:39: `netsh.exe` is spawned by `MSExchangeHMWorker.exe` running network diagnostic and tracing commands [E0006, E0098], followed by process termination [E0008].\n* 2021-03-14 01:39:40: Local network connections over port 25 are established by Exchange worker and transport services [E0009, E0010].\n* 2021-03-14 01:39:52: `cscript.exe` executes `MonitorKnowledgeDiscovery.vbs` under the Microsoft Monitoring Agent [E0013], loading VBScript and AMSI engines [E0014, E0015].\n\n**Affected hosts and accounts:**\n* Hostnames: `MXS01.azsentinel.local` [E0001]\n* Accounts: `NT AUTHORITY\\SYSTEM` [E0004, E0006]\n\n**Attack steps:**\n* Execution of PowerShell via an archive or suspicious dropper path [E0002, E0003].\n* Abuse of Microsoft Exchange worker processes (`MSExchangeHMWorker.exe`) to spawn unexpected native binaries like `netsh.exe` [E0006].\n* Execution of network configuration and tracing queries using `netsh interface tcp show global` [E0006].\n* Execution of script-based knowledge discovery via `cscript.exe` running `MonitorKnowledgeDiscovery.vbs` [E0013].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell execution observed via command-line context and file hashes [E0003].\n* T1505.003: Processes spawned from Microsoft Exchange Server binaries (`MSExchangeHMWorker.exe`), indicating potential webshell or post-compromise activity [E0006].\n* T1016: System network configuration discovery performed using `netsh` [E0006].\n* T1059.005: Visual Basic script execution via `cscript.exe` [E0013].\n\n**Indicators:**\n* Process names: `powershell.exe`, `MSExchangeHMWorker.exe`, `netsh.exe`, `cscript.exe`, `MSExchangeFrontendTransport.exe` [E0003, E0004, E0006, E0010, E0013]\n* File paths: `C:\\Archive\\CLIP-A51B89E4A52F95D371B09F7B4A4087FC5A62B19024A7F31424AED247023A3B6CCECF7DA1EDDBB3524F3776A7E81376B5918FB80E6C1025DC6CAC32C088F7B9E7A1CCDBCB00000000000000000000000000000000`, `MonitorKnowledgeDiscovery.vbs` [E0002, E0013]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\ExchangeServer\\v15\\Search\\IndexStatus\\{dd677e67-4f48-4105-8591-ac96ac813543}`, `HKU\\.DEFAULT\\System\\CurrentControlSet\\Control\\NetTrace` [E0001, E0098]\n* IP addresses: `192.168.2.5` [E0004]\n* Hashes: SHA256 `EDDBB3524F3776A7E81376B5918FB80E6C1025DC6CAC32C088F7B9E7A1CCDBCB` (PowerShell/Archive), SHA256 `E5888E649C881E4BBBCE472F6808F93B2B5564D3094995A5A08E66B2406C1607` (`netsh.exe`), SHA256 `6216383428EAB3292C5590C70D24B33A7D84FBF1C463E331C40F052E6EA356FE` (`cscript.exe`) [E0003, E0006, E0013]\n\n**Recommended checks:**\n* Inspect Exchange web server logs for incoming HTTP requests targeting vulnerable paths (e.g., ProxyLogon indicators) prior to the process spawning.\n* Review contents and provenance of `C:\\Archive\\` and investigate the parent process chain of `MSExchangeHMWorker.exe`.\n* Check for persistence mechanisms established via scheduled tasks or webshells written to Exchange directories.",
+ "input_tokens": 37079,
+ "output_tokens": 1337,
+ "seconds": 26.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

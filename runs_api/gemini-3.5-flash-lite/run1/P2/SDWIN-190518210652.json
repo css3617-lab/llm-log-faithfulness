@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: benign [E0020, E0149]\n\n### Timeline:\n- **2020-09-20 16:16:10**: RuntimeBroker.exe process termination and associated user logoff activity on WORKSTATION6 [E0001, E0002].\n- **2020-09-20 16:16:11 - 16:16:28**: Routine system service updates and Azure guest agent registry activities occur on WORKSTATION6 [E0003, E0017].\n- **2020-09-20 16:16:39**: Microsoft Office Click-to-Run update process (`OfficeC2RClient.exe`) is launched via task scheduler as a scheduled frequent update, performing standard DLL loads, file creation, and registry queries [E0019, E0020, E0078].\n- **2020-09-20 16:16:43**: Domain controller (MORDORDC) records standard SYSVOL policy file access and network logon events [E0113, E0115].\n- **2020-09-20 16:16:45 - 16:16:54**: Office C2R client completes its logging activity and terminates [E0117, E0145].\n- **2020-09-20 16:16:57**: PowerShell executes routine pipeline and object manipulation commands on WORKSTATION5 [E0149, E0150].\n\n### Affected hosts and accounts:\n- **Hosts**: WORKSTATION6.theshire.local, MORDORDC.theshire.local, WORKSTATION5.theshire.local [E0001, E0113, E0149]\n- **Accounts**: sbeavers, WORKSTATION6$, MORDORDC$, NT AUTHORITY\\SYSTEM [E0002, E0019, E0020, E0113]\n\n### Attack steps:\n- Not observed (activity reflects normal administrative, application update, and operating system functions) [E0020, E0113, E0149].\n\n### MITRE ATT&CK techniques:\n- T1059.001: PowerShell execution was observed through command invocation logs on WORKSTATION5 [E0149].\n- T1036.005: Legitimate software paths and signed binaries (`OfficeC2RClient.exe`) were executed during software update routines [E0020].\n\n### Indicators:\n- **Process names**: RuntimeBroker.exe, svchost.exe, WindowsAzureGuestAgent.exe, OfficeC2RClient.exe, csrss.exe, lsass.exe [E0001, E0003, E0017, E0020, E0022, E0084]\n- **File paths**: `C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe`, `C:\\Windows\\Temp\\{619B2DC8-2323-4791-B154-9898475289C2} - OProcSessId.dat`, `C:\\Windows\\Temp\\WORKSTATION6-20200920-1216.log` [E0020, E0078, E0117]\n- **Registry keys**: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason`, `HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections` [E0003, E0004, E0017]\n- **IP addresses**: `172.18.38.5`, `fe80::9582:39e0:356b:ef4e` [E0113, E0114]\n- **Hashes**: SHA1: `5009839791AAD710921715D5B51E7A9A963B09F5`, MD5: `91C04C34E7145EDF11B0A9E96698763E`, SHA256: `010B0651370BE1E96B9616CC1B24396242B35B8FA67FDB8DBFC4A4B79A4CED28` (OfficeC2RClient.exe) [E0020]\n\n### Recommended checks:\n- Verify the scheduled task configuration for Microsoft Office Click-to-Run updates on WORKSTATION6 to ensure legitimacy [E0020].\n- Review PowerShell script block logs on WORKSTATION5 if deeper validation of the executed commands is required [E0149].",
+ "input_tokens": 30968,
+ "output_tokens": 1184,
+ "seconds": 7.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

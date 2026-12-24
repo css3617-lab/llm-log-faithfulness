@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518182022",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-04 20:09:40: System event log state updated by `svchost.exe` [E0001].\n- 2020-09-04 20:09:55: Explorer interacts with `.vbs` file associations, UserAssist, and recent files [E0002, E0003, E0007, E0009, E0010, E0023, E0046].\n- 2020-09-04 20:09:55: `wscript.exe` executes `launcher.vbs` from the user's desktop under account `pgustavo` [E0011, E0031].\n- 2020-09-04 20:09:56: Script execution loads WScript/VBScript modules and Windows Defender performs scans/certificate checks [E0081, E0096, E0106].\n- 2020-09-04 20:09:57: `wscript.exe` spawns an obfuscated PowerShell process, followed by `conhost.exe`, before terminating [E0131, E0138, E0143, E0148].\n\n**Affected hosts and accounts:**\n- Hostname: `WORKSTATION5.theshire.local` [E0001]\n- Account: `THESHIRE\\pgustavo` [E0011]\n\n**Attack steps:**\n- A VBScript launcher file (`launcher.vbs`) is executed from the desktop via the Windows Script Host (`wscript.exe`) [E0011].\n- Windows Script Host loads necessary script parsing DLLs including `vbscript.dll` and `scrrun.dll` [E0081, E0103].\n- `wscript.exe` spawns an encoded PowerShell process (`powershell.exe`) with execution policy bypass flags (`-noP -sta -w 1 -enc`) [E0138].\n- A console host process (`conhost.exe`) is spawned by PowerShell [E0148].\n\n**MITRE ATT&CK techniques:**\n- T1059.005 | `wscript.exe` executes a Visual Basic script (`launcher.vbs`) [E0011].\n- T1059.001 | `powershell.exe` is executed with an encoded command line via `wscript.exe` [E0138].\n\n**Indicators:**\n- Process names: `wscript.exe`, `powershell.exe`, `conhost.exe`, `explorer.exe`, `MsMpEng.exe` [E0011, E0106, E0138, E0148]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\launcher.vbs`, `C:\\Windows\\System32\\WScript.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` [E0011, E0138]\n- Registry keys: `HKU\\S-1-5-21-2079883792-3656946353-945924832-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.vbs`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings` [E0007, E0052]\n- IP addresses: not observed\n- Hashes: `SHA256: F42201B5D890A96302F90102B16D7C31CFCC3B67C801BA7C6F6BE223F16D7011` (WScript.exe), `SHA256: 908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53` (PowerShell.exe) [E0011, E0138]\n\n**Recommended checks:**\n- Decode and analyze the Base64-encoded PowerShell command payload executed by `launcher.vbs`.\n- Inspect `C:\\Users\\pgustavo\\Desktop\\launcher.vbs` for further artifact collection and attribution.\n- Check for network connections initiated by `powershell.exe` around 2020-09-04 20:09:57.\n- Review other endpoints for the presence of `launcher.vbs`.",
+ "input_tokens": 34197,
+ "output_tokens": 1122,
+ "seconds": 6.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

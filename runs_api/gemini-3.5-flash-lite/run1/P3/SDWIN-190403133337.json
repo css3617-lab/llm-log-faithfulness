@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0030, E0032]\n\n**Timeline:**\n* 2020-09-22 03:28:44 to 03:29:02: Scheduled task registry configurations and service state changes occur on `WORKSTATION6` [E0001, E0005, E0018].\n* 2020-09-29 03:29:08 to 03:29:10: PowerShell execution on `WORKSTATION5` creates and writes `wlbsctrl.dll` to System32 [E0029, E0030, E0032].\n* 2020-09-22 03:29:23 to 03:30:14: Network traffic, domain controller logons, SYSVOL access, and Office helper process executions occur [E0036, E0039, E0110, E0122].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0036].\n* Accounts: `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`, `pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE` [E0022, E0036, E0039, E0059, E0122, E0174].\n\n**Attack steps:**\n* Task scheduler cache and task registry keys are modified on `WORKSTATION6` [E0005, E0007].\n* PowerShell on `WORKSTATION5` invokes `Compare-Object`, `New-Object`, and `Set-Content` to write a payload into `wlbsctrl.dll` [E0029, E0030, E0031, E0032].\n* `WORKSTATION6` initiates an SMB connection to `172.18.38.5` on port 445 [E0113].\n* Workstation computer accounts perform network logons and access SYSVOL and IPC$ shares on the domain controller `MORDORDC` [E0036, E0037, E0038, E0110, E0112].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell commands and scripts were executed to manipulate data and files [E0029, E0030, E0031].\n* T1021.002: Network logons and SMB administrative share access occurred across hosts [E0036, E0112, E0113].\n* T1574.001: A DLL file (`wlbsctrl.dll`) was created via PowerShell in the System32 directory [E0030, E0032].\n\n**Indicators:**\n* Process names: `powershell.exe`, `sppsvc.exe`, `sdxhelper.exe`, `svchost.exe`, `WindowsAzureGuestAgent.exe` [E0002, E0023, E0032, E0059, E0122].\n* File paths: `C:\\Windows\\System32\\wlbsctrl.dll`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-D2CCCC85.pf` [E0032, E0106].\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}` [E0007].\n* IP addresses: `13.107.4.50`, `172.18.38.5`, `172.18.39.5`, `172.18.39.6` [E0039, E0113, E0036, E0110].\n* Hashes: MD5 `4B179D7C6AA9424831847BA6BACDB260`, SHA256 `F0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E` [E0002].\n\n**Recommended checks:**\n* Inspect the contents and origin of `C:\\Windows\\System32\\wlbsctrl.dll` on `WORKSTATION5` [E0032].\n* Review PowerShell operational logs for full script block contents related to the byte array creation [E0029, E0030, E0031].\n* Audit network traffic and authentication logs between `WORKSTATION6` and `172.18.38.5` [E0113].",
+ "input_tokens": 31057,
+ "output_tokens": 3141,
+ "seconds": 11.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1922,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

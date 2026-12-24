@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2021-09-21 08:08:50:** Domain Controller (`MORDORDC`) accessed SYSVOL policy definitions.\n* **2021-09-21 08:09:16:** User `sbeavers` on `WORKSTATION6` executed an obfuscated PowerShell command launching `net.exe` to query Domain Admins.\n* **2021-09-21 08:09:17:** `WORKSTATION6` connected via SMB (port 445) to the Domain Controller and accessed the SAMR pipe for credential-related enumeration/access.\n* **2021-09-21 08:09:33:** `WORKSTATION5` accessed LSA secret policies.\n\n**Affected hosts and accounts:**\n* **Hosts:** `MORDORDC.theshire.local` (DC), `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n* **Accounts:** `THESHIRE\\sbeavers`, `MORDORDC$`, `WEC$`\n\n**Attack steps:**\n1. **Discovery:** The adversary used an encoded PowerShell script to execute `net group \"Domain Admins\" /domain` from `WORKSTATION6` to identify privileged accounts.\n2. **Credential Access / Enumeration:** The workstation interacted with the domain controller over SMB (port 445) via the IPC$ share and SAMR interface to gather account or security information.\n3. **Internal Reconnaissance:** Local security policy and LSA secret access attempts were observed on workstations.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** Command and Scripting Interpreter: PowerShell, justified by obfuscated PowerShell command execution invoking discovery commands.\n* **T1069.002:** Permission Groups Discovery: Domain Groups, justified by querying the \"Domain Admins\" group using `net.exe`.\n* **T1003.001:** OS Credential Dumping: LSASS Memory or SAM interaction, justified by accessing the SAMR pipe and LSA secrets.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `net.exe`, `net1.exe`, `svchost.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`\n* **Registry keys:** `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **IP addresses:** `172.18.39.6`, `172.18.38.5`, `172.18.39.5`\n* **Hashes:** \n  * MD5: `A63DF9A6E9098CC189F2A3EFC37600F6` (`net.exe`), `3315CF38117D3CCBAC0B40EECC633FBB` (`net1.exe`)\n  * SHA256: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (`net.exe`), `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01` (`net1.exe`)\n\n**Recommended checks:**\n* Decode and analyze the full PowerShell command payload executed by user `sbeavers`.\n* Review account activity for `sbeavers` across the domain for lateral movement or persistence.\n* Inspect endpoint telemetry on `WORKSTATION6` for follow-on actions (e.g., tool drops, credential dumping utilities like Mimikatz).\n* Check domain controller logs for unusual Kerberos ticket requests or LDAP enumeration originating from `WORKSTATION6`.",
+ "input_tokens": 28748,
+ "output_tokens": 965,
+ "seconds": 5.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

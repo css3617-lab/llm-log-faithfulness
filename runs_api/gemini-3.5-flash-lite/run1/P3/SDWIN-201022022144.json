@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001, E0014]\n\n**Timeline:**\n* 2020-10-22 02:21:34: Security audit logs were cleared and `RuntimeBroker.exe` terminated [E0001, E0002].\n* 2020-10-22 02:21:36: `cmd.exe` execution was tracked by `Explorer.EXE` [E0004, E0005].\n* 2020-10-22 02:21:37 to 02:21:38: `mshta.exe` executed a JavaScript payload referencing a remote `.sct` file, loaded multiple DLLs, and created cache entries [E0014, E0107].\n* 2020-10-22 02:21:38 to 02:21:39: `calc.exe` was spawned as a child process of `mshta.exe` [E0137].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Account: WORKSTATION5\\wardog [E0013]\n\n**Attack steps:**\n* Security audit logs were cleared on the host [E0001].\n* A command prompt session was initialized [E0005].\n* `mshta.exe` was executed via command line with a JavaScript payload using `GetObject` to fetch a remote script from `https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1218.005/src/mshta.sct` [E0014].\n* The remote script was downloaded and cached locally as `mshta[1].sct` [E0107].\n* `mshta.exe` accessed internet settings and registry keys while executing the payload [E0051, E0082].\n* `mshta.exe` spawned `calc.exe` as part of execution [E0137].\n\n**MITRE ATT&CK techniques:**\n* T1218.005 System Binary Proxy Execution: Mshta: `mshta.exe` was used to execute malicious script content [E0014].\n* T1105 Ingress Tool Transfer: A remote script file was downloaded from GitHub [E0014].\n* T1112 Modify Registry: Registry keys under Internet Settings were accessed and modified by `mshta.exe` [E0051].\n\n**Indicators:**\n* Process names: `RuntimeBroker.exe`, `Explorer.EXE`, `cmd.exe`, `mshta.exe`, `calc.exe` [E0002, E0004, E0005, E0014, E0137]\n* File paths: `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\calc.exe`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\JCR0HU4M\\mshta[1].sct` [E0014, E0107, E0137]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\Microsoft.Windows.SecHealthUI_cw5n1h2txyewy`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap` [E0003, E0051]\n* IP addresses: not observed [none]\n* Hashes: SHA256 for `mshta.exe` (`229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197`), SHA256 for `calc.exe` (`A103A57D50B32469C5811E2808F021ADF9D9220093B540B8A9C83B5C821D370E`) [E0014, E0137]\n\n**Recommended checks:**\n* Audit other hosts for unexpected clearing of security event logs [E0001].\n* Inspect network proxy and firewall logs for outbound connections to `raw.githubusercontent.com` [E0014].\n* Review endpoint telemetry for anomalous process execution trees involving `mshta.exe` spawning child processes like `calc.exe` [E0137].",
+ "input_tokens": 36369,
+ "output_tokens": 4231,
+ "seconds": 9.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3061,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

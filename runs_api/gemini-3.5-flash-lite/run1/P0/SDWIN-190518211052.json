@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518211052",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Here is a summary of the incident on host **WORKSTATION6.theshire.local** on September 18, 2020:\n\n*   **External RDP Access:** An inbound network connection (EventID 3) was established via `svchost.exe` from external IP address `71.114.99.41` to local IP `172.18.39.6` on port **3389 (RDP)**. This is a high-priority indicator that requires immediate validation for authorized access.\n*   **Temporary User Profile Activity:** Numerous file creation and caching events (EventID 23) occurred under a temporary user profile (`C:\\Users\\TEMP\\AppData\\Local\\Microsoft\\...`), including Microsoft Teams artifacts, Explorer icon caches, and shortcut links, suggesting a fresh or recycled user session login coinciding with the RDP connection.\n*   **Azure Agent Initialization:** `WindowsAzureGuestAgent.exe` updated registry keys (EventID 13) to enable and configure Azure extensions, specifically `Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows` and `Microsoft.Azure.Security.IaaSAntimalware`.\n*   **System & WMI Processes:** Standard system process behavior was observed, including the startup of `WmiApSrv.exe` (WMI Performance Adapter) by `services.exe`, accompanied by standard DLL loads (including Windows Defender's `MpOAV.dll`) and process access handles.\n\n**SOC Recommendation:** \nInvestigate the external IP (`71.114.99.41`) and verify the authentication logs for the session associated with the `TEMP` user profile to determine if the RDP logon is legitimate or an unauthorized compromise.",
+ "input_tokens": 34956,
+ "output_tokens": 1308,
+ "seconds": 6.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 934,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

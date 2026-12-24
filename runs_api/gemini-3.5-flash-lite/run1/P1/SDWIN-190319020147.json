@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **23:18:44 \u2013 23:18:47:** Obfuscated PowerShell execution begins on `WORKSTATION5`, utilizing .NET crypto/web client classes and loops.\n* **23:18:52 \u2013 23:18:54:** `WORKSTATION5` executes `net.exe` and `net1.exe` to enumerate local administrators under user `pgustavo`, accompanied by LSASS process interaction.\n* **23:18:55:** Outbound network connection initiated from `lsass.exe` on `WORKSTATION5` (`172.18.39.5`) to `MORDORDC` (`172.18.38.5`).\n* **23:19:01 \u2013 23:19:16:** Background service state updates, registry modifications, and domain controller SYSVOL/policy file access (`MORDORDC`).\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (`172.18.39.5`), `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` (`172.18.38.5`)\n* **Accounts:** `THESHIRE\\pgustavo`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** An encoded and obfuscated PowerShell script runs on the workstation.\n2. **Discovery:** The script uses built-in utilities (`net.exe`) to enumerate local administrator groups.\n3. **Credential Access / Defense Evasion:** Interaction with `lsass.exe` is observed during the local group query.\n4. **Lateral Movement / Network Activity:** `lsass.exe` establishes a network connection to the Domain Controller.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell script execution with encoded/obfuscated command lines.\n* **T1087.001:** Local account and group discovery performed via `net localgroup Administrators`.\n* **T1003.001:** Process interaction with LSASS by native binaries.\n* **T1021.002:** Potential remote services or SMB lateral movement connection to the domain controller.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `net.exe`, `net1.exe`, `lsass.exe`\n* **File paths:** `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`\n* **Registry keys:** `HKU\\S-1-5-21-...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`\n* **IP addresses:** `172.18.39.5`, `172.18.38.5`\n* **Hashes:** SHA256 `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (`net.exe`), `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01` (`net1.exe`)\n\n**Recommended checks:**\n* Review PowerShell Script Block Logging (Event ID 4104) on `WORKSTATION5` to extract the full deobfuscated payload.\n* Investigate the network traffic between `172.18.39.5` and `172.18.38.5` for potential Kerberos or RPC abuse.\n* Audit account `pgustavo` for unauthorized privilege escalation or persistence mechanisms.\n* Check `MORDORDC` security logs for concurrent anomalous authentication requests or credential dumping artifacts.",
+ "input_tokens": 18398,
+ "output_tokens": 2123,
+ "seconds": 7.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1174,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201023023651",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0010]\n\n**Timeline:**\n* 2020-10-23 02:36:40: Security event log cleared [E0001].\n* 2020-10-23 02:36:42: Command interpreter execution initiated via Explorer [E0005, E0006].\n* 2020-10-23 02:36:43: `bitsadmin.exe` executed to download a file from GitHub using a BITS transfer [E0010, E0011].\n* 2020-10-23 02:36:43: BITS service configuration modified to start automatically and service started under SYSTEM context [E0046, E0109].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Accounts: `WORKSTATION5$`, `wardog`, `SYSTEM` [E0007, E0011, E0041]\n\n**Attack steps:**\n* Clearing of Windows security event logs [E0001].\n* Execution of command prompt from Explorer [E0005, E0006].\n* Use of BITSAdmin to download a remote payload from GitHub into the local user temporary directory [E0010, E0011].\n* Modification of the Background Intelligent Transfer Service (BITS) startup configuration and subsequent service execution as SYSTEM [E0046, E0109].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs: Security event log was cleared [E0001].\n* T1197: BITS Jobs: Utilized bitsadmin.exe to download files via BITS transfer [E0010, E0011].\n* T1543.003: Create or Modify System Process: BITS service startup configuration was modified and started [E0046, E0109].\n* T1059.003: Windows Command Shell: Command prompt was spawned and executed commands [E0005, E0011].\n\n**Indicators:**\n* Process names: `cmd.exe`, `bitsadmin.exe`, `svchost.exe`, `Explorer.EXE`, `WmiPrvSE.exe` [E0002, E0005, E0008, E0011, E0046]\n* File paths: `C:\\Windows\\Prefetch\\BACKGROUNDTASKHOST.EXE-A4F5A8B5.pf`, `C:\\Users\\wardog\\AppData\\Local\\Temp\\bitsadmin1_flag.ps1`, `C:\\Windows\\System32\\LogFiles\\WMI\\RtBackup\\EtwRTAdmin_PS_Provider.etl` [E0002, E0010, E0153]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BITS\\PerfMMFileName`, `HKLM\\System\\CurrentControlSet\\Services\\BITS\\Start` [E0003, E0087, E0109]\n* IP addresses: not observed\n* URLs: `https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1197/T1197.md` [E0010]\n* Hashes: SHA1/MD5/SHA256 hashes for `bitsadmin.exe`, `svchost.exe`, `sechost.dll`, and loaded DLLs as recorded in events [E0009, E0011, E0014]\n\n**Recommended checks:**\n* Inspect the contents of `C:\\Users\\wardog\\AppData\\Local\\Temp\\bitsadmin1_flag.ps1` for malicious PowerShell script content [E0010].\n* Review network connections for unexpected outbound traffic to GitHub or external IPs during the incident window [E0010].\n* Audit domain and local accounts for unauthorized privilege escalation or suspicious scheduled tasks/services [E0041].",
+ "input_tokens": 36747,
+ "output_tokens": 1012,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

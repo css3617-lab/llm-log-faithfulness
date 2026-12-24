@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-09-22 03:28:44 - 03:28:46: Svchost activity and process access observed on WORKSTATION5 and WORKSTATION6.\n* 2020-09-22 03:29:08 - 03:29:10: PowerShell activity on WORKSTATION5 compares byte arrays and writes a new file `wlbsctrl.dll` to System32.\n* 2020-09-22 03:29:23 - 03:29:54: Network and SMB connections established from WORKSTATION6 to the domain controller (`MORDORDC`), touching SYSVOL/IPC$.\n* 2020-09-22 03:30:05: Directory service object access on the domain controller.\n* 2020-09-22 03:30:11: Normal administrative Office/SDXHelper activity observed.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local\n* **Accounts:** WORKSTATION5$, WORKSTATION6$, MORDORDC$, pgustavo, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. **Execution:** PowerShell is used on `WORKSTATION5` to construct and write a DLL payload (`wlbsctrl.dll`) directly into the System32 directory.\n2. **Lateral Movement / SMB Access:** `WORKSTATION6` authenticates to the domain controller (`MORDORDC`) via SMB (port 445) accessing SYSVOL and IPC shares, indicating potential reconnaissance or exploitation (e.g., Zerologon or similar domain-level activity).\n3. **Domain Interaction:** The domain controller logs directory service queries and object access following the SMB connection from the workstation.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used to execute commands, construct byte arrays, and write files to disk.\n* **T1574.001:** DLL hijacking / planting via writing `wlbsctrl.dll` to `C:\\Windows\\System32`.\n* **T1021.002:** SMB/Windows Admin Shares used for lateral movement between workstations and the domain controller.\n* **T1078:** Valid accounts used for network logons and service authentication.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `svchost.exe`, `sppsvc.exe`, `WmiPrvSE.exe`\n* **File paths:** `C:\\Windows\\System32\\wlbsctrl.dll`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-D2CCCC85.pf`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\...`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot`\n* **IP addresses:** `172.18.39.5` (WORKSTATION5), `172.18.39.6` (WORKSTATION6), `172.18.38.5` (MORDORDC), `13.107.4.50`\n* **Hashes:** \n  * `wlbsctrl.dll` creation (referenced via PowerShell byte arrays)\n  * `C:\\Windows\\System32\\sppsvc.dll` - SHA256: `F0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E`\n  * `SDXHelper.exe` - SHA256: `5B04471F7162572404F78A3629CCCD9AEB0F38233CF6DFF3FDF0F8F746B8BFFE`\n\n**Recommended checks:**\n* Inspect the contents and digital signature of `C:\\Windows\\System32\\wlbsctrl.dll` on `WORKSTATION5`.\n* Review PowerShell script block logs (Event ID 4104) around 03:29:08 for full deobfuscated script content.\n* Audit domain controller security logs (Event IDs 4624, 4672, 5140, 5145) for abnormal RPC or SMB traffic originating from `WORKSTATION6`.\n* Check for persistence mechanisms linked to `wlbsctrl.dll` or LoadAppInit DLLs.",
+ "input_tokens": 30670,
+ "output_tokens": 1098,
+ "seconds": 6.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

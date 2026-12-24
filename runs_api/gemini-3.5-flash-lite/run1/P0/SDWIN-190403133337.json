@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary**\n\nThis incident involves suspicious activity spanning three hosts: **WORKSTATION5**, **WORKSTATION6**, and the domain controller **MORDORDC**.\n\n*   **Initial Activity & Persistence (`WORKSTATION6`):** At 03:28:45, `sppsvc.exe` loaded standard DLLs and `svchost.exe` created registry entries for a scheduled task (`SoftwareProtectionPlatform\\SvcRestartTask`, pointing to `sppc.dll`). Shortly after, process access events and a security log (Event 4702) indicated task modification.\n*   **PowerShell & DLL Drop (`WORKSTATION5`):** Beginning at 03:29:08, PowerShell executed commands utilizing `Compare-Object` and byte arrays to write a file named `wlbsctrl.dll` directly into `C:\\Windows\\System32\\` (Sysmon Event 11). This is a classic technique often associated with DLL hijacking or persistence mechanisms. \n*   **Lateral Movement & Discovery (`MORDORDC` & `WORKSTATION6`):** \n    *   `WORKSTATION6` established an SMB connection (Port 445) to the domain controller (`MORDORDC`) at 03:29:57, accompanied by network logons (Event 4624) and IPC$ access (Event 5140).\n    *   `MORDORDC` recorded directory service access and object querying (Events 4662, 700, 701), suggesting active reconnaissance or querying of Active Directory objects.\n*   **Normal Noise:** Later events show typical background activities, such as Azure guest agent certificate checks and Microsoft Office (`SDXHelper.exe`) telemetry execution under user `pgustavo`.\n\n**Analyst Recommendation:** \nImmediately isolate `WORKSTATION5` and `WORKSTATION6`. Investigate the newly dropped `C:\\Windows\\System32\\wlbsctrl.dll` on `WORKSTATION5` for malicious payloads and review recent authentication traffic originating from `WORKSTATION6` to the domain controller.",
+ "input_tokens": 30596,
+ "output_tokens": 460,
+ "seconds": 6.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

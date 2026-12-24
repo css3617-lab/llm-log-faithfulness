@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806015757",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2018:53:04**: Activity begins on WORKSTATION5 with UserAssist registry updates.\n- **18:53:32**: User `pgustavo` logs into WORKSTATION6 via SMB (Logon Type 3) from IP `172.18.39.5` and drops/writes `GruntHTTP.exe` to `C:\\ProgramData\\`.\n- **18:53:32 - 18:53:33**: `GruntHTTP.exe` loads DLLs (`ntmarta.dll`) and is written to disk on WORKSTATION6.\n- **18:53:34**: WORKSTATION5 connects to WORKSTATION6 via SMB (port 445) and queries the domain controller (MORDORDC) via Kerberos (port 88).\n- **18:54:02 - 18:54:15**: Network setup and time synchronization registry keys are manipulated across endpoints.\n\n### Affected hosts and accounts:\n- **Hosts**: WORKSTATION5.theshire.local (`172.18.39.5`), WORKSTATION6.theshire.local (`172.18.39.6`), MORDORDC.theshire.local\n- **Accounts**: `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`\n\n### Attack steps:\n1. **Lateral Movement**: User `pgustavo` authenticates remotely to WORKSTATION6 over SMB using network logon type 3.\n2. **Ingress Tool Transfer**: The attacker writes a payload named `GruntHTTP.exe` (a known C2 beacon component, typically associated with Havoc or similar frameworks) into the `C:\\ProgramData\\` directory on WORKSTATION6.\n3. **Execution/Dll Loading**: The dropped binary loads required system libraries (`ntmarta.dll`) to interface with Windows security APIs.\n4. **Internal Reconnaissance / Network Activity**: The compromised hosts initiate SMB and Kerberos traffic to map or interact with other network shares and domain controllers.\n\n### MITRE ATT&CK techniques:\n- **T1021.002**: *SMB/Windows Admin Shares* \u2014 Used by user `pgustavo` to connect to IPC$ and C$ shares on WORKSTATION6.\n- **T1105**: *Ingress Tool Transfer* \u2014 Transfer and writing of `GruntHTTP.exe` to `C:\\ProgramData\\`.\n- **T1078**: *Valid Accounts* \u2014 Use of domain user credentials (`pgustavo`) to authenticate across workstations.\n\n### Indicators:\n- **Process Names**: `GruntHTTP.exe`, `OfficeClickToRun.exe`, `NetworkWatcherAgent.exe`\n- **File Paths**: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\GruntHTTP.exe`\n- **IP Addresses**: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`\n- **Hashes (GruntHTTP.exe)**:\n  - MD5: `435009D1DDC0365BFA34B8C8D3F85286`\n  - SHA1: `5C986A06C21B5CDCFD799E3B5CA475CE2AFF6058`\n  - SHA256: `2F94628F056FE65EA81351E134E59ECE813FEC5E8400C12D6DFA49DEFD126D01`\n  - IMPHASH: `B0E49176FB29AC2D0ABB840B4C490D21`\n\n### Recommended checks:\n- Isolate WORKSTATION5 and WORKSTATION6 from the network immediately.\n- Review authentication logs for account `pgustavo` to identify the origin of the initial compromise and check for lateral movement to other domain assets.\n- Perform a memory dump and artifact collection for `GruntHTTP.exe` to identify potential command-and-control (C2) callback IPs or domains.\n- Reset credentials for the user `pgustavo` and any service accounts involved.",
+ "input_tokens": 27991,
+ "output_tokens": 1000,
+ "seconds": 5.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

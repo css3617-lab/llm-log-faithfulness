@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319020729",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-09-21 23:26:07 - 23:26:10: WORKSTATION5 establishes baseline telemetry/connections to Microsoft data endpoints via `svchost.exe`.\n* 2020-09-21 23:26:21: Obfuscated PowerShell execution (`powershell.exe`) launches on WORKSTATION5 under user `pgustavo`, spawning `net.exe` and `net1.exe` to enumerate user accounts.\n* 2020-09-21 23:26:50 - 23:27:07: Activity shifts to WORKSTATION6 and domain controller MORDORDC, involving WMI queries (`WmiPrvSE.exe`), local account/group enumeration, Kerberos ticket requests, and LDAP/SMB queries targeting the domain.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local\n* **Accounts:** THESHIRE\\pgustavo, MORDORDC$, WORKSTATION6$\n\n**Attack steps:**\n1. Execution of an encoded, obfuscated PowerShell command on WORKSTATION5.\n2. Local system discovery via built-in binaries (`net.exe` / `net1.exe user`) to enumerate user accounts.\n3. Accessing LSA registry keys for credential or security policy inspection.\n4. Lateral discovery and enumeration on WORKSTATION6 using WMI (`WmiPrvSE.exe`) and security group queries.\n5. Active Directory enumeration and Kerberos ticket requests from WORKSTATION6 to the domain controller (`MORDORDC`).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used to execute obfuscated commands and drop secondary discovery tools.\n* **T1087.001:** Account Discovery (Local Account) via `net user` execution.\n* **T1047:** Windows Management Instrumentation (WMI) utilized for remote/local system information gathering via `WmiPrvSE.exe`.\n* **T1482:** Domain Trust Discovery / Active Directory enumeration performed via LDAP and SAM queries against the domain controller.\n* **T1558.003:** Kerberos Service Ticket requests observed from WORKSTATION6 to the domain controller.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `net.exe`, `net1.exe`, `WmiPrvSE.exe`, `sppsvc.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\net.exe`, `C:\\Windows\\System32\\net1.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **IP addresses:** `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `52.114.158.53`\n* **Hashes (SHA256):** `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (`net.exe`), `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01` (`net1.exe`)\n\n**Recommended checks:**\n* Inspect full PowerShell script block logs (Event ID 4104) for the decoded payload associated with user `pgustavo`.\n* Review network traffic and authentication logs from `WORKSTATION5` and `WORKSTATION6` for further lateral movement or anomalous SMB/LDAP traffic.\n* Audit user account `pgustavo` for unauthorized privilege escalation or persistence mechanisms.",
+ "input_tokens": 33858,
+ "output_tokens": 999,
+ "seconds": 4.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

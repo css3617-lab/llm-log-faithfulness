@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-07-22 04:18:47 \u2013 04:18:53**: Adversary executes PowerShell script on `WORKSTATION5`, utilizing `.NET` WebClient (`System.Net.WebClient`), random URI generation, and AES decryption routines. Concurrently, directory service enumeration occurs against the Domain Controller (`MORDORDC`) from an account associated with `WEC$`.\n- **2020-07-22 04:19:05**: Persistence is established via PowerShell modifying the registry to create an encoded Run key (`Updater`) pointing to a hidden PowerShell payload.\n\n### Affected hosts and accounts:\n- **Hosts**: `MORDORDC.mordor.local`, `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local`\n- **Accounts**: `MORDOR\\pgustavo`, `WEC$`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n### Attack steps:\n1. **Command and Scripting Interpretation**: PowerShell invoked on `WORKSTATION5` to download content via `System.Net.WebClient`.\n2. **Obfuscation / Cryptography**: Usage of `AesCryptoServiceProvider` and byte array manipulation to handle encrypted payloads in memory.\n3. **Discovery**: Active Directory enumeration from `WEC$` targeting SAM domains and built-in groups.\n4. **Persistence**: Registry modification setting `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater` to execute an encoded PowerShell command (`-enc`) with a hidden window (`-Win Hidden`).\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: PowerShell used for executing malicious download and persistence scripts.\n- **T1562.001**: Indicator of defense evasion through hidden window execution (`-Win Hidden`).\n- **T1547.001**: Registry run keys established via PowerShell (`HKLM...\\Run\\Updater`) for persistence.\n- **T1087.002**: Domain account/group enumeration queries observed against the Active Directory domain controller.\n\n### Indicators:\n- **Process Names**: `powershell.exe`, `dns.exe`, `lsass.exe`, `svchost.exe`\n- **File Paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n- **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug`\n- **IP Addresses**: `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`, `10.10.10.5`\n- **Hashes**: (wmidcom.dll SHA256) `A0177FD4B7690A680E5EAC9BDC78E21117B523622607BCA47305EB74984CF901`, (dpapi.dll SHA256) `0D1488B2FF471C1EF2F8F2742D685A8778B2C1512A044BDF2606C3ED92E0B512`\n\n### Recommended checks:\n- Inspect `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug` and `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater` on `WORKSTATION5` for malicious payloads.\n- Decode the base64/encoded PowerShell payload stored in the `Debug` registry value.\n- Review network traffic originating from `WORKSTATION5` to `10.10.10.5:80` for potential C2 communication.\n- Audit activity associated with the `WEC$` account and `MORDOR\\pgustavo` for unauthorized access or lateral movement.",
+ "input_tokens": 11612,
+ "output_tokens": 927,
+ "seconds": 7.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

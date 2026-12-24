@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-17 03:40:04 UTC:** User `pgustavo` executes Mimikatz from `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` via `cmd.exe` on `WORKSTATION5.theshire.local`.\n* **2020-09-17 03:40:05 UTC:** Mimikatz performs LSASS process dumping (`0x1000` / `0x1478` access).\n* **2020-09-17 03:40:07 UTC:** Mimikatz queries and launches the ZeroLogon exploit (`CVE-2020-1472`) targeting the domain controller `MORDORDC.theshire.local`, followed by network connections over ports 135 and 49674.\n* **2020-09-17 03:40:08 UTC:** Active Directory computer account `MORDORDC$` is modified by an anonymous logon (`EventID=4742`), indicating a successful password reset via ZeroLogon.\n* **2020-09-17 03:40:37 - 03:40:38 UTC:** Authenticated SMB/IPC connections occur between `WORKSTATION5.theshire.local` and `MORDORDC.theshire.local` using the compromised machine account.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (Source), `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` (Target Domain Controller)\n* **Accounts:** `THESHIRE\\pgustavo`, `MORDORDC$` (Domain Controller Computer Account)\n\n**Attack steps:**\n1. **Execution:** The user `pgustavo` launches a command shell via a C2/agent process (`GruntHTTP.exe`).\n2. **Credential Access / Exploit:** Mimikatz is executed to target the domain controller with the ZeroLogon exploit (`lsadump::zerologon`).\n3. **Privilege Escalation / Domain Compromise:** The ZeroLogon vulnerability resets the domain controller's computer account password to a blank/null value, allowing the attacker to authenticate as the domain controller.\n4. **Lateral Movement:** The attacker establishes SMB and RPC sessions from the workstation to the domain controller using the compromised credentials.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** Command and Scripting Interpreter: Windows Command Shell (Used `cmd.exe` to execute Mimikatz commands).\n* **T1203:** Exploitation for Client Execution / Exploitation of Remote Services (Utilized ZeroLogon vulnerability `CVE-2020-1472` against the domain controller).\n* **T1003.001:** OS Credential Dumping: LSASS Memory (Mimikatz interacted with LSASS to dump credentials).\n* **T1098.002:** Account Manipulation: Domain Account Manipulation (Reset the domain controller computer account password via exploit).\n\n**Indicators:**\n* **Process names:** `GruntHTTP.exe`, `mimikatz.exe`, `cmd.exe`, `conhost.exe`\n* **File paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Users\\pgustavo\\Downloads\\mimikatz_trunk\\x64\\mimikatz.exe`, `C:\\Windows\\Prefetch\\MIMIKATZ.EXE-E0AC9A2E.pf`\n* **IP addresses:** `172.18.39.5` (WORKSTATION5), `172.18.38.5` (MORDORDC)\n* **Hashes:** \n  * Mimikatz (SHA256): `9D2FD8BEE1CE0A26AF22B702F79B4BC29B936891F49AFEBC2917D890F65D3008`\n  * GruntHTTP (SHA256): `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n* Check Domain Controller security event logs for `EventID=4742` (computer account changes) and subsequent DCSync activity (`EventID=4662`).\n* Inspect network traffic for abnormal SMB (`Port 445`) and RPC traffic originating from `172.18.39.5`.\n* Force an immediate password reset for the `MORDORDC$` computer account and verify domain controller replication health.\n* Hunt for `GruntHTTP.exe` across other enterprise endpoints to scope potential C2 infrastructure.",
+ "input_tokens": 34716,
+ "output_tokens": 1149,
+ "seconds": 9.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

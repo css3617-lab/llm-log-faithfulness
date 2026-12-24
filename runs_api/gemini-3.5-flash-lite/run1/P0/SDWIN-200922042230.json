@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "This incident involves suspicious activity on **WORKSTATION5** under the user context `THESHIRE\\pgustavo`, indicative of credential-theft (likely a SharpHound/SafetyKatz or similar tool execution).\n\n**Key Findings:**\n1. **PowerShell Activity & Obfuscation:** PowerShell was used to execute encoded commands (`-enc`) and load .NET assemblies (`Add-Type`, `CSharpCodeProvider`) to compile temporary C# code (`csc.exe`, `cvtres.exe`).\n2. **Privilege Adjustment & LSASS Access:** The script attempted privilege adjustments and accessed the Local Security Authority Subsystem Service (`lsass.exe` with `0x1f3fff` access rights), a common technique for dumping credentials.\n3. **SAM/LSA Registry Access:** The process queried SAM and LSA registry hives (`HKLM\\SAM\\SAM\\Domains\\Account`, ControlSet001\\Control\\Lsa) and referenced RID 500 accounts (`wardog`), strongly pointing to offline credential extraction or SAM dumping.\n4. **Noise/Benign Activity:** `WORKSTATION6` and `MORDORDC` logs show standard background system operations, routine service tasks (`sppsvc.exe`, `usocoreworker.exe`), and normal domain controller kerberos/logon events.\n\n**Recommended Action:** Isolate `WORKSTATION5` immediately, terminate the offending PowerShell and `csc.exe` processes, preserve user temporary files (`C:\\Users\\pgustavo\\AppData\\Local\\Temp\\`), and force a password reset for `pgustavo` and any exposed accounts.",
+ "input_tokens": 28526,
+ "output_tokens": 343,
+ "seconds": 24.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

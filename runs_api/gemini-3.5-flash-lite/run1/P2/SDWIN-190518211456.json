@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518211456",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0053, E0116, E0134, E0172].\n\n**Timeline:**\n* At 2020-09-20 21:08:38, `svchost.exe` loaded `OnDemandConnRouteHelper.dll` on WORKSTATION5 [E0001].\n* Between 21:08:39 and 21:08:40, registry updates and an outbound connection to IP `13.107.4.50` occurred on WORKSTATION5 [E0003, E0005].\n* At 21:08:49, registry and file activity occurred on WORKSTATION6, followed by an outbound connection to `13.107.4.50` at 21:08:57 [E0007, E0008, E0048].\n* At 21:09:03, `lastalive0.dat` was created on WORKSTATION5 [E0052].\n* At 21:09:08, PowerShell executed `Compare-Object` on WORKSTATION5 [E0053].\n* At 21:09:09, `wsmprovhost.exe` spawned on WORKSTATION6 under user `pgustavo` and interacted with LSASS [E0081, E0116].\n* At 21:09:09, PowerShell invoked AES encryption and accessed `lsass` and `wkssvc` named pipes on WORKSTATION5 [E0128, E0134, E0140].\n* At 21:09:10, Kerberos ticket requests occurred involving `MORDORDC.theshire.local` [E0151, E0152].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0007, E0151].\n* Accounts: `NT AUTHORITY\\NETWORK SERVICE`, `pgustavo`, `WORKSTATION6$`, `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM` [E0005, E0070, E0081, E0152].\n\n**Attack steps:**\n* System services performed routine registry queries and network updates [E0001, E0006].\n* PowerShell executed commands involving object comparison, AES cryptography providers, and variable removal on WORKSTATION5 [E0053, E0128, E0130].\n* WinRM (`wsmprovhost.exe`) and PowerShell processes accessed sensitive process memory and interacted with `lsass.exe` and workstation service pipes [E0116, E0134, E0140, E0172].\n* Domain controller interaction and Kerberos service ticket requests were initiated [E0151, E0152].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell execution was observed via `powershell.exe` and associated command invocations [E0053, E0131].\n* T1021.006: Windows Remote Management session host executed via `wsmprovhost.exe` [E0081].\n* T1003.001: Accessing `lsass` named pipes and process memory from PowerShell and WinRM host processes [E0116, E0134, E0172].\n\n**Indicators:**\n* Process names: `svchost.exe`, `RuntimeBroker.exe`, `WindowsAzureGuestAgent.exe`, `wsmprovhost.exe`, `csrss.exe`, `lsass.exe`, `powershell.exe` [E0001, E0006, E0007, E0056, E0081, E0084, E0131].\n* File paths: `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_fsvjrveu.d2j.ps1` [E0001, E0008, E0052, E0175].\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate\\DisallowedCertLastSyncTime`, `HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0003, E0006, E0050].\n* IP addresses: `172.18.39.5`, `13.107.4.50`, `172.18.39.6`, `172.18.38.5` [E0005, E0048, E0152].\n* Hashes: `CB0FED80A33581425BBEA334D9185F63C5EE315F` (SHA1 for `OnDemandConnRouteHelper.dll`), along with multiple other SHA1, MD5, and SHA256 hashes recorded across Sysmon event logs [E0001, E0002, E0009].\n\n**Recommended checks:**\n* Not observed.",
+ "input_tokens": 32165,
+ "output_tokens": 4478,
+ "seconds": 12.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3144,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

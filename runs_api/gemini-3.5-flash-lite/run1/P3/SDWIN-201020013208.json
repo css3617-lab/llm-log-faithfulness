@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-20 05:31:50: Security event log was cleared [E0001], and the system log records an event log service clearing event [E0005].\n* 2020-10-20 05:31:50 - 05:31:51: `svchost.exe` writes `lastalive0.dat`, and various applications interact with registry keys and prefetch files, including `Raccine.exe` and `powershell.exe` [E0006, E0008, E0011, E0015, E0026].\n* 2020-10-20 05:32:01: PowerShell execution is initialized and loads various DLLs (`credui.dll`, `wincredui.dll`, `WinSCard.dll`), accesses certificate stores, and creates a BAM entry [E0037, E0038, E0043, E0048, E0058].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Accounts: wardog [E0004, E0031]\n\n**Attack steps:**\n* An adversary cleared the Windows event logs to cover tracks [E0001, E0005].\n* PowerShell was executed on the host and interacted with credential-related DLLs and certificate stores [E0010, E0037, E0038, E0043, E0048].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: The Windows security event log was cleared [E0001].\n* T1059.001: PowerShell was executed and loaded modules related to credentials and smart cards [E0010, E0037, E0048].\n\n**Indicators:**\n* Process names: `svchost.exe`, `ctfmon.exe`, `explorer.exe`, `powershell.exe`, `Raccine.exe`, `conhost.exe`, `SearchUI.exe`, `lsass.exe`\n* File paths: `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf`, `C:\\Windows\\Prefetch\\POWERSHELL.EXE-920BBA2A.pf`, `C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\AC\\Microsoft\\Internet Explorer\\DOMStore\\EKE06QAQ\\www.bing[1].xml`\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\SystemCertificates\\MY`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500`\n* IP addresses: not observed\n* Hashes: SHA1: 7ECFDAC5B33B3449DF9D435D90478EB86537D74D, MD5: 3E063CAD5D44EC81819710380A3B4540, SHA256: E9A97C828855B5A8AC79A2DD2AE37D5A4E68B8F0190F31350E6FD434D43B4356 (for `www.bing[1].xml`) [E0031]; various DLL hashes [E0037, E0038, E0039, E0040, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0056, E0064]\n\n**Recommended checks:**\n* Inspect PowerShell script block logging and command-line arguments around the execution timestamp to determine the exact payload.\n* Review authentication logs to see if credentials were compromised or if lateral movement followed the event log clearing.\n* Verify the integrity and source of `Raccine.exe` and `powershell.exe` execution on WORKSTATION5.",
+ "input_tokens": 10192,
+ "output_tokens": 1164,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

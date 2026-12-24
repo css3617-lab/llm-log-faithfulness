@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-14 12:05:50 - 12:06:01:** Initial baseline telemetry and internal activity observed across `WORKSTATION6.theshire.local` and `MORDORDC.theshire.local` involving `svchost.exe`, `lsass.exe`, and Active Directory Web Services.\n* **2020-09-14 12:06:02:** PowerShell execution on `WORKSTATION5.theshire.local` invokes `WMIC.exe` to execute a remote process creation command targeting `WORKSTATION6.theshire.local`.\n* **2020-09-14 12:06:02:** `WmiPrvSE.exe` spawns `net.exe` on `WORKSTATION6.theshire.local` to create a new local user account named `backdoor`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `backdoor` (created local user)\n\n**Attack steps:**\n1. **Execution:** An encoded/obfuscated PowerShell script runs on `WORKSTATION5.theshire.local` under the security context of user `pgustavo`.\n2. **Lateral Movement / Remote Execution:** PowerShell uses `wmic` via WMI (`WMIC.exe`) to remotely trigger process creation on `WORKSTATION6.theshire.local`.\n3. **Persistence / Account Creation:** `WORKSTATION6.theshire.local` spawns `net.exe` to create a local backdoor account (`backdoor`) with administrative or elevated intent using `net user /add backdoor`.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell is used to execute commands and invoke WMI methods.\n* **T1047:** WMI (`WMIC.exe` and `WmiPrvSE.exe`) is leveraged for lateral movement and remote process execution.\n* **T1136.001:** Local user account creation (`net user /add`) is performed to establish persistence.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `WMIC.exe`, `WmiPrvSE.exe`, `net.exe`, `conhost.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\System32\\Wbem\\WMIC.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\net.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`\n* **IP addresses:** `0:0:0:0:0:0:0:1` (IPv6 localhost)\n* **Hashes:** \n  * `WMIC.exe` (SHA256: `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72`)\n  * `net.exe` (SHA256: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`)\n\n**Recommended checks:**\n* Inspect the full PowerShell script block logs (Event ID 4104) for `WORKSTATION5.theshire.local` around `12:06:02` to de-obfuscate the payload.\n* Audit local administrators and local user accounts across all domain workstations for the unauthorized account `backdoor`.\n* Review network traffic and authentication logs originating from `WORKSTATION5.theshire.local` to determine how user `pgustavo`'s session was initiated or if credentials were compromised.",
+ "input_tokens": 35120,
+ "output_tokens": 993,
+ "seconds": 6.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

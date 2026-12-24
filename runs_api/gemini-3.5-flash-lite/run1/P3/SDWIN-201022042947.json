@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious (simulated adversary activity / purple teaming) [E0008, E0010]\n\n**Timeline:**\n- 2020-10-22 08:29:51: `svchost.exe` writes event log service state data on `MORDORDC.theshire.local` [E0001].\n- 2020-10-22 08:29:53: Diagnostic tracking heartbeats and registry modifications occur on `MORDORDC.theshire.local` [E0002-E0006].\n- 2020-10-22 08:29:53: `cmd.exe` executes `PurpleSharp.exe` on `WORKSTATION5.theshire.local` by user `pgustavo` with arguments for credential dumping, ticket requests, and discovery [E0008, E0010].\n- 2020-10-22 08:29:53: `PurpleSharp.exe` loads various system DLLs and .NET assemblies on `WORKSTATION5.theshire.local` [E0007, E0016-E0074].\n- 2020-10-22 08:29:53: `WmiPrvSE.exe` activity and configuration status file creation occur on `MORDORDC.theshire.local` [E0128-E0158].\n\n**Affected hosts and accounts:**\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local` [E0001, E0008]\n- Accounts: `THESHIRE\\pgustavo` [E0008, E0010]\n\n**Attack steps:**\n- Execution of PurpleSharp adversary simulation framework via command line from a command shell [E0008, E0010].\n- Enumeration and capability testing involving Kerberoasting (`T1558.003`), network share discovery (`T1135`), password spraying/brute force (`T1110.003`), and WinRM remote services (`T1021.006`) [E0008].\n- Process memory access and DLL loading associated with .NET execution on the workstation [E0013, E0016].\n- WMI provider execution and registry diagnostic tracking on the domain controller [E0002, E0128].\n\n**MITRE ATT&CK techniques:**\n- T1021.006 Remote Services: Windows Remote Management: PurpleSharp executed tasks targeting WinRM functionality [E0008].\n- T1112 Modify Registry: Diagnostic tracking and heartbeats modified registry keys on the host [E0002].\n- T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting: PurpleSharp simulated Kerberoasting activity [E0008].\n\n**Indicators:**\n- Process names: `PurpleSharp.exe`, `cmd.exe`, `svchost.exe`, `WmiPrvSE.exe`, `conhost.exe`, `csrss.exe` [E0001, E0008, E0010, E0013, E0015, E0020, E0128]\n- File paths: `C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat` [E0001, E0010, E0128, E0133]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default` [E0002]\n- IP addresses: not observed\n- Hashes: \n  - `PurpleSharp.exe`: MD5=`1DDCFC208163EDFA63347D54B67AC30C`, SHA1=`38733789E468C23C5172D18BD24EE0A84176CF9D`, SHA256=`A58C5A337E855070A95AE012A2FE14ECC724C239F54AE597D822F373C57E5228` [E0010]\n  - `sechost.dll`: MD5=`A094E2B38D3DD864B07580D243CB6E43`, SHA1=`A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE`, SHA256=`C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2` [E0007]\n\n**Recommended checks:**\n- Verify if PurpleSharp was executed as part of an authorized internal security assessment or red team exercise.\n- Inspect network connections and authentication logs originating from `WORKSTATION5.theshire.local` for suspicious WinRM or Kerberos service ticket requests.\n- Review user activity for account `pgustavo`.",
+ "input_tokens": 31733,
+ "output_tokens": 1313,
+ "seconds": 4.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

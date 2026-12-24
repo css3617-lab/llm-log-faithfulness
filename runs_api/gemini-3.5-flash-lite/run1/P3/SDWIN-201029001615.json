@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious\n\nTimeline:\n- 2020-10-29 12:16:07: Audit log was cleared [E0001].\n- 2020-10-29 12:16:08: PowerShell was executed via Explorer [E0002, E0003, E0004].\n- 2020-10-29 12:16:09: `netsh.exe` was launched via PowerShell to add inbound firewall rules allowing Python [E0007, E0008, E0076], and firewall registry keys were modified [E0073, E0075, E0078, E0079].\n- 2020-10-29 12:16:10: Python executed a built-in HTTP server module on port 8000 and loaded socket/network libraries [E0080, E0081, E0105, E0107, E0117].\n- 2020-10-29 12:16:12 - 12:16:24: Python performed DNS queries and process prefetch file creation occurred [E0129, E0157].\n\nAffected hosts and accounts:\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog [E0008]\n\nAttack steps:\n- An attacker cleared Windows security audit logs to cover tracks [E0001].\n- PowerShell spawned processes to configure the Windows firewall [E0008].\n- `netsh` added inbound firewall rules permitting TCP and UDP traffic for a Python executable [E0007, E0076].\n- Python was executed with arguments to start an HTTP server module (`-m http.server 8000`) [E0080].\n- Python loaded network and socket DLLs to facilitate network communication and DNS queries [E0105, E0107, E0129].\n\nMITRE ATT&CK techniques:\n- T1070.001 Clear Windows Event Logs: Audit log clearing was observed [E0001].\n- T1059.001 PowerShell: PowerShell was used to execute commands and spawn child processes [E0008].\n- T1562.004 Disable or Modify System Firewall: Netsh was used to modify firewall settings and add allow rules [E0007].\n- T1090.003 Proxy: Application-layer proxy/HTTP server was started via Python [E0080].\n\nIndicators:\n- Process names: `powershell.exe`, `netsh.exe`, `python.exe`, `svchost.exe` [E0008, E0081, E0157]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\netsh.exe`, `C:\\users\\wardog\\appdata\\local\\programs\\python\\python39\\python.exe` [E0002, E0007, E0080]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\` [E0073]\n- IP addresses: not observed\n- Hashes: MD5 `79CBBF946E797103BED792740AEBFEC1` (`netsh.exe`), MD5 `ED482CBD4E382965DA964538424381EE` (`python.exe`) [E0008, E0081]\n\nRecommended checks:\n- Investigate user `wardog` activity on `WORKSTATION5` around 2020-10-29 12:16.\n- Check network connections originating from port 8000 on `WORKSTATION5`.\n- Review SIEM for concurrent alerts regarding event log clearing (Event ID 1102).",
+ "input_tokens": 34786,
+ "output_tokens": 974,
+ "seconds": 6.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

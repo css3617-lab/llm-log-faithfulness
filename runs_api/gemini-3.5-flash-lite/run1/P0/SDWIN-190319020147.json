@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn investigation into **WORKSTATION5.theshire.local** reveals a security incident involving malicious PowerShell activity and local reconnaissance by user `pgustavo`. \n\n* **Initial PowerShell Activity:** At 23:18:44, PowerShell (`powershell.exe`) was observed executing suspicious scripts containing web requests (`System.Net.WebClient`), custom header manipulations, random URI generation, and RC4/AES cryptographic functions (indicative of a command-and-control beacon or encrypted payload dropper).\n* **Discovery & Enumeration:** The attacker utilized PowerShell to invoke `net.exe` and `net1.exe` to execute local reconnaissance commands (`net localgroup Administrators`), querying privileged group membership. Sysmon logs captured process creations, DLL loads, and pipe creation (`\\lsass`), alongside registry access to LSA settings.\n* **Lateral Movement / Domain Activity:** Concurrently, network connections and domain controller activity (`MORDORDC.theshire.local`) indicate associated authentication and SYSVOL policy checks originating within the environment.\n\n**Key Findings for SOC:**\n* **Compromised Host:** `WORKSTATION5.theshire.local`\n* **User Account:** `THESHIRE\\pgustavo`\n* **Artifacts:** Obfuscated PowerShell execution, local administrator enumeration via `net.exe`, and potential credential/lsass interaction. \n\nImmediate isolation of `WORKSTATION5` and password reset for `pgustavo` are recommended.",
+ "input_tokens": 18324,
+ "output_tokens": 313,
+ "seconds": 2.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

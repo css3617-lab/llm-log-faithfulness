@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518235535",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident represents a targeted Active Directory compromise originating from user account `pgustavo` on host `WORKSTATION5` (`172.18.39.5`), leading to credential dumping and domain controller interaction. \n\n* **Reconnaissance & Execution:** At 18:33:16, `WORKSTATION5` executed an obfuscated PowerShell script (Event ID 4103/4688) spawning `whoami.exe /user`. Following this, WMI activity (`WmiPrvSE.exe`) and local registry queries were performed.\n* **Credential Access / Mimikatz Activity:** PowerShell loaded various .NET assemblies and memory-access APIs. Crucially, logs indicate interaction with `lsass.exe` and the creation of files associated with DPAPI backup keys (`ntds_capi_...` and `.pfx` keys) in `C:\\Windows\\System32\\` and user profile directories. By 18:33:44, PowerShell output explicitly confirms the execution of **Mimikatz 2.2.0**.\n* **Lateral Movement / DC Interaction:** Concurrently, `WORKSTATION5` authenticated to the Domain Controller (`MORDORDC.theshire.local`, `172.18.38.5`) via SMB (Port 445) and LDAP/RPC. Security logs on the DC show user `pgustavo` performing Kerberos ticket requests (Event ID 4769), network logons (Event ID 4624), and accessing LSA/Secret policies (`G$BCKUPKEY`) to extract domain backup keys, enabling DCSync or offline NTDS.dit decryption capabilities.\n\n**IOCs & Scope:**\n* **Compromised Host:** `WORKSTATION5.theshire.local` (172.18.39.5)\n* **Target Domain Controller:** `MORDORDC.theshire.local` (172.18.38.5)\n* **Compromised User:** `pgustavo`\n* **Tools:** Mimikatz (PowerShell invocation)",
+ "input_tokens": 32905,
+ "output_tokens": 462,
+ "seconds": 2.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

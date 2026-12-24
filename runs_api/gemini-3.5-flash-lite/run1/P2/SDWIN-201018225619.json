@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0011, E0055]\n\n**Timeline:**\n* 2020-10-19 02:56:05 - Explorer interacts with UserAssist and W32Time service registry keys [E0013, E0015]\n* 2020-10-19 02:56:07 to 02:56:11 - Explorer spawns processes such as cmd.exe, PowerShell, and conhost.exe with open process handles [E0021, E0022, E0024]\n* 2020-10-19 02:56:14 - `Outflank-Dumpert.exe` executes from the desktop, loads debugging libraries, accesses LSASS with high privileges, and dumps credentials to `C:\\Windows\\Temp\\dumpert.dmp` before terminating [E0043, E0046, E0054, E0055, E0060]\n* 2020-10-19 02:56:17 - Additional PowerShell process interaction is recorded [E0062]\n\n**Affected hosts and accounts:**\n* Hostnames: WORKSTATION5 [E0001]\n* Accounts: wardog [E0003]\n\n**Attack steps:**\n* An interactive user session spawns command-line utilities and PowerShell via Explorer [E0021, E0022]\n* The tool `Outflank-Dumpert.exe` is executed from the user desktop [E0043]\n* The process accesses local system security and diagnostic interfaces (LSASS) to extract credentials [E0054]\n* A memory dump file is written to disk at `C:\\Windows\\Temp\\dumpert.dmp` [E0055]\n* The malicious process terminates after completion [E0060]\n\n**MITRE ATT&CK techniques:**\n* T1003.001: OS Credential Dumping: LSASS Memory - `Outflank-Dumpert.exe` opens handles to `lsass.exe` with `0x1fffff` access mask to dump credentials [E0054]\n* T1106: Native API - Execution of native binaries and direct API usage via `Outflank-Dumpert.exe` [E0043]\n* T1059.003: Command and Scripting Interpreter: Windows Command Shell - `cmd.exe` is spawned and used to execute the dumping utility [E0043]\n* T1074.001: Data Staged: Local Data Staging - Credentials are staged locally in `C:\\Windows\\Temp\\dumpert.dmp` [E0055]\n\n**Indicators:**\n* Process names: `Outflank-Dumpert.exe`, `cmd.exe`, `powershell.exe`, `conhost.exe`, `lsass.exe` [E0011, E0021, E0022, E0024, E0054]\n* File paths: `C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe`, `C:\\Windows\\Temp\\dumpert.dmp`, `C:\\Windows\\Prefetch\\OUTFLANK-DUMPERT.EXE-440DD2BD.pf` [E0043, E0055, E0059]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa` [E0009, E0017]\n* IP addresses: not observed\n* Hashes: MD5 `C78D58386504CAF3437EED37FBFF77B5`, SHA256 `D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0` (for `Outflank-Dumpert.exe`) [E0035]\n\n**Recommended checks:**\n* Inspect endpoint telemetry on `WORKSTATION5` for subsequent lateral movement originating from user account `wardog` [E0003]\n* Search for any exfiltration attempts or network connections made shortly after `02:56:14` [E0055]\n* Investigate the presence of `dumpert.dmp` across other endpoints in the environment [E0055]",
+ "input_tokens": 10076,
+ "output_tokens": 1075,
+ "seconds": 4.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

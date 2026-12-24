@@ -1,0 +1,7 @@
+# provider  model-id  USD-per-1M-input  USD-per-1M-output  budget-cap-USD
+# Prices 0 for gemini = free tier (1 call at a time, waits on quota limits).
+# Lines for a provider without a key in .env are skipped.
+# After "check_api.bat", tools/models_<provider>.txt lists the model ids your key can use.
+openai     gpt-6.1-terra     2.00  10.00  40
+anthropic  claude-sonnet-5   2.00  10.00  40
+gemini     gemini-3.5-flash-lite  0  0  0     # free tier (500 requests/day): no billing linked, so no charge

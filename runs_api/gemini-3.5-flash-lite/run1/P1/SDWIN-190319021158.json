@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n2020-09-21 23:35:34 \u2013 23:36:10 UTC\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local` (172.18.39.5), `MORDORDC.theshire.local` (172.18.38.5)\n* Accounts: `THESHIRE\\pgustavo`, `WORKSTATION5$`\n\n**Attack steps:**\n1. An obfuscated PowerShell script invoking AES decryption routines executes on `WORKSTATION5`.\n2. The script spawns `net.exe` and `net1.exe` to perform domain account enumeration (`net user /domain`).\n3. The host initiates SMB (port 445) and Kerberos (port 88) connections to the Domain Controller (`MORDORDC`).\n4. The user account queries Active Directory domain objects (SAM_DOMAIN) and accesses IPC$ shares for domain enumeration.\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell execution used to run obfuscated scripts and discovery commands.\n* T1087.002: Account Discovery (Domain Account) via `net user /domain`.\n* T1482: Domain Trust Discovery / Active Directory object enumeration against the DC.\n\n**Indicators:**\n* Process names: `powershell.exe`, `net.exe`, `net1.exe`, `csrss.exe`\n* File paths: `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`\n* IP addresses: `172.18.39.5`, `172.18.38.5`\n* Hashes: \n  * `net.exe`: SHA256 `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`\n  * `net1.exe`: SHA256 `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01`\n\n**Recommended checks:**\n* Review PowerShell Script Block Logging (Event ID 4104) on `WORKSTATION5` to fully de-obfuscate and analyze the AES-encrypted payload.\n* Audit authentication logs for user `pgustavo` to identify potential credential compromise or unauthorized access to other internal systems.\n* Investigate if any additional administrative tools or suspicious network connections originated from `WORKSTATION5` following the reconnaissance activity.",
+ "input_tokens": 30479,
+ "output_tokens": 1565,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 869,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0001, E0010]\n\n**Timeline:**\n- 2020-10-22 02:57:56: Audit log was cleared [E0001].\n- 2020-10-22 02:57:57: Explorer launched `cmd.exe` [E0002, E0003].\n- 2020-10-22 02:57:59: `cmd.exe` executed `mshta.exe` with a VBScript payload launching PowerShell [E0009, E0010].\n- 2020-10-22 02:58:00: PowerShell launched `conhost.exe` to query the `sysmon` service, followed by process termination of `mshta.exe` [E0082, E0084, E0094, E0120].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog [E0010]\n\n**Attack steps:**\n- An audit log clearing event occurred on the workstation [E0001].\n- Windows Explorer started the command shell (`cmd.exe`) [E0002, E0003].\n- `cmd.exe` spawned `mshta.exe` using `vbscript:Execute` to execute an encoded command string [E0010].\n- `mshta.exe` executed PowerShell (`powershell.exe`) with parameters to check the status of the `sysmon` service (`Get-Service sysmon`) [E0084].\n- A console host process (`conhost.exe`) was spawned to support the PowerShell execution [E0094].\n\n**MITRE ATT&CK techniques:**\n- T1070.001: Indicator Removal on Host: Clear Windows Event Logs: Audit log clearing was detected [E0001].\n- T1218.005: Signed Binary Proxy Execution: Mshta: `mshta.exe` was used to execute VBScript commands [E0010].\n- T1059.001: Command and Scripting Interpreter: PowerShell: PowerShell was invoked via mshta to query system services [E0084].\n- T1562.001: Impair Defenses: Disable or Modify Tools: The execution queried the status of the `sysmon` service to check monitoring defenses [E0084].\n\n**Indicators:**\n- Process names: `cmd.exe`, `mshta.exe`, `powershell.exe`, `conhost.exe`, `svchost.exe`, `lsass.exe`, `csrss.exe`, `Explorer.EXE` [E0003, E0007, E0010, E0052, E0084, E0094]\n- File paths: `C:\\windows\\Explorer.EXE`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\conhost.exe` [E0002, E0003, E0010, E0084, E0094]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\` [E0002, E0022, E0083]\n- IP addresses: not observed\n- Hashes: SHA1 `13D34F2596A43A2467CFC901CEEBE8457B7F195F`, `A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE`, `99A0A1B05E60A5F1FC8A068F953F0510E0230EFA`, `D207A86541CABC3190BBD5B1CC982F6D7C90051B`, `36C5D12033B2EAF251BAE61C00690FFB17FDDC87`, `11996F32DD85863A8C3BFF6D520F788A9211C8F7` [E0006, E0008, E0010, E0090, E084, E0094]\n\n**Recommended checks:**\n- Inspect preceding and succeeding process execution logs for user `wardog` on `WORKSTATION5` to identify initial access vectors and follow-on activity.\n- Verify the integrity and configuration of the Sysmon service to ensure logging was not permanently disabled following the service status query.\n- Review Active Directory and local security logs for unauthorized account usage or privilege escalation attempts.",
+ "input_tokens": 36064,
+ "output_tokens": 1275,
+ "seconds": 4.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

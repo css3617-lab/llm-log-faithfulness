@@ -62,7 +62,8 @@ def load(a):
     stats = {r["id"]: r for r in csv.DictReader(open(os.path.join(a.bench, "r2_stats.csv")))}
     r2raw = {i: open(os.path.join(a.bench, "r2", i + ".txt"), encoding="utf-8").read() for i in scen}
     outs = []
-    for f in glob.glob(os.path.join(a.runs, "*", "run*", "P*", "*.json")):
+    files = [f for r in a.runs.split(",") for f in glob.glob(os.path.join(r, "*", "run*", "P*", "*.json"))]
+    for f in files:
         d = json.load(open(f))
         if d["id"] in scen:
             outs.append(d)
@@ -124,35 +125,40 @@ def ablation(tabs):
 
 
 # ---------- 3: logistic regression ----------
+REF_MODEL = "gpt-oss:20b"
+
+
 def logit(rows):
     import numpy as np
     import statsmodels.api as sm
     d = [r for r in rows if r["run"] == 1]
-    names = ["const", "llama (vs gpt-oss)", "P1 (vs P0)", "P2 (vs P0)", "P3 (vs P0)",
+    others = sorted({r["model"] for r in d} - {REF_MODEL})
+    names = ["const"] + [f"{m} (vs {REF_MODEL})" for m in others] + ["P1 (vs P0)", "P2 (vs P0)", "P3 (vs P0)",
              "log10 events (centred)", "input truncated", "runaway output"]
     le = np.log10([r["events"] for r in d]); le = le - le.mean()
-    X = np.array([[1, r["model"].startswith("llama"), r["prompt"] == "P1", r["prompt"] == "P2", r["prompt"] == "P3",
-                   le[i], r["truncated"], r["runaway"]] for i, r in enumerate(d)], dtype=float)
+    X = np.array([[1] + [r["model"] == m for m in others] +
+                  [r["prompt"] == "P1", r["prompt"] == "P2", r["prompt"] == "P3", le[i], r["truncated"], r["runaway"]]
+                  for i, r in enumerate(d)], dtype=float)
     y = np.array([r["any_unsup"] for r in d], dtype=float)
-    groups = np.array([sorted({r["id"] for r in d}).index(r["id"]) for r in d])
-    res = {}
-    for label, cols in (("main", list(range(8))), ("no_runaway_term", list(range(7)))):
+    ids = sorted({r["id"] for r in d}); groups = np.array([ids.index(r["id"]) for r in d])
+    res = {"reference_model": REF_MODEL}
+    k = X.shape[1]
+    for label, cols in (("main", list(range(k))), ("no_runaway_term", list(range(k - 1)))):
         fit = sm.GLM(y, X[:, cols], family=sm.families.Binomial()).fit(cov_type="cluster", cov_kwds={"groups": groups})
         ci = fit.conf_int()
         res[label] = [{"term": names[c], "coef": round(float(fit.params[j]), 4), "OR": round(math.exp(fit.params[j]), 3),
                        "OR_lo": round(math.exp(ci[j][0]), 3), "OR_hi": round(math.exp(ci[j][1]), 3),
                        "p": float(fit.pvalues[j])} for j, c in enumerate(cols)]
         res[label + "_n"] = int(len(y)); res[label + "_aic"] = round(float(fit.aic), 1)
-        # discrimination (in-sample AUC)
         pr = fit.predict(X[:, cols]); pos = pr[y == 1]; neg = pr[y == 0]
-        auc = (sum((p > n) + 0.5 * (p == n) for p in pos for n in neg) / (len(pos) * len(neg)))
-        res[label + "_auc"] = round(float(auc), 3)
-    # runaway-outcome model: what predicts truncated (non-terminating) generation
+        res[label + "_auc"] = round(float((pos[:, None] > neg[None, :]).mean() + 0.5 * (pos[:, None] == neg[None, :]).mean()), 3)
     yr = np.array([r["runaway"] for r in d], dtype=float)
-    fit = sm.GLM(yr, X[:, :7], family=sm.families.Binomial()).fit(cov_type="cluster", cov_kwds={"groups": groups})
-    ci = fit.conf_int()
-    res["runaway_model"] = [{"term": names[j], "OR": round(math.exp(fit.params[j]), 3), "OR_lo": round(math.exp(ci[j][0]), 3),
-                             "OR_hi": round(math.exp(ci[j][1]), 3), "p": float(fit.pvalues[j])} for j in range(7)]
+    cols = list(range(k - 1))
+    if yr.sum() >= 5:
+        fit = sm.GLM(yr, X[:, cols], family=sm.families.Binomial()).fit(cov_type="cluster", cov_kwds={"groups": groups})
+        ci = fit.conf_int()
+        res["runaway_model"] = [{"term": names[j], "OR": round(math.exp(fit.params[j]), 3), "OR_lo": round(math.exp(ci[j][0]), 3),
+                                 "OR_hi": round(math.exp(ci[j][1]), 3), "p": float(fit.pvalues[j])} for j in cols]
     return res
 
 
@@ -195,7 +201,7 @@ def paired(rows):
     idx = {(r["model"], r["prompt"], r["id"]): r for r in rows if r["run"] == 1}
     models = sorted({r["model"] for r in rows}); prompts = ["P0", "P1", "P2", "P3"]
     comps = [(m, a, m, b) for m in models for a, b in itertools.combinations(prompts, 2)]
-    comps += [(models[0], p, models[1], p) for p in prompts]
+    comps += [(m1, p, m2, p) for p in prompts for m1, m2 in itertools.combinations(models, 2)]
     hi = lambda rs: sum(r["any_unsup"] for r in rs) / len(rs)
     out = []
     for m1, p1, m2, p2 in comps:
@@ -228,6 +234,8 @@ def seeds(rows):
             g[(r["model"], r["id"])][r["run"]] = r
     for m in sorted({k[0] for k in g}):
         items = [v for k, v in g.items() if k[0] == m and len(v) == 3]
+        if not items:
+            continue
         jac, agree_unsup, agree_hit, ident = [], 0, 0, 0
         for v in items:
             sets = [set(v[k]["techs"].split()) for k in (1, 2, 3)]

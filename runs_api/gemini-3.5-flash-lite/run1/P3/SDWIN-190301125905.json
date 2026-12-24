@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nBenign [E0001-E0155].\n\n### Timeline\n- **2020-09-21 17:09:44**: Cortana background tasks and associated registry updates execute on WORKSTATION5 [E0001-E017].\n- **2020-09-21 17:09:45**: OfficeClickToRun checks system certificates and queries Microsoft telemetry (`self.events.data.microsoft.com`) on WORKSTATION6 [E0018-E0025].\n- **2020-09-21 17:09:49**: A network logoff event for account `WEC$` occurs on MORDORDC [E0026]. Concurrently, `gpupdate.exe` runs on WORKSTATION5 via the task scheduler, followed by group policy application (`gpsvc`), registry updates, and communication with domain controller `MORDORDC.theshire.local` [E0027, E0085, E0147].\n\n### Affected hosts and accounts\n- **Hosts**: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0018, E0026]\n- **Accounts**: NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\SYSTEM, WEC$ [E0027, E0085, E0026]\n\n### Attack steps\n- Not observed (standard operating system telemetry, background application activity, and routine Group Policy updates) [E0001-E0155].\n\n### MITRE ATT&CK techniques\n- Not observed [E0001-E0155]\n\n### Indicators\n- **Process names**: backgroundTaskHost.exe, svchost.exe, OfficeClickToRun.exe, gpupdate.exe, conhost.exe, csrss.exe, services.exe, lsass.exe [E0001, E0002, E0019, E0027, E0033, E0029, E0085, E0125]\n- **File paths**: `C:\\windows\\system32\\backgroundTaskHost.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe`, `C:\\Windows\\System32\\gpupdate.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\Windows\\System32\\GroupPolicy\\DataStore\\0\\sysvol\\theshire.local\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}\\Machine\\Microsoft\\Windows NT\\SecEdit\\GptTmpl.inf` [E0001, E0002, E0019, E0027, E0033, E0154]\n- **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\8720`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Microsoft.Windows.Cortana_cw5n1h2txyewy`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup` [E0002, E0007, E0020, E0115]\n- **Domain Names / URLs**: `self.events.data.microsoft.com`, `MORDORDC.theshire.local` [E0025, E0147]\n- **IP addresses**: Not observed [E0001-E0155]\n- **Hashes**: Multiple file hashes recorded for system binaries such as gpupdate.exe (`SHA256=FE428F64B6920CBD542BF7097F009A576673888967CB5AE8803D310667ED428D`), conhost.exe, and loaded DLLs [E0027, E0030-E0084]\n\n### Recommended checks\n- Verify that scheduled Group Policy updates align with expected organizational schedules [E0027].\n- Review Microsoft Office telemetry network connections to ensure they adhere to enterprise baselines [E0025].",
+ "input_tokens": 35003,
+ "output_tokens": 2637,
+ "seconds": 9.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1538,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

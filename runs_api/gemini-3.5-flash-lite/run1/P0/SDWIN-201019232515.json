@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019232515",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn adversary activity was detected on `WORKSTATION5` under the user account `wardog`. The attack chain demonstrates defense evasion, payload staging, and process injection (MITRE ATT&CK T1055).\n\n1. **Defense Evasion & Reconnaissance:** \n   - The incident begins with the clearing of audit logs (Security Event 1102 and System Event 104), indicating an attempt to cover tracks.\n   - PowerShell is spawned via Explorer, resolving network connections and querying external domains (`github.com`, `raw.githubusercontent.com`) to download a file named `C:\\ProgramData\\T1055.dll` via HTTPS.\n\n2. **Process Injection:**\n   - PowerShell spawns `notepad.exe` as a child process.\n   - Shortly after, the native Windows utility `mavinject.exe` is executed via command-line (`C:\\windows\\system32\\mavinject.exe <PID> /INJECTRUNNING C:\\ProgramData\\T1055.dll`) targeting the Notepad process ID (3440). \n   - Sysmon EventID 8 (`CreateRemoteThread`) confirms the successful injection of `T1055.dll` into the `notepad.exe` process space.\n\n**Recommendations:**\n- Isolate `WORKSTATION5` immediately.\n- Investigate the network connections to GitHub and inspect `C:\\ProgramData\\T1055.dll` for malicious functionality.\n- Review account `wardog` activity for further unauthorized actions.",
+ "input_tokens": 34735,
+ "output_tokens": 338,
+ "seconds": 2.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

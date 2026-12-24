@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019232515",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **09:40:38:** Audit log clearing detected (`EventID=1102` and EventID 104).\n* **09:40:42 \u2013 09:40:45:** PowerShell execution starts, resolves GitHub domains, and downloads a DLL file to `C:\\ProgramData\\T1055.dll`.\n* **09:40:45 \u2013 09:40:47:** Outbound HTTPS connections made to GitHub IP addresses.\n* **09:40:49:** PowerShell spawns `notepad.exe`.\n* **09:40:56:** PowerShell executes `mavinject.exe` to inject the downloaded DLL (`T1055.dll`) into the running `notepad.exe` process.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** Cleared Windows security and system event logs to hinder investigation.\n2. **Ingress Tool Transfer:** Used PowerShell to query GitHub and download a malicious DLL (`C:\\ProgramData\\T1055.dll`).\n3. **Process Execution:** Spawned a benign-appearing process (`notepad.exe`) from PowerShell to act as a hollowed or injection target.\n4. **Process Injection:** Utilized the native utility `mavinject.exe` to inject the malicious DLL into the `notepad.exe` process space (`T1055`).\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** *Indicator Removal on Host: Clear Windows Event Logs* \u2014 Cleared security and system logs to hide activity.\n* **T1059.001:** *Command and Scripting Interpreter: PowerShell* \u2014 Executed scripts to download files and orchestrate the attack.\n* **T1105:** *Ingress Tool Transfer* \u2014 Downloaded payload from external GitHub repositories.\n* **T1055.001:** *Process Injection: DLL Injection* \u2014 Used `mavinject.exe` to inject a DLL into `notepad.exe`.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `notepad.exe`, `mavinject.exe`, `rdpclip.exe`\n* **File Paths:** `C:\\ProgramData\\T1055.dll`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\mavinject.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\.NETFramework`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\`\n* **IP Addresses / Domains:** `github.com`, `raw.githubusercontent.com`, `140.82.121.4`, `151.101.208.133`, `192.168.2.5`\n* **Hashes:** \n  * `T1055.dll` (SHA256: `A99AB9D23883CB0A9D392C220DEBDCBB9D8B34C36EA6AB1E4EF4923C3BE4A800`)\n  * `mavinject.exe` (SHA256: `42BA5CFE0228D26275A9F57F1A7A544287A4C82FF96FE8167975D93AE8FA9514`)\n\n**Recommended checks:**\n* Inspect `WORKSTATION5` for persistence mechanisms established around the time of execution.\n* Review network traffic logs for other internal hosts communicating with the external IPs and domains identified.\n* Check SIEM for centralized log forwarding integrity to determine if event log clearing successfully blinded monitoring prior to this window.",
+ "input_tokens": 34809,
+ "output_tokens": 903,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

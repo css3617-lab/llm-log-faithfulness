@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-22 02:21:34:** Security log cleared (Event 1102); execution of `cmd.exe` via Explorer.\n* **2020-10-22 02:21:37:** `cmd.exe` spawns `mshta.exe` loading a remote `.sct` script from GitHub (Atomic Red Team test).\n* **2020-10-22 02:21:38:** `mshta.exe` downloads the script to INetCache, parses script components (`scrobj.dll`, `jscript.dll`), and executes the payload.\n* **2020-10-22 02:21:38 \u2013 02:21:39:** `mshta.exe` spawns `calc.exe` as a proof-of-concept payload execution before terminating.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** WORKSTATION5\\wardog\n\n**Attack steps:**\n1. Security event logs are cleared to conceal subsequent activity.\n2. A command prompt invokes `mshta.exe` to execute a remote scriptlet (`mshta.sct`) hosted on GitHub using JavaScript and COM objects (`GetObject`).\n3. `mshta.exe` downloads and processes the malicious scriptlet, utilizing script engines to execute embedded instructions.\n4. The script spawns `calc.exe` as a demonstration of arbitrary code execution.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs (evidenced by Event ID 1102).\n* **T1218.005:** Signed Binary Proxy Execution: Mshta (evidenced by `mshta.exe` executing a remote script).\n* **T1059.007:** Command and Scripting Interpreter: JavaScript (evidenced by JavaScript execution within the `mshta` command line).\n\n**Indicators:**\n* **Process names:** `cmd.exe`, `mshta.exe`, `calc.exe`\n* **File paths:** `C:\\Windows\\System32\\mshta.exe`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\JCR0HU4M\\mshta[1].sct`\n* **URLs:** `https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1218.005/src/mshta.sct`\n* **Registry keys:** `HKU\\S-1-5-21-...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings`\n* **Hashes (mshta.exe):** MD5: `7C5C45D9F45694521548E99BA5D4E535`, SHA256: `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197`\n* **Hashes (calc.exe):** MD5: `F88CC05134C555D4E1CD1DEF78162A9A`, SHA256: `A103A57D50B32469C5811E2808F021ADF9D9220093B540B8A9C83B5C821D370E`\n\n**Recommended checks:**\n* Inspect network proxy or firewall logs for outbound connections from WORKSTATION5 to GitHub or external IP addresses at `02:21:37`.\n* Investigate the user account `wardog` for unauthorized access, credential dumping, or lateral movement, given the audit log clearing activity.\n* Verify endpoint protection (EDR/Antivirus) status on WORKSTATION5 to ensure remediation of the dropped `.sct` file and any follow-on persistence.",
+ "input_tokens": 36052,
+ "output_tokens": 958,
+ "seconds": 6.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

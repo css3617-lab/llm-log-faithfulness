@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **20:43:13 - 20:43:15:** Normal system process initialization and DLL loading observed on `WORKSTATION5.theshire.local`.\n- **20:43:17:** Domain Controller (`MORDORDC.theshire.local`) starts the NetSetupSvc service (`svchost.exe`).\n- **20:43:27 - 20:43:28:** PowerShell execution on `WORKSTATION5.theshire.local` by user `THESHIRE\\pgustavo` creating WMI event filters and command-line event consumers (persistence mechanism).\n- **20:43:31 - 20:43:36:** WMI activity (`WmiPrvSE.exe`) and subsequent Active Directory enumeration/security object access on the Domain Controller by `MORDORDC$`.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `MORDORDC$`\n\n**Attack steps:**\n1. **Persistence:** The user `pgustavo` on `WORKSTATION5` uses PowerShell to configure WMI permanent event subscriptions (`__EventFilter`, `CommandLineEventConsumer`, `__FilterToConsumerBinding`), a classic technique for maintaining persistence.\n2. **Discovery/Enumeration:** The Domain Controller (`MORDORDC`) exhibits behavior consistent with Active Directory enumeration, querying sensitive security identifiers, Administrators, and domain groups (SAM_USER / SAM_GROUP access).\n3. **Lateral Movement / Service Execution:** Execution of `NetSetupSvc` via `svchost.exe` and WMI provider interactions (`WmiPrvSE.exe`) on the DC.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell used to execute commands and set up WMI persistence.\n- **T1546.003:** WMI Event Subscription created for persistence via `Set-WmiInstance`.\n- **T1087.002:** Account discovery / Domain object enumeration via security channel events (SAM queries).\n- **T1047:** Windows Management Instrumentation (WMI) used for local/remote execution and querying.\n\n**Indicators:**\n- **Process names:** `powershell.exe` (implied via 4103), `svchost.exe`, `WmiPrvSE.exe`, `sppsvc.exe`, `dns.exe`\n- **File paths:** `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\windows\\System32\\svchost.exe`\n- **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform\\ServiceSessionId`, `HKLM\\SYSTEM\\WPA`, `root\\subscription` WMI namespace\n- **IP addresses:** `172.18.38.5`, `172.18.39.5`, `40.90.4.205`\n- **Hashes:** SHA256: `B2202952542D7A3748540F8A2E25BA75B1DEF53A068ED89ABB6988DBE36E910E`, `7FD065BAC18C5278777AE44908101CDFED72D26FA741367F0AD4D02020787AB6` (and others present in Sysmon Event ID 7 logs).\n\n**Recommended checks:**\n- Inspect WMI permanent subscriptions (`root\\subscription`) on `WORKSTATION5` for the `Updater` filter and associated consumers.\n- Review PowerShell script block logs (Event ID 4104) around 20:43:27 for the full payload executed by `pgustavo`.\n- Audit security event logs on `MORDORDC` for unusual access to sensitive Active Directory groups (Administrators, Domain Admins) by computer or user accounts.\n- Check network connections from `172.18.38.5` to external IP `40.90.4.205`.",
+ "input_tokens": 34831,
+ "output_tokens": 990,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

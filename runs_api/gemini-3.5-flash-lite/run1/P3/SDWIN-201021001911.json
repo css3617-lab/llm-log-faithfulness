@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-10-21 04:19:03**: Explorer launches `cmd.exe` on `WORKSTATION5` under the user `wardog` [E0017, E0019, E0027].\n- **2020-10-21 04:19:04**: `netsh.exe` is executed via `cmd.exe` by `wardog` to add an inbound firewall rule named \"atomic testing\" for TCP port 450, modifying registry-based firewall policies [E0002, E0027, E0107].\n- **2020-10-21 04:19:07**: System service `svchost.exe` (`gpsvc`) starts up [E0010, E0121].\n- **2020-10-21 04:19:09**: `netsh.exe` is executed again via `cmd.exe` by `wardog` to delete the previously created \"atomic testing\" firewall rule [E0013, E0161, E0162].\n\n### Affected hosts and accounts:\n- Hostname: `WORKSTATION5` [E0001]\n- Accounts: `WORKSTATION5\\wardog`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM` [E0002, E0006, E0121]\n\n### Attack steps:\n- An interactive command prompt is spawned from Windows Explorer [E0017, E0019].\n- The user utilizes `netsh.exe` to modify the Windows host firewall by adding an inbound allow rule for TCP port 450 [E0002, E0027, E0107].\n- The firewall rule is subsequently deleted by the same user via `netsh.exe` [E0013, E0161, E0162].\n\n### MITRE ATT&CK techniques:\n- T1562.004: Impair Defenses: Disable or Modify System Firewall: `netsh.exe` was used to add and subsequently delete an inbound firewall rule (`atomic testing`) [E0002, E0013].\n\n### Indicators:\n- Process names: `cmd.exe`, `netsh.exe`, `svchost.exe`, `conhost.exe`, `explorer.exe` [E0002, E0010, E0016, E0018, E0027]\n- File paths: `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\netsh.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\Prefetch\\NETSH.EXE-F1B6DA12.pf` [E0002, E0010, E0027, E0109]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched` [E0016, E0106]\n- IP addresses: not observed\n- Hashes: \n  - `netsh.exe`: SHA256=`90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`, MD5=`79CBBF946E797103BED792740AEBFEC1` [E0027]\n  - `cmd.exe`: SHA256=`C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2`, MD5=`A094E2B38D3DD864B07580D243CB6E43` [E0020]\n\n### Recommended checks:\n- Review user activity for `wardog` on `WORKSTATION5` around October 21, 2020, to determine the intent behind modifying host firewall rules [E0002].\n- Check for any unauthorized network listeners or connections established on TCP port 450 [E0002].",
+ "input_tokens": 35893,
+ "output_tokens": 1117,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

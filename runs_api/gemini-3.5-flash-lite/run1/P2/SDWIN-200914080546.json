@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0016, E0072, E0118]\n\n**Timeline:**\n* 2020-09-14 12:05:50: Registry connection settings accessed on WORKSTATION6 [E0001].\n* 2020-09-14 12:05:56: Active Directory Web Services and LSASS network connection activity observed on MORDORDC [E0002, E0003]. Process access and service state activities occur on WORKSTATION6 and WORKSTATION5 [E0004, E0005, E0006, E0010, E0011, E0013].\n* 2020-09-14 12:06:00 - 12:06:02: PowerShell execution begins on WORKSTATION5, invoking obfuscated script blocks, creating anonymous pipes, and spawning WMIC to execute remote commands [E0012, E0014, E0015, E0016, E0072, E0073, E0074, E0075].\n* 2020-09-14 12:06:02: WmiPrvSE.exe spawns net.exe on WORKSTATION6 to add a local user account (`backdoor`) [E0076, E0118, E0127].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0010]\n* Accounts: `NT AUTHORITY\\SYSTEM`, `THESHIRE\\pgustavo` [E0002, E0016]\n\n**Attack steps:**\n* An encoded PowerShell command is executed on WORKSTATION5 [E0016].\n* PowerShell utilizes WMIC to remotely create a process on WORKSTATION6 [E0016, E0072].\n* WmiPrvSE.exe on WORKSTATION6 spawns net.exe to create a new local user account named `backdoor` with a hardcoded password [E0076, E0118].\n* Conhost.exe is spawned to handle the console output of the net command on WORKSTATION6 [E00127].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell is used to execute obfuscated command payloads and initiate remote management commands [E0016, E0072].\n* T1047: Windows Management Instrumentation (WMI) via WMIC is used for remote execution [E0016, E0072].\n* T1136.001: The `net user /add` command is executed to create a new local user account [E0016, E0118].\n\n**Indicators:**\n* Process names: `powershell.exe`, `WMIC.exe`, `net.exe`, `conhost.exe`, `WmiPrvSE.exe`, `Microsoft.ActiveDirectory.WebServices.exe`, `lsass.exe`, `svchost.exe` [E0002, E0003, E0014, E0016, E0076, E0118, E0127]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\System32\\Wbem\\WMIC.exe`, `C:\\Windows\\System32\\net.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe` [E0014, E0016, E0076, E0118, E0127]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKU\\.DEFAULT\\Software\\Microsoft\\SystemCertificates\\My` [E0001, E0008, E0064]\n* IP addresses: `0:0:0:0:0:0:0:1` [E0002, E0003]\n* Hashes: SHA256 `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72` (WMIC.exe), `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (net.exe), `BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69` (conhost.exe), `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C` (WmiPrvSE.exe) [E0016, E0076, E0118, E0127]\n\n**Recommended checks:**\n* Inspect the full decoded PowerShell script block associated with event E0016 on WORKSTATION5.\n* Audit local administrators and user accounts across all domain workstations for unauthorized accounts like `backdoor` [E0118].\n* Review network traffic originating from `WORKSTATION5.theshire.local` and `WORKSTATION6.theshire.local` around the incident timestamp [E0010, E0016].",
+ "input_tokens": 35177,
+ "output_tokens": 1440,
+ "seconds": 24.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

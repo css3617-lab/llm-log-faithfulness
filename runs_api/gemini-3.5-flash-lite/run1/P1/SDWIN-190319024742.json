@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-09-21 07:15:27 - 07:15:30: PowerShell activity observed on `WORKSTATION5` initializing .NET WebClient, parsing parameters, and setting up encryption routines.\n* 2020-09-21 07:15:45: Base64-encoded PowerShell payload is written to the registry (`HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`).\n* 2020-09-21 07:15:46: `schtasks.exe` is executed by PowerShell to create a scheduled task named `MordorSchtask` that runs the malicious registry-stored payload daily.\n* 2020-09-21 07:17:09: Domain controller `MORDORDC` accesses `SYSVOL` policy files, indicating group policy interactions or domain synchronizations associated with the compromise window.\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* Accounts: `pgustavo`, `MORDORDC$`, `WORKSTATION5$`, `WORKSTATION6$`\n\n**Attack steps:**\n1. **Execution:** PowerShell is used to execute obfuscated .NET code and configure dynamic web requests.\n2. **Defense Evasion / Persistence Preparation:** A registry key (`HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`) is populated with a base64-encoded PowerShell payload.\n3. **Persistence:** A scheduled task (`MordorSchtask`) is created via `schtasks.exe` to execute the encoded payload from the registry upon startup or on a daily schedule.\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell used for command and script execution.\n* T1547.001: Scheduled Task created (`MordorSchtask`) for persistence.\n* T1112: Registry Modification used to store malicious payloads (`HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`).\n\n**Indicators:**\n* Process names: `powershell.exe`, `schtasks.exe`\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\schtasks.exe`, `C:\\Windows\\System32\\Tasks\\MordorSchtask`\n* Registry keys: `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MordorSchtask`\n* IP addresses: `172.18.38.5`, `fe80::9582:39e0:356b:ef4e`\n* Hashes: SHA256 `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4` (`schtasks.exe`)\n\n**Recommended checks:**\n* Inspect user `pgustavo`'s environment and recent activities on `WORKSTATION5`.\n* Query all endpoints for the scheduled task name `MordorSchtask` and registry value `debug` under `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\`.\n* Analyze network traffic originating from `WORKSTATION5` around 07:15 UTC for connections to external command-and-control (C2) infrastructure.",
+ "input_tokens": 18864,
+ "output_tokens": 830,
+ "seconds": 5.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

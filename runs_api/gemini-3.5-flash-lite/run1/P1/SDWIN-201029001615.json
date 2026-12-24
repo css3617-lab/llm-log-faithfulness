@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n2020-10-29 12:16:07 - 12:16:24 UTC\n\n**Affected hosts and accounts:**\n* Host: WORKSTATION5\n* Account: WORKSTATION5\\wardog\n\n**Attack steps:**\n1. The Windows Security event log was cleared.\n2. PowerShell was used to execute `netsh.exe` and modify the Windows Firewall, adding inbound rules to allow TCP and UDP traffic for a local Python installation.\n3. Python was executed via PowerShell to launch a built-in HTTP server on port 8000 (`-m http.server 8000`).\n4. `svchost.exe` interacted with multiple critical system processes and services, indicating potential process discovery or reconnaissance.\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Indicator Removal on Host: Clear Windows Event Logs (Evicted security logs via Event ID 1102).\n* T1562.004: Impair Defenses: Disable or Modify System Firewall (Modified firewall rules using `netsh` for Python).\n* T1059.001: Command and Scripting Interpreter: PowerShell (Spawned netsh and python execution).\n* T1041: Exfiltration Over C2 Channel (Staged an HTTP server via Python for potential data exfiltration).\n\n**Indicators:**\n* Processes: `powershell.exe`, `netsh.exe`, `python.exe`, `svchost.exe`\n* File Paths: `C:\\Users\\wardog\\AppData\\Local\\Programs\\Python\\Python39\\python.exe`, `C:\\Windows\\Prefetch\\PYTHON.EXE-F52F66E0.pf`\n* Registry Keys: `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\`\n* IP Addresses: None directly specified (configured for `remoteip=any`)\n* Hashes: SHA256 `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38` (`netsh.exe`), SHA256 `9042DAA88B2D3879A51BFABC2D90D4A56DA05EBF184B6492A22A46FDC1C936A4` (`python.exe`)\n\n**Recommended checks:**\n* Inspect network flow and connection logs for inbound/outbound traffic on TCP port 8000 from WORKSTATION5.\n* Review endpoint activity for the user `wardog` to identify unauthorized scripts or staged data.\n* Validate the integrity of SIEM log forwarding to ensure event log clearing (Event 1102) was captured centrally before tampering.\n* Check for additional persistence mechanisms established around the same timestamp.",
+ "input_tokens": 34667,
+ "output_tokens": 1719,
+ "seconds": 9.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1034,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

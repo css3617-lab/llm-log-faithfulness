@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "This incident involves coordinated malicious activity across two workstations (`WORKSTATION5` and `WORKSTATION6`) within the `theshire.local` domain, indicative of credential theft, Active Directory enumeration, and potential lateral movement.\n\n### Key Findings:\n* **Credential Theft & Kerberos Abuse (`WORKSTATION6`):** The user account `THESHIRE\\wardog` executed an obfuscated PowerShell script that dropped and executed **Rubeus** (`C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`). Rubeus was used to request a Kerberos Ticket Granting Ticket (`asktgt`) for user `pgustavo` using an RC4 hash, subsequently spawning a hidden `cmd.exe` process via `/createnetonly`. \n* **Reconnaissance & LSASS Access (`WORKSTATION5`):** Concurrently, `WORKSTATION5` exhibited suspicious WMI activity (`WmiPrvSE.exe`), including obtaining an open handle to `lsass.exe`. The host performed extensive local account and group enumeration (querying Administrators, Remote Desktop Users, and default accounts). \n* **Domain Controller Interaction:** `WORKSTATION5` initiated network connections to the Domain Controller (`MORDORDC.theshire.local`) over LDAP (port 389), SMB (port 445 accessing `IPC$`), and RPC (port 135). Security event logs confirm SAM domain and group object queries by the computer account (`WORKSTATION5$`), confirming Active Directory discovery.\n\n### Recommended SOC Actions:\n1. **Containment:** Immediately isolate `WORKSTATION5` and `WORKSTATION6` from the network.\n2. **Credential Hygiene:** Force a password reset for compromised or targeted accounts (`pgustavo`, `THESHIRE\\wardog`).\n3. **Forensic Triage:** Inspect `WORKSTATION6` for additional offensive tooling and review Domain Controller authentication logs for unauthorized ticket usage or follow-on lateral movement.",
+ "input_tokens": 35296,
+ "output_tokens": 1585,
+ "seconds": 6.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1163,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

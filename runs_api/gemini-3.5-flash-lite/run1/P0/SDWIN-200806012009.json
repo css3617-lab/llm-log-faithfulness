@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806012009",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nThis incident involves suspicious activity across three hosts: `WORKSTATION5`, `WORKSTATION6`, and the domain controller `MORDORDC.theshire.local`. \n\n*   **Execution & C2 Activity:** On `WORKSTATION5`, an executable named `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` (indicative of Covenant C2 framework) was executed under user `pgustavo`. It created named pipes (E0013-E0014) and established network connections, including contacting port 135 on `172.18.39.6` and HTTP traffic to an external IP (`13.107.4.50`).\n*   **Lateral Movement & Remote Access:** `WORKSTATION6` exhibits logs showing user `pgustavo` authenticating via Logon Type 3 (network) from `172.18.39.5` (WORKSTATION5). Access to the `IPC$` share and the Service Control Manager (`svcctl` / `ServicesActive` with Event IDs 4656, 5145) suggests potential remote service creation or management (e.g., PsExec or similar tooling).\n*   **Domain Controller Activity:** `MORDORDC` shows suspicious process injection/access and LSASS interaction associated with `dsregcmd.exe` (Event ID 10 with high-privilege access masks), alongside network connections over SMB (port 445) and LDAP (port 389). \n\n**Analyst Recommendation:** Isolate `WORKSTATION5` and `WORKSTATION6` immediately, terminate the `GruntHTTP.exe` process, revoke sessions for user `pgustavo`, and perform a deeper forensic triage on `MORDORDC` for potential credential dumping or lateral movement.",
+ "input_tokens": 33047,
+ "output_tokens": 397,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

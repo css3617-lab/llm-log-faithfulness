@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n* **2020-10-20 02:46:43**: Security log clearing is indicated by Event ID 1102 and System Event ID 104.\n* **2020-10-20 02:46:44**: Interactive shell and utility usage (`cmd.exe`, `powershell.exe`) initiated via Explorer.\n* **2020-10-20 02:46:45**: A batch script (`art.bat`) is created in the user's local temporary directory.\n* **2020-10-20 02:47:08**: Persistence is established via modification of the `UserInitMprLogonScript` registry value to execute the batch script upon logon.\n\n### Affected Hosts and Accounts\n* **Host**: WORKSTATION5\n* **Account**: wardog\n\n### Attack Steps\n1. **Defense Evasion**: The adversary cleared Windows security and system event logs to hinder investigation (Event ID 1102, 104).\n2. **Execution & File Creation**: The threat actor dropped a batch payload named `art.bat` into the local temporary directory (`C:\\Users\\wardog\\AppData\\Local\\Temp\\`).\n3. **Persistence**: The threat actor utilized `reg.exe` to add a logon script via the `UserInitMprLogonScript` registry key pointing to `art.bat`, ensuring execution upon user logon.\n\n### MITRE ATT&CK Techniques\n* **T1070.001**: Indicator Removal on Host: Clear Windows Event Logs \u2013 Evidenced by security log clearing (Event ID 1102).\n* **T1547.004**: Boot or Logon Autostart Execution: Winlogon Helper DLL / Logon Script \u2013 Evidenced by setting the `UserInitMprLogonScript` registry value to execute a batch file at logon.\n* **T1059.003**: Command and Scripting Interpreter: Windows Command Shell \u2013 Evidenced by the execution of `cmd.exe` and batch script creation.\n\n### Indicators\n* **Process Names**: `cmd.exe`, `reg.exe`, `powershell.exe`, `Sysmon.exe`\n* **File Paths**: `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat`, `C:\\Windows\\Prefetch\\REG.EXE-E7E8BD26.pf`\n* **Registry Keys**: `HKCU\\Environment\\UserInitMprLogonScript`\n* **Hashes (rdpclip.exe)**: \n  * MD5: `C0382082190B70C02979E559B82D3CB9`\n  * SHA1: `71EB9D4793E87CBAC3368D6CBF88DD802A654BAB`\n  * SHA256: `FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C`\n\n### Recommended Checks\n* Inspect the contents of `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` to analyze the payload's intent.\n* Review surrounding authentication and network logs for `WORKSTATION5` and the account `wardog` to determine initial access vectors.\n* Check for other registry-based persistence mechanisms across the environment.",
+ "input_tokens": 8475,
+ "output_tokens": 813,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

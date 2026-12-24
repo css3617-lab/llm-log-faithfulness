@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220630130349",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nbenign [E0001 - E0155]\n\n### Timeline\n- **2022-08-18 06:55:56**: PowerShell ISE starts, invokes `Get-Date` and `Collection-Start.ps1`, and creates temporary auto-save files [E0002, E0003, E0005, E0006, E0007, E0008].\n- **2022-08-18 06:56:00**: System service updates the registry for VFUProvider start time [E0009].\n- **2022-08-18 06:56:10 - 06:56:12**: Windows Explorer logs application switches, session info, OneDrive registry updates, and loads standard shell DLLs [E0010 - E0024].\n- **2022-08-18 06:56:13 - 06:56:14**: SmartScreen and `wlidsvc` (`svchost.exe`) initialize, loading standard system DLLs and querying Microsoft Live ID / IdentityCRL registry keys [E0025 - E0155].\n\n### Affected hosts and accounts\n- **Hosts**: pedro-computer [E0001]\n- **Accounts**: PEDRO-COMPUTER\\pedro-admin [E0008], PEDRO-COMPUTER$ [E0025], pedro [E0026], NT AUTHORITY\\SYSTEM [E0089]\n\n### Attack steps\n- Not observed (normal system startup, PowerShell ISE usage, and background service initialization) [E0001 - E0155].\n\n### MITRE ATT&CK techniques\n- T1059.001: PowerShell execution was observed via PowerShell ISE running `Get-Date` and a script [E0002, E0003, E0005].\n\n### Indicators\n- **Process names**: `PowerShell_ISE.exe`, `svchost.exe`, `Explorer.EXE`, `smartscreen.exe` [E0005, E0009, E0010, E0026]\n- **File paths**: `C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe`, `C:\\Users\\pedro-admin\\AppData\\Local\\Microsoft_Corporation\\PowerShell_ISE.exe_StrongName_lw2v2vm3wmtzzpebq33gybmeoxukb04w\\3.0.0.0\\AutoSaveInformation\\awyvrrhf.tmp`, `C:\\Windows\\System32\\smartscreen.exe` [E0005, E0007, E0026]\n- **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\IdentityCRL\\DeviceDNSSuffix`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Windows Live ID Token Issuer\\Certificates\\...` [E0009, E0010, E0104, E0105]\n- **IP addresses**: Not observed [E0001 - E0155]\n- **Hashes**: SHA256: `C05ECD3865759B6A8FC06B4A91677A3017D22772319B23CB9A0F474172344F19`, SHA256: `111219E1022DCAB31864C35DE32BAF34CE34FA580E2505D91ED1E3430DDFC340`, and various standard system DLL hashes [E0008, E0026, E0017]\n\n### Recommended checks\n- Review the contents of `Collection-Start.ps1` to verify authorized administrative scripting [E0003].\n- Verify the legitimacy of the user session for `pedro-admin` on `pedro-computer` [E0008].",
+ "input_tokens": 36119,
+ "output_tokens": 1047,
+ "seconds": 6.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

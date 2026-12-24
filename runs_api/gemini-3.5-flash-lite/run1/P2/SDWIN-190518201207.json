@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-21 08:08:50: The domain controller `MORDORDC` experienced multiple network logons and file share access to `SYSVOL` by its computer account [E0001, E0002, E003, E004, E005].\n- 2020-09-21 08:09:16: PowerShell executed an encoded command on `WORKSTATION6` under user `sbeavers` that invoked `net group \"Domain Admins\" /domain` [E0061, E0064, E0079].\n- 2020-09-21 08:09:17: `net.exe` and `net1.exe` launched, loaded SAM and LSA libraries, interacted with `lsass.exe`, and queried domain groups [E0087, E0113, E0115, E0116]. Concurrently, `WORKSTATION6` established a network connection to the domain controller over port 445 [E0133], resulting in a successful network logon and SAMR IPC access by `sbeavers` on `MORDORDC` [E0129, E0132].\n- 2020-09-21 08:09:33: `WORKSTATION5` accessed local secret objects via Local Service [E0139].\n\n**Affected hosts and accounts:**\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- Accounts: `MORDORDC$`, `WORKSTATION6$`, `WORKSTATION5$`, `THESHIRE\\sbeavers`, `WEC$`, `LOCAL SERVICE`\n\n**Attack steps:**\n- Enumeration of domain administrator groups using obfuscated PowerShell and built-in utilities (`net.exe`/`net1.exe`) [E0064, E0079, E0087].\n- Local security authority and SAM database interaction from a workstation to query domain accounts and local system policies via IPC$ [E0113, E0115, E0131, E0132].\n- Accessing machine account secrets locally [E0139].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was used to execute encoded commands and invoke expression execution [E0061, E0064, E0079].\n- T1069.002: Domain groups were enumerated using the `net group` command [E0064, E0079, E0087].\n- T1003.002: Security Account Manager (SAM) database or LSA information was accessed via named pipes (`\\lsass` / `samr`) [E0113, E0132].\n\n**Indicators:**\n- Process names: `powershell.exe`, `net.exe`, `net1.exe`, `lsass.exe`, `svchost.exe`, `MoveExcel4.exe`\n- File paths: `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`, `C:\\Users\\pgustavo\\Desktop\\MoveExcel4.exe`\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa`, `Policy\\Secrets\\$MACHINE.ACC`\n- IP addresses: `172.18.39.6`, `172.18.38.5`, `172.18.39.5`, `52.148.151.26`, `::1`\n- Hashes: \n  - `net.exe`: SHA1=`5B9EA3C45A11D4AEB1B1AC0F72C4C19308FC7D0B`, MD5=`A63DF9A6E9098CC189F2A3EFC37600F6`, SHA256=`96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`\n  - `net1.exe`: SHA1=`F926F9421606D1AAADAF798DB2B3A0BD3009A2C3`, MD5=`3315CF38117D3CCBAC0B40EECC633FBB`, SHA256=`195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01`\n\n**Recommended checks:**\n- Inspect the full decoded PowerShell script block associated with user `sbeavers` on `WORKSTATION6`.\n- Review authentication traffic originating from `172.18.39.6` (`WORKSTATION6`) to `MORDORDC` for potential credential dumping or lateral movement.\n- Investigate the existence and execution context of `C:\\Users\\pgustavo\\Desktop\\MoveExcel4.exe` on `WORKSTATION5`.",
+ "input_tokens": 28805,
+ "output_tokens": 1318,
+ "seconds": 6.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2021-09-21 21:58:17:** Scheduled task cache and update registry modifications occurred via `svchost.exe`.\n* **2021-09-21 21:58:18:** PowerShell activity detected setting registry values and spawning `schtasks.exe` to create a persistence mechanism (`MordorElevated`) utilizing a base64-encoded payload executed via `IEX`. Task scheduler logs confirm the successful creation of the scheduled task.\n* **2021-09-21 21:58:38 - 21:58:44:** Background system activity, including legitimate Windows Defender updates (`MpCmdRun.exe`) and Software Protection Service (`sppsvc.exe`) execution.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n**Attack steps:**\n1. **Defense Evasion / Obfuscation:** PowerShell is used to write a base64-encoded command payload into the registry under a debug path (`HKLM:\\Software\\Microsoft\\Network\\debug`).\n2. **Persistence:** The attacker uses `schtasks.exe` spawned via PowerShell to create a scheduled task named `MordorElevated` configured to run with `SYSTEM privileges (`/RU system`) at logon (`/SC ONLOGON`).\n3. **Execution:** The scheduled task is configured to pull the obfuscated payload from the registry, decode it, and execute it using `Invoke-Expression` (`IEX`) with hidden window parameters (`-W hidden`).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** Command and Scripting Interpreter: PowerShell, used to execute encoded commands and manipulate the registry.\n* **T1547.001:** Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder (contextually Scheduled Task persistence via T1053.005).\n* **T1053.005:** Scheduled Task/Job: Scheduled Task, used to achieve persistence by creating `MordorElevated`.\n* **T1140:** Deobfuscate/Decode Files or Information, utilized when decoding the base64-encoded PowerShell payload from the registry.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `schtasks.exe`, `MpCmdRun.exe`, `sppsvc.exe`\n* **File Paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\schtasks.exe`, `C:\\Windows\\System32\\Tasks\\MordorElevated`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Network\\debug`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{B0B74E52-DBE7-4DCB-8D67-48005276051C}`\n* **Hashes:** \n  * `schtasks.exe` (SHA256: `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4`)\n  * `MpCmdRun.exe` (SHA256: `F3A89B19AF1A084C6E827848BDC020C048B9ABCFB0F052DA50EACC37F6FDA1A6`)\n\n**Recommended checks:**\n* Inspect the contents of the registry key `HKLM:\\Software\\Microsoft\\Network\\debug` on `WORKSTATION5` to analyze the full decoded malicious payload.\n* Review task scheduler logs and export the configuration of the `MordorElevated` scheduled task for forensic analysis.\n* Audit user account `THESHIRE\\pgustavo` for unauthorized access or further suspicious command history.\n* Hunt across other enterprise endpoints for the creation of tasks with similar naming conventions or execution patterns involving registry-stored PowerShell strings.",
+ "input_tokens": 33378,
+ "output_tokens": 992,
+ "seconds": 7.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

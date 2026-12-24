@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-191027055035",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Benign\n\n**Timeline:** \n2020-09-22 from 08:37:48 to 08:38:06.\n\n**Affected hosts and accounts:** \n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* Accounts: `pgustavo`, `WORKSTATION5$`, `NT AUTHORITY\\NETWORK SERVICE`, `LOCAL SERVICE`\n\n**Attack steps:** \nThis activity reflects a standard, legitimate Remote Desktop Protocol (RDP) logon session rather than an attack. An inbound network connection is initiated over port 3389 from IP `1.2.3.4` to `WORKSTATION5`. User `pgustavo` successfully authenticates against the domain controller (`MORDORDC`), establishing a Type 3/interactive network logon. Following authentication, standard Windows user-session initialization processes execute. This includes loading user registry hives, initializing desktop themes via `TSTheme.exe`, configuring window metrics, mounting audio/printer devices, and spawning standard session helper binaries (`AtBroker.exe`, `LogonUI.exe`, and `WUDFHost.exe`).\n\n**MITRE ATT&CK techniques:**\n* T1021.001: Remote Services: Remote Desktop Protocol is observed via inbound network connections over TCP port 3389.\n* T1078: Valid Accounts is utilized as user `pgustavo` successfully authenticates and establishes a valid desktop session.\n\n**Indicators:**\n* IP addresses: `1.2.3.4`, `172.18.39.5`\n* Process names: `TSTheme.exe`, `AtBroker.exe`, `LogonUI.exe`, `WUDFHost.exe`, `dxgiadaptercache.exe`, `rdpclip.exe`\n* File paths: `C:\\Windows\\System32\\TSTheme.exe`, `C:\\Windows\\System32\\AtBroker.exe`, `C:\\Windows\\System32\\LogonUI.exe`, `C:\\Windows\\System32\\WUDFHost.exe`\n* Registry keys: `HKU\\S-1-5-21-...\\Remote\\2\\Control Panel\\Desktop\\WindowMetrics`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`\n* Hashes: SHA256 `3F9BEFAD2FDAD5D2DC4CEBD61A909F45F5EF5E900256BBA51FE30D8FE2D63CB6` (TSTheme.exe)\n\n**Recommended checks:**\n* Verify if source IP `1.2.3.4` maps to an authorized corporate VPN, bastion host, or remote workspace belonging to user `pgustavo`.\n* Contact user `pgustavo` to confirm that the RDP logon attempt to `WORKSTATION5` was expected.",
+ "input_tokens": 29872,
+ "output_tokens": 2182,
+ "seconds": 7.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1498,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

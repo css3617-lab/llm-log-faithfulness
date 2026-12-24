@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn investigation into `WORKSTATION5.theshire.local` on September 22, 2020, starting around 06:16 UTC, reveals activity indicative of a post-compromise reconnaissance phase using PowerShell. \n\n*   **Host Activity & Network Connection:** Initial Sysmon logs show standard system operations on `WORKSTATION5` alongside an outbound HTTPS connection (Port 443) from `svchost.exe` to an external IP (`52.114.32.24`, associated with Microsoft/Office 365 services). \n*   **PowerShell Reconnaissance (PowerView):** A heavy volume of PowerShell operational logs (EventID 4103) captures the execution of enumeration scripts. The script sets numerous aliases corresponding to **PowerView** functions (e.g., `Get-NetDomain`, `Get-NetUser`, `Get-NetComputer`, `Get-NetGroup`, and `Invoke-UserHunter`). \n*   **Active Directory Query:** Logs demonstrate the definition of custom PowerShell runspace variables (`PowerView.GroupTypeEnum`, `PowerView.LoggedOnUserInfo`, etc.) and the execution of domain queries, specifically referencing the domain controller `MORDORDC.theshire.local`.\n*   **Process Injection/Access:** Sysmon EventID 10 logs show `lsass.exe` and `svchost.exe` interacting with `wmiprvse.exe` and each other with varying access rights (`0x1000` and `0x1fffff`), which may indicate process access or memory inspection associated with ongoing discovery tools.\n\n**Analyst Recommendation:** Isolate `WORKSTATION5.theshire.local` immediately to prevent lateral movement. Review the full PowerShell command-line history, investigate the scope of compromised accounts, and monitor `MORDORDC.theshire.local` for abnormal LDAP querying and Kerberos ticket requests.",
+ "input_tokens": 20917,
+ "output_tokens": 416,
+ "seconds": 5.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

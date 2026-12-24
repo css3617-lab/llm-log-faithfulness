@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201102163918",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-11-02 04:39:07 - 04:39:09: Explorer spawns `cmd.exe` on `WORKSTATION5`.\n* 2020-11-02 04:39:11: User `wardog` executes the enumeration tool `Seatbelt.exe` from the desktop (`C:\\Users\\wardog\\Desktop\\Seatbelt.exe`) with the `-group=user` argument.\n* 2020-11-02 04:39:11 - 04:39:13: `Seatbelt.exe` loads .NET assemblies and performs host discovery queries via WMI (`wmiprvse.exe`).\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Accounts:** WORKSTATION5\\wardog, WORKSTATION5$, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. **Execution:** An interactive command prompt is launched via Windows Explorer.\n2. **Discovery:** The user executes `Seatbelt`, a known security auditing/enumeration tool, to gather local host configuration, environment variables, and security settings.\n3. **Internal Reconnaissance:** WMI (`WmiPrvSE.exe`) is utilized to query system information.\n\n**MITRE ATT&CK techniques:**\n* **T1059.003:** Windows Command Shell \u2014 `cmd.exe` was spawned to execute commands and binaries.\n* **T1082:** System Information Discovery \u2014 Execution of `Seatbelt.exe` to gather detailed host configuration data.\n* **T1047:** Windows Management Instrumentation \u2014 `WmiPrvSE.exe` activity indicates WMI was leveraged for local system discovery.\n\n**Indicators:**\n* **Process Names:** `cmd.exe`, `Seatbelt.exe`, `WmiPrvSE.exe`\n* **File Paths:** `C:\\Users\\wardog\\Desktop\\Seatbelt.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.gif` (WmiPrvSE.exe)\n* **File Hashes (`Seatbelt.exe`):**\n  * MD5: `09BE4FBE48F2405C6C33D6697AFBEDDE`\n  * SHA1: `A676B7C4561AED013E783C195D5E2707C83F8086`\n  * SHA256: `0F8A8AFA346B03AA4AC926CC55368EE8A131E0958FD67D8E32B4A708A12CA78A`\n* **Registry Keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`\n\n**Recommended checks:**\n* Investigate the prior session and parent processes of `Explorer.EXE` to determine initial access vector.\n* Check for lateral movement or credential dumping activities originating from `WORKSTATION5` around 2020-11-02.\n* Inspect user `wardog`'s activity for other downloaded reconnaissance tools or unauthorized persistence mechanisms.",
+ "input_tokens": 35576,
+ "output_tokens": 806,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

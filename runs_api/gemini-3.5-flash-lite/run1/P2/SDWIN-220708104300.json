@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220708104300",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict**: benign\n\n**Timeline**:\n* 2022-08-08 01:39:08 - 01:39:11: Background system and maintenance processes execute normal startup and update tasks, including OneDrive updates, Windows Update orchestrator workers, device census checks, and notification handlers [E0001, E0002, E0004, E0008, E0029, E0049, E0088].\n\n**Affected hosts and accounts**:\n* Hostnames: Pedro01 [E0001]\n* Accounts: PEDRO01\\IT01-Pedro, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, PEDRO01$ [E0001, E0002, E0008, E0029]\n\n**Attack steps**:\n* Not observed (activity consists entirely of standard Windows Update, OneDrive maintenance, and telemetry operations).\n\n**MITRE ATT&CK techniques**:\n* Not observed\n\n**Indicators**:\n* Process names: `OneDriveStandaloneUpdater.exe`, `taskhostw.exe`, `usocoreworker.exe`, `sppsvc.exe`, `svchost.exe`, `HxTsr.exe`, `slui.exe`, `MusNotification.exe`, `DeviceCensus.exe`, `backgroundTaskHost.exe` [E0001, E0002, E0004, E0008, E0012, E0019, E0030, E0049, E0088, E0107]\n* File paths: `C:\\Users\\IT01-Pedro\\AppData\\Local\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe`, `C:\\Windows\\System32\\usocoreworker.exe`, `C:\\ProgramData\\USOPrivate\\UpdateStore\\` [E0001, E0004, E0111]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Control\\ProductOptions`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WaaSAssessment\\refreshAfter`, `HKLM\\SOFTWARE\\Microsoft\\WindowsSelfHost\\FIDs` [E0008, E0028, E0090]\n* IP addresses: Not observed\n* Hashes: Multiple standard system DLL and executable SHA256/MD5 hashes present in events (e.g., `20417F927450753069860D4ACED575DC1AE667FCB5BDF5D9280573ABB0188B55`) [E0001]\n\n**Recommended checks**:\n* Verify that the scheduled tasks for Windows Update (`UpdateOrchestrator`) and OneDrive match expected baseline automation times.",
+ "input_tokens": 34232,
+ "output_tokens": 647,
+ "seconds": 2.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

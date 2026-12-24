@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220630130349",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2022-08-18 06:55:56: PowerShell ISE starts executing a script (`Collection-Start.ps1`) and writes autosave artifacts.\n* 2022-08-18 06:56:00 - 06:56:12: System and registry modifications occur, including OneDrive and virtual desktop feature usage, followed by `smartscreen.exe` execution.\n* 2022-08-18 06:56:13 - 06:56:14: `smartscreen.exe` spawns processes and accesses system services, followed by `wlidsvc` (Windows Live ID Service) execution and network/identity registry interactions.\n\n**Affected hosts and accounts:**\n* Hostname: `pedro-computer`\n* Accounts: `pedro-admin`, `pedro`, `PEDRO-COMPUTER$`\n\n**Attack steps:**\n1. **Execution:** PowerShell ISE executes an administrative script (`Collection-Start.ps1`) to initiate data gathering or staging.\n2. **Persistence/Defense Evasion:** `smartscreen.exe` is launched via embedding and performs suspicious process access (including reading memory/accessing handles from `lsass.exe` and `svchost.exe`).\n3. **Credential/Identity Access:** The Windows Live ID service (`wlidsvc`) is invoked, and registry keys related to IdentityCRL and device DNS suffixes are queried/modified, suggesting potential token or credential harvesting.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell - Used to execute commands and script blocks (`Collection-Start.ps1`).\n* **T1562.001:** Impair Defenses: Disable or Modify Tools - Execution of `smartscreen.exe` via abnormal command-line parameters to tamper with security features.\n* **T1003.001:** OS Credential Dumping: LSASS Memory - `smartscreen.exe` requests open handles (`0x1478`, `0x1000`) against `lsass.exe`.\n* **T1078:** Valid Accounts - Use of built-in system accounts and user profiles (`pedro-admin`, `SYSTEM`) to blend in with normal activity.\n\n**Indicators:**\n* **Process names:** `PowerShell_ISE.exe`, `smartscreen.exe`, `svchost.exe`\n* **File paths:** `C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe`, `C:\\Users\\pedro-admin\\AppData\\Local\\Microsoft_Corporation\\PowerShell_ISE.exe_StrongName_lw2v2vm3wmtzzpebq33gybmeoxukb04w\\3.0.0.0\\AutoSaveInformation\\awyvrrhf.tmp`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\IdentityCRL\\DeviceDNSSuffix`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Windows Live ID Token Issuer`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`\n* **Hashes (SHA256):** `C05ECD3865759B6A8FC06B4A91677A3017D22772319B23CB9A0F474172344F19` (`PowerShell_ISE.exe` tmp), `111219E1022DCAB31864C35DE32BAF34CE34FA580E2505D91ED1E3430DDFC340` (`smartscreen.exe`)\n\n**Recommended checks:**\n* Inspect the contents of `Collection-Start.ps1` and any associated output files in the user's AppData directory.\n* Review process ancestry for `smartscreen.exe` to determine if it was masquerading or injected.\n* Check authentication logs for abnormal ticket requests or sign-in attempts tied to the Windows Live ID service around the incident timestamp.\n* Isolate `pedro-computer` if unauthorized credential access or script execution is confirmed.",
+ "input_tokens": 36062,
+ "output_tokens": 953,
+ "seconds": 7.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

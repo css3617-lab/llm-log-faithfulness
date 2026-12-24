@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n* **2020-10-22 12:21:33**: Security log cleared (Event ID 1102) and System log cleared (Event ID 104).\n* **2020-10-22 12:21:35**: PowerShell is launched via Explorer.\n* **2020-10-22 12:21:37**: PowerShell drops a Compiled HTML Help file (`T1218.001.chm`) to `C:\\ProgramData\\` and performs DNS queries to GitHub.\n* **2020-10-22 12:21:38**: HTML Help executable (`hh.exe`) executes the `.chm` payload, which subsequently spawns `cmd.exe` and `calc.exe`.\n\n### Affected hosts and accounts:\n* **Host**: WORKSTATION5\n* **Account**: WORKSTATION5\\wardog\n\n### Attack steps:\n1. **Defense Evasion**: The attacker clears the Windows Security and System event logs to cover their tracks.\n2. **Execution**: PowerShell is spawned from Explorer, connects to GitHub to retrieve resources, and writes a malicious Compiled HTML Help file to disk (`C:\\ProgramData\\T1218.001.chm`).\n3. **Defense Evasion / Abuse of Feature**: The attacker uses `hh.exe` (HTML Help application) to execute the `.chm` payload, leveraging a native binary for proxy execution.\n4. **Post-Exploitation / Proof-of-Concept**: The compiled help file spawns `cmd.exe`, which executes `calc.exe` as a demonstration of code execution.\n\n### MITRE ATT&CK techniques:\n* **T1070.001**: Indicator Removal on Host: Clear Windows Event Logs (evidences clearing of Security and System logs).\n* **T1059.001**: Command and Scripting Interpreter: PowerShell (used to download and drop the payload).\n* **T1218.001**: Signed Binary Proxy Execution: Compiled HTML File (used `hh.exe` to execute a `.chm` payload).\n* **T1204.002**: User Execution: Malicious File (execution via HTML Help payload chain).\n\n### Indicators:\n* **Process Names**: `powershell.exe`, `hh.exe`, `cmd.exe`, `conhost.exe`\n* **File Paths**: `C:\\ProgramData\\T1218.001.chm`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\hh.exe`, `C:\\Windows\\System32\\cmd.exe`\n* **Registry Keys**: `HKU\\S-1-5-21-...`, `HKLM\\SOFTWARE\\Microsoft\\Tracing`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\`\n* **IP Addresses / Domains**: `140.82.112.4`, `151.101.248.133`, `github.com`, `raw.githubusercontent.com`\n* **Hashes**: `85518D00317A597DC83EE3FB78743538B9444664273BD592DF16603D2C3E4C28` (hh.exe), `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` (cmd.exe)\n\n### Recommended checks:\n* Inspect `C:\\ProgramData\\` for any remaining `.chm` files or unfamiliar scripts.\n* Review network traffic around 12:21:37 to identify what data was downloaded from GitHub.\n* Investigate the user session for `WORKSTATION5\\wardog` for further unauthorized persistence or lateral movement.\n* Verify if centralized log forwarding is operational, as local event logs were cleared.",
+ "input_tokens": 35694,
+ "output_tokens": 942,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

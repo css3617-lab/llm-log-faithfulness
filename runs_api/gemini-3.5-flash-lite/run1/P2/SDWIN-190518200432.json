@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-08-07 18:32:17 - 18:32:38: Suspicious named pipe access from `dns.exe`, WMI activity, and registry modifications observed on domain controller and workstations [E0001, E0002, E0004, E0008].\n* 2020-08-07 18:32:39: User process termination and PowerShell operational command invocations begin on WORKSTATION5 [E0010, E0012].\n* 2020-08-07 18:32:40 - 18:32:45: PowerShell executes object manipulation, variable removal, and reflection/PE header definition sequences [E0013, E0016, E0030, E0041].\n* 2020-08-07 18:32:49: PowerShell injects into or interacts with `notepad.exe`, followed by process memory access (potential LSASS access) and tracing registry key creation by `notepad.exe` [E0024, E0102, E0113, E0114, E0118].\n\n**Affected hosts and accounts:**\n* Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0003, E0006]\n* Accounts: `pgustavo`, `NT AUTHORITY\\SYSTEM` [E0005, E0010]\n\n**Attack steps:**\n* DNS service interacts with the LSASS named pipe on the domain controller [E0001].\n* WMI CIMOM registry keys are modified and protocol host processes terminate [E0002, E0007, E0009].\n* PowerShell executes object comparisons, variable manipulation, and dynamic assembly loading to inspect PE headers and structures [E0012, E0013, E0030, E0041].\n* PowerShell spawns or interacts with `notepad.exe` via process access (`GrantedAccess=0x1f3fff`) and loads .NET and AMSI libraries [E0024, E0056, E0063].\n* `notepad.exe` opens handles to `lsass.exe` with memory read permissions (`0x1000`, `0x1478`), indicative of credential dumping [E0113, E0114].\n* `notepad.exe` creates tracing registry keys under Software Publishing and RAS APIs [E0077, E0118, E0130].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell execution is observed via script block and command invocation logs [E0012].\n* T1055: Process injection or hollowing is suggested by PowerShell accessing `notepad.exe` with high privileges [E0024].\n* T1003.001: OS Credential Dumping via LSASS memory access by an unauthorized process (`notepad.exe`) [E0113, E0114].\n* T1547.001: Registry run keys or related persistence/tracing configuration modifications [E0077, E0118].\n\n**Indicators:**\n* Process names: `dns.exe`, `wmiprvse.exe`, `svchost.exe`, `powershell.exe`, `notepad.exe`, `lsass.exe` [E0001, E0002, E0003, E0019, E0024, E0113]\n* File paths: `C:\\windows\\system32\\dns.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*` [E0001, E0019, E0075]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Tracing\\notepad_RASAPI32` [E0002, E0004, E0118]\n* IP addresses: Source `172.18.38.5`, Destination `172.18.39.5` [E0005]\n* Hashes: SHA256 `C71884B579C24A7A88479E5FEA921EB973994D3DEE7C605C5E25DAE964050B85` (Microsoft.Management.Infrastructure.Native.ni.dll) [E0019]\n\n**Recommended checks:**\n* Inspect memory and command-line arguments for `powershell.exe` and `notepad.exe` on `WORKSTATION5`.\n* Review network connections originating from `172.18.38.5` around 18:32 UTC.\n* Check authentication logs for account `pgustavo` for unauthorized lateral movement or privilege escalation.",
+ "input_tokens": 31684,
+ "output_tokens": 1244,
+ "seconds": 5.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

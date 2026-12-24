@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious (Simulated adversary emulation activity using PurpleSharp)\n\n**Timeline:**\n* 2020-10-23 03:12:00: Audit log cleared (`EventID=1102`).\n* 2020-10-23 03:12:02 - 03:12:03: `cmd.exe` execution is spawned via Explorer, followed by access queries to Sysmon driver parameters.\n* 2020-10-23 03:12:04: Execution of `PurpleSharp.exe` with argument `/t T1055.002`, process injection into `notepad.exe`, file drops (`0001.dat`), and subsequent execution of `ping.exe`.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Accounts:** WORKSTATION5$, wardog\n\n**Attack steps:**\n1. Clearing of audit logs to hinder forensics.\n2. Execution of the `PurpleSharp` testing utility via command line.\n3. Process injection (`T1055.002`) targeting a newly spawned `notepad.exe` process.\n4. Local file creation and registry modification tracking execution via BAM/UserAssist.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** `E0001` - Indicator Removal on Host: Clear Audit Logs.\n* **T1059.003:** `E0003`, `E0010` - Command and Scripting Interpreter: Windows Command Shell.\n* **T1055.002:** `E0010`, `E0059` - Process Injection: Portable Executable Injection via PurpleSharp execution.\n* **T1204.002:** `E0011` - User Execution: Malicious File.\n\n**Indicators:**\n* **Process names:** `PurpleSharp.exe`, `cmd.exe`, `notepad.exe`, `ping.exe`\n* **File paths:** `C:\\Users\\wardog\\Desktop\\PurpleSharp.exe`, `C:\\Users\\wardog\\Desktop\\0001.dat`, `C:\\Windows\\System32\\notepad.exe`\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-...`\n* **Hashes (SHA256):** \n  * `PurpleSharp.exe`: `A58C5A337E855070A95AE012A2FE14ECC724C239F54AE597D822F373C57E5228`\n  * `notepad.exe`: `E5D90BEEB6F13F4613C3153DABBD1466F4A062B7252D931F37210907A7F914F7`\n\n**Recommended checks:**\n* Verify if `PurpleSharp.exe` is authorized administrative testing software or unauthorized adversary tooling in the environment.\n* Investigate the user account `wardog` for anomalous activity or persistence mechanisms established around the timestamp of the event.\n* Check central SIEM logs to see if audit log clearing (`EventID=1102`) coincided with other suspicious actions across the domain.",
+ "input_tokens": 36096,
+ "output_tokens": 783,
+ "seconds": 3.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

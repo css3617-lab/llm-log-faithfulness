@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-02 01:43:45:** Registry activity detected on `WORKSTATION5` via Explorer.EXE.\n* **2020-09-02 01:43:50 \u2013 01:43:51:** User `pgustavo` executes `MoveWMI.exe` from the Desktop on `WORKSTATION5`, targeting IP `172.18.39.6` (`WORKSTATION6`). WMI activity and PowerShell execution are logged.\n* **2020-09-02 01:43:51 \u2013 01:43:52:** `WORKSTATION6` spawns `WmiPrvSE.exe` and authenticates against the domain controller (`MORDORDC`). Network connections over SMB and RPC/WinRM occur between the hosts.\n* **2020-09-02 01:44:00 \u2013 01:44:11:** Prefetch files are created for `MoveWMI.exe` and `WmiPrvSE.exe`. Subsequently, WMI event consumer binary `scrcons.exe` executes on `WORKSTATION6`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (172.18.39.5), `WORKSTATION6.theshire.local` (172.18.39.6), `MORDORDC.theshire.local` (172.18.38.5)\n* **Accounts:** `THESHIRE\\pgustavo`, `WORKSTATION6$`, `WEC$`\n\n**Attack steps:**\n1. **Execution:** The user `pgustavo` executes a custom utility (`MoveWMI.exe`) via PowerShell on `WORKSTATION5`.\n2. **Lateral Movement:** `MoveWMI.exe` leverages Windows Management Instrumentation (WMI) to connect to a remote host (`WORKSTATION6`).\n3. **Internal Reconnaissance / Interaction:** WMI provider host (`WmiPrvSE.exe`) and event consumer (`scrcons.exe`) spawn on the target host to execute remote commands or payload logic.\n\n**MITRE ATT&CK techniques:**\n* **T1047:** `MoveWMI.exe` used WMI to execute processes and interact with remote systems.\n* **T1059.001:** PowerShell was used as a parent/helper to launch the malicious binary.\n* **T1021.006:** Remote interaction across hosts via WMI/WinRM protocols for lateral movement.\n\n**Indicators:**\n* **Process Names:** `MoveWMI.exe`, `WmiPrvSE.exe`, `scrcons.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Desktop\\MoveWMI.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\wbem\\scrcons.exe`\n* **IP Addresses:** `172.18.39.5`, `172.18.39.6`, `172.18.38.5`\n* **File Hashes (`MoveWMI.exe`):** \n  * MD5: `9F31011FA85C64A635305EE0E270610B`\n  * SHA1: `19EF40D5BA35BA0DCF092CF688A403E6AFFCB55F`\n  * SHA256: `794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288`\n\n**Recommended checks:**\n* Inspect `WORKSTATION5` for other unauthorized tools dropped on user desktops or in temporary directories.\n* Review WMI permanent event subscriptions (`__EventFilter`, `__EventConsumer`, `__FilterToConsumerBinding`) on `WORKSTATION6` to check for persistence.\n* Audit account `pgustavo` activity across the domain for additional unauthorized remote logins or lateral movement attempts.",
+ "input_tokens": 35123,
+ "output_tokens": 991,
+ "seconds": 5.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

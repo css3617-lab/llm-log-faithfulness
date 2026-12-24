@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n- **18:32:17 - 18:32:30**: Initial reconnaissance and activity observed across domain controllers and workstations, including named pipe access (`\\lsass` by `dns.exe`), WMI activity, and network connections.\n- **18:32:39 - 18:32:41**: User session events (`pgustavo`) and PowerShell operational logs indicate script execution, object comparison, and variable manipulation. PowerShell loads .NET native images and assemblies.\n- **18:32:43 - 18:32:48**: PowerShell performs advanced API reflection (mapping PE headers such as DOS, NT headers, optional headers) to prepare for unmanaged code interaction.\n- **18:32:49**: Process injection / hollowing precursor activity. PowerShell opens a handle to `notepad.exe`, injects/loads .NET/AMSI/Crypto DLLs into `notepad.exe`, creates a named pipe (`PSHost`), and accesses `lsass.exe` with memory read permissions (`0x1000`, `0x1478`), indicating credential dumping or process injection.\n\n### Affected hosts and accounts\n- **Hosts**: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts**: `pgustavo`, `NT AUTHORITY\\SYSTEM`\n\n### Attack steps\n1. **Discovery & Reconnaissance**: Enumeration of network parameters, registry keys, and inter-process communication via named pipes.\n2. **Execution**: Execution of obfuscated or structured PowerShell commands leveraging .NET reflection.\n3. **Defense Evasion / Process Injection**: PowerShell spawns or interacts with a legitimate binary (`notepad.exe`), allocating memory, loading CLR assemblies and security-bypass modules into it.\n4. **Credential Access / LSASS Interaction**: Accessing `lsass.exe` memory from the injected process space (`notepad.exe`) to harvest credentials.\n\n### MITRE ATT&CK techniques\n- **T1059.001**: PowerShell was used to execute commands, script blocks, and reflection code.\n- **T1003.001**: LSASS memory access (`lsass.exe` handle opened with high privileges) indicates OS Credential Dumping (Mimikatz-style injection).\n- **T1055**: Process Injection via PowerShell injecting or mapping threads into `notepad.exe`.\n- **T1562.001**: Loading of AMSI and Defender bypass components (`amsi.dll`, `MpOAV.dll`) to evade defenses.\n\n### Indicators\n- **Process Names**: `dns.exe`, `wmiprvse.exe`, `powershell.exe`, `notepad.exe`, `lsass.exe`\n- **File Paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\notepad.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*`\n- **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n- **IP Addresses**: `172.18.38.5`, `172.18.39.5`\n- **Named Pipes**: `\\lsass`, `\\PSHost.*`\n- **Hashes (Examples from logs)**:\n  - PowerShell .ni.dll SHA256: `C71884B579C24A7A88479E5FEA921EB973994D3DEE7C605C5E25DAE964050B85`\n  - Notepad loaded module `amsi.dll` SHA256: `0A6947B24CAED32006E86DD83A29C1570DFE4ED363AE22D1277D9211430F73AD`\n\n### Recommended checks\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent lateral movement.\n- Review PowerShell Script Block Logging (Event ID 4104) for the full payload executed by user `pgustavo`.\n- Check for secondary persistence mechanisms, scheduled tasks, or unauthorized user creation across the domain.\n- Force a password reset for user `pgustavo` and any accounts whose credentials may have resided on `WORKSTATION5`.",
+ "input_tokens": 31627,
+ "output_tokens": 1032,
+ "seconds": 5.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

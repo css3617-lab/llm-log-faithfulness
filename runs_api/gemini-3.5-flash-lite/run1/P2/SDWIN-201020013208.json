@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0001, E0005]\n\n### Timeline\n* 2020-10-20 05:31:50: Event log clearing and security log tampering are observed [E0001, E0005]. Svchost creates files and interacts with explorer and registry keys [E0006, E0007, E0008]. PowerShell and Raccine execute [E0010, E0011].\n* 2020-10-20 05:31:51: Prefetch files are created for Raccine, conhost, PowerShell, background task host, and runtime broker [E0015, E0016, E0026, E0028, E0029]. Registry modifications and process access events occur [E0017, E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0027].\n* 2020-10-20 05:31:54 - 05:32:00: Additional prefetch and system files are updated, along with service state and registry updates [E0030, E0031, E0032, E0033, E0034, E0035].\n* 2020-10-20 05:32:01 - 05:32:06: PowerShell loads multiple DLLs, accesses LSASS and registry hives, and updates BAM state [E0036 through E0066].\n\n### Affected hosts and accounts\n* Hostnames: WORKSTATION5 [E0001 through E0066]\n* Accounts: wardog [E0004, E0031]\n\n### Attack steps\n* Clearing of event logs to hide malicious activity [E0001, E0005].\n* Execution of PowerShell scripts and commands [E0010, E0036].\n* Process access interaction including reading from sensitive system processes like lsass.exe [E0042].\n* Registry modifications and access to credential or certificate stores via PowerShell and Explorer [E0008, E0012, E0043].\n\n### MITRE ATT&CK techniques\n* T1070.001: Clear Windows Event Logs - Log clearing is detected on the host [E0001, E0005].\n* T1059.001: PowerShell - Execution of PowerShell is observed with loaded modules and process interactions [E0010, E0036].\n* T1003.001: OS Credential Dumping: LSASS Memory - PowerShell accesses lsass.exe process memory [E0042].\n\n### Indicators\n* Process names: `svchost.exe`, `explorer.exe`, `ctfmon.exe`, `powershell.exe`, `Raccine.exe`, `conhost.exe`, `SearchUI.exe` [E0006, E0007, E0008, E0010, E0011, E0019, E0031]\n* File paths: `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\Raccine.exe`, `C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf`, `C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\AC\\Microsoft\\Internet Explorer\\DOMStore\\EKE06QAQ\\www.bing[1].xml` [E0006, E0010, E0011, E0015, E0031]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500` [E0008, E0034, E0057]\n* IP addresses: not observed\n* Hashes: SHA1: `7ECFDAC5B33B3449DF9D435D90478EB86537D74D`, MD5: `3E063CAD5D44EC81819710380A3B4540`, SHA256: `E9A97C828855B5A8AC79A2DD2AE37D5A4E68B8F0190F31350E6FD434D43B4356` [E0031]\n\n### Recommended checks\n* Review PowerShell script block logging and transcript logs around the timestamps to identify executed payloads.\n* Investigate the user account `wardog` for unauthorized access or compromise.\n* Check for persistence mechanisms established via registry keys or scheduled tasks following the event log clearing.",
+ "input_tokens": 10162,
+ "output_tokens": 1338,
+ "seconds": 6.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

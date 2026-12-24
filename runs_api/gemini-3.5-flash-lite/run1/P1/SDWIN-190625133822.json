@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n- **2020-09-22 08:28:25**: Obfuscated PowerShell execution begins on `WORKSTATION5.theshire.local`, utilizing loops, crypto functions (`AesCryptoServiceProvider`), and `System.Net.WebClient` to prepare for command and control communication.\n- **2020-09-22 08:28:40**: PowerShell executes `reg save HKLM\\sam sam`, dumping the Security Account Manager (SAM) database locally.\n- **2020-09-22 08:28:41 - 08:28:42**: `reg.exe` creates the local file `C:\\Windows\\System32\\sam`.\n\n### Affected hosts and accounts\n- **Hosts**: `WORKSTATION5.theshire.local` (primary victim), `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts**: `THESHIRE\\pgustavo`\n\n### Attack steps\n1. **Execution & Obfuscation**: PowerShell executes encoded commands utilizing custom decoding loops and AES encryption routines.\n2. **Credential Access**: The PowerShell script invokes `reg.exe` to save a copy of the registry hive containing credential material (`HKLM\\sam`).\n3. **Staging / Exfiltration Prep**: The script initializes `System.Net.WebClient` and prepares HTTP headers with randomized paths (`/admin/get.php`, `/news.php`) for potential exfiltration.\n\n### MITRE ATT&CK techniques\n- **T1059.001**: PowerShell used to execute obfuscated commands, AES routines, and native binaries.\n- **T1003.002**: OS Credential Dumping: Security Account Manager via `reg save HKLM\\sam`.\n\n### Indicators\n- **Process names**: `powershell.exe`, `reg.exe`\n- **File paths**: `C:\\Windows\\System32\\sam`, `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\reg.exe`\n- **Registry keys**: `HKLM\\sam`, `HKU\\S-1-5-21-4228717743...`\n- **Hashes**: \n  - `reg.exe` SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354`\n  - `reg.exe` MD5: `601BDDF7691C5AF626A5719F1D7E35F1`\n\n### Recommended checks\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement or data exfiltration.\n- Review full PowerShell script block logs (Event ID 4104) for `WORKSTATION5.theshire.local` to fully de-obfuscate the payload.\n- Investigate network connections originating from `WORKSTATION5.theshire.local` around 08:28:26 for outbound connections to unknown or external IPs.\n- Force a password reset for user `pgustavo` and any accounts whose hashes may have resided within the compromised SAM database.",
+ "input_tokens": 9882,
+ "output_tokens": 777,
+ "seconds": 2.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\n* **Host:** `WORKSTATION6.theshire.local`\n* **User:** `wardog` (Context: running as user `sbeavers`)\n* **Target User/Account:** `pgustavo`\n* **Activity:** Kerberos Ticket-Granting Ticket (TGT) abuse via Pass-the-Ticket (`/ptt`).\n\n**Key Timeline & Indicators:**\n1. **PowerShell Execution:** At `02:39:11`, an obfuscated PowerShell command invokes an anonymous pipe and executes a tool from the user desktop.\n2. **Tool Execution:** `Rubeus.exe` (`C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`) is executed with the command line: \n   `C:\\users\\sbeavers\\Desktop\\Rubeus.exe asktgt /user:pgustavo /rc4:81d310fa34e6a56a31145445891bb7b8 /ptt`\n3. **LSASS Interaction:** Sysmon logs show `Rubeus.exe` interacting with `lsass.exe` (`EventID 10` with high privileges/access rights) to manipulate security tokens and inject the ticket (`EventID 4670`, `4689`).\n4. **Domain Controller Activity:** Shortly after execution (`02:39:14`), the Domain Controller (`MORDORDC.theshire.local`) logs a Kerberos TGT request (`EventID 4768`) for user `pgustavo` originating from `172.18.39.6`.\n\n**Conclusion:**\nThis is a confirmed post-exploitation activity involving **Rubeus** for credential theft/abuse (Pass-the-Ticket attack) targeting the `pgustavo` account from `WORKSTATION6`. Immediate isolation of `WORKSTATION6` and credential revocation for `pgustavo` and `wardog` are recommended.",
+ "input_tokens": 34510,
+ "output_tokens": 436,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

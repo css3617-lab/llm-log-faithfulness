@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220708104300",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign\n\n**Timeline:**\n- 2022-08-08 01:39:08: OneDrive update, Windows USO worker, and software protection service activities initiate, loading standard system DLLs [E0001, E0002, E0003, E0004, E0005, E0006, E0007, E0008, E0009, E0010, E0011].\n- 2022-08-08 01:39:09: Windows Communications apps (Outlook/Mail) and system processes load DLLs and perform routine registry updates for Windows Update and Windows Self-Host components [E0012 to E0057].\n- 2022-08-08 01:39:09 \u2013 01:39:10: Background notifications and task hosts query LSASS with standard access rights [E0058, E0059, E0074, E0075].\n- 2022-08-08 01:39:10 \u2013 01:39:11: Update orchestrator and device census utilities create temporary update files, write prefetch files, and log telemetry data [E0111, E0112, E0129, E0130, E0138, E0139, E0146].\n\n**Affected hosts and accounts:**\n- Hosts: Pedro01 [E0001]\n- Accounts: PEDRO01\\IT01-Pedro, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, PEDRO01$ [E0001, E0002, E0008, E0029]\n\n**Attack steps:**\n- Not observed (activities consist entirely of routine operating system maintenance, software updates, and background application execution).\n\n**MITRE ATT&CK techniques:**\n- None identified as malicious; all observed behaviors correspond to normal OS administrative and update tasks.\n\n**Indicators:**\n- Process names: `OneDriveStandaloneUpdater.exe`, `taskhostw.exe`, `usocoreworker.exe`, `sppsvc.exe`, `HxTsr.exe`, `slui.exe`, `svchost.exe`, `MusNotification.exe`, `DeviceCensus.exe`, `backgroundTaskHost.exe` [E0001, E0002, E0004, E0008, E0012, E0019, E0030, E0049, E0088, E0107]\n- File paths: `C:\\Users\\IT01-Pedro\\AppData\\Local\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe`, `C:\\Windows\\System32\\usocoreworker.exe`, `C:\\ProgramData\\USOPrivate\\UpdateStore\\` [E0001, E0004, E0111]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Control\\ProductOptions`, `HKLM\\SOFTWARE\\Microsoft\\WindowsSelfHost\\ClientState`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator` [E0008, E0040, E0045]\n- IP addresses: not observed\n- Hashes: various SHA1/MD5/SHA256 hashes associated with standard Windows binaries and DLLs (e.g., `20417F927450753069860D4ACED575DC1AE667FCB5BDF5D9280573ABB0188B55` for `OneDriveStandaloneUpdater.exe`) [E0001]\n\n**Recommended checks:**\n- Review asset inventory to confirm `Pedro01` is a standard workstation.\n- Verify software update policies for OneDrive and Windows Update to ensure expected timing.",
+ "input_tokens": 34895,
+ "output_tokens": 918,
+ "seconds": 6.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

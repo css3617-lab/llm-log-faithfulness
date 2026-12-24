@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001, E0022]\n\n**Timeline:**\n* 2020-10-21 08:45:31: Security and System event logs were cleared on WORKSTATION5 [E0001, E0002].\n* 2020-10-21 08:45:33: The `Fax` service binary path was reconfigured to execute a PowerShell command [E0015, E0022].\n* 2020-10-21 08:45:35: The `Fax` service was started, launching PowerShell under network service privileges [E0027, E0032].\n* 2020-10-21 08:45:41: The `Fax` service binary path was restored to the original executable [E0170, E0171].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Accounts: wardog, WORKSTATION5$, NT AUTHORITY\\NETWORK SERVICE [E0014, E0028, E0032]\n\n**Attack steps:**\n* An actor cleared the Windows Security and System event logs [E0001, E0002].\n* Using `sc.exe`, the binary path for the Windows `Fax` service was modified to execute PowerShell with a test argument [E0015, E0022].\n* The `Fax` service was started via `sc.exe`, causing the Service Control Manager to spawn PowerShell as `NT AUTHORITY\\NETWORK SERVICE` [E0027, E0032].\n* The service configuration was subsequently restored to point to `fxssvc.exe` [E0170, E0171].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs: Security and System logs were cleared [E0001, E0002].\n* T1543.003: Create or Modify System Process: Windows Service: The `Fax` service image path was modified to execute PowerShell [E0022].\n* T1059.001: Command and Scripting Interpreter: PowerShell: PowerShell was invoked via the modified service configuration [E0032].\n\n**Indicators:**\n* Process names: Explorer.EXE, cmd.exe, conhost.exe, powershell.exe, sc.exe, services.exe, lsass.exe, svchost.exe, Sysmon.exe, rdpclip.exe [E0003, E0005, E0006, E0011, E0015, E0022, E0029, E0030, E0164, E0165]\n* File paths: C:\\windows\\Explorer.EXE, C:\\windows\\system32\\conhost.exe, C:\\windows\\system32\\cmd.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Windows\\System32\\sc.exe, C:\\windows\\system32\\services.exe, C:\\windows\\system32\\lsass.exe, C:\\windows\\system32\\svchost.exe, C:\\windows\\Sysmon.exe, C:\\Windows\\System32\\rdpclip.exe, C:\\WINDOWS\\system32\\fxssvc.exe, C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Local\\Temp\\__PSScriptPolicyTest_dkm2esmf.nma.ps1, C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Local\\Temp\\__PSScriptPolicyTest_tjdtycnk.bqe.psm1, C:\\Windows\\Prefetch\\POWERSHELL.EXE-920BBA2A.pf [E0003, E0005, E0006, E0011, E0015, E0022, E0029, E0030, E0089, E0090, E0163, E0164, E0165, E0169]\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched, HKLM\\System\\CurrentControlSet\\Services\\Fax\\ImagePath, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon [E0003, E0022, E0047, E0133]\n* IP addresses: not observed\n* Hashes: SHA256=2505CBAB7459C0ECD8EDDCD3E2C09827B08D718BAF197AB24BB4E69B3948A27F, SHA256=C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2, SHA256=39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A, SHA256=908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53 [E0012, E0013, E0015, E0032]\n\n**Recommended checks:**\n* Inspect WORKSTATION5 for any persistent scheduled tasks, additional service modifications, or other unauthorized script executions [E0022, E0032].\n* Review user activity for account `wardog` [E0014].",
+ "input_tokens": 33018,
+ "output_tokens": 3688,
+ "seconds": 10.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2204,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

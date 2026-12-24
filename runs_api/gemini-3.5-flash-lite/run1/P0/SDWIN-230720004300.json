@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nOn 2023-07-19 starting at 05:32:49 UTC, a high-severity security incident unfolded on Domain Controller `DC01.pandalab.com` under the context of the `PANDALAB\\Administrator` account. \n\n**Key Attack Chain:**\n* **Defense Evasion & Collection:** The System event log was cleared (Event ID 104), followed closely by PowerShell activity invoking a reconnaissance/collection script (`Collection-Start.ps1`).\n* **Payload Drop:** Windows Explorer dropped an executable named `launcher.exe` onto the Administrator's desktop (`C:\\Users\\Administrator\\Desktop\\launcher.exe`).\n* **Execution & Evasion:** `launcher.exe` executed and immediately spawned an encoded PowerShell process (`powershell -noP -sta -w 1 -enc ...`). Analysis of the command structure reveals a classic **AMSI bypass** targeting `System.Management.Automation.AmsiUtils` (`AmsiInitFailed`), designed to blind security monitoring tools. A `conhost.exe` instance was subsequently spawned to host the command-line interface.\n\n**SOC Assessment:** \nThis sequence indicates active post-exploitation activity on a Tier-0 asset (Domain Controller). The threat actor is systematically executing collection scripts, deploying custom loaders (`launcher.exe`), blinding endpoint defenses via AMSI bypass, and tampering with audit logs. \n\n**Recommended Immediate Actions:**\n1. **Isolate DC01** from the network to prevent potential Active Directory compromise or lateral movement.\n2. **Quarantine and Analyze** `launcher.exe` (SHA256: `5F87065D21D607C0464287824156447BD0E475485824F40856E3EEE777D07E2F`).\n3. **Review AD authentication logs** around 05:32 UTC for unauthorized ticket grants (Pass-the-Hash/Golden Ticket) or new account creations.\n4. **Initiate Incident Response** procedures for Domain Controller compromises.",
+ "input_tokens": 33951,
+ "output_tokens": 1387,
+ "seconds": 9.0,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 920,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

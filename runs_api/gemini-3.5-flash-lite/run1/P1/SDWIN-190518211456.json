@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518211456",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-20 21:08:38 - 21:09:03:** Baseline system activity, certificate checks, and standard outbound network connections from `WORKSTATION5` and `WORKSTATION6`.\n* **2020-09-20 21:09:08 - 21:09:11:** Suspicious PowerShell execution involving AES encryption on `WORKSTATION5`, followed by WinRM remote session creation (`wsmprovhost.exe`), LSASS process interaction on `WORKSTATION6`, and Kerberos ticket requests to the domain controller.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`\n\n**Attack steps:**\n1. An attacker executed PowerShell commands utilizing AES cryptography routines on `WORKSTATION5`.\n2. WinRM (`wsmprovhost.exe`) was leveraged by user `pgustavo` to execute commands remotely on `WORKSTATION6`.\n3. The remote hosting process (`wsmprovhost.exe`) interacted directly with `lsass.exe` via named pipes and open handles, indicating potential credential harvesting.\n4. Kerberos service ticket requests (`4769`) were generated across workstations via the domain controller (`MORDORDC`).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** Command and Scripting Interpreter: PowerShell used to execute scripted payloads and encryption functions.\n* **T1021.006:** Remote Services: Windows Remote Management used for remote command execution and lateral movement.\n* **T1003.001:** OS Credential Dumping: LSASS Memory accessed via handles and named pipes by remote management processes.\n* **T1550.003:** Use Alternate Authentication Material: Kerberos ticket activity observed across machine accounts.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `wsmprovhost.exe`, `lsass.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*.ps1`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon`, `HKU\\S-1-5-21-...\\Software\\Microsoft\\Windows\\CurrentVersion\\CloudStore`\n* **IP addresses:** `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `13.107.4.50`\n* **Hashes:** SHA256 `A94F121A0C575F62F9D4E6CC643CCA9FA0B4D9E628C3E4CD980D8B3B40DD37F4` (`wsmprovhost.exe`)\n\n**Recommended checks:**\n* Inspect PowerShell script block logs (Event ID 4104) on `WORKSTATION5` for the full payload content.\n* Review WinRM operational and security event logs to trace the origin of the remote session used by `pgustavo`.\n* Audit Active Directory authentication logs for pass-the-ticket or lateral movement indicators originating from `WORKSTATION5` and `WORKSTATION6`.\n* Force a credential reset for user `pgustavo` and the affected computer accounts if credential compromise is confirmed.",
+ "input_tokens": 32108,
+ "output_tokens": 2197,
+ "seconds": 7.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1349,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

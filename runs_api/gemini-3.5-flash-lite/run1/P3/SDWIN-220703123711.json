@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-220703123711",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2022-08-18 03:46:25 - 03:49:15: Routine system activity, SmartScreen execution, and initial PowerShell script execution for security dataset generation by user `pedro` and `pedro-admin` [E0001, E0013, E0101, E0144].\n- 2022-08-18 03:49:06: The file `C:\\Users\\pedro\\Downloads\\payload.exe` modifies registry auditing policies to disable process creation command-line inclusion logging [E0139, E0140].\n- 2022-08-18 05:34:40: `payload.exe` executes `cmd.exe` and `conhost.exe` under user `pedro-admin` [E0166, E0168, E0174].\n\n**Affected hosts and accounts:**\n- Hostname: `pedro-computer` [E0001]\n- Accounts: `pedro`, `pedro-admin`, `PEDRO-COMPUTER$` [E0017, E0031, E0104]\n\n**Attack steps:**\n- A suspicious binary (`payload.exe`) located in the user Downloads folder executes on the host [E0140, E0168].\n- The payload modifies the Windows Registry to disable process creation command-line auditing (`ProcessCreationIncludeCmdLine_Enabled` set to `0`) for defense evasion [E0140].\n- The payload spawns a command interpreter (`cmd.exe`) and console host (`conhost.exe`) [E0168, E0174].\n- PowerShell is used to export event logs and query historical event data [E0144, E0148, E0149].\n\n**MITRE ATT&CK techniques:**\n- T1059.001 Command and Scripting Interpreter: PowerShell: Observed execution of PowerShell scripts collecting event logs [E0144].\n- T1112 Modify Registry: The binary `payload.exe` modified registry keys under `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit` [E0140].\n- T1562.001 Impair Defenses: Disable or Modify Tools: Disabling command-line auditing via registry modification to evade detection [E0140].\n\n**Indicators:**\n- Process names: `payload.exe`, `cmd.exe`, `conhost.exe`, `PowerShell_ISE.exe`, `smartscreen.exe`, `taskhostw.exe` [E0013, E0032, E0101, E0140, E0168, E0174]\n- File paths: `C:\\Users\\pedro\\Downloads\\payload.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\system32\\conhost.exe` [E0140, E0168, E0174]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit\\ProcessCreationIncludeCmdLine_Enabled` [E0140]\n- IP addresses: not observed\n- Hashes: MD5 `9D59442313565C2E0860B88BF32B2277`, SHA256 `D0CEB18272966AB62B8EDFF100E9B4A6A3CB5DC0F2A32B2B18721FEA2D9C09A5` (for `cmd.exe`) [E0168]; `payload.exe` prefetch hash SHA256 `7C7315764602735E2D681592D0A70FF6E52DF56607D8BC82D2491C089B02D929` [E0023].\n\n**Recommended checks:**\n- Inspect the file contents and origin of `C:\\Users\\pedro\\Downloads\\payload.exe` using its hash values [E0140].\n- Review all PowerShell scripts executed around 2022-08-18 03:49:14 for potential data exfiltration or reconnaissance [E0144].\n- Verify registry permissions and re-enable command-line auditing policy settings [E0140].",
+ "input_tokens": 32748,
+ "output_tokens": 1066,
+ "seconds": 5.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

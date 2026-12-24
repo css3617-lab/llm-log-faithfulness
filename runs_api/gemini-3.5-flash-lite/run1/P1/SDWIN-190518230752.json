@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518230752",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **07:36:12 - 07:36:19:** Normal system maintenance tasks (TrustedInstaller, sppsvc.exe) run on WORKSTATION5.\n- **07:36:35:** PowerShell starts logging command invocations with obfuscated structures and array comparisons on WORKSTATION5.\n- **07:36:43 - 07:36:44:** Obfuscated PowerShell execution occurs (`-enc SQBGACgAJABQ...`), invoking `whoami.exe /user` and querying WMI objects (`Win32_Processor`) under user `THESHIRE\\pgustavo`.\n- **07:36:44:** WmiPrvSE spawns and performs local reconnaissance and registry access. Background telemetry tasks (`CompatTelRunner.exe`) run on WORKSTATION6.\n\n**Affected hosts and accounts:**\n- **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local\n- **Accounts:** THESHIRE\\pgustavo, WORKSTATION5$, WORKSTATION6$, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. **Execution:** An encoded and obfuscated PowerShell command is executed by user `pgustavo`.\n2. **Discovery:** The PowerShell script executes `whoami.exe /user` to determine the security context and queries WMI (`Win32_Processor`) for system/hardware information.\n3. **Internal Reconnaissance:** WmiPrvSE and PowerShell interact with registry hives and system environment variables to gather host details.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell is used to execute obfuscated and encoded command payloads.\n- **T1033:** `whoami.exe` is executed to identify the current logged-in user context.\n- **T1047:** WMI (`WmiPrvSE.exe`) is leveraged via PowerShell to query system hardware and processor details.\n- **T1082:** System information discovery is performed via WMI queries.\n\n**Indicators:**\n- **Process names:** `powershell.exe`, `whoami.exe`, `WmiPrvSE.exe`, `conhost.exe`, `CompatTelRunner.exe`\n- **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\whoami.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\Prefetch\\WHOAMI.EXE-B8288E39.pf`\n- **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\...`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n- **IP addresses:** `172.18.39.5`, `172.18.39.6`, `172.18.39.255`\n- **Hashes (SHA256):** \n  - `whoami.exe`: `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD`\n  - `WmiPrvSE.exe`: `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C`\n\n**Recommended checks:**\n- Decode and inspect the full PowerShell base64 payload from event `E0040` to identify subsequent malicious functions or C2 staging.\n- Review process lineage and network connections for `WORKSTATION5` around 07:36 to check for lateral movement or data exfiltration.\n- Audit account `THESHIRE\\pgustavo` for additional unauthorized login sessions or suspicious activity across the domain.",
+ "input_tokens": 34208,
+ "output_tokens": 961,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

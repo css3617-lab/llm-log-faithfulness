@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0001, E0002]\n\n**Timeline:**\n- 2020-10-22 12:21:33: Security log clearing and event log service clearing are observed [E0001, E0002].\n- 2020-10-22 12:21:35 - 12:21:38: PowerShell is launched from Explorer, creates a file `C:\\ProgramData\\T1218.001.chm`, performs DNS queries to GitHub domains, and establishes network connections to IP addresses 140.82.112.4 and 151.101.248.133 [E0003 to E0041, E0123].\n- 2020-10-22 12:21:38: PowerShell executes the HTML Help executable (`hh.exe`) with the compiled HTML file `C:\\ProgramData\\T1218.001.chm`, which subsequently spawns `cmd.exe` to execute `calc.exe` via `conhost.exe` [E0042 to E0166].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog [E0019]\n\n**Attack steps:**\n- Security and system event logs are cleared to hinder investigation [E0001, E0002].\n- PowerShell is executed by the user and creates a compiled HTML file on disk [E0005, E0038].\n- PowerShell queries external GitHub domains and makes outbound HTTPS connections [E0039, E0040, E0041, E0123].\n- PowerShell executes the Windows HTML Help application (`hh.exe`) to load the `.chm` file [E0044].\n- `hh.exe` spawns the Windows Command Shell (`cmd.exe`) to run a command (`calc.exe`) via proxy execution [E0152, E0160].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: Adversaries may abuse PowerShell commands and scripts for execution [E0006].\n- T1218.001: Adversaries may abuse Compiled HTML files (.chm) to conceal malicious code [E0044].\n- T1059.003: Adversaries may abuse the Windows command shell for execution [E0152].\n- T1070.001: Adversaries may clear Windows event logs to conceal the actions of an intrusion [E0001].\n\n**Indicators:**\n- Process names: `powershell.exe`, `hh.exe`, `cmd.exe`, `conhost.exe`, `Explorer.EXE`, `svchost.exe`, `RuntimeBroker.exe`, `csrss.exe`, `lsass.exe` [E0003, E0006, E0009, E0010, E0044, E0152, E0160]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\ProgramData\\T1218.001.chm`, `C:\\windows\\hh.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\windows\\system32\\conhost.exe` [E0006, E0038, E0044, E0152, E0160]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\.NETFramework`, `HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\` [E0004, E0019, E0031, E0043]\n- IP addresses: `140.82.112.4`, `151.101.248.133` [E0041, E0123]\n- Domains: `github.com`, `raw.githubusercontent.com` [E0039, E0040]\n- Hashes: SHA1/MD5/SHA256 hashes present for loaded images and executables (e.g., `C:\\ProgramData\\T1218.001.chm` execution binary hashes `F1452CCF7368531B7ABAC984582E9607A311A9C6`) [E0010, E0044, E0160]\n\n**Recommended checks:**\n- Inspect the contents and origin of `C:\\ProgramData\\T1218.001.chm` [E0038].\n- Review PowerShell script block logs and transcript logs around the execution timestamp for downloaded payloads [E0006].\n- Investigate the scope of the event log clearing activity to determine if other systems or security controls were impacted [E0001, E0002].",
+ "input_tokens": 36259,
+ "output_tokens": 1271,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

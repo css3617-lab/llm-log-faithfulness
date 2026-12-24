@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0012]\n\n### Timeline\n- **2020-09-22 18:10:10**: Background service and network state events occur on WORKSTATION6 and WORKSTATION5 [E0001, E0002, E0003].\n- **2020-09-22 18:10:17**: Registry driver access and domain controller events are logged [E0008, E0006, E0007].\n- **2020-09-22 18:10:23**: The executable `GruntHTTP.exe` runs on WORKSTATION5, loading DLLs, accessing LSASS, modifying registry keys, and performing Kerberos/LDAP authentication against the domain controller [E0012 through E0029].\n- **2020-09-22 18:10:24**: `GruntHTTP.exe` creates cache files, queries DNS for the domain controller, and initiates network connections over port 389 [E0042 through E0047].\n- **2020-09-22 18:10:35 - 18:11:02**: Routine system telemetry, service states, and certificate sync activities occur across hosts [E0061 through E0105].\n\n### Affected hosts and accounts\n- **Hosts**: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0006]\n- **Accounts**: `pgustavo`, `LOCAL SERVICE`, `NETWORK SERVICE`, `SYSTEM`, `WORKSTATION5$`, `MORDORDC$` [E0012, E0020, E0048, E0069, E0070, E0090, E0102]\n\n### Attack steps\n1. Execution of a suspicious binary (`GruntHTTP.exe`) from a user desktop directory on WORKSTATION5 [E0012].\n2. Process access and interaction with `lsass.exe` by the malicious binary [E0016, E0017].\n3. Registry modifications related to internet settings, proxy bypass, and LDAP ADs providers by the payload [E0032 through E0036, E0040].\n4. File creation for schema caching (`theshire.local.sch`) and network communication over LDAP (port 389) directed at the domain controller [E0042, E0047].\n\n### MITRE ATT&CK techniques\n- **T1059.001**: Not observed\n- **T1001.003**: Not observed (suggested by rules, but specific protocol impersonation details are not directly evidenced beyond standard HTTP/LDAP traffic).\n- **T1531**: Not observed (suggested by rules, but account access removal actions are not present in the events).\n\n### Indicators\n- **Process names**: `GruntHTTP.exe`, `svchost.exe`, `lsass.exe`, `OfficeClickToRun.exe`, `Explorer.EXE` [E0012, E0016, E0049, E0057]\n- **File paths**: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\SchCache\\theshire.local.sch` [E0012, E0042]\n- **Registry keys**: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0032, E0021]\n- **IP addresses**: `172.18.39.5`, `172.18.38.5`, `13.107.12.50` [E0024, E0047, E0069]\n- **Hashes**: SHA1: `059BBC25290E43A80807842771970B90E6CEA596`, MD5: `B5EA8C9F6543FEA523960FFC0CBCFF1F`, SHA256: `5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5` (for `GruntHTTP.exe`) [E0012]\n\n### Recommended checks\n- Isolate `WORKSTATION5.theshire.local` to prevent lateral movement.\n- Inspect the file hash and behavior of `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`.\n- Review authentication logs for user account `pgustavo` for unauthorized access or ticket requests.",
+ "input_tokens": 15611,
+ "output_tokens": 1224,
+ "seconds": 5.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

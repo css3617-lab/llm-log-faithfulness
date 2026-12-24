@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-09-04 07:06:21 - 07:06:22: PowerShell commands execute on `WORKSTATION5.theshire.local`, creating a registry persistence mechanism under `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion` and `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\` to launch encoded PowerShell commands via an updater script [E0001, E0002, E0003, E0004, E0005, E0033, E0035].\n* 2020-09-04 07:06:22: Concurrently on `MORDORDC.theshire.local`, `WmiPrvSE.exe` loads various system and .NET DLLs, interacts with LSASS (`lsass.exe`), queries and modifies certificate registry keys, and executes PowerShell Desired State Configuration (DSC) scripts [E0006 through E0158].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local` [E0001, E0006]\n* Accounts: `NT AUTHORITY\\SYSTEM`, `MORDORDC$` [E0053, E0088]\n\n**Attack steps:**\n* An attacker establishes registry persistence on a workstation by creating a debug value and a Run key (`Updater`) configured to execute encoded PowerShell commands [E0002, E0003, E0004, E0033, E0035].\n* On the domain controller (`MORDORDC.theshire.local`), WMI provider host (`WmiPrvSE.exe`) accesses `lsass.exe` process memory [E0065].\n* The WMI process extensively enumerates and modifies certificate stores within the Windows Registry [E0067 through E0122].\n* PowerShell Desired State Configuration (DSC) modules and scripts are executed on the domain controller [E0109, E0133, E0138].\n\n**MITRE ATT&CK techniques:**\n* T1003.001 OS Credential Dumping: LSASS Memory: `WmiPrvSE.exe` opened a handle to `lsass.exe` with specific access rights [E0065].\n* T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell was used to execute commands, script blocks, and manage DSC configurations [E0001, E0109].\n* T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder: Persistence was established by writing an `Updater` value to the HKCU Run registry key [E0003, E0035].\n* T1012 Query Registry: Registry paths were queried and modified for persistence and certificate enumeration [E0002, E0067].\n\n**Indicators:**\n* Process names: `powershell.exe`, `WmiPrvSE.exe`, `lsass.exe` [E0006, E0033, E0065]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_3aoha3ye.0nk.ps1`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_dtulavjx.3b5.psm1` [E0033, E0042, E0043]\n* Registry keys: `HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Debug`, `HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Run\\`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates` [E0002, E0003, E0067, E0110]\n* IP addresses: not observed\n* Hashes: SHA1/MD5/SHA256 hashes for loaded DLLs and policy test scripts (e.g., MD5 `72B2F2250473581B47D212A16B25AF92` for policy test script) [E0006, E0053]\n\n**Recommended checks:**\n* Inspect the decoded payload of the PowerShell command stored in `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Debug` on `WORKSTATION5.theshire.local`.\n* Review process ancestry for `WmiPrvSE.exe` on `MORDORDC.theshire.local` to identify the trigger of the LSASS access and certificate enumeration.\n* Audit user accounts and scheduled tasks on both hosts for further persistence mechanisms.",
+ "input_tokens": 30832,
+ "output_tokens": 1132,
+ "seconds": 6.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

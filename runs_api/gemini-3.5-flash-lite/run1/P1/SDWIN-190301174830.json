@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n- **2020-09-21 22:58:51**: PowerShell activity initiated with obfuscated script blocks (`-enc`) on `WORKSTATION5`.\n- **2020-09-21 22:58:59**: Reconnaissance command executed (`whoami.exe /user`) under PowerShell.\n- **2020-09-21 22:59:14**: Network connection established from `WORKSTATION5` to Domain Controller (`MORDORDC`) over RPC/SMB; authentication events logged for user `pgustavo`.\n- **2020-09-21 22:59:23**: PowerShell output indicates execution of Mimikatz (`mimikatz 2.2.0`).\n\n### Affected hosts and accounts\n- **Hosts**: `WORKSTATION5.theshire.local` (172.18.39.5), `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` (172.18.38.5)\n- **Accounts**: `THESHIRE\\pgustavo`, `THESHIRE\\WORKSTATION5$`, `THESHIRE\\MORDORDC$`\n\n### Attack steps\n1. **Execution**: An obfuscated PowerShell script is executed on `WORKSTATION5` by user `pgustavo`.\n2. **Discovery**: The attacker runs internal reconnaissance using `whoami.exe` to check user privileges.\n3. **Lateral Movement**: The host connects to the domain controller (`MORDORDC`), establishing a network logon session.\n4. **Credential Dumping**: PowerShell output explicitly references `mimikatz 2.2.0`, indicating credential theft activities (e.g., dumping LSASS or ticket extraction).\n\n### MITRE ATT&CK techniques\n- **T1059.001**: PowerShell used to execute obfuscated commands and load malicious payloads.\n- **T1033**: System Owner/User Discovery performed via `whoami.exe`.\n- **T1003.001**: OS Credential Dumping indicated by the execution of Mimikatz within PowerShell context.\n- **T1021.002**: Remote Services / SMB/RPC used for lateral movement to the domain controller.\n\n### Indicators\n- **Process Names**: `powershell.exe`, `whoami.exe`, `wmiprvse.exe`, `lsass.exe`\n- **File Paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\whoami.exe`, `C:\\Windows\\Prefetch\\WHOAMI.EXE-B8288E39.pf`\n- **IP Addresses**: `172.18.39.5` (WORKSTATION5), `172.18.38.5` (MORDORDC)\n- **Hashes**: \n  - `whoami.exe` SHA256: `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD`\n  - PowerShell DLL SHA256 (Microsoft.Management.Infrastructure.Native.ni.dll): `D0D7BC27720907E4344D76529D6161F2D667D71AF6871282553FE67C013A57CF`\n\n### Recommended checks\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n- Review PowerShell script block logs (Event ID 4104) to fully decode the obfuscated payload.\n- Force a password reset for user `pgustavo` and any accounts active on `WORKSTATION5` during the incident window.\n- Audit domain controller authentication logs for signs of ticket-granting ticket (TGT) abuse or additional Kerberos activity originating from `172.18.39.5`.",
+ "input_tokens": 32707,
+ "output_tokens": 947,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

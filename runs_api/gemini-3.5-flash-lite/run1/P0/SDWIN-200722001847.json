@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Here is a summary of the incident:\n\nThis multi-host security incident involves a compromised workstation (`WORKSTATION5`) and subsequent malicious activity targeting the Domain Controller (`MORDORDC.mordor.local`).\n\n**Key Findings:**\n* **Workstation Execution & C2:** User `pgustavo` on `WORKSTATION5` executed obfuscated PowerShell commands utilizing `System.Net.WebClient` for downloads and `AesCryptoServiceProvider` for cryptographic operations. Outbound HTTP connections to external IP `10.10.10.5` were observed.\n* **Persistence Established:** The attacker created a persistence mechanism on `WORKSTATION5` by adding a Run registry key (`Updater`). This key triggers a hidden PowerShell process that decodes and executes a payload stored within the `Debug` registry hive.\n* **Domain Reconnaissance:** Suspicious authentication and enumeration activity originating from IP `172.18.38.6` using the `WEC$` computer account targeted the Domain Controller. This included IPC$ share access, SAMR/LSARPC pipe interaction, and querying of sensitive Active Directory/SAM domain and group objects.\n* **Potential Credential Dumping:** Sysmon logs on `MORDORDC` show suspicious interactions with `lsass.exe` (EventIDs 9 and 18), strongly indicating credential harvesting or dumping attempts.\n\n**Recommended Actions:**\n1. Isolate `WORKSTATION5` and `MORDORDC` from the network immediately.\n2. Review and terminate unauthorized persistence mechanisms (Registry Run keys).\n3. Reset credentials for compromised accounts (`pgustavo` and `WEC$`).\n4. Investigate external IP `10.10.10.5` and perform memory forensics on the DC to check for credential theft tools (e.g., Mimikatz).",
+ "input_tokens": 11538,
+ "output_tokens": 1504,
+ "seconds": 5.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1117,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

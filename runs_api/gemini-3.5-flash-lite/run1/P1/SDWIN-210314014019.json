@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-210314014019",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2021-03-14 01:39:33: PowerShell activity and Sysmon archiving observed; Exchange search indexing state modified.\n* 2021-03-14 01:39:37: Local network connections established by Exchange health worker and replication processes.\n* 2021-03-14 01:39:39: `netsh.exe` execution spawned by `MSExchangeHMWorker.exe` querying TCP global settings.\n* 2021-03-14 01:39:52: `cscript.exe` executes `MonitorKnowledgeDiscovery.vbs` via the Microsoft Monitoring Agent, loading VBScript and AMSI components.\n\n**Affected hosts and accounts:**\n* **Hosts:** `MXS01.azsentinel.local`\n* **Accounts:** `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. A Microsoft Exchange Server service (`MSExchangeHMWorker.exe`) spawns an unexpected child process (`netsh.exe`) to query network settings, indicating potential post-exploitation discovery or living-off-the-land activity (consistent with ProxyLogon-style exploitation).\n2. PowerShell and VBScript engines (`cscript.exe` running `MonitorKnowledgeDiscovery.vbs`) are invoked on an Exchange server, pointing to script-based execution and reconnaissance.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell execution detected via `powershell.exe` process activity.\n* **T1059.005:** VBScript execution observed through `cscript.exe` running `MonitorKnowledgeDiscovery.vbs`.\n* **T1046:** Network service discovery performed via `netsh.exe interface tcp show global`.\n* **T1505.003:** Potential webshell or post-exploitation activity originating from Microsoft Exchange worker processes.\n\n**Indicators:**\n* **Process names:** `netsh.exe`, `powershell.exe`, `cscript.exe`, `MSExchangeHMWorker.exe`, `Microsoft.Exchange.Search.Service.exe`\n* **File paths:** `C:\\Windows\\System32\\netsh.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\system32\\cscript.exe`, `MonitorKnowledgeDiscovery.vbs`, `C:\\Archive\\CLIP-A51B89E4...`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\ExchangeServer\\v15\\Search\\IndexStatus\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings`\n* **IP addresses:** `192.168.2.5`\n* **Hashes (SHA256):** \n  * `E5888E649C881E4BBBCE472F6808F93B2B5564D3094995A5A08E66B2406C1607` (`netsh.exe`)\n  * `EDDBB3524F3776A7E81376B5918FB80E6C1025DC6CAC32C088F7B9E7A1CCDBCB` (`powershell.exe`)\n  * `6216383428EAB3292C5590C70D24B33A7D84FBF1C463E331C40F052E6EA356FE` (`cscript.exe`)\n\n**Recommended checks:**\n* Inspect Microsoft Exchange web server logs (IIS logs) around 01:39 for unauthorized HTTP requests, particularly CVE-2021-26855 / ProxyLogon indicators of compromise.\n* Audit the `C:\\Archive\\` directory and check the file creation context for suspicious payloads.\n* Review persistence mechanisms, including newly dropped webshells in Exchange virtual directories (e.g., OWA, ECP).",
+ "input_tokens": 37022,
+ "output_tokens": 945,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

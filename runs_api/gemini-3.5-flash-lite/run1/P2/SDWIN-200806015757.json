@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806015757",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-22 18:53:04: UserAssist registry modifications are recorded for `GruntHTTP` on WORKSTATION5 [E0001, E0002].\n- 2020-09-22 18:53:32: User `pgustavo` authenticates to WORKSTATION6 via network logon from IP `172.18.39.5` [E0030], accesses administrative shares (`C$`, `IPC$`) [E0032, E0033], and drops `GruntHTTP.exe` into `C:\\ProgramData\\` [E0035, E0036, E0061].\n- 2020-09-22 18:53:32: `GruntHTTP.exe` loads DLLs on WORKSTATION5 [E0053].\n- 2020-09-22 18:53:34: Network connections are established from `172.18.39.5` to WORKSTATION6 over SMB and to a domain controller for Kerberos [E0062, E0063, E0066].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0003, E0038]\n- Accounts: `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$` [E0003, E0009, E0029, E0038, E0076]\n\n**Attack steps:**\n- Lateral movement via SMB network logons and administrative share access to drop malicious payloads [E0030, E0032, E0033, E0035].\n- File creation of a secondary payload (`GruntHTTP.exe`) on remote hosts via administrative shares [E0035, E0061].\n- Execution tracking via Windows UserAssist registry keys indicating execution of `GruntHTTP` [E0001, E0064].\n- Kerberos ticket requests associated with remote system activities [E0038].\n\n**MITRE ATT&CK techniques:**\n- T1021.002: Remote Services: SMB/Windows Admin Shares was used by user `pgustavo` to connect to administrative shares across workstations [E0033, E0034].\n- T1105: Ingress Tool Transfer: `GruntHTTP.exe` was transferred and written to the `C:\\ProgramData\\` directory [E0035, E0061].\n- T1078: Valid Accounts: Network logons were performed using legitimate domain user credentials [E0030].\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `Explorer.EXE`, `svchost.exe`, `lsass.exe`, `TiWorker.exe`, `OfficeClickToRun.exe`, `NetworkWatcherAgent.exe` [E0001, E0004, E0010, E0021, E0035, E0037, E0091]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\GruntHTTP.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat` [E0008, E0035, E0053, E0061]\n- Registry keys: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\...`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates` [E0001, E0045]\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5` [E0030, E0062, E0063]\n- Hashes: MD5=`435009D1DDC0365BFA34B8C8D3F85286`, SHA1=`5C986A06C21B5CDCFD799E3B5CA475CE2AFF6058`, SHA256=`2F94628F056FE65EA81351E134E59ECE813FEC5E8400C12D6DFA49DEFD126D01`, IMPHASH=`B0E49176FB29AC2D0ABB840B4C490D21` [E0053]\n\n**Recommended checks:**\n- Inspect network traffic originating from `172.18.39.5` for command and control communication related to `GruntHTTP`.\n- Review authentication logs for account `pgustavo` to identify potential credential compromise or unauthorized access scope.\n- Audit systems `WORKSTATION5` and `WORKSTATION6` for persistence mechanisms associated with `GruntHTTP.exe`.",
+ "input_tokens": 28048,
+ "output_tokens": 1278,
+ "seconds": 7.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

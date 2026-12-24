@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200805034820",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-08-05 07:48:29:** `GruntHTTP.exe` executed on `WORKSTATION5` by user `pgustavo`, creating anonymous pipes and spawning `cmd.exe` to query the `IKEEXT` service on `MORDORDC`.\n* **2020-08-05 07:48:30 - 07:48:32:** `sc.exe` executed via command line to query remote service configuration, performing network discovery and DNS resolution for `MORDORDC.theshire.local`.\n* **2020-08-05 07:48:51 - 07:48:52:** User `pgustavo` authenticated to `MORDORDC` via SMB/RPC (LogonType 3), accessing service control pipes (`svcctl`) and requesting Kerberos tickets.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (source), `MORDORDC.theshire.local` (target domain controller), `WORKSTATION6.theshire.local` (unrelated background activity)\n* **Accounts:** `THESHIRE\\pgustavo`, `WORKSTATION5$`\n\n**Attack steps:**\n1. **Execution:** The Mythic C2 agent payload (`GruntHTTP.exe`) was executed from the user's desktop.\n2. **Discovery:** The C2 agent spawned `cmd.exe` and `sc.exe` to query the status of the `IKEEXT` (Internet Key Exchange Extended) service on the domain controller (`MORDORDC`), a common reconnaissance technique often associated with Potato-style privilege escalation exploits.\n3. **Lateral Movement / Credential Access Preparation:** The user authenticated to the domain controller over SMB/RPC and interacted with the service control manager (`svcctl`) to prepare for further interaction.\n\n**MITRE ATT&CK techniques:**\n* **T1059.003:** Windows Command Shell used by the C2 agent to execute command-line utilities.\n* **T1047:** Software Deployment / Service Execution via `sc.exe` to query remote services.\n* **T1018:** Remote System Discovery via network enumeration of domain resources and DNS queries.\n* **T1021.002:** Remote Services: SMB/Windows Administrative Shares accessed during remote service querying.\n\n**Indicators:**\n* **Process Names:** `GruntHTTP.exe`, `cmd.exe`, `conhost.exe`, `sc.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`\n* **IP Addresses:** `172.18.39.5` (`WORKSTATION5`), `172.18.38.5` (`MORDORDC`)\n* **Hashes (GruntHTTP.exe):** \n  * MD5: `D7AB69FAD18D4A643D84A271DFC0DBDF`\n  * SHA1: `8DCA9749CD48D286950E7A9FA1088C937CBCCAD4`\n  * SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` from the network immediately for forensic imaging.\n* Inspect `MORDORDC` security logs around `07:48:51` for signs of privilege escalation exploits (e.g., abusing vulnerable service states like `IKEEXT`).\n* Hunt across the enterprise for the presence and execution of `GruntHTTP.exe` or its associated file hashes.\n* Review user account `pgustavo` activity for unauthorized actions or credential compromise.",
+ "input_tokens": 31476,
+ "output_tokens": 905,
+ "seconds": 6.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

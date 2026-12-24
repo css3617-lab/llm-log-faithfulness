@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- On 2020-09-14 at 12:05:50, registry activity involving `svchost.exe` occurred on `WORKSTATION6.theshire.local` [E0001].\n- At 12:05:56, local AD and LSASS queries were observed on `MORDORDC.theshire.local` [E0002, E0003], alongside process access events on `WORKSTATION6.theshire.local` [E0004, E0005].\n- Between 12:06:00 and 12:06:02, PowerShell executed encoded commands and invoked `WMIC.exe` from `WORKSTATION5.theshire.local` targeting `WORKSTATION6.theshire.local` to create a local user account [E0006, E0012, E0016, E0072].\n- Concurrently, `WmiPrvSE.exe` and `net.exe` spawned on `WORKSTATION6.theshire.local` to execute the user creation command (`net user /add backdoor paw0rd1`) [E0076, E0118, E0127].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0016]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `THESHIRE\\pgustavo`, `backdoor` [E0002, E0016, E0118]\n\n**Attack steps:**\n- PowerShell execution on `WORKSTATION5.theshire.local` runs an encoded command that leverages WMI (`WMIC.exe`) to remotely invoke process creation on `WORKSTATION6.theshire.local` [E0016, E0072].\n- `WmiPrvSE.exe` on `WORKSTATION6.theshire.local` spawns `net.exe` to add a new local user account named `backdoor` with password `paw0rd1` [E0118].\n- `conhost.exe` is subsequently launched by `net.exe` on `WORKSTATION6.theshire.local` [E0127].\n\n**MITRE ATT&CK techniques:**\n- T1047 Windows Management Instrumentation: Used `WMIC.exe` to remotely execute process creation commands [E0016].\n- T1136.001 Create Account: Local Account: Created a new local user account named `backdoor` [E0118].\n\n**Indicators:**\n- Process names: `powershell.exe`, `WMIC.exe`, `WmiPrvSE.exe`, `net.exe`, `conhost.exe`, `svchost.exe`, `lsass.exe` [E0002, E0003, E0014, E0016, E0076, E0118, E0127]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\System32\\Wbem\\WMIC.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\net.exe`, `C:\\Windows\\System32\\conhost.exe` [E0014, E0016, E0076, E0118, E0127]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0001, E0008]\n- IP addresses: `0:0:0:0:0:0:0:1` [E0002, E0003]\n- Hashes: MD5 `29B7D02A3B5F670B5AF2DAF008810863` (`WMIC.exe`), MD5 `A63DF9A6E9098CC189F2A3EFC37600F6` (`net.exe`), MD5 `C5E9B1D1103EDCEA2E408E9497A5A88F` (`conhost.exe`) [E0016, E0118, E0127]\n\n**Recommended checks:**\n- Inspect PowerShell script block logs for the full decoded payload executed on `WORKSTATION5.theshire.local`.\n- Verify the legitimacy of user `THESHIRE\\pgustavo` initiating remote WMI commands.\n- Audit local administrators and user accounts across all domain workstations for unauthorized additions like the `backdoor` account.",
+ "input_tokens": 35790,
+ "output_tokens": 1159,
+ "seconds": 6.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

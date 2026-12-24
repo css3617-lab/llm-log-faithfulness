@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-210427020247",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: benign [E0001 - E0118]\n\n### Timeline:\n- **2021-04-27 04:07:34 - 04:07:36:** Local service operations, guest agent logging, and ADFS service activity initiating LDAP queries [E0001, E0002, E0003, E0004, E0005, E0006].\n- **2021-04-27 04:07:42 - 04:07:44:** Sysmon process access and PowerShell execution indicators, followed by standard ADFS machine account registry and process cleanup activity [E0007, E0008, E0009, E0010, E0011, E0012, E0013].\n- **2021-04-27 04:07:51 - 04:07:58:** Azure guest agent heartbeats, WID (Windows Internal Database) registry modifications, certificate checks, and Microsoft Defender ATP proxy activity [E0014 through E0097].\n- **2021-04-27 04:08:00 - 04:08:31:** Network connections to Microsoft endpoints, WPAD updates, service logons (`svc_ADFS$`), and routine system telemetry generation [E0098 through E0118].\n\n### Affected hosts and accounts:\n- **Hostnames:** ADFS01.blacksmith.local [E0001]\n- **Accounts:** LOCAL SERVICE [E0001], NT AUTHORITY\\SYSTEM [E0005], BLACKSMITH\\adfsadmin [E0006], ADFS01$ [E0009], NT AUTHORITY\\LOCAL SERVICE [E0111], svc_ADFS$ [E0105], NT AUTHORITY\\NETWORK SERVICE [E0115]\n\n### Attack steps:\n- Not observed [E0001 - E0118]\n\n### MITRE ATT&CK techniques:\n- Not observed [E0001 - E0118]\n\n### Indicators:\n- **Process names:** WindowsAzureGuestAgent.exe [E0005], Microsoft.IdentityServer.ServiceHost.exe [E0006], powershell.exe [E0008], WmiPrvSE.exe [E0013], sqlservr.exe [E0020], MsSense.exe [E0037], SenseCncProxy.exe [E0040], rdpclip.exe [E0118]\n- **File paths:** C:\\WindowsAzure\\Packages\\GuestAgent\\WindowsAzureGuestAgent.exe [E0005], C:\\Windows\\ADFS\\Microsoft.IdentityServer.ServiceHost.exe [E0006], C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe [E0008], C:\\Windows\\WID\\Binn\\sqlservr.exe [E0020], C:\\Program Files\\Windows Defender Advanced Threat Protection\\MsSense.exe [E0037]\n- **Registry keys:** \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\.NETFramework [E0011], HKLM\\SOFTWARE\\Microsoft\\GuestAgent\\HeartbeatLastStatusUpdateTime [E0014], HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters [E0018], HKLM\\SOFTWARE [E0028]\n- **IP addresses:** 192.168.2.5 [E0006], 192.168.2.4 [E0006], 0:0:0:0:0:0:0:1 [E0036], 40.65.232.222 [E0098], 192.168.2.6 [E0110]\n- **Hashes:** SHA1=E7E0AC65109C0E982E906613FAC83A7A61967984 [E0005], SHA1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 [E0008], SHA1=4C7308C2A323D850C3E5DCB88A32A1C7DF9CBE4F [E0016], SHA1=5E4F2280E97CC2D6B20DC8621E5F6C7601EB701E [E0037]\n\n### Recommended checks:\n- Not observed [E0001 - E0118]",
+ "input_tokens": 23742,
+ "output_tokens": 1149,
+ "seconds": 5.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

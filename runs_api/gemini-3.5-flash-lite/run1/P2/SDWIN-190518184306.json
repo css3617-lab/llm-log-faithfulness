@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0031, E0032, E0033, E0034, E0056, E0057, E0058, E0059]\n\n**Timeline:** Events occurred between 2020-09-04 20:43:13 and 2020-09-04 20:43:36 [E0001, E0154].\n\n**Affected hosts and accounts:** \n* Hosts: WORKSTATION5.theshire.local, MORDORDC.theshire.local [E0001, E0015]\n* Accounts: NT AUTHORITY\\SYSTEM, THESHIRE\\pgustavo, MORDORDC$ [E0015, E0027, E0029]\n\n**Attack steps:**\n* Standard system binaries and services initialized on the hosts [E0001, E0017].\n* PowerShell executed commands to set up WMI persistence by creating an event filter named 'Updater', a command line event consumer, and a filter-to-consumer binding [E0031, E0032, E0033, E0034].\n* WMI provider execution and MOF compilation activity occurred on the domain controller [E0037, E0143].\n* Security group enumeration targeting Administrators and SAM object access for users and groups were performed [E0056, E0057, E0058, E0059].\n\n**MITRE ATT&CK techniques:**\n* T1546.003: Event Triggered Execution: Windows Management Instrumentation Event Subscription (WMI event filters and consumers created via PowerShell) [E0031, E0032, E0033, E0034].\n* T1087.002: Account Discovery: Domain Account (Enumeration of local Administrators group and SAM objects) [E0056, E0057, E0058, E0059].\n\n**Indicators:**\n* Process names: RuntimeBroker.exe, SecurityHealthService.exe, taskhostw.exe, dns.exe, svchost.exe, WmiPrvSE.exe, sppsvc.exe [E0001, E0002, E0004, E0015, E0017, E0037, E0066].\n* File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Windows\\System32\\SecurityHealthService.exe, C:\\Windows\\System32\\taskhostw.exe, C:\\Windows\\System32\\dns.exe, C:\\windows\\System32\\svchost.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe, C:\\windows\\system32\\sppsvc.exe [E0001, E0002, E0004, E0015, E0017, E0107, E0066].\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475, HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform\\ServiceSessionId, HKLM\\SYSTEM\\WPA, HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\... [E0001, E0100, E0101, E0143].\n* IP addresses: 172.18.38.5, 172.18.39.5, 0:0:0:0:0:0:0:1, 40.90.4.205, 172.18.38.255 [E0015, E0016, E0050, E0052, E0054].\n* Hashes: SHA1, MD5, and SHA256 hashes provided in DLL load events (e.g., taskschd.dll, xmllite.dll) [E0002, E0003].\n\n**Recommended checks:**\n* Inspect WMI subscriptions and event consumers for persistence [E0031, E0032, E0033].\n* Review PowerShell operational logs for malicious command execution [E0034].\n* Audit account enumeration and SAM object access logs [E0056, E0057].",
+ "input_tokens": 34888,
+ "output_tokens": 4095,
+ "seconds": 11.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3037,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

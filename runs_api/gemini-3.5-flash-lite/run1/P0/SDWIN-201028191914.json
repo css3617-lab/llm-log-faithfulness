@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Incident Summary: `WORKSTATION5`\n\n**Overview:**\nOn October 28, 2020, starting around 07:19:03 UTC, host `WORKSTATION5` (user `wardog`) exhibited activity strongly indicative of **credential dumping** via PowerShell, preceded by suspicious event log clearing.\n\n**Key Activity Timeline & Indicators:**\n*   **Log Clearing (07:19:03):** An Event ID 1102 (`E0003`) indicates that the Windows Security audit log was cleared, an evasion technique commonly used to hide initial access or pre-exploitation activity.\n*   **PowerShell Execution (07:19:04):** Windows Explorer spawned `powershell.exe` (`E0009`, `E0014`), accompanied by UserAssist registry modifications pointing to PowerShell execution (`E0010`).\n*   **Registry & Certificate Enumeration (07:19:09):** PowerShell engaged in extensive registry enumeration, querying environment variables and certificate stores (`Disallowed` certificates/CRLs across HKU and HKLM) (`E0025`-E0047), typical of environment discovery or security tool checks.\n*   **LSASS Access / Credential Dumping (07:19:09):** Crucially, `lsass.exe` granted process access (`0x1000` - `PROCESS_QUERY_LIMITED_INFORMATION` or similar handle acquisition) to `powershell.exe` (`E0052`), while the process loaded sensitive modules like `vaultcli.dll` (`E0050`). This signature pattern strongly suggests an attempt to dump credentials (e.g., via tools like Mimikatz or built-in PowerShell credential access scripts).\n\n**Conclusion:**\nThis sequence represents a high-severity security incident involving log tampering, process spawning via shell, and direct interaction with the Local Security Authority Subsystem Service (`lsass.exe`). Immediate isolation and forensic triage of `WORKSTATION5` are recommended.",
+ "input_tokens": 7653,
+ "output_tokens": 442,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

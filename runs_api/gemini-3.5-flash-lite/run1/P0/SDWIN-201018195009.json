@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary:**\n\nAn adversary (user `wardog`) performed credential dumping on host `WORKSTATION5` using a native Windows LOLBin (`comsvcs.dll`). \n\n**Key Activity Timeline & Indicators:**\n*   **Reconnaissance / LSA Access:** The user accessed the Local Security Authority subsystem (`lsass.exe`) and LSA registry keys (E0003, E0004, E0007, E0008) with high-privilege access masks (`0x1fffff`), preparing for credential extraction.\n*   **Execution:** PowerShell launched `rundll32.exe` to execute a memory dump of `lsass.exe` via `comsvcs.dll` (E0009, E0066):\n    `C:\\Windows\\System32\\rundll32.exe C:\\windows\\System32\\comsvcs.dll MiniDump [PID] C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp full`\n*   **Artifact Creation:** Sysmon logs confirm the creation of the memory dump file (`lsass-comsvcs.dmp`) in the user's temp directory (E0088).\n*   **Process Access:** Sysmon Event ID 10 events show `rundll32.exe` opening `lsass.exe` with `0x1fffff` (PROCESS_ALL_ACCESS) permissions to read process memory (E0098).\n\n**SOC Recommendation:**\n1. Isolate `WORKSTATION5` immediately to prevent credential misuse or lateral movement.\n2. Verify the legitimacy of user `wardog`'s session and investigate the parent PowerShell script that initiated the `rundll32` command.\n3. Force a credential reset for the `wardog` account and any sensitive accounts logged onto this workstation.\n4. Search the environment for subsequent use of the dumped credentials (e.g., unusual network authentications, SMB/RDP connections).",
+ "input_tokens": 16340,
+ "output_tokens": 439,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806030120",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-08-06 07:01:21 - 07:01:31: Background service state updates and registry/process access observed across `MORDORDC`, `WORKSTATION5`, and `WORKSTATION6`.\n* 2020-08-06 07:01:36: PowerShell and WMI activity on `MORDORDC` involving `WmiPrvSE.exe` loading .NET assemblies, interacting with certificate stores, and accessing LSASS.\n* 2020-08-06 07:01:37 - 07:01:38: Extensive PowerShell DSC (Desired State Configuration) module imports, script block executions, and registry enumerations on `MORDORDC`.\n* 2020-08-06 07:01:38: Execution of `GruntHTTP.exe` (Havoc/Covenant C2 implant) on `WORKSTATION5` creating anonymous pipes.\n\n**Affected hosts and accounts:**\n* Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n* Accounts: `sbeavers`, `pgustavo`, `MORDORDC$` (computer account)\n\n**Attack steps:**\n1. Initial execution of an unauthorized binary (`GruntHTTP.exe`) from a user desktop on `WORKSTATION5`, establishing C2 communications via named pipes.\n2. Abuse of WMI (`WmiPrvSE.exe`) on the domain controller (`MORDORDC`) to load .NET components and interact with sensitive OS structures.\n3. LSASS process access by `WmiPrvSE.exe` to harvest credentials.\n4. Enumeration of local certificate stores and registry keys via WMI/PowerShell.\n5. Execution of PowerShell scripts and DSC modules for internal reconnaissance or configuration management.\n\n**MITRE ATT&CK techniques:**\n* **T1047**: `WmiPrvSE.exe` was used to execute commands and scripts on the domain controller.\n* **T1003.001**: Access to `lsass.exe` by `WmiPrvSE.exe` indicates OS credential dumping.\n* **T1059.001**: Extensive PowerShell script block execution (`EventID 4104`) on `MORDORDC`.\n* **T1588.002**: Execution of a known C2 implant (`GruntHTTP.exe`).\n* **T1552.004**: Enumeration of certificate stores in the Windows registry via WMI.\n\n**Indicators:**\n* Process names: `GruntHTTP.exe`, `WmiPrvSE.exe`, `RuntimeBroker.exe`, `svchost.exe`, `lsass.exe`\n* File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_*.ps1`\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\`, `\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN`\n* Hashes: SHA256 `F698A14C068AE3642117AEA5A9358F597223FA67CA7BA071C1B684C368B85E77`, `BD30CDFD5DA6561F0F4FA5B41FA4DA82E4B21AD037D4EEDAFE8A8A7D8A93E5C1` (and associated DLLs loaded by WMI)\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` and `MORDORDC.theshire.local` immediately for forensic triage.\n* Investigate user `pgustavo` and check for persistence mechanisms tied to `GruntHTTP.exe`.\n* Review all Active Directory authentication logs for potential ticket-granting or credential abuse originating from `MORDORDC` following the LSASS access.\n* Hunt across the enterprise for any instances of `GruntHTTP.exe` or its associated hashes.",
+ "input_tokens": 29709,
+ "output_tokens": 978,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

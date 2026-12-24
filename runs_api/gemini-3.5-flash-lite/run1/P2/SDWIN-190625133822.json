@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-09-22 08:28:25 - PowerShell execution begins on WORKSTATION5 involving obfuscation techniques, sleep routines, random number generation, and web client creation [E0006, E0007, E0008, E0009, E0010].\n* 2020-09-22 08:28:26 - PowerShell adds headers and selects endpoints (`/admin/get.php`, `/news.php`, `/login/process.php`), while Sysmon records registry modifications related to Internet Settings [E0011, E0012, E0015].\n* 2020-09-22 08:28:40 - PowerShell utilizes AES encryption routines and executes the `reg save HKLM\\sam sam` command via `Invoke-Expression` [E0026, E0029].\n* 2020-09-22 08:28:41 - `reg.exe` is spawned by PowerShell to save the SAM registry hive [E0035, E0036].\n* 2020-09-22 08:28:42 - `reg.exe` writes the output file to `C:\\Windows\\System32\\sam` [E0048].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0004, E0013]\n* Accounts: `pgustavo`, `MORDORDC$` [E0035, E0056]\n\n**Attack steps:**\n* Execution of obfuscated PowerShell scripts on a workstation [E0006, E0035].\n* Use of .NET `WebClient` and HTTP header manipulation for potential command and control or data staging [E0010, E0011, E0012].\n* Cryptographic operations initialized using AES encryption via PowerShell [E0026].\n* Execution of native utilities (`reg.exe`) via PowerShell to dump sensitive registry hives [E0029, E0035].\n* Saving the Security Account Manager (SAM) hive to disk (`C:\\Windows\\System32\\sam`) to harvest credentials [E0048].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell was used to execute commands, invoke expressions, and manage variables [E0006, E0029].\n* T1003.002: The Security Account Manager (SAM) registry hive was dumped using `reg.exe save` [E0035, E0048].\n* T1027: PowerShell payload utilized encoding and character manipulation routines [E0009, E0035].\n* T1140: Cryptographic primitives (AES) were instantiated via PowerShell for data transformation [E0026].\n\n**Indicators:**\n* Process names: `powershell.exe`, `reg.exe`, `svchost.exe`, `OfficeClickToRun.exe`, `lsass.exe`, `csrss.exe`, `conhost.exe` [E0001, E0015, E0017, E0035, E0037, E0042]\n* File paths: `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\reg.exe`, `C:\\Windows\\System32\\sam`, `C:\\Windows\\Prefetch\\REG.EXE-E7E8BD26.pf` [E0015, E0035, E0048, E0051]\n* Registry keys: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0015, E0061]\n* IP addresses: not observed\n* Hashes: SHA1: `EB3B03616EEE42F16D0703F64DE23E7E34FE8524`, MD5: `601BDDF7691C5AF626A5719F1D7E35F1`, SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` (associated with `reg.exe`) [E0035]\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` to prevent further credential theft and lateral movement.\n* Review network traffic originating from `WORKSTATION5.theshire.local` for connections to external servers matching the URI paths `/admin/get.php`, `/news.php`, and `/login/process.php`.\n* Inspect account activity and perform password resets for user `pgustavo` and any accounts compromised via the SAM dump.\n* Analyze the full PowerShell command-line arguments and script block logs for further payload analysis.",
+ "input_tokens": 9939,
+ "output_tokens": 1291,
+ "seconds": 5.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

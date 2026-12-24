@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0007, E0015].\n\n**Timeline:** \nBetween 2020-10-29 08:23:17 and 2020-10-29 08:23:23 [E0001, E0137].\n\n**Affected hosts and accounts:** \nHost `WORKSTATION5.theshire.local`, Account `THESHIRE\\pgustavo` [E0001, E0015].\n\n**Attack steps:** \nPowerShell and command prompt interactions occurred on the host [E0001, E0011]. The security event log was cleared [E0007]. `SharpView.exe` executed with the command line `SharpView.exe Get-ObjectAcl -SamAccountName \"Domain Admins\"` [E0015]. The process loaded DLLs, created temporary files, queried the registry, performed DNS and LDAP queries, and initiated a network connection to a domain controller [E0018, E0084, E0092, E0134, E0136].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Security event logs were cleared [E0007].\n* T1087.002: Account discovery and domain object ACL enumeration were performed using SharpView [E0015].\n* T1018: Remote system discovery queries were executed via DNS and LDAP [E0134, E0136].\n\n**Indicators:**\n* Process names: `powershell.exe`, `cmd.exe`, `SharpView.exe`, `lsass.exe`, `svchost.exe` [E0001, E0011, E0015, E0090, E0133].\n* File paths: `C:\\ProgramData\\SharpView.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\ba9ea7344a4a5f591d6e5dc32a13494b\\` [E0015, E0083].\n* Registry keys: `HKU\\S-1-5-21-3140987116-517580383-2541594433-1104\\...`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0004, E0112].\n* IP addresses: Source `172.18.39.5`, Destination `172.18.38.5` (Port `389`) [E0136].\n* Hashes: SharpView.exe MD5 `9E603A578175982BFB507A733BD0B0E0`, SHA256 `2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593` [E0015].\n\n**Recommended checks:** \nInvestigate the source of the security log clearing event and check for unauthorized domain reconnaissance activities across other enterprise workstations [E0007, E0015].",
+ "input_tokens": 29241,
+ "output_tokens": 2694,
+ "seconds": 10.4,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1906,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

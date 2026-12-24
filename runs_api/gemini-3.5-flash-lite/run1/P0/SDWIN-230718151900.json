@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P0",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Incident Summary: DC01.pandalab.com**\n\n**Overview:**\nOn July 19, 2023, beginning at 09:02:17 UTC, host `DC01.pandalab.com` (a Domain Controller) exhibited suspicious activity indicative of reconnaissance, administrative tooling execution, and an active attempt to dump Active Directory credentials (NTDS.dit) using native utilities.\n\n**Key Timeline & Findings:**\n1. **Initial Activity & Enumeration (09:02:17 - 09:02:20):**\n   * Event logs show clearing/system events (Event ID 104) followed immediately by PowerShell execution (`Collection-Start.ps1`, `Get-Date`) under the context of the `PANDALAB\\Administrator` account (E0002-E0003). \n   * Standard background search and registry indexing activities occurred concurrently, along with local SYSVOL share access (`\\\\*\\SYSVOL`) by the computer account (E0025-E0026).\n\n2. **Command Shell Execution (09:02:23 - 09:02:24):**\n   * The `Administrator` user spawned `cmd.exe` from `explorer.exe` (using `/NoUACCheck`), accompanied by standard `conhost.exe` processes and BAM (Background Activity Moderator) registry updates (E0036-E0046).\n\n3. **Credential Theft / NTDS Dump Attempt (09:02:47 - 09:03:37):**\n   * At 09:02:47, `cmd.exe` created a staging directory: `C:\\Windows\\Temp\\ntds_T1003` (E0109).\n   * At 09:03:37, the `Administrator` user executed `ntdsutil` via command line with the specific IFM (Install From Media) parameters to create a full backup of the Active Directory database: \n     `ntdsutil \"ac i ntds\" \"ifm\" \"create full C:\\Windows\\Temp\\ntds_T1003\" q q` (E0112-E0113).\n   * Sysmon logs confirm `ntdsutil.exe` interacting with `lsass.exe` via named pipes (`\\lsass`) and process access handles to extract database and registry components into the temporary staging folder (E0147, E0150, E0154).\n\n**Conclusion:**\nThis is a confirmed **Active Directory database theft attempt (MITRE ATT&CK T1003.003 - OS Credential Dumping: NTDS)** executed by a compromised or misuse-of-privilege `Administrator` account on a Domain Controller. Immediate isolation of `DC01` and credential rotation are recommended.",
+ "input_tokens": 34108,
+ "output_tokens": 641,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

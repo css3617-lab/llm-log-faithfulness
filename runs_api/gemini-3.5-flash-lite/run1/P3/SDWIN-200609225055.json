@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200609225055",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0001, E0002, E0003]\n\n**Timeline:**\n- 2020-06-10 02:50:56 - 02:51:07: Workstation `WORKSTATION6.mordor.local` performs routine background application indexing and Cortana search constraint updates [E0001, E0002, E0003, E0004, E0005, E0006, E0007].\n- 2020-06-10 02:50:57 - 02:51:05: System time synchronization and normal service host process creation (`sppsvc.exe`, `WmiPrvSE.exe`) occur across `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local`, and `MORDORDC.mordor.local` [E0008, E0017, E0020, E0053, E0096].\n- 2020-06-10 02:51:03 - 02:51:06: Account and group enumeration security events are logged on `MORDORDC.mordor.local` alongside normal WMI provider initialization and RPC/IPC network share mapping [E0040, E0041, E0042, E0043, E0128, E0148].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION6.mordor.local`, `WORKSTATION5.mordor.local`, `MORDORDC.mordor.local` [E0001, E0017, E0020]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `MORDORDC$`, `MORDOR\\sbeavers` [E0018, E0040, E0053, E0158]\n\n**Attack steps:**\n- Not observed (normal background system activity, WMI provider initialization, and service execution) [E0001, E0053, E0096].\n\n**MITRE ATT&CK techniques:**\n- T1059 Command and Scripting Interpreter: not observed [E0001].\n- T1003.001 OS Credential Dumping: LSASS Memory: not observed [E0052].\n- T1053.005 Scheduled Task/Job: Scheduled Task: not observed [E0150].\n- T1123 Audio Capture: not observed [E0001].\n- T1201 Password Policy Discovery: not observed [E0040].\n- T1531 Account Access Removal: not observed [E0040].\n\n**Indicators:**\n- Process names: `SearchUI.exe`, `svchost.exe`, `WmiPrvSE.exe`, `sppsvc.exe`, `backgroundTaskHost.exe` [E0001, E0008, E0023, E0053, E0158]\n- File paths: `C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\windows\\system32\\sppsvc.exe` [E0001, E0008, E0023, E0053]\n- Registry keys: `HKU\\S-1-5-21-526538150-889687948-186688817-1106\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\AppsConstraintIndex`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime` [E0002, E0008]\n- IP addresses: `172.18.38.5`, `192.168.5.2`, `40.90.4.4`, `172.18.39.6`, `fe80::5cb9:6d15:e592:60fe` [E0018, E0019, E0045, E0148]\n- Hashes: `SHA256=10CCDF79BAE9D400824CBFE7585903C7E0151C3AF042AB6DDD2A9FDF76ECE3E5`, `SHA256=AA097FD0386A42779F2B6CA23BDAEBBCA99C589B477E0C7AC63C2678214D242E`, `SHA256=B5C78BEF3883E3099F7EF844DA1446DB29107E5C0223B97F29E7FAFAB5527F15` [E0023, E0053, E0096]\n\n**Recommended checks:**\n- Review process lineage for `WmiPrvSE.exe` and `sppsvc.exe` to ensure standard parent-child relationships [E0053, E0096].\n- Verify network connections originating from DNS and domain controllers against known baseline traffic [E0018, E0019].",
+ "input_tokens": 34421,
+ "output_tokens": 1366,
+ "seconds": 7.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

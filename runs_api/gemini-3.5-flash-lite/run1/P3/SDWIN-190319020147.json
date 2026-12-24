@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0032, E0089].\n\n**Timeline:** Events occurred between 2020-09-21 23:18:44 and 2020-09-21 23:19:17 [E0001, E0117].\n\n**Affected hosts and accounts:** \n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, and MORDORDC.theshire.local [E0001, E0008, E0004].\n- Accounts: pgustavo, MORDORDC$, and LOCAL SERVICE [E0032, E0017, E0092].\n\n**Attack steps:**\n- PowerShell executed encoded commands, initialized web client objects, and set up cryptographic service providers on WORKSTATION5 [E0002, E0016, E0023, E032 parent command line].\n- PowerShell invoked local group enumeration via `net.exe`, spawning `net1.exe` under user pgustavo [E0026, E0032, E0052, E0081].\n- `net1.exe` interacted with the `lsass` named pipe and accessed Lsa registry keys [E0073, E0085].\n- `lsass.exe` on WORKSTATION5 established outbound network connections to IP 172.18.38.5 on ports 135 and 49674 [E0089, E0090].\n- The domain controller MORDORDC recorded computer account logons and SYSVOL policy file accesses [E0018, E0116, E0117].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was utilized to execute scripts and command invocations [E0002, E0016].\n- T1069.001: Local groups were discovered using net.exe [E0032].\n- T1087.001: Local accounts and administrator groups were queried [E0087].\n\n**Indicators:**\n- Process names: powershell.exe, net.exe, net1.exe, lsass.exe, svchost.exe [E0001, E0032, E0052, E0075, E0010]\n- File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\system32\\net.exe, C:\\windows\\system32\\net1.exe, C:\\Windows\\Prefetch\\NET1.EXE-849DA590.pf [E0001, E0032, E0052, E0079]\n- Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa [E0001, E0085]\n- IP addresses: ::1, 172.18.39.5, 172.18.38.5, fe80::9582:39e0:356b:ef4e [E0018, E0089, E0099]\n- Hashes: MD5=A63DF9A6E9098CC189F2A3EFC37600F6 (net.exe), MD5=3315CF38117D3CCBAC0B40EECC633FBB (net1.exe) [E0032, E0052]\n\n**Recommended checks:** Not observed [N/A]",
+ "input_tokens": 18869,
+ "output_tokens": 3518,
+ "seconds": 9.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2572,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

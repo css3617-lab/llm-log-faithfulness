@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001, E0008]\n\n**Timeline:**\n* 2020-10-29 12:16:07 - Audit log cleared [E0001].\n* 2020-10-29 12:16:09 - `netsh.exe` executed via PowerShell to add inbound firewall rules permitting TCP and UDP traffic for Python [E0007, E0008, E0076, E0077].\n* 2020-10-29 12:16:10 - Python executed to start an HTTP server on port 8000 [E0080, E0081] and network bindings/sockets initialized [E0105, E0117].\n* 2020-10-29 12:16:12 - Python performed a DNS query for an IPv6 reverse lookup [E0129].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5` [E0001]\n* Accounts: `WORKSTATION5\\wardog` [E0008]\n\n**Attack steps:**\n* An actor cleared the security event log [E0001].\n* PowerShell spawned `netsh.exe` to modify the Windows Firewall configuration, creating inbound rules to allow TCP and UDP traffic for Python [E0008, E0077].\n* PowerShell executed Python as an HTTP server listening on port 8000 [E0081].\n* Python loaded socket and SSL libraries to initiate network communications [E0105, E0107, E0110].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: The Windows security event log was cleared [E0001].\n* T1562.004: `netsh.exe` was used to add inbound firewall rules allowing Python traffic [E0008].\n* T1059.001: PowerShell was used to execute commands and spawn processes [E0008].\n* T1105: Python was executed to host an HTTP server, indicating potential file transfer or C2 staging [E0081].\n\n**Indicators:**\n* Process names: `powershell.exe` [E0002], `netsh.exe` [E0008], `python.exe` [E0081], `svchost.exe` [E0073], `explorer.exe` [E0003]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` [E0002], `C:\\windows\\system32\\netsh.exe` [E0008], `C:\\users\\wardog\\appdata\\local\\programs\\python\\python39\\python.exe` [E0008], `C:\\Windows\\Prefetch\\PYTHON.EXE-F52F66E0.pf` [E0157]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\...` [E0003], `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\{A6A35CAD-6E59-4C6C-ABAA-4F169DCF531B}` [E0073]\n* IP addresses: not observed (IPv6 local loopback reverse lookup queried via DNS: `0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.`) [E0129]\n* Hashes: SHA256: `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38` (`netsh.exe`) [E0008], SHA256: `9042DAA88B2D3879A51BFABC2D90D4A56DA05EBF184B6492A22A46FDC1C936A4` (`python.exe`) [E0081]\n\n**Recommended checks:**\n* Inspect network connections originating from `WORKSTATION5` to determine if external clients accessed the Python HTTP server on port 8000 [E0081].\n* Review preceding PowerShell script block logs to identify the initial execution vector for user `wardog` [E0008].\n* Check for unauthorized files hosted within the user's directory or accessed via the Python server [E0081].",
+ "input_tokens": 34724,
+ "output_tokens": 1211,
+ "seconds": 4.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

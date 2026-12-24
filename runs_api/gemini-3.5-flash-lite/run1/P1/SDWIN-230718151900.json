@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2023-07-19 09:02:17 - 09:02:19:** Initial reconnaissance and discovery activities via PowerShell scripts (`Collection-Start.ps1`).\n* **2023-07-19 09:02:24:** Command shell execution (`cmd.exe` spawned via `Explorer.EXE`).\n* **2023-07-19 09:03:08 - 09:03:37:** Active Directory database dumping initiated via `ntdsutil.exe` to create an Install from Media (IFM) set in `C:\\Windows\\Temp\\ntds_T1003`.\n\n**Affected hosts and accounts:**\n* **Host:** `DC01.pandalab.com` (Domain Controller)\n* **Accounts:** `PANDALAB\\Administrator`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n**Attack steps:**\n1. **Discovery:** The adversary executed PowerShell commands and scripts (e.g., `Collection-Start.ps1`) to gather system information.\n2. **Execution:** Spawned `cmd.exe` and `conhost.exe` interactively from the desktop environment.\n3. **Credential Access / Dumping:** Utilized the built-in utility `ntdsutil.exe` to perform an Active Directory database dump (`ntds.dit`) and registry hives via the IFM feature (`ntdsutil \"ac i ntds\" \"ifm\" \"create full C:\\Windows\\Temp\\ntds_T1003\" q q`) to extract domain hashes.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used for running reconnaissance/collection scripts.\n* **T1003.003:** OS Credential Dumping: NTDS via `ntdsutil.exe` to extract Active Directory database and credentials.\n* **T1078.002:** Valid Accounts: Domain Administrator account used to execute administrative utilities for malicious objectives.\n* **T1218:** Signed Binary Proxy Execution / System Binary Proxy via built-in tools like `ntdsutil.exe`.\n\n**Indicators:**\n* **Process names:** `PowerShell_ISE.exe`, `cmd.exe`, `conhost.exe`, `ntdsutil.exe`\n* **File paths:** `C:\\Windows\\Temp\\ntds_T1003`, `C:\\Windows\\Temp\\ntds_T1003\\registry`, `C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe`\n* **IP addresses:** `fe80::3b31:a8fa:5adc:7b9e` (IPv6 link-local)\n* **Hashes:** \n  * `ntdsutil.exe`: SHA256=`90CB5DB5455977BF19DBDA8DFC37AC0848E155E50EE14A5E4C2D6AB88149BE58`\n  * `cmd.exe`: SHA256=`EB71EA69DD19F728AB9240565E8C7EFB59821E19E3788E289301E1E74940C208`\n\n**Recommended checks:**\n* Inspect `C:\\Windows\\Temp\\` and subdirectories for exfiltrated `ntds.dit` files or archives, and remove them immediately.\n* Audit domain controller security logs for abnormal authentication spikes or ticket-granting ticket (TGT) requests following the credential dump.\n* Force a global password reset for the `Administrator` account and any sensitive service accounts if credential theft is confirmed.\n* Review PowerShell script block logs for the contents of `Collection-Start.ps1` to understand what additional data was gathered.",
+ "input_tokens": 34182,
+ "output_tokens": 896,
+ "seconds": 7.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

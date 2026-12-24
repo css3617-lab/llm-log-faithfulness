@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nmalicious [E0007, E0019]\n\n### Timeline\n- **2020-10-19 04:28:25**: `Explorer.EXE` spawns `cmd.exe` and records app switch activity in the registry [E0011, E0012, E0013].\n- **2020-10-19 04:28:31**: `cmd.exe` executes `esentutl.exe` to copy the SAM registry hive using Volume Shadow Copy Service (`/y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM`), followed by extensive VSS diagnostic registry tracking and named pipe creation [E0007, E0014 through E0194].\n\n### Affected hosts and accounts\n- **Hosts**: WORKSTATION5 [E0001]\n- **Accounts**: `wardog`, `WORKSTATION5$` [E0001, E0002, E0019]\n\n### Attack steps\n- The user `wardog` interacts with the command shell via Explorer to launch `cmd.exe` [E0011, E0019].\n- The command line utility `esentutl.exe` is invoked to leverage Volume Shadow Copy Services to access and copy the SAM database (`C:\\windows/system32/config/SAM`) to an unauthorized location (`C:\\ProgramData\\SAM`) [E0007, E0019].\n- Internal OS components and writers interact with VSS to facilitate the shadow copy extraction [E0062-E0194].\n\n### MITRE ATT&CK techniques\n- T1003.002: Security Account Manager: Credential Dumping via Esentutl to access the SAM database [E0007, E0019].\n- T1059.003: Command and Scripting Interpreter: Windows Command Shell via execution of `cmd.exe` [E0011, E0019].\n\n### Indicators\n- **Process names**: `cmd.exe`, `esentutl.exe`, `vssvc.exe`, `SearchIndexer.exe` [E0011, E0019, E0044, E0068]\n- **File paths**: `C:\\windows\\system32\\cmd.exe`, `C:\\Windows\\System32\\esentutl.exe`, `C:\\windows/system32/config/SAM`, `C:\\ProgramData\\SAM`, `C:\\System Volume Information\\...` [E0011, E0015, E0019, E0077]\n- **Registry keys**: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKU\\S-1-5-21-...`, `HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\\...` [E0004, E0012, E0062]\n- **IP addresses**: not observed\n- **Hashes**: MD5=A9DF466F89B546452C955C6DFC91BF0F (esentutl.exe), SHA256=8A0BF768502C8006CEAC62E3F1564E6893595170A4601E89B0F67C574EC98C41 (esentutl.exe) [E0019]\n\n### Recommended checks\n- Inspect `C:\\ProgramData\\SAM` for potential credential theft activity.\n- Review account `wardog` activity across the domain for privilege escalation or lateral movement.\n- Check for anomalous usage of `esentutl.exe` across other endpoints.",
+ "input_tokens": 28308,
+ "output_tokens": 883,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

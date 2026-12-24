@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0002, E0109]\n\n**Timeline:**\n- 2020-12-19 06:59:37: PowerShell loads `System.Dynamic.ni.dll` on WORKSTATION5 [E0002].\n- 2020-12-19 07:00:02\u201303: User `pgustavo` launches Wireshark and `dumpcap.exe` on WORKSTATION5, capturing packets to a temporary `.pcapng` file [E0014, E0020, E0022, E0096].\n- 2020-12-19 07:00:18: System monitoring agent executes `cscript.exe` running `MonitorKnowledgeDiscovery.vbs` under `NT AUTHORITY\\SYSTEM` on WORKSTATION5 [E0108, E0109].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0002]\n- Accounts: `pgustavo`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM` [E0020, E0016, E0109]\n\n**Attack steps:**\n- Not observed (activities relate to legitimate administrative scripts, packet capture via Wireshark/dumpcap, and standard application execution) [E0002, E0022, E0109].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell execution is observed via DLL loading and application switch tracking [E0002, E0100].\n- T1204.002: User execution of Wireshark/dumpcap for network traffic analysis [E0022].\n- T1047 / Native Scripting: Execution of a VBScript (`MonitorKnowledgeDiscovery.vbs`) via `cscript.exe` by the Microsoft Monitoring Agent [E0109].\n\n**Indicators:**\n- Process names: `powershell.exe`, `rdpclip.exe`, `svchost.exe`, `Wireshark.exe`, `dumpcap.exe`, `conhost.exe`, `cscript.exe` [E0002, E0007, E0009, E0014, E0020, E0025, E0109]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Program Files\\Wireshark\\Wireshark.exe`, `C:\\Program Files\\Wireshark\\dumpcap.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\wireshark_Ethernet15IGV0.pcapng`, `C:\\windows\\system32\\cscript.exe`, `MonitorKnowledgeDiscovery.vbs` [E0002, E0014, E0022, E0096, E0109]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings` [E0003, E0010, E0030, E0137]\n- IP addresses: Not observed\n- Hashes: SHA1 `C1640C47C6E55955684B9B482DADA75A239145FD`, SHA1 `6C2C40F63F315456FD90968BF84457C562B357F7`, SHA1 `7403DA71E1F2A7DA138020A1B6622EE12262AD71`, SHA1 `B6384FAFE0D30E4E897C318DB25D3CC167D9C413` [E0002, E0007, E0022, E0109]\n\n**Recommended checks:**\n- Verify whether the execution of `MonitorKnowledgeDiscovery.vbs` aligns with scheduled IT or monitoring maintenance windows [E0109].\n- Confirm that the Wireshark packet capture session initiated by user `pgustavo` was authorized [E0020, E0096].",
+ "input_tokens": 34622,
+ "output_tokens": 1101,
+ "seconds": 6.8,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201023020513",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001, E0038, E0047]\n\n**Timeline:** \n- 2020-10-23 02:04:59 to 02:05:07 [E0001, E0145]\n\n**Affected hosts and accounts:** \n- Host: WORKSTATION5 [E0001]\n- Account: wardog [E0019]\n\n**Attack steps:** \n- The Windows Security event log was cleared [E0001]. \n- PowerShell was executed via Explorer [E0006, E0007]. \n- PowerShell queried `github.com` and `raw.githubusercontent.com` [E0039, E0040], and established outbound HTTPS connections to external IP addresses `140.82.113.4` and `151.101.208.133` on port 443 [E0041, E0042]. \n- PowerShell created the file `C:\\ProgramData\\T1218-2.dll` [E0038]. \n- `Register-CimProvider.exe` was executed via command line loading the newly created DLL path `C:\\ProgramData\\T1218-2.dll` [E0046, E0047, E0072], before terminating [E0071]. \n- The Windows Calculator application was subsequently launched [E0078].\n\n**MITRE ATT&CK techniques:** \n- T1059.001: PowerShell was used to execute commands and scripts [E0007].\n- T1574: Execution flow was manipulated by loading a custom DLL (`C:\\ProgramData\\T1218-2.dll`) into `Register-CimProvider.exe` [E0047, E0072].\n\n**Indicators:** \n- Process names: `powershell.exe`, `Register-CimProvider.exe`, `Calculator.exe`, `svchost.exe` [E0007, E0047, E0078, E0002]\n- File paths: `C:\\ProgramData\\T1218-2.dll`, `C:\\Windows\\SysWOW64\\Register-CimProvider.exe` [E0038, E0047]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0002]\n- IP addresses: `140.82.113.4`, `151.101.208.133` [E0041, E0042]\n- Hashes: SHA256 `E971BB623A908F47E54AE84BD8C16FFA8D43C0A8CB1EEEC104FCEFA3119AE32F` (Register-CimProvider.exe) [E0047], SHA256 `2A75D7DA2D616DACAB45D624B7FB519F55D2ACDE237ECB83869D1B260B718A6A` (T1218-2.dll) [E0072]\n\n**Recommended checks:** \n- Inspect the file contents and origin of `C:\\ProgramData\\T1218-2.dll` [E0038]. \n- Review network traffic logs for connections to `140.82.113.4` and `151.101.208.133` [E0041, E0042]. \n- Investigate the circumstances surrounding the security log clearance [E0001].",
+ "input_tokens": 35004,
+ "output_tokens": 2543,
+ "seconds": 8.2,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1627,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

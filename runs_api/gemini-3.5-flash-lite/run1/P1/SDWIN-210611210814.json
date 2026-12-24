@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-210611210814",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Benign (Authorized Simulation / APTSimulator)\n\n**Timeline:** \n2021-06-11 09:07:15 to 09:07:44 UTC. Activities progressed from local network recon, tool extraction, named pipe creation, service creation, payload execution, to simulated C2 beaconing.\n\n**Affected hosts and accounts:**\n* Host: `WORKSTATION5`\n* Accounts: `WORKSTATION5\\APT-Simulator`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. Executed a local ping command for basic connectivity checks.\n2. Extracted bundled tooling (`CreateNamedPipe.exe`) from `enc-toolset.7z` into `C:\\TMP` using 7-Zip.\n3. Created and interacted with local named pipes using `CreateNamedPipe.exe`.\n4. Dropped a binary (`b6a1458f396.exe`) via the ADMIN$ administrative share.\n5. Created and executed a Windows service (`tbbd05`) configured to write to a named pipe, subsequently stopping and deleting the service.\n6. Executed `curl.exe` with a custom user-agent and cookies to simulate web traffic/C2 communication.\n\n**MITRE ATT&CK techniques:**\n* T1059.003: Windows Command Shell used to execute batch commands and utilities.\n* T1569.002: Service Execution utilized `sc.exe` to create and run the `tbbd05` service.\n* T1021.002: SMB/Windows Administrative Shares used to transfer files via ADMIN$.\n* T1106: Native API used for inter-process communication via named pipes.\n* T1071.001: Application Layer Protocol (`curl.exe`) used for simulated web requests.\n\n**Indicators:**\n* Process names: `PING.EXE`, `7z.exe`, `CreateNamedPipe.exe`, `sc.exe`, `curl.exe`, `b6a1458f396.exe`\n* File paths: `C:\\TMP\\CreateNamedPipe.exe`, `C:\\Windows\\b6a1458f396.exe`, `C:\\Users\\APT-Simulator\\Documents\\APTSimulator-master\\`\n* IP addresses: `127.0.0.1`, `fe80::5d54:ed5a:760f:c4ff`\n* Hashes (SHA256): \n  - `E9EF80A7849F1CF02CB5FB8396FF9E270CB9006F30294A52C6490A72B373BE00` (PING.EXE)\n  - `C7245E21A7553D9E52D434002A401C77A7CA7D0F245F2311B0DDF16F8F946C6F` (7z.exe)\n  - `5DDC0ABC2C0DA8195B7832EA1C27E0EBE6F2CC4EB379FEFEEBFBFD93DF12A181` (CreateNamedPipe.exe / b6a1458f396.exe)\n\n**Recommended checks:**\n* Confirm with the red team or security engineering department whether an APTSimulator run was scheduled on `WORKSTATION5`.\n* Ensure dropped files in `C:\\TMP\\` and `C:\\Windows\\` are cleaned up.\n* Verify no unauthorized persistence mechanisms remain on the host.",
+ "input_tokens": 34221,
+ "output_tokens": 2341,
+ "seconds": 7.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1493,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

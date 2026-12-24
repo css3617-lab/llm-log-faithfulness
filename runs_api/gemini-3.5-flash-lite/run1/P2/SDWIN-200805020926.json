@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E019, E0041, E0042]\n\n**Timeline:**\n- 2020-08-05 06:09:29 - 06:10:02: Routine system activity, Prefetch creation, and network logons by service accounts like `WEC$` across workstations and the domain controller [E0001 through E0018].\n- 2020-08-05 06:10:03 - 06:10:05: Execution of `GruntHTTP.exe` on `WORKSTATION5.theshire.local`, followed by Kerberos ticket requests, authentication for user `pgustavo`, and LSASS process access [E0019, E0024, E0028, E0041, E0042].\n- 2020-08-05 06:10:07 - 06:10:09: Subsequent network connections, named pipe creation (`\\lsass`), and registry modifications on `WORKSTATION6.theshire.local` and `MORDORDC.theshire.local` [E0058, E0061, E0140].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0004, E0009]\n- Accounts: `pgustavo`, `WEC$`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$` [E0004, E0018, E0024, E0028, E0058]\n\n**Attack steps:**\n- Execution of a suspicious binary (`GruntHTTP.exe`) from a user desktop on `WORKSTATION5.theshire.local` [E0019].\n- Credential domain enumeration and Kerberos service ticket requests by user `pgustavo` [E0024].\n- Process access to `lsass.exe` with specific granted access masks from `GruntHTTP.exe` on `WORKSTATION5.theshire.local` [E0041, E0042].\n- Network connections and lateral discovery/communication across hosts via SMB, DNS, and RPC [E0048, E0051, E0053].\n- Opening named pipes associated with LSASS on workstations [E0061, E0172].\n\n**MITRE ATT&CK techniques:**\n- T1059: Command and Scripting Interpreter - Execution of an unauthorized binary (`GruntHTTP.exe`) on the endpoint [E0019].\n- T1003.001: OS Credential Dumping: LSASS Memory - Accessing `lsass.exe` process memory with elevated access masks [E0041, E0042].\n- T1021.002: Remote Services: SMB/Windows Admin Shares - Lateral movement and remote file share access across internal hosts [E0006, E0060, E0140].\n- T1550.003: Use Alternate Authentication Material: Pass the Ticket - Kerberos ticket requests observed associated with user sessions [E0024].\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `lsass.exe`, `svchost.exe`, `usocoreworker.exe`, `dns.exe` [E0001, E0008, E0010, E0019, E0041]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-4AE18004.pf`, `C:\\Windows\\System32\\cabinet.dll` [E0001, E0019]\n- Registry keys: `HKU\\S-1-5-21-3669966080-2286457517-972388166-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0003, E0013]\n- IP addresses: `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`, `64.4.48.201`, `52.114.76.37` [E0004, E0007, E0008, E0024, E0058, E0157]\n- Hashes: MD5 `D52CE4DBB7605E76EE088CC7EB19D147`, SHA256 `86609D073F7F769DAF0C3B3E8EC32503D727932896C9C62925FD7979ECC42366` (for `GruntHTTP.exe`) [E0019]\n\n**Recommended checks:**\n- Inspect endpoints for the presence of `GruntHTTP.exe` and investigate the initial vector used by user `pgustavo` to drop or download the binary.\n- Review Active Directory logs for abnormal ticket granting requests or privilege escalation originating from `pgustavo`.\n- Check network traffic for outbound connections to external IP `64.4.48.201` and investigate internal SMB/RPC traffic between workstations and `MORDORDC.theshire.local`.",
+ "input_tokens": 26345,
+ "output_tokens": 1359,
+ "seconds": 6.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

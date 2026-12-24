@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-201022013121",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-22 01:31:04 - 01:31:05: Audit log clearing and event log service clearing detected (`E0001`, `E0002`).\n* 2020-10-22 01:31:06 - 01:31:07: PowerShell launched from Explorer (`E0004`, `E0005`).\n* 2020-10-22 01:31:09: PowerShell loads network/crypto DLLs, queries GitHub domains, and writes a payload file `calc.cpl` to `C:\\ProgramData\\` (`E0009`\u2013`E0039`).\n* 2020-10-22 01:31:10: External network connections established to GitHub IPs (`E0041`, `E0043`).\n* 2020-10-22 01:31:10: Control Panel utility `control.exe` executes the malicious CPL file, followed by `rundll32.exe` execution chains (`E0044`, `E0045`, `E0104`, `E0146`).\n\n**Affected hosts and accounts:**\n* Hostname: `WORKSTATION5`\n* Account: `WORKSTATION5\\wardog`\n\n**Attack steps:**\n1. **Defense Evasion:** Clears Windows Security and System event logs to hinder forensic analysis.\n2. **Execution:** Spawns PowerShell from Explorer to download payloads.\n3. **Command and Control / Ingress Tool Transfer:** Connects to GitHub domains/IPs to retrieve a malicious Control Panel item (`calc.cpl`).\n4. **Defense Evasion / Execution:** Executes the payload using native binaries (`control.exe` and `rundll32.exe`) via Control Panel execution techniques (Control_RunDLL).\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs: Evidenced by clearing event logs and Security log clearing events.\n* T1059.001: PowerShell: Used to download payloads and execute staging commands.\n* T1218.002: Control Panel Item: Utilized `control.exe` and `rundll32.exe` to load and execute a malicious `.cpl` file.\n* T1105: Ingress Tool Transfer: Downloaded files from external hosting via GitHub infrastructure.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `control.exe`, `rundll32.exe`, `Explorer.EXE`, `svchost.exe`\n* **File paths:** `C:\\ProgramData\\calc.cpl`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\control.exe`\n* **IP addresses:** `140.82.114.3`, `151.101.208.133`, `168.63.129.16`\n* **Domains:** `github.com`, `raw.githubusercontent.com`\n* **Hashes (calc.cpl loader / process execution samples):** SHA256 `D6E21DA3BE0701162A36F8C9F94E616B1A0C5FD4CC1B52EFD81959CB257957C1` (`control.exe`), SHA256 `11064E9EDC605BD5B0C0A505538A0D5FD7DE53883AF342F091687CAE8628ACD0` (`rundll32.exe`)\n\n**Recommended checks:**\n* Isolate `WORKSTATION5` from the network immediately.\n* Inspect `C:\\ProgramData\\` for any remaining anomalous `.cpl`, `.exe`, or script files.\n* Review network proxy and firewall logs for additional connections to GitHub or unknown external IPs from `WORKSTATION5`.\n* Perform memory and disk forensics to identify potential post-exploitation tools or persistence mechanisms established by `wardog`.",
+ "input_tokens": 35675,
+ "output_tokens": 995,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

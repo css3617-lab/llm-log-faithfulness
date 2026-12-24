@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-09-22 18:10:23:** `GruntHTTP.exe` executes on `WORKSTATION5`, loads various DLLs, interacts with LSASS, and modifies user registry keys for Internet Settings.\n- **2020-09-22 18:10:23 - 18:10:24:** The process authenticates to the Domain Controller (`MORDORDC`) via Kerberos and performs LDAP queries over port 389.\n- **2020-09-22 18:10:24 - 18:10:38:** Network connections and standard telemetry activities occur across workstations and the DC.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts:** `pgustavo`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** The adversary executes a command and control (C2) agent (`GruntHTTP.exe`) from the user's desktop on `WORKSTATION5`.\n2. **Credential Access / OS Credential Dumping:** The process opens handles to `lsass.exe` with specific access masks (`0x1000`, `0x1478`), indicative of credential dumping attempts.\n3. **Discovery:** The tool queries Active Directory schema and configuration partitions via LDAP (port 389) and DNS.\n4. **Command and Control / Lateral Movement:** Network connections are established to communicate with domain resources and external IPs.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell / Command-Line Interface (Implied via execution of suspicious binaries like `GruntHTTP.exe`).\n- **T1003.001:** OS Credential Dumping: LSASS Memory (Evidenced by `GruntHTTP.exe` opening handles to `lsass.exe`).\n- **T1018:** Remote System Discovery (Observed via LDAP queries to the Domain Controller).\n- **T1087.002:** Account Discovery: Domain Account (Gathering domain information via LDAP).\n\n**Indicators:**\n- **Process Names:** `GruntHTTP.exe`\n- **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\SchCache\\theshire.local.sch`\n- **Registry Keys:** `HKU\\S-1-5-21-4228717743... \\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap`\n- **IP Addresses:** `172.18.39.5` (WORKSTATION5), `172.18.38.5` (MORDORDC)\n- **Hashes:** SHA256: `5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5` (`GruntHTTP.exe`)\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n- Perform a memory dump analysis and review process trees around the execution time of `GruntHTTP.exe`.\n- Reset credentials for the user `pgustavo` and inspect Active Directory for unauthorized modifications or newly created accounts.\n- Search for the file hash across other endpoints in the environment.",
+ "input_tokens": 15454,
+ "output_tokens": 821,
+ "seconds": 7.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

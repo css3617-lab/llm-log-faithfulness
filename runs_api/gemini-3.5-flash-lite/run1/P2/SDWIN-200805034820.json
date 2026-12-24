@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200805034820",
+ "prompt": "P2",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n* **2020-08-05 07:48:24**: Svchost.exe performs process interactions and registry queries on WORKSTATION5 [E0009, E0010, E0011, E0012].\n* **2020-08-05 07:48:29**: Anonymous named pipes are created by `GruntHTTP.exe` on WORKSTATION5 [E0014, E0015].\n* **2020-08-05 07:48:29**: `GruntHTTP.exe` spawns `cmd.exe` to query service status on the domain controller [E0017].\n* **2020-08-05 07:48:29 - 07:48:30`: Execution of `conhost.exe` and `sc.exe` to query the `IKEEXT` service on `MORDORDC.theshire.local` [E0026, E0066, E0089].\n* **2020-08-05 07:48:32 - 07:48:33`: `sc.exe` performs DNS queries and network connections to `MORDORDC.theshire.local` over port 135 [E0097, E0100].\n* **2020-08-05 07:48:51**: Successful network logon and Kerberos ticket requests for user `pgustavo` on `MORDORDC.theshire.local` [E0117, E0120].\n\n### Affected hosts and accounts:\n* **Hosts**: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0009, E0013]\n* **Accounts**: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION5$` [E0013, E0017, E0098, E0132]\n\n### Attack steps:\n* A suspicious executable (`GruntHTTP.exe`) runs from a user desktop path on WORKSTATION5 [E0017].\n* The binary creates anonymous named pipes [E0014, E0015].\n* `GruntHTTP.exe` spawns a command shell (`cmd.exe`) to execute reconnaissance commands against a domain controller using `sc.exe query IKEEXT` [E0017, E0066].\n* Network connections and RPC/SMB traffic are initiated toward the domain controller (`MORDORDC.theshire.local`) [E0100, E0126].\n* User `pgustavo` authenticates remotely to the domain controller via network logon (LogonType 3) and accesses the IPC$ share and service control manager (`svcctl`) [E0120, E0122, E0123].\n\n### MITRE ATT&CK techniques:\n* **T1059.003**: `GruntHTTP.exe` spawned `cmd.exe` to execute commands [E0017].\n* **T1046**: Network service discovery was performed using `sc.exe` to query services remotely [E0017].\n* **T1021.002**: Remote service interaction and IPC$ access were utilized to connect to the domain controller [E0122, E0123].\n* **T1573**: Encrypted or alternative channel communication is suggested by the use of custom named pipes and HTTP-named tooling (`GruntHTTP.exe`) [E0014].\n\n### Indicators:\n* **Process names**: `GruntHTTP.exe`, `cmd.exe`, `conhost.exe`, `sc.exe` [E0017, E0026, E0066]\n* **File paths**: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` [E0017]\n* **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0011, E0012]\n* **IP addresses**: `172.18.38.5`, `172.18.39.5` [E0013]\n* **Hashes**: \n  * `GruntHTTP.exe` spawned cmd.exe Image Hash: SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`, MD5: `D7AB69FAD18D4A643D84A271DFC0DBDF` [E0017]\n  * `conhost.exe` Hash: SHA256: `BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69` [E0026]\n  * `sc.exe` Hash: SHA256: `39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A` [E0066]\n\n### Recommended checks:\n* Inspect `WORKSTATION5` for the persistence or execution artifacts of `GruntHTTP.exe` [E0017].\n* Review authentication logs on `MORDORDC.theshire.local` around `2020-08-05 07:48:51` for lateral movement activity associated with `pgustavo` [E0120].\n* Investigate other endpoints for instances of `GruntHTTP.exe` or similar C2 payloads [E0017].",
+ "input_tokens": 31533,
+ "output_tokens": 1458,
+ "seconds": 5.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

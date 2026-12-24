@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-08-05 06:09:29 - 06:10:02:** Pre-execution activity, routine service state updates, and network recon/connections across domain workstations and the domain controller (`MORDORDC`).\n- **2020-08-05 06:10:03:** Execution of `GruntHTTP.exe` from user `pgustavo`'s desktop on `WORKSTATION5`, loading various system DLLs and interacting with Active Directory/Kerberos.\n- **2020-08-05 06:10:04:** `GruntHTTP.exe` opens handles to `lsass.exe` to access credentials.\n- **2020-08-05 06:10:05 - 06:10:09:** Post-exploitation network connections, DNS queries, and lateral movement/enumeration activity involving domain controllers and other workstations (`WORKSTATION6`).\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `pgustavo`, `WEC$`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n1. Execution of an unauthorized binary (`GruntHTTP.exe`) from a user desktop directory.\n2. DLL loading and reconnaissance activities via API calls.\n3. Accessing the Local Security Authority Subsystem Service (`lsass.exe`) memory to dump credentials.\n4. Performing internal network connections and domain queries (LDAP, Kerberos, SMB) for lateral movement or discovery.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** Command and Scripting Interpreter: PowerShell / Execution of suspicious binaries like `GruntHTTP.exe` from user directories.\n- **T1003.001:** OS Credential Dumping: LSASS Memory (Sysmon Event ID 10 showing `GruntHTTP.exe` obtaining handles to `lsass.exe`).\n- **T1021.002:** Remote Services: SMB/Windows Administrative Shares (Network connections and IPC$ access across hosts).\n- **T1046:** Network Service Discovery (Enumeration of services via ports like 135, 389, 445).\n\n**Indicators:**\n- **Process Names:** `GruntHTTP.exe`, `lsass.exe`, `dns.exe`\n- **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`\n- **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa`\n- **IP Addresses:** `172.18.39.5` (WORKSTATION5), `172.18.39.6` (WORKSTATION6), `172.18.38.5` (MORDORDC), `172.18.38.6` (WEC)\n- **Hashes (GruntHTTP.exe):** MD5: `D52CE4DBB7605E76EE088CC7EB19D147`, SHA256: `86609D073F7F769DAF0C3B3E8EC32503D727932896C9C62925FD7979ECC42366`\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n- Investigate user account `pgustavo` for compromise; force a password reset and revoke active sessions.\n- Search for the presence of `GruntHTTP.exe` across all other endpoints in the environment using the provided file hashes.\n- Review Active Directory logs for abnormal ticket requests or privilege escalations originating from `pgustavo`.",
+ "input_tokens": 26288,
+ "output_tokens": 926,
+ "seconds": 4.6,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

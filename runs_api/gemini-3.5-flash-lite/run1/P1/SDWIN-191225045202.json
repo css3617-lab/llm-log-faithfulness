@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n- **2019-12-25 04:52:02 - 04:52:06**: PowerShell activity starts on `IT001.shire.com` using user `pgustavo`, referencing URLs and setting internet proxy settings.\n- **2019-12-25 04:52:03 - 04:52:13**: PowerShell establishes outbound connections to internal destination `172.18.39.8` over port 80 and WinRM connections over port 5985.\n- **2019-12-25 04:52:32 - 04:52:33**: Advanced PowerShell script execution involving AES cryptography, registry modifications to LSA/NTLM settings (`NtlmMinClientSec`, `LMCompatibilityLevel`), and process access injection (`0x1f3fff`) across numerous system binaries.\n- **2019-12-25 04:52:49**: Process execution of `wermgr.exe -upload` on `ACCT001.shire.com`.\n\n### Affected hosts and accounts\n- **Hosts**: `IT001.shire.com`, `HR001.shire.com`, `FILE001.shire.com`, `HFDC01.shire.com`, `ACCT001.shire.com`\n- **Accounts**: `shire\\pgustavo`, `IT001$`, `ACCT001$`, `HFDC01$`\n\n### Attack steps\n1. **Execution**: PowerShell commands are executed interactively/scripted on `IT001.shire.com` utilizing `System.Net.WebClient` and custom payloads.\n2. **Credential Access / Defense Evasion**: PowerShell modifies local security authority (LSA) and NTLM negotiation registry keys (`LMCompatibilityLevel`, `NtlmMinClientSec`) to weaken authentication controls.\n3. **Process Injection**: PowerShell performs cross-process access with high privileges (`0x1f3fff`) targeting numerous system executables and security agents (`C:\\Windows\\Sysmon.exe`, `amazon-ssm-agent.exe`, `lsass.exe` interactions).\n4. **Lateral Movement / Discovery**: WinRM (`5985`) and SMB/RPC traffic observed across internal IPs.\n\n### MITRE ATT&CK techniques\n- **T1059.001**: PowerShell usage for executing command payloads and scripts.\n- **T1112**: Registry modification of LSA and NTLM settings to manipulate authentication behavior.\n- **T1055**: Process injection via PowerShell targeting multiple critical system processes with high-level access masks.\n- **T1021.003**: Lateral movement via WinRM (PowerShell Remoting over port 5985).\n\n### Indicators\n- **Process Names**: `powershell.exe`, `wermgr.exe`, `dfsrs.exe`, `amazon-ssm-agent.exe`\n- **File Paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\system32\\wermgr.exe`\n- **Registry Keys**: \n  - `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`\n  - `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\LMCompatibilityLevel`\n  - `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0\\NtlmMinClientSec`\n- **IP Addresses**: `172.18.39.105` (Source), `172.18.39.8` (Destination), `172.18.39.102` (WinRM Destination)\n- **Hashes**: \n  - MD5: `27EAC9BA127C20BEEBF0BE4179ECC380` (`perfctrs.dll`)\n  - MD5: `5FD1D66E944223729B6C7CADCC193915` (`wermgr.exe`)\n\n### Recommended checks\n- Isolate `IT001.shire.com` immediately for forensic triage.\n- Review full PowerShell script block logs (Event ID 4104) for user `pgustavo` to extract de-obfuscated payloads and C2 indicators.\n- Audit Active Directory for unauthorized changes or ticket requests following LSA/NTLM registry modifications.\n- Check for persistence mechanisms established around the same timestamp on `IT001` and related hosts.",
+ "input_tokens": 25100,
+ "output_tokens": 1060,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

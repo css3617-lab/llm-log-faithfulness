@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P3",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0022, E0033]\n\n**Timeline:** \n2020-09-04 from 07:29:47 to 07:30:15 [E0001, E0155]\n\n**Affected hosts and accounts:**\n* Hostnames: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0002, E0005]\n* Accounts: pgustavo, WORKSTATION5$, NT AUTHORITY\\SYSTEM [E0001, E0035, E0072]\n\n**Attack steps:**\n* Background service state and registry update events occurred across multiple hosts [E0001, E0002, E0003, E0004, E0005, E0006].\n* PowerShell executed command invocations including Compare-Object, Get-Random, New-Object, and Where-Object [E0007, E0008, E0009, E0010, E0011].\n* PowerShell set registry property items and created registry keys under `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command` [E0015, E0016, E0017, E0029].\n* PowerShell wrote an encoded command string into the registry at `HKCU:\\Software\\Microsoft\\Windows\\Update` and configured the `ms-settings` command default value to read and execute the encoded payload via PowerShell [E0018, E0022, E0030].\n* PowerShell started `fodhelper.exe` with a hidden window style [E0032, E0033, E0121].\n* System service host and consent processes launched and interacted following the execution [E0035, E0039, E0040, E0072, E0125].\n\n**MITRE ATT&CK techniques:**\n* T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell was used to execute command invocations and scripts [E0007, E0008, E0009, E0010, E0011, E0015, E0016, E0017, E0018, E0021, E0022, E0029, E0030, E0032, E0121].\n* T1548.002 Abuse Elevation Control Mechanism: Bypass User Account Control: Registry keys under `ms-settings` were manipulated and `fodhelper.exe` was executed to bypass UAC [E0021, E0022, E0029, E0030, E0033, E0072, E0121].\n\n**Indicators:**\n* Process names: RuntimeBroker.exe, svchost.exe, powershell.exe, fodhelper.exe, consent.exe, lsass.exe [E0001, E0002, E0012, E0033, E0039, E0125]\n* File paths: `C:\\Windows\\System32\\RuntimeBroker.exe`, `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\fodhelper.exe`, `C:\\Windows\\System32\\consent.exe` [E0001, E0002, E0012, E0033, E0039]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKCU:\\Software\\Microsoft\\Windows\\Update`, `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command` [E0001, E0004, E0018, E0022]\n* IP addresses: not observed [E0001-E0155]\n* Hashes: Multiple file/image load hashes recorded in Sysmon events, such as SHA1 `CB0E1F0F8B8282AC007148BBF246473471745298` for `Microsoft.Management.Infrastructure.Native.ni.dll` [E0012]\n\n**Recommended checks:**\n* Not observed [E0001-E0155]",
+ "input_tokens": 34008,
+ "output_tokens": 3354,
+ "seconds": 9.5,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2243,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

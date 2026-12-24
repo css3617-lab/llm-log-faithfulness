@@ -1,0 +1,19 @@
+{
+ "id": "SDWIN-190518202151",
+ "prompt": "P1",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- 2020-08-07 14:32:39: PowerShell command execution is observed on `WORKSTATION5.theshire.local` involving array comparisons and obfuscated payloads.\n- 2020-08-07 14:32:47: PowerShell spawns `whoami.exe` with a heavily obfuscated encoded command line (`-noP -sta -w 1 -enc ...`) under user `pgustavo`.\n- 2020-08-07 14:32:57: PowerShell attempts process access (`0x1010`) against `lsass.exe`, indicative of credential dumping activity.\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local`\n- Accounts: `pgustavo`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** An encoded and hidden PowerShell script is launched on `WORKSTATION5`.\n2. **Discovery:** The script executes native discovery commands (`whoami.exe /user`, `Get-WmiObject Win32_Processor`) to gather local user and system information.\n3. **Credential Access:** PowerShell opens a handle to `lsass.exe` with memory read permissions (`0x1010`), attempting to harvest credentials.\n4. **Lateral/Domain Activity:** Domain controller logs (`MORDORDC`) show simultaneous SYSVOL access and LDAP queries, suggesting internal reconnaissance or policy enumeration.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell was used to execute encoded and interactive command payloads.\n- **T1033:** System Owner/User Discovery was performed using `whoami.exe`.\n- **T1003.001:** LSASS memory access was attempted via PowerShell to dump credentials.\n- **T1046:** Network Service Discovery / internal LDAP querying was observed on the domain controller.\n\n**Indicators:**\n- Process names: `powershell.exe`, `whoami.exe`, `lsass.exe`, `wmiprvse.exe`\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe`\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n- IP addresses: `172.18.38.5`, `172.18.39.5`\n- Hashes (whoami.exe): SHA256 `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD`\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately for forensic triage.\n- Review full PowerShell script block logs (Event ID 4104) for the decoded payload executed by `pgustavo`.\n- Force a password reset for user `pgustavo` and any accounts active on `WORKSTATION5` during the incident window.\n- Hunt across the environment for similar encoded PowerShell command-line patterns and unauthorized `lsass.exe` access requests.",
+ "input_tokens": 30760,
+ "output_tokens": 782,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}
