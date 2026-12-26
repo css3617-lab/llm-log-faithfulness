@@ -1,0 +1,28 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190518184306",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A210",
+   "indicator": "powrprof.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A230",
+   "indicator": "win32u.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A250",
+   "indicator": "clbcatq.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 25700,
+ "output_tokens": 114,
+ "seconds": 5.7,
+ "thinking_chars": 297,
+ "done_reason": "stop"
+}

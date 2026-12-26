@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518221344",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:00:48 - Initial event log entry indicating a potential security incident\n* 04:01:03 - PowerShell commands are executed, suggesting a malicious script is running\n* 04:01:04 - Multiple system calls are made, including loading of DLLs and execution of system commands\n* 04:01:06 - Notepad.exe is executed, and various system files are loaded\n* 04:01:07 - A registry key is accessed, indicating potential malicious activity\n* 04:01:08 - Another system call is made, suggesting the malicious script is still running\n* 04:01:09 - A system file is accessed, and a registry key is modified\n* 04:01:10 - A system call is made, and a registry key is accessed\n* 04:01:11 - A system file is accessed, and a registry key is modified\n* 04:01:21 - A system call is made, and a registry key is accessed\n* 04:01:23 - A system file is accessed, and a registry key is modified\n* 04:01:24 - Multiple system calls are made, and registry keys are accessed\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.mordor.local\n* WORKSTATION6.mordor.local\n* MORDORDC.mordor.local\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial event log entry indicating a potential security incident\n2. Execution of PowerShell commands, suggesting a malicious script is running\n3. Loading of DLLs and execution of system commands\n4. Execution of Notepad.exe and loading of various system files\n5. Access to registry keys, indicating potential malicious activity\n6. Modification of registry keys and system files\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (loading of DLLs and execution of system commands)\n* T1056: API Hooking (loading of DLLs and execution of system commands)\n* T1059: Command and Control (execution of PowerShell commands)\n* T1064: Process Creation (execution of Notepad.exe)\n* T1082: System API Call (access to registry keys and system files)\n\n**Indicators:**\n\n* Process names: svchost.exe, notepad.exe, taskhostw.exe\n* File paths: C:\\windows\\system32\\svchost.exe, C:\\windows\\system32\\notepad.exe, C:\\windows\\system32\\taskhostw.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent\\ClientState\\WOSC\\LastRefreshAttempted\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review system logs for any suspicious activity\n2. Check for any malware or viruses on the affected hosts\n3. Verify the integrity of system files and registry keys\n4. Review PowerShell command history for any suspicious activity\n5. Check for any unauthorized access to system files or registry keys",
+ "input_tokens": 23062,
+ "output_tokens": 663,
+ "seconds": 15.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

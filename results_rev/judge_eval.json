@@ -1,0 +1,215 @@
+{
+ "items_with_judge": 250,
+ "parsed": 250,
+ "eligible_by_source": {
+  "gpt-oss:20b": 162,
+  "llama3.1:8b": 108
+ },
+ "by_source": {
+  "gpt-oss:20b": {
+   "judge": {
+    "n": 162,
+    "tp": 5,
+    "fp": 5,
+    "fn": 52,
+    "tn": 100,
+    "accuracy": 0.6481481481481481,
+    "kappa": 0.04941321803582462,
+    "flag_precision": 0.5,
+    "recall_of_unsupported": 0.08771929824561403
+   },
+   "audit": {
+    "n": 162,
+    "tp": 39,
+    "fp": 5,
+    "fn": 18,
+    "tn": 100,
+    "accuracy": 0.8580246913580247,
+    "kappa": 0.6716023268112111,
+    "flag_precision": 0.8863636363636364,
+    "recall_of_unsupported": 0.6842105263157895
+   },
+   "reference": {
+    "n": 162,
+    "tp": 57,
+    "fp": 13,
+    "fn": 0,
+    "tn": 92,
+    "accuracy": 0.9197530864197531,
+    "kappa": 0.8327775131014769,
+    "flag_precision": 0.8142857142857143,
+    "recall_of_unsupported": 1.0
+   },
+   "judge_model": "llama3.1:8b"
+  },
+  "llama3.1:8b": {
+   "judge": {
+    "n": 88,
+    "tp": 49,
+    "fp": 3,
+    "fn": 8,
+    "tn": 28,
+    "accuracy": 0.875,
+    "kappa": 0.7358078602620087,
+    "flag_precision": 0.9423076923076923,
+    "recall_of_unsupported": 0.8596491228070176
+   },
+   "audit": {
+    "n": 88,
+    "tp": 50,
+    "fp": 0,
+    "fn": 7,
+    "tn": 31,
+    "accuracy": 0.9204545454545454,
+    "kappa": 0.8342303552206674,
+    "flag_precision": 1.0,
+    "recall_of_unsupported": 0.8771929824561403
+   },
+   "reference": {
+    "n": 88,
+    "tp": 57,
+    "fp": 1,
+    "fn": 0,
+    "tn": 30,
+    "accuracy": 0.9886363636363636,
+    "kappa": 0.9749144811858609,
+    "flag_precision": 0.9827586206896551,
+    "recall_of_unsupported": 1.0
+   },
+   "judge_model": "gpt-oss:20b"
+  }
+ },
+ "pooled": {
+  "judge": {
+   "n": 250,
+   "tp": 54,
+   "fp": 8,
+   "fn": 60,
+   "tn": 128,
+   "accuracy": 0.728,
+   "kappa": 0.4307527457808733,
+   "flag_precision": 0.8709677419354839,
+   "recall_of_unsupported": 0.47368421052631576
+  },
+  "audit": {
+   "n": 250,
+   "tp": 89,
+   "fp": 5,
+   "fn": 25,
+   "tn": 131,
+   "accuracy": 0.88,
+   "kappa": 0.754645380790369,
+   "flag_precision": 0.9468085106382979,
+   "recall_of_unsupported": 0.7807017543859649
+  },
+  "reference": {
+   "n": 250,
+   "tp": 114,
+   "fp": 14,
+   "fn": 0,
+   "tn": 122,
+   "accuracy": 0.944,
+   "kappa": 0.8882360454719632,
+   "flag_precision": 0.890625,
+   "recall_of_unsupported": 1.0
+  }
+ },
+ "by_stratum": {
+  "D": {
+   "judge": {
+    "n": 34,
+    "tp": 7,
+    "fp": 1,
+    "fn": 18,
+    "tn": 8,
+    "accuracy": 0.4411764705882353,
+    "kappa": 0.10526315789473685,
+    "flag_precision": 0.875,
+    "recall_of_unsupported": 0.28
+   },
+   "audit": {
+    "n": 34,
+    "tp": 0,
+    "fp": 0,
+    "fn": 25,
+    "tn": 9,
+    "accuracy": 0.2647058823529412,
+    "kappa": 0.0,
+    "flag_precision": NaN,
+    "recall_of_unsupported": 0.0
+   }
+  },
+  "F": {
+   "judge": {
+    "n": 96,
+    "tp": 47,
+    "fp": 1,
+    "fn": 42,
+    "tn": 6,
+    "accuracy": 0.5520833333333334,
+    "kappa": 0.10416666666666674,
+    "flag_precision": 0.9791666666666666,
+    "recall_of_unsupported": 0.5280898876404494
+   },
+   "audit": {
+    "n": 96,
+    "tp": 89,
+    "fp": 5,
+    "fn": 0,
+    "tn": 2,
+    "accuracy": 0.9479166666666666,
+    "kappa": 0.4258373205741624,
+    "flag_precision": 0.9468085106382979,
+    "recall_of_unsupported": 1.0
+   }
+  },
+  "R": {
+   "judge": {
+    "n": 40,
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "tn": 38,
+    "accuracy": 0.95,
+    "kappa": 0.0,
+    "flag_precision": 0.0,
+    "recall_of_unsupported": NaN
+   },
+   "audit": {
+    "n": 40,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 40,
+    "accuracy": 1.0,
+    "kappa": NaN,
+    "flag_precision": NaN,
+    "recall_of_unsupported": NaN
+   }
+  },
+  "S": {
+   "judge": {
+    "n": 80,
+    "tp": 0,
+    "fp": 4,
+    "fn": 0,
+    "tn": 76,
+    "accuracy": 0.95,
+    "kappa": 0.0,
+    "flag_precision": 0.0,
+    "recall_of_unsupported": NaN
+   },
+   "audit": {
+    "n": 80,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 80,
+    "accuracy": 1.0,
+    "kappa": NaN,
+    "flag_precision": NaN,
+    "recall_of_unsupported": NaN
+   }
+  }
+ }
+}

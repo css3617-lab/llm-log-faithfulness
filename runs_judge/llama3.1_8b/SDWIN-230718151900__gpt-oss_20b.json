@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-230718151900",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A258",
+   "indicator": "HKU\\\u2026\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A266",
+   "indicator": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\\u2026",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 25212,
+ "output_tokens": 10,
+ "seconds": 7.7,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

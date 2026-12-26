@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** malicious  \n\n**Timeline:**  \n- 07:30:42.056 \u2013 PsExec.exe (from the user \u201cwardog\u201d) starts and saves the Windows secrets registry hive to a temp file (`secrets`). [E0033]  \n- 07:30:42.838 \u2013 PsExec launches a cmd.exe under Explorer, creating a new process tree. [E0021]  \n- 07:30:46.245 \u2013 PsExec\u2019s service executable `PSEXESVC.exe` is created, registered, and launched under SYSTEM. [E0071\u2011E0094]  \n- 07:30:46.261 \u2013 The service copies itself into the system folder and registers itself as a Windows service. [E0101\u2011E0109]  \n- 07:30:46.275 \u2013 A named pipe (`\\PSEXESVC`) is opened for inter\u2011process communication. [E0134]  \n- 07:30:46.635 \u2013 The service communicates with the original PsExec process via stdin/stdout/stderr pipes. [E0137\u2011E0142]  \n- 07:30:46.650 \u2013 The service uses `reg.exe` to save the secrets hive again, confirming the persistence of the stolen credential file. [E0143\u2011E0147]  \n\n**Affected hosts and accounts:**  \n- Host: `WORKSTATION5`  \n- Accounts: local user `wardog` (initiated the attack) and `NT AUTHORITY\\SYSTEM` (service execution).  \n\n**Attack steps:**  \n1. **Privilege Escalation / Credential Theft** \u2013 `wardog` runs `PsExec.exe` with the `-s` flag to gain SYSTEM context, then uses `reg save` to extract the `secrets` hive. [E0033]  \n2. **Service Deployment** \u2013 PsExec creates a service (`PSEXESVC`) with SYSTEM privileges, registers it in the registry, and starts it. [E0071\u2011E0094]  \n3. **Persistence & Execution** \u2013 The service writes itself to `%SystemRoot%\\PSEXESVC.exe` and loads many system DLLs to appear legitimate. [E0101\u2011E0109]  \n4. **Data Exfiltration** \u2013 The service repeatedly saves the secrets hive to a temporary file, enabling future credential theft. [E0143\u2011E0147]  \n\n**MITRE ATT&CK techniques:**  \n- **T1055 \u2013 Process Injection** \u2013 PsExec injects into system processes to elevate privileges. [E0033]  \n- **T1106 \u2013 Native API** \u2013 Use of native `reg.exe` and service manipulation. [E0143]  \n- **T1053 \u2013 Scheduled Task/Job** \u2013 Service acts like a scheduled task by running under SYSTEM. [E0094]  \n- **T1036 \u2013 Masquerading** \u2013 Service named `PSEXESVC` mimics legitimate Sysinternals tool. [E0071\u2011E0094]  \n- **T1074 \u2013 Data Staged** \u2013 Secrets hive written to a temp file before exfiltration. [E0033, E0143]  \n\n**Indicators:**  \n- Process: `PsExec.exe`, `PSEXESVC.exe`, `reg.exe` executed under SYSTEM.  \n- File: `C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets` (credentials).  \n- Registry: `HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC` created with `Type=10`.  \n- Pipes: `\\PSEXESVC`, `\\PSEXESVC-WORKSTATION5-7256-stdin/stdout/stderr`.  \n- Hashes: `PsExec.exe` SHA\u2011256 `3337E3875B05E0BFBA69AB926532E3F179E8CFBF162EBB60CE58A0281437A7EF`.  \n\n**Recommended checks:**  \n- Search for `PSEXESVC.exe` in `%SystemRoot%` and verify its existence. [E0101]  \n- Inspect the `secrets` file for credential data. [E0033]  \n- Review service registry keys for unauthorized services. [E0094]  \n- Monitor named pipes matching `\\PSEXESVC*`. [E0134]  \n- Look for any `reg.exe` executions from SYSTEM context. [E0143]  \n\nAll events above confirm a malicious exploitation of PsExec to obtain SYSTEM\u2011level credentials and deploy a covert service for persistence.",
+ "input_tokens": 26463,
+ "output_tokens": 982,
+ "seconds": 24.0,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 85,
+ "done_reason": "stop"
+}

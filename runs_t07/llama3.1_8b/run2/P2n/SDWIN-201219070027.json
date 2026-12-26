@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-12-19 06:59:32: Initial event indicating a potential security issue on WORKSTATION6.\n* 2020-12-19 06:59:37: Multiple events indicating potential exploitation of vulnerabilities on WORKSTATION6 and WORKSTATION5.\n* 2020-12-19 07:00:00: Continued exploitation and malicious activity on WORKSTATION5.\n* 2020-12-19 07:00:03: Multiple events indicating malicious activity on WORKSTATION5, including the execution of suspicious commands and the loading of malicious libraries.\n* 2020-12-19 07:00:07: Malicious activity on WORKSTATION6.\n* 2020-12-19 07:00:10: Continued malicious activity on WORKSTATION5.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6\n* User pgustavo\n\n**Attack steps:**\n\n1. Initial exploitation of vulnerabilities on WORKSTATION6.\n2. Potential exploitation of vulnerabilities on WORKSTATION5.\n3. Execution of suspicious commands on WORKSTATION5.\n4. Loading of malicious libraries on WORKSTATION5.\n5. Continued malicious activity on WORKSTATION5 and WORKSTATION6.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (exploitation of vulnerabilities on WORKSTATION6)\n* T1204: User Execution (execution of suspicious commands on WORKSTATION5)\n* T1212: Dynamic Link Library Injection (loading of malicious libraries on WORKSTATION5)\n\n**Indicators:**\n\n* Process names: dumpcap.exe, cscript.exe, conhost.exe, svchost.exe\n* File paths: C:\\Program Files\\Wireshark\\dumpcap.exe, C:\\Program Files\\Microsoft Monitoring Agent\\Agent\\MonitoringHost.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings, HKU\\.DEFAULT\\Software\\Microsoft\\Windows Script Host\\Settings\n* IP addresses: not observed\n* Hashes: various hashes observed in the event logs\n\n**Recommended checks:**\n\n1. Review the system logs for any suspicious activity.\n2. Check for any recently installed software or updates that may have introduced vulnerabilities.\n3. Review the system's security settings and ensure that all necessary patches are applied.\n4. Investigate any potential malware infections on WORKSTATION5 and WORKSTATION6.\n\n**Rules:**\n\n1. Monitor for suspicious process creation on WORKSTATION5 and WORKSTATION6 [E0002, E0014]\n2. Monitor for suspicious registry key access on WORKSTATION5 and WORKSTATION6 [E0147]\n3. Monitor for suspicious file execution on WORKSTATION5 and WORKSTATION6 [E0020]",
+ "input_tokens": 25603,
+ "output_tokens": 600,
+ "seconds": 36.7,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

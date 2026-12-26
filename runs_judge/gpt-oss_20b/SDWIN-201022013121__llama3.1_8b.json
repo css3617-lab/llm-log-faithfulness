@@ -1,0 +1,28 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201022013121",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A217",
+   "indicator": "151.101.208.133",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A219",
+   "indicator": "advapi32.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A229",
+   "indicator": "svchost.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 26284,
+ "output_tokens": 81,
+ "seconds": 5.6,
+ "thinking_chars": 222,
+ "done_reason": "stop"
+}

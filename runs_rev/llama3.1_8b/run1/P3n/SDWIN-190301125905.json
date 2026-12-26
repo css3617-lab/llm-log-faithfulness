@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 17:09:44: Multiple events occur on WORKSTATION5 and WORKSTATION6, indicating a potential security incident.\n* 2020-09-21 17:09:45: Events continue to occur on WORKSTATION6, with some indicating potential access to sensitive areas of the system.\n* 2020-09-21 17:09:49: Events on WORKSTATION5 and WORKSTATION6 indicate a potential lateral movement attempt.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* WEC$ (a domain account)\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to WORKSTATION5 and WORKSTATION6, likely through a compromised account or vulnerability.\n2. Lateral movement: The attacker attempted to move laterally between the two workstations, accessing sensitive areas of the system.\n3. Privilege escalation: The attacker attempted to escalate privileges on WORKSTATION5, accessing the Group Policy Editor and modifying system settings.\n\n**MITRE ATT&CK techniques:**\n\n* T1053.005 Scheduled Task/Job: Scheduled Task (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1059.001 Command and Scripting Interpreter: PowerShell (not observed)\n* T1069 Permission Groups Discovery: Local Groups (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1069.001 Permission Groups Discovery: Local Groups (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1069.002 Permission Groups Discovery: Domain Groups (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1087 Account Discovery: Local Account (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1087.001 Account Discovery: Local Account (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1087.002 Account Discovery: Domain Account (multiple events on WORKSTATION5 and WORKSTATION6)\n* T1098 Account Manipulation: The attacker attempted to modify system settings on WORKSTATION5.\n* T1201 Password Policy Discovery: Not observed\n* T1482 Domain Trust Discovery: Not observed\n* T1531 Account Access Removal: Not observed\n\n**Indicators:**\n\n* Process names: svchost.exe, gpupdate.exe, conhost.exe\n* File paths: C:\\Windows\\System32\\GroupPolicy\\DataStore\\0\\sysvol\\theshire.local\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}\\Machine\\Microsoft\\Windows NT\\SecEdit\\GptTmpl.inf\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\PolicyApplicationState\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review system logs for any suspicious activity.\n2. Verify the integrity of system files and registry keys.\n3. Check for any unauthorized changes to system settings.\n4. Review user accounts and permissions to ensure they are secure.\n5. Run a full system scan to detect any malware.\n\n**Rules:**\n\n1. Monitor for suspicious activity on WORKSTATION5 and WORKSTATION6.\n2. Alert on any attempts to access sensitive areas of the system.\n3. Block any unauthorized changes to system settings.\n4. Monitor for any lateral movement attempts between workstations.\n5. Run regular system scans to detect any malware.",
+ "input_tokens": 25790,
+ "output_tokens": 763,
+ "seconds": 16.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

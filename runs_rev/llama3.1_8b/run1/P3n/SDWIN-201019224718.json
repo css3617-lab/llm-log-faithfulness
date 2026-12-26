@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: Multiple events indicate suspicious activity on WORKSTATION5, including registry modifications and process creations.\n* 2020-10-20 02:46:44: Sysmon events show multiple processes being created, including cmd.exe, conhost.exe, and rdpclip.exe.\n* 2020-10-20 02:46:45: A sysmon event indicates that a batch file (art.bat) was executed from the temp directory.\n* 2020-10-20 02:46:54: Sysmon events show continued process creations and registry modifications.\n* 2020-10-20 02:47:00: Sysmon events indicate that svchost.exe is being executed multiple times.\n* 2020-10-20 02:47:08: A sysmon event shows reg.exe being executed with a suspicious command line argument.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Registry modifications: reg.exe was used to modify the UserInitMprLogonScript registry value to point to a suspicious batch file (art.bat) in the temp directory.\n2. Process creations: Multiple processes were created, including cmd.exe, conhost.exe, and rdpclip.exe.\n3. Execution of suspicious batch file: The art.bat file was executed from the temp directory.\n\n**MITRE ATT&CK techniques:**\n\n* T1037.001 Boot or Logon Initialization Scripts: Logon Script (Windows) [E0004]\n* T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder [E0004]\n* T1055.003 Program File Modification: Modification of reg.exe [E0038]\n* T1055.002 File Deletion: Deletion of prefetch file [E0055]\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, conhost.exe, rdpclip.exe, svchost.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry modifications made by reg.exe.\n* Investigate the execution of the art.bat file.\n* Check for any suspicious process creations or modifications.\n\n**Rules:**\n\n* Monitor reg.exe for suspicious command line arguments [E0004]\n* Monitor process creations for suspicious processes [E0007, E0010]\n* Monitor registry modifications for suspicious changes [E0038]\n* Monitor file deletions for suspicious files [E0055]",
+ "input_tokens": 6686,
+ "output_tokens": 603,
+ "seconds": 7.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

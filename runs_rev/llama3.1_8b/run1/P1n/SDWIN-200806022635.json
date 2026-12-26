@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806022635",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:26:41: Initial login to MORDORDC\n* 06:26:47: Multiple events related to svchost.exe and RuntimeBroker.exe on MORDORDC\n* 06:26:48: Network traffic from MORDORDC to itself (IP address 172.18.38.5)\n* 06:26:50: GruntHTTP.exe execution on WORKSTATION5\n* 06:26:51: Network traffic from WORKSTATION5 to 172.18.39.6 (DestinationPort 135)\n* 06:26:57: Event 4689 on WORKSTATION6 (SubjectUserName=WORKSTATION6$)\n* 06:27:00: Event 4689 on WORKSTATION6 (SubjectUserName=LOCAL SERVICE)\n* 06:27:01: Event 4689 on WORKSTATION6 (SubjectUserName=LOCAL SERVICE)\n* 06:27:02: Event 4689 on WORKSTATION5 (SubjectUserName=pgustavo)\n* 06:27:03: Event 4689 on WORKSTATION6 (SubjectUserName=sbeavers)\n* 06:27:09: Multiple events related to DFSRs.exe on MORDORDC\n* 06:27:11: Network traffic from MORDORDC to itself (IP address fe80:0:0:0:3816:b2ee:1b9b:324b)\n* 06:27:12: Event 7 on WORKSTATION5 (ImageLoaded=C:\\Windows\\System32\\FWPUCLNT.DLL)\n* 06:27:14: Network traffic from MORDORDC to 172.18.39.5 (DestinationPort 51357)\n* 06:27:14: Network traffic from WORKSTATION5 to 13.107.4.50 (DestinationPort 80)\n* 06:27:20: Event 11 on MORDORDC (TargetFilename=C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat)\n* 06:27:21: Multiple events related to taskhostw.exe and TrustedInstaller.exe on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* MORDORDC (multiple events)\n* WORKSTATION5 (multiple events)\n* WORKSTATION6 (multiple events)\n* pgustavo (SubjectUserName on WORKSTATION5)\n* LOCAL SERVICE (SubjectUserName on WORKSTATION6)\n* sbeavers (SubjectUserName on WORKSTATION6)\n\n**Attack steps:**\n\n1. Initial login to MORDORDC (06:26:41)\n2. Execution of svchost.exe and RuntimeBroker.exe on MORDORDC (06:26:47)\n3. Network traffic from MORDORDC to itself (06:26:48)\n4. Execution of GruntHTTP.exe on WORKSTATION5 (06:26:50)\n5. Network traffic from WORKSTATION5 to 172.18.39.6 (06:26:51)\n6. Execution of taskhostw.exe and TrustedInstaller.exe on WORKSTATION5 (06:27:21)\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (GruntHTTP.exe execution on WORKSTATION5)\n* T1212: Exploit Use After Free (svchost.exe and RuntimeBroker.exe execution on MORDORDC)\n* T1213: Exploit Use After Free (taskhostw.exe and TrustedInstaller.exe execution on WORKSTATION5)\n* T1214: User Execution (execution of GruntHTTP.exe on WORKSTATION5)\n* T1215: User Execution (execution of taskhostw.exe and TrustedInstaller.exe on WORKSTATION5)\n\n**Indicators:**\n\n* Process names: svchost.exe, RuntimeBroker.exe, GruntHTTP.exe, taskhostw.exe, TrustedInstaller.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe, C:\\Windows\\servicing\\TrustedInstaller.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\n* IP addresses: 172.18.38.5, 172.18.39.5, 13.107.4.50\n* Hashes: SHA1, MD5, SHA256 (multiple hashes)\n\n**Recommended checks:**\n\n* Review login activity on MORDORDC\n* Investigate network traffic on MORDORDC and WORKSTATION5\n* Check for suspicious process execution on WORKSTATION5\n* Review registry keys and file paths for suspicious activity\n* Verify the integrity of system files and software",
+ "input_tokens": 24141,
+ "output_tokens": 1031,
+ "seconds": 20.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

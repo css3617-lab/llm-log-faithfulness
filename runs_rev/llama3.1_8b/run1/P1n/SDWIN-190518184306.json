@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-04 20:43:13: First malicious event detected on WORKSTATION5\n* 2020-09-04 20:43:14: Multiple events detected on WORKSTATION5, indicating a possible malware infection\n* 2020-09-04 20:43:17: Malicious events detected on MORDORDC, including DNS queries and suspicious process activity\n* 2020-09-04 20:43:27: PowerShell events detected on WORKSTATION5, indicating possible lateral movement\n* 2020-09-04 20:43:31: WmiPrvSE.exe events detected on MORDORDC, indicating possible malware activity\n* 2020-09-04 20:43:33: DNS queries and network activity detected on MORDORDC\n* 2020-09-04 20:43:35: Multiple events detected on MORDORDC, indicating possible malware infection\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (THESHIRE\\pgustavo)\n* MORDORDC (NT AUTHORITY\\SYSTEM)\n\n**Attack steps:**\n\n1. Initial compromise: WORKSTATION5 was compromised, likely through a phishing email or exploit kit.\n2. Lateral movement: PowerShell was used to execute malicious commands on WORKSTATION5, allowing the attacker to move laterally to MORDORDC.\n3. Malware deployment: WmiPrvSE.exe was deployed on MORDORDC, indicating possible malware activity.\n4. DNS queries: Malicious DNS queries were detected on MORDORDC, indicating possible command and control (C2) communication.\n\n**MITRE ATT&CK techniques:**\n\n* T1059: Command and Control (C2) - Malicious DNS queries detected on MORDORDC\n* T1053: Scheduled Task/Job - PowerShell events detected on WORKSTATION5\n* T1055: Process Injection - WmiPrvSE.exe events detected on MORDORDC\n* T1056: Input Capture - Malicious process activity detected on MORDORDC\n\n**Indicators:**\n\n* Process names: WmiPrvSE.exe, sppsvc.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\n* IP addresses: 172.18.38.5, 40.90.4.205\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n* Review PowerShell event logs on WORKSTATION5 for suspicious activity\n* Investigate WmiPrvSE.exe events on MORDORDC for possible malware activity\n* Review DNS query logs on MORDORDC for malicious activity\n* Check for suspicious process activity on MORDORDC\n* Review system logs for any signs of lateral movement or malware deployment",
+ "input_tokens": 25543,
+ "output_tokens": 643,
+ "seconds": 17.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

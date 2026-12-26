@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** Uncertain \u2013 the activity consists of legitimate Windows system processes (Explorer, cmd, reg, PowerShell) interacting with registry keys and user\u2011assist data. No clear malicious payload or persistence mechanism is observed.  \n**Timeline:**  \n- 11:28:08 \u2013 System log clear (Event 1102) and service restart (Event 104). [E0001, E0002]  \n- 11:28:09 \u2013 svchost writes EventLog data; Explorer opens registry keys. [E0003, E0004, E0005]  \n- 11:28:10 \u2013 Multiple file\u2011access events: conhost, cmd, PowerShell, reg, InputApp, and svchost. These are standard Explorer\u2011initiated launches. [E0006\u2011E0014]  \n- 11:28:11 \u2013 User \u201cwardog\u201d runs `reg query` to read `HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer\\svcVersion`. The query is performed via cmd \u2192 reg.exe; several security\u2011related events (4688, 4690, 4658, 4656, 4663, 4689) log the command execution and registry access. [E0017\u2011E0038]  \n- 11:28:12 \u2013 Additional PowerShell accesses from Explorer (events 10, 13). No execution of scripts or commands. [E0040\u2011E0042]  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5.  \n- Account: WORKSTATION5\\wardog.  \n\n**Attack steps:** None detected. The sequence is typical of a user inspecting IE version via the registry. No evidence of lateral movement, persistence, or data exfiltration.  \n\n**MITRE ATT&CK techniques:**  \n- T1053.003 \u2013 Scheduled Task/Job: Not observed \u2013 no scheduled task creation. [not observed]  \n- T1055 \u2013 Process Injection: No evidence of injection or unusual access masks. [not observed]  \n- T1012 \u2013 Query Registry: Executed by wardog to read IE svcVersion. [E0017\u2011E0038]  \n- T1059.003 \u2013 PowerShell: PowerShell processes launched, but no cmdlets executed. [E0011, E0040\u2011E0042]  \n- T1106 \u2013 Native API: reg.exe used for registry queries. [E0019, E0020, E0021, E0035]  \n\n**Indicators:**  \n- Process names: `cmd.exe`, `reg.exe`, `powershell.exe`, `svchost.exe`, `conhost.exe`, `Explorer.EXE`. [E0006\u2011E0014, E0017\u2011E0019, E0020\u2011E0022]  \n- Registry key accessed: `HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer\\svcVersion`. [E0017\u2011E0033]  \n- Hashes of reg.exe: SHA1=EB3B03616EEE42F16D0703F64DE23E7E34FE8524, MD5=601BDDF7691C5AF626A5719F1D7E35F1, SHA256=4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354. [E0019]  \n- No IP addresses or external connections.  \n\n**Recommended checks:**  \n1. Verify that the `svcVersion` value has not been tampered with. Compare current value with known baseline. [E0017\u2011E0033]  \n2. Ensure that the `reg.exe` binary has not been replaced; check file integrity against system hashes. [E0019]  \n3. Monitor for repeated unauthorized registry reads or modifications by `wardog`. [E0017\u2011E0038]  \n4. Confirm that PowerShell execution policy remains restrictive; no scripts were run during this window. [E0011, E0040\u2011E0042]  \n5. Check for any other accounts or processes performing similar registry queries in the future. [not observed]",
+ "input_tokens": 5041,
+ "output_tokens": 888,
+ "seconds": 21.7,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

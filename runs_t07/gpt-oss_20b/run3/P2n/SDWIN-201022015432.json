@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022015432",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** malicious  \n\n**Timeline:**  \n- 01:54:20 \u2013 Security log cleared (E0001) and system reboot (E0002).  \n- 01:54:21 \u2013 PowerShell is launched from Explorer (E0007); Explorer and RuntimeBroker interact with registry (E0005\u2011E0009).  \n- 01:54:22 \u2013 `cmstp.exe` is executed via PowerShell (`/s \u2026inf`), indicating a UAC\u2011bypass technique (E0046\u2013E0049).  \n- 01:54:23 \u2013 `cmstp.exe` loads a large set of DLLs and writes tracing keys (E0050\u2011E0089).  \n- 01:54:23.975 \u2013 `cmstp.exe` spawns `cmd.exe` under DllHost (E0166\u2011E0169).  \n- 01:54:24 \u2013 PowerShell and cmd download content from GitHub (E0042\u2011E0045) and execute it.  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5 (E0001\u2011E0169).  \n- User: wardog (E0046, E0116, E0165, E0167).  \n\n**Attack steps:**  \n1. PowerShell is invoked from Explorer, establishing a foothold (E0007).  \n2. PowerShell downloads a malicious `.inf` file from `raw.githubusercontent.com` (E0042\u2011E0045).  \n3. `cmstp.exe` runs the `.inf` with `/s`, triggering a UAC bypass (E0046\u2011E0049).  \n4. `cmstp.exe` loads numerous system DLLs, writes registry tracing keys, and creates a new DLL host process (E0050\u2011E0089).  \n5. The DLL host spawns `cmd.exe` and executes the downloaded payload (E0166\u2011E0169).  \n6. The payload likely installs persistence via registry and performs further actions (inferred from registry writes and DLL loads).  \n\n**MITRE ATT&CK techniques:**  \n- T1059.001 \u2013 PowerShell execution [E0007].  \n- T1071.001 \u2013 HTTP/HTTPS communication to GitHub [E0042\u2011E0045].  \n- T1110 \u2013 Brute force (not observed).  \n- T1546.011 \u2013 User\u2011Account Control (UAC) Bypass via `cmstp.exe` [E0046\u2011E0049].  \n- T1055 \u2013 Process Injection (DLL loading by cmstp/dllhost) [E0050\u2011E0089].  \n- T1053 \u2013 Scheduled Task/Job (not observed).  \n\n**Indicators:**  \n- Process names: `powershell.exe`, `cmstp.exe`, `cmd.exe`, `dllhost.exe`.  \n- File paths: `C:\\ProgramData\\T1218.003_uacbypass.inf`, `C:\\ProgramData\\Microsoft\\Windows Defender\\Scans\\History\\Store\\5528BCFA35E9B8028BD7AF66EF7497F1`.  \n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Tracing\\CMSTP`, `HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\cmmgr32.exe`.  \n- IP addresses: 140.82.113.3, 151.101.248.133 (GitHub) [E0044\u2011E0045].  \n- Hashes: `6391B1B331AF29C25DD8E187E08E733746E078108131E3FD44979E0DA1EA2CEB` (cmstp), `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` (cmd).  \n\n**Recommended checks:**  \n- Verify presence of the `.inf` file and any related registry keys.  \n- Inspect `cmstp.exe` execution logs for UAC bypass attempts.  \n- Scan for persistence mechanisms such as scheduled tasks or service modifications.  \n- Review network traffic for connections to GitHub or other external hosts.  \n- Run malware scan on the affected machine and surrounding hosts.  \n\n*All statements are directly supported by the listed event identifiers.*",
+ "input_tokens": 25924,
+ "output_tokens": 946,
+ "seconds": 29.3,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 71,
+ "done_reason": "stop"
+}

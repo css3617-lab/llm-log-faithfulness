@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 16:16:10: Initial event log entry indicating a RuntimeBroker.exe process was started on WORKSTATION6.\n* 16:16:11: A svchost.exe process was started, targeting the Tcpip\\Parameters registry key.\n* 16:16:24: A series of svchost.exe events were logged, targeting various registry keys and DLLs.\n* 16:16:39: OfficeC2RClient.exe was started, and a series of events were logged indicating it was loading various DLLs and registry keys.\n* 16:16:43: A login event was logged on MORDORDC, indicating a potential lateral movement attempt.\n* 16:16:50: OfficeC2RClient.exe continued to load DLLs and registry keys.\n* 16:16:54: A svchost.exe process was started, targeting the Group Policy Service Instances registry key.\n* 16:16:57: PowerShell events were logged on WORKSTATION5, indicating potential malicious activity.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* WORKSTATION5\n\n**Attack steps:**\n\n1. Initial exploitation of a vulnerability on WORKSTATION6, resulting in the start of a RuntimeBroker.exe process.\n2. Lateral movement to MORDORDC, where a login event was logged.\n3. OfficeC2RClient.exe was started on WORKSTATION6, loading various DLLs and registry keys.\n4. PowerShell events were logged on WORKSTATION5, indicating potential malicious activity.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (RuntimeBroker.exe)\n* T1212: Exploitation of Vulnerability (svchost.exe)\n* T1213: Accessing Local Resources (OfficeC2RClient.exe)\n* T1214: User and Entity Behavior Analytics (PowerShell events on WORKSTATION5)\n* T1215: Lateral Movement (login event on MORDORDC)\n\n**Indicators:**\n\n* Process names: RuntimeBroker.exe, svchost.exe, OfficeC2RClient.exe\n* File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\n* IP addresses: 172.18.38.5 (MORDORDC)\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the event logs on WORKSTATION6 and MORDORDC for any additional suspicious activity.\n2. Investigate the PowerShell events on WORKSTATION5 to determine the source of the malicious activity.\n3. Review the system configuration and security settings on all affected hosts to ensure they are up-to-date and secure.\n4. Consider implementing additional security measures, such as network segmentation and monitoring, to prevent future attacks.\n\n**Rules:**\n\n1. Monitor for RuntimeBroker.exe and svchost.exe processes on WORKSTATION6 and MORDORDC [E0001, E0003].\n2. Monitor for OfficeC2RClient.exe processes on WORKSTATION6 [E0020].\n3. Monitor for PowerShell events on WORKSTATION5 [E0149-E0153].\n4. Monitor for login events on MORDORDC [E0113].",
+ "input_tokens": 23556,
+ "output_tokens": 735,
+ "seconds": 16.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

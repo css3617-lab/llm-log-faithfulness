@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 16:16:10: The incident begins with a RuntimeBroker.exe process starting on WORKSTATION6.\n* 16:16:24: A series of sysmon events indicate that svchost.exe is accessing various registry keys, including those related to Windows Error Reporting and Windows Update.\n* 16:16:39: OfficeC2RClient.exe is launched, and it starts loading various DLLs, including kernel32.dll, shell32.dll, and win32u.dll.\n* 16:16:40: OfficeC2RClient.exe continues to load DLLs, including cfgmgr32.dll, bcrypt.dll, and crypt32.dll.\n* 16:16:43: A logon attempt is made to MORDORDC, and then a series of access attempts are made to various shares on MORDORDC.\n* 16:16:50: OfficeC2RClient.exe continues to load DLLs, including winhttp.dll, mswsock.dll, and winnsi.dll.\n* 16:16:54: svchost.exe accesses the HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances registry key.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* The OfficeC2RClient.exe process is running on WORKSTATION6, and it is attempting to access various registry keys and DLLs.\n* The svchost.exe process is running on MORDORDC, and it is accessing the HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances registry key.\n\n**Attack steps:**\n\n* The initial payload appears to be the RuntimeBroker.exe process, which is used to launch OfficeC2RClient.exe.\n* OfficeC2RClient.exe is then used to load various DLLs, including those related to Windows Update and Windows Error Reporting.\n* The OfficeC2RClient.exe process is also used to access various registry keys, including those related to Windows Update and Windows Error Reporting.\n* The svchost.exe process on MORDORDC is used to access the HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances registry key.\n\n**MITRE ATT&CK techniques:**\n\n* T1022: Known to be a payload dropper\n* T1055: Available from external source\n* T1059: Known to be a DLL loader\n* T1071: Known to be a registry key access\n* T1140: Known to be a DLL loading technique\n\n**Indicators:**\n\n* RuntimeBroker.exe\n* OfficeC2RClient.exe\n* svchost.exe\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances\n* DLLs loaded by OfficeC2RClient.exe (e.g. kernel32.dll, shell32.dll, win32u.dll, cfgmgr32.dll, bcrypt.dll, crypt32.dll)\n\n**Recommended checks:**\n\n* Review the OfficeC2RClient.exe process on WORKSTATION6 to determine the source of the payload.\n* Review the svchost.exe process on MORDORDC to determine the purpose of accessing the HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances registry key.\n* Check for any suspicious DLLs loaded by OfficeC2RClient.exe.\n\n**Rules:**\n\n* Block the RuntimeBroker.exe process on WORKSTATION6 [E0001]\n* Block the OfficeC2RClient.exe process on WORKSTATION6 [E0020]\n* Block the svchost.exe process on MORDORDC from accessing the HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances registry key [E0147]",
+ "input_tokens": 23556,
+ "output_tokens": 779,
+ "seconds": 30.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

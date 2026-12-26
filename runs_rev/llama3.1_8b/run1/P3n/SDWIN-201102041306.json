@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:12:57:963 - Multiple events occur, indicating potential malicious activity\n* 04:13:00:010 - Sysmon events indicate potential process injection\n* 04:13:01:072 - Sysmon events indicate potential registry access\n* 04:13:01:576 - Sysmon events indicate potential DLL loading\n* 04:13:03:806 - Security event indicates potential privilege escalation\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Accounts: Not specified\n\n**Attack steps:**\n\n* Potential process injection (E0010, E0011)\n* Potential registry access (E0012, E0013)\n* Potential DLL loading (E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034)\n* Potential privilege escalation (E0036)\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0010, E0011)\n* T1060: Registry Key/Value Modification (E0012, E0013)\n* T1052: DLL Injection (E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034)\n* T1546: Network Service Scanning (E0036)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, conhost.exe, explorer.exe\n* File paths: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe, C:\\windows\\Explorer.EXE, C:\\windows\\system32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA\n* IP addresses: Not specified\n* Hashes: Not specified\n\n**Recommended checks:**\n\n* Review process injection and registry access events\n* Investigate DLL loading and potential privilege escalation\n* Check for suspicious network activity\n\n**Rules:**\n\n* Monitor process injection events [E0010, E0011]\n* Monitor registry access events [E0012, E0013]\n* Monitor DLL loading events [E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034]\n* Monitor privilege escalation events [E0036]",
+ "input_tokens": 4383,
+ "output_tokens": 583,
+ "seconds": 6.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

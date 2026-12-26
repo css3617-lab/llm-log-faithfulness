@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 07:30:42: PsExec.exe is executed from the user's Downloads directory.\n* 2020-10-19 07:30:42: PsExec.exe loads several Windows system DLLs, indicating that it is interacting with the Windows API.\n* 2020-10-19 07:30:46: PsExec.exe loads and executes reg.exe, which is a legitimate Windows tool, but is being used to save sensitive registry information.\n* 2020-10-19 07:30:46: PsExec.exe loads and executes conhost.exe, which is a legitimate Windows tool, but is being used to establish a named pipe.\n\n**Affected hosts and accounts:**\n\n* Affected host: WORKSTATION5\n* Affected user: wardog\n\n**Attack steps:**\n\n1. PsExec.exe is executed from the user's Downloads directory, indicating that the user has downloaded and executed a malicious file.\n2. PsExec.exe loads several Windows system DLLs, indicating that it is interacting with the Windows API.\n3. PsExec.exe loads and executes reg.exe, which is a legitimate Windows tool, but is being used to save sensitive registry information.\n4. PsExec.exe loads and executes conhost.exe, which is a legitimate Windows tool, but is being used to establish a named pipe.\n\n**MITRE ATT&CK techniques:**\n\n* T1106: Executing a Hooking Script: PsExec.exe is being used to execute reg.exe and conhost.exe, which are legitimate Windows tools, but are being used in a malicious manner.\n* T1218: File Transfer: PsExec.exe is transferring files to the affected host, specifically reg.exe and conhost.exe.\n\n**Indicators:**\n\n* Process names: PsExec.exe, reg.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe\n* Registry keys: HKLM\\security\\policy\\secrets\n\n**Recommended checks:**\n\n* Investigate the source of the PsExec.exe file and determine how it was executed on the affected host.\n* Review the registry keys that were modified by reg.exe to determine if any sensitive information was compromised.\n* Review the network traffic to determine if any data was transferred between the affected host and any other systems.\n\n**Rules:**\n\n* Monitor for execution of PsExec.exe and reg.exe from the user's Downloads directory.\n* Monitor for modification of sensitive registry keys, specifically HKLM\\security\\policy\\secrets.\n* Monitor for network traffic between the affected host and any other systems.",
+ "input_tokens": 26554,
+ "output_tokens": 548,
+ "seconds": 25.4,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

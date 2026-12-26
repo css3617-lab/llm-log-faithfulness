@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: **malicious**\n\nThe incident appears to be a malicious activity, likely a reconnaissance or lateral movement attempt, on the system DESKTOP-CQF82L6. The events suggest that the system is being accessed by an unknown entity, which is loading various DLLs, accessing system registry keys, and making network connections.\n\nTimeline:\nThe incident occurred on 2022-07-05 at 02:00:36.\n\nAffected hosts and accounts:\nThe incident is limited to the system DESKTOP-CQF82L6, and the user account pedro is involved.\n\nAttack steps:\n1. The attacker loaded various DLLs, including kernel32.dll, msvcrt.dll, and ole32.dll, which are likely used for lateral movement and privilege escalation.\n2. The attacker accessed system registry keys, including HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData.\n3. The attacker made network connections, including to ntp.msn.com and api.edgeoffer.microsoft.com.\n\nMITRE ATT&CK techniques:\n1. **T1055: Process Injection**: The attacker loaded DLLs into the process C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe.\n2. **T1053: Scheduled Task/Job**: The attacker accessed system registry keys, which could be used to create scheduled tasks or jobs.\n3. **T1021: Remote Services**: The attacker made network connections, which could be used for lateral movement or data exfiltration.\n\nIndicators:\n1. Process names: dllhost.exe, msedge.exe\n2. File paths: C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe, C:\\Windows\\SysWOW64\\dllhost.exe\n3. Registry keys: HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\n4. IP addresses: Not observed\n\nRecommended checks:\n1. Review system logs for any suspicious activity.\n2. Check the system for any new or suspicious DLLs or registry keys.\n3. Verify that the user account pedro has the necessary permissions to access the system registry keys.\n\nRules:\n1. **Rule 1**: Block any process attempts to load DLLs into the process C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe [E0012, E0040].\n2. **Rule 2**: Alert on any access to system registry keys, especially HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData [E0001, E0021].\n3. **Rule 3**: Block any network connections to ntp.msn.com and api.edgeoffer.microsoft.com [E0075].",
+ "input_tokens": 24936,
+ "output_tokens": 626,
+ "seconds": 29.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

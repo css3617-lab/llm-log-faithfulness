@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200918145959",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident is classified as malicious.\n\n**Timeline:**\nThe incident started on 2020-09-18 at 19:00:01.744 with the first event (E0001) on WORKSTATION5.theshire.local. The malicious activity continued on MORDORDC.theshire.local from 19:00:13.804 to 19:00:54.854.\n\n**Affected hosts and accounts:**\nWORKSTATION5.theshire.local, WORKSTATION6.theshire.local, and MORDORDC.theshire.local were affected. The accounts involved were LOCAL SERVICE and MORDORDC$.\n\n**Attack steps:**\nThe attack involved a series of PowerShell commands that attempted to install and configure various Windows features, including DNS, AD-Domain-Services, and RSAT-ADDS-Tools. The commands also created aliases for various CIM cmdlets.\n\n**MITRE ATT&CK techniques:**\n1. **T1189: Taint Scheduling**: The attackers used PowerShell to schedule tasks and execute commands.\n2. **T1210: Exploit Local Elevation of Privilege**: The attackers attempted to elevate their privileges using PowerShell cmdlets.\n3. **T1212: Exploit Local Security Authority Subsystem Service (LSASS)**: The attackers used PowerShell to interact with LSASS.\n4. **T1213: Accessing Local Resources**: The attackers accessed local resources, including files and registry keys.\n5. **T1214: Accessing Local Security Settings**: The attackers accessed local security settings, including Windows Defender settings.\n\n**Indicators:**\n1. PowerShell commands: `ConvertFrom-StringData`, `Import-LocalizedData`, `Import-Module`, `Get-Module`, `Export-ModuleMember`, `Set-Alias`\n2. File paths: `C:\\windows\\System32\\svchost.exe`, `C:\\Program Files\\WindowsPowerShell\\Modules\\xNetworking\\DscResources\\MSFT_xDNSServerAddress\\MSFT_xDNSServerAddress.psm1`\n3. Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`\n4. IP addresses: `172.18.39.5` and `172.18.38.5`\n\n**Recommended checks:**\n1. Review PowerShell command history and logs for suspicious activity.\n2. Verify the integrity of installed Windows features and PowerShell modules.\n3. Check for any unauthorized changes to local security settings or Windows Defender settings.\n4. Monitor for any suspicious network activity, including unusual IP address connections.\n\n**Rules:**\n1. Monitor for PowerShell commands with suspicious arguments [E0012, E0021].\n2. Detect PowerShell commands that attempt to access local resources [E0044].\n3. Monitor for PowerShell commands that interact with LSASS [E0156].\n4. Detect PowerShell commands that access local security settings [E0157].",
+ "input_tokens": 17524,
+ "output_tokens": 598,
+ "seconds": 25.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

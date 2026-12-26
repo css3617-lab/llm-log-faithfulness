@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201019232515",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A056",
+   "indicator": "nt.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A209",
+   "indicator": "ssPICLI.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 25713,
+ "output_tokens": 111,
+ "seconds": 5.6,
+ "thinking_chars": 303,
+ "done_reason": "stop"
+}

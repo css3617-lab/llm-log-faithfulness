@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 08:45:31: Initial suspicious activity detected, with multiple events related to PowerShell execution and registry modifications.\n* 2020-10-21 08:45:32-08:45:35: PowerShell continues to execute, loading various DLLs and accessing system certificates.\n* 2020-10-21 08:45:35-08:45:41: PowerShell executes multiple commands, including modifying system services and accessing sensitive system areas.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog (SubjectUserName in EventID 4688)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected, with multiple events related to PowerShell execution and registry modifications.\n2. PowerShell continues to execute, loading various DLLs and accessing system certificates.\n3. PowerShell executes multiple commands, including modifying system services and accessing sensitive system areas.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001 Command and Scripting Interpreter: PowerShell. Adversaries may abuse PowerShell commands and scripts for execution.\n* T1543.003 Create or Modify System Process: Windows Service. Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence.\n* T1548 Abuse Elevation Control Mechanism. Adversaries may circumvent mechanisms designed to control privilege elevation to gain higher-level permissions.\n* T1569.002 System Services: Service Execution. Adversaries may abuse the Windows service control manager to execute malicious commands or payloads.\n* T1574.011 Hijack Execution Flow: Services Registry Permissions Weakness. Adversaries may execute their own malicious payloads by hijacking the Registry entries used by services.\n\n**Indicators:**\n\n* Process names: powershell.exe, sc.exe, svchost.exe, cmd.exe\n* File paths: C:\\windows\\Explorer.EXE, C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\system32\\sc.exe, C:\\windows\\system32\\svchost.exe, C:\\windows\\system32\\cmd.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\{1NP14R77-02R7-4R5Q-O744-2RO1NR5198O7}\\JvaqbjfCbjreFuryy\\i1.0\\cbjrefuryy.rkr\n* IP addresses: None\n* Hashes: Various DLL hashes loaded by PowerShell\n\n**Recommended checks:**\n\n1. Review system logs for similar suspicious activity.\n2. Investigate the registry modifications made by PowerShell.\n3. Check for any suspicious system services or processes.\n4. Verify the integrity of system files and DLLs.\n\n**Rules:**\n\n1. Monitor for PowerShell execution with suspicious arguments [E0012, E0041].\n2. Detect registry modifications made by PowerShell [E0013, E0022].\n3. Identify suspicious system services or processes [E0014, E0015].\n4. Monitor for elevation of privilege attempts [E0016, E0017].",
+ "input_tokens": 24868,
+ "output_tokens": 709,
+ "seconds": 15.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: Initial suspicious activity detected on WORKSTATION5, with multiple events related to Sysmon and Explorer.exe.\n* 2020-10-20 02:46:44: Multiple events related to process creation and access, including cmd.exe, conhost.exe, and svchost.exe.\n* 2020-10-20 02:46:54: Events related to Sysmon and svchost.exe, with multiple access attempts.\n* 2020-10-20 02:47:00: Continued suspicious activity, with multiple events related to svchost.exe and cmd.exe.\n* 2020-10-20 02:47:08: Final events related to reg.exe, with multiple access attempts and image loading.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events related to Sysmon and Explorer.exe.\n2. Multiple events related to process creation and access, including cmd.exe, conhost.exe, and svchost.exe.\n3. Events related to Sysmon and svchost.exe, with multiple access attempts.\n4. Continued suspicious activity, with multiple events related to svchost.exe and cmd.exe.\n5. Final events related to reg.exe, with multiple access attempts and image loading.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0011, E0012, E0013, E0014, E0015, E0016, E0017, E0018, E0021, E0025, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058)\n* T1053: Scheduled Task/Job (E0035, E0036)\n* T1055: Process Injection (E0049, E0050, E0051)\n* T1056: API Hooking (E0047, E0048, E0049, E0050, E0051)\n* T1057: Scheduled Task/Job (E0035, E0036)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, conhost.exe, svchost.exe, Explorer.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the event logs for further suspicious activity.\n* Investigate the user account \"wardog\" for any potential malicious activity.\n* Check the system for any scheduled tasks or jobs that may be related to the attack.\n* Review the system for any API hooking or process injection activity.\n* Check the system for any suspicious files or registry keys.",
+ "input_tokens": 6528,
+ "output_tokens": 767,
+ "seconds": 9.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

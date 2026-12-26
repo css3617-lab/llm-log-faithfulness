@@ -1,0 +1,33 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201009183000",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A007",
+   "indicator": "Edge.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A047",
+   "indicator": "Cortana.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A051",
+   "indicator": "secur32.dll",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A123",
+   "indicator": "C:\\Windows\\System32\\wlrmdr.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: UNSUPPORTED\n4: SUPPORTED",
+ "input_tokens": 23051,
+ "output_tokens": 20,
+ "seconds": 7.2,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

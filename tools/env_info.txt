@@ -1,0 +1,98 @@
+=== ollama --version === 
+ollama version is 0.40.26
+=== ollama list === 
+NAME           ID              SIZE      MODIFIED   
+llama3.1:8b    46e0c10c039e    4.9 GB    3 days ago    
+gpt-oss:20b    f38aa0c53da5    13 GB     3 days ago    
+=== ollama show gpt-oss:20b === 
+  Model
+    architecture        gpt-oss    
+    parameters          20.9B      
+    context length      131072     
+    embedding length    2880       
+    quantization        MXFP4      
+    requires            0.30.0     
+    template source     harmony    
+
+  Capabilities
+    completion     
+    tools          
+    thinking       
+        levels     low, medium, high    
+        default    medium               
+
+  Parameters
+    temperature    1    
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+=== ollama show llama3.1:8b === 
+  Model
+    architecture        llama          
+    parameters          8.0B           
+    context length      131072         
+    embedding length    4096           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion    
+    tools         
+
+  Parameters
+    stop    "<|start_header_id|>"    
+    stop    "<|end_header_id|>"      
+    stop    "<|eot_id|>"             
+
+  License
+    LLAMA 3.1 COMMUNITY LICENSE AGREEMENT            
+    Llama 3.1 Version Release Date: July 23, 2024    
+    ...                                              
+
+=== nvidia-smi === 
+Sat Dec 26 16:33:02 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.14                 KMD Version: 621.14        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090      WDDM  |   00000000:1A:00.0 Off |                  N/A |
+| 54%   42C    P8             25W /  350W |       0MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA GeForce RTX 3090      WDDM  |   00000000:68:00.0  On |                  N/A |
+| 58%   55C    P0             62W /  350W |     943MiB /  24576MiB |      2%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    1   N/A  N/A             324    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    1   N/A  N/A            2576    C+G   ..._pzs8sxrjxfjjc\app\claude.exe      N/A      |
+|    1   N/A  N/A            9020    C+G   ...App_cw5n1h2txyewy\LockApp.exe      N/A      |
+|    1   N/A  N/A            9796    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    1   N/A  N/A           10228    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    1   N/A  N/A           10232    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    1   N/A  N/A           11236    C+G   ...KakaoTalk\bin\KakaoTalkUI.exe      N/A      |
+|    1   N/A  N/A           12508    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    1   N/A  N/A           15064    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    1   N/A  N/A           15912    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    1   N/A  N/A           15984    C+G   ....0.4402.78\msedgewebview2.exe      N/A      |
+|    1   N/A  N/A           16168    C+G   C:\Windows\explorer.exe               N/A      |
+|    1   N/A  N/A           18180    C+G   ...t\Edge\Application\msedge.exe      N/A      |
+|    1   N/A  N/A           18616    C+G   ...SnippingTool\SnippingTool.exe      N/A      |
+|    1   N/A  N/A           21072    C+G   ...IA App\CEF\NVIDIA Overlay.exe      N/A      |
+|    1   N/A  N/A           24012    C+G   ...yb3d8bbwe\WindowsTerminal.exe      N/A      |
+|    1   N/A  N/A           25460    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    1   N/A  N/A           25880    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    1   N/A  N/A           26644    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+INFO_DONE 

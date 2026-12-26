@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-02 01:43:45: First event (E0001) indicating a suspicious activity on WORKSTATION5.\n* 2020-09-02 01:43:50: Multiple events (E0002-E0019) indicating a malicious executable (MoveWMI.exe) is being loaded and executed on WORKSTATION5.\n* 2020-09-02 01:43:50: Events (E0020-E0039) indicating the malicious executable is loading various system files.\n* 2020-09-02 01:43:50: Events (E0040-E0059) indicating the malicious executable is interacting with WMI and loading various system files.\n* 2020-09-02 01:43:50: Events (E0060-E0079) indicating the malicious executable is interacting with WMI and loading various system files on WORKSTATION6.\n* 2020-09-02 01:43:51: Events (E0080-E0099) indicating the malicious executable is interacting with WMI and loading various system files on WORKSTATION6.\n* 2020-09-02 01:43:51: Events (E0100-E0119) indicating the malicious executable is executing on WORKSTATION5.\n* 2020-09-02 01:44:00: Events (E0130-E0139) indicating the malicious executable is interacting with WMI and loading various system files on WORKSTATION6.\n* 2020-09-02 01:44:05: Events (E0140-E0149) indicating the malicious executable is interacting with WMI and loading various system files on WORKSTATION6.\n* 2020-09-02 01:44:10: Events (E0150-E0159) indicating the malicious executable is interacting with WMI and loading various system files on WORKSTATION6.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. The malicious executable (MoveWMI.exe) is executed on WORKSTATION5.\n2. The executable loads and interacts with WMI, loading various system files.\n3. The executable interacts with WMI and loads various system files on WORKSTATION6.\n4. The executable executes on WORKSTATION5, interacting with WMI and loading various system files.\n5. The executable interacts with WMI and loads various system files on WORKSTATION6.\n\n**MITRE ATT&CK techniques:**\n\n* T1047: Windows Management Instrumentation (WMI) abuse\n* T1053.005: Scheduled Task/Job: Scheduled Task\n* T1490: Inhibit System Recovery\n* T1531: Account Access Removal\n* T1546.003: Event Triggered Execution: Windows Management Instrumentation Event Subscription\n\n**Indicators:**\n\n* MoveWMI.exe (malicious executable)\n* Various system files loaded by the malicious executable (e.g. kernel32.dll, user32.dll, gdi32.dll)\n* WMI interactions (e.g. E0002-E0019, E0040-E0059, E0060-E0079)\n* Network connections (e.g. E0125-E0134)\n\n**Recommended checks:**\n\n1. Review the system files loaded by the malicious executable to determine if any are malicious.\n2. Investigate the WMI interactions to determine if any are malicious.\n3. Review the network connections to determine if any are malicious.\n4. Check for any scheduled tasks or jobs that may be related to the malicious executable.\n5. Check for any system recovery or backup settings that may be affected by the malicious executable.\n\n**Rules:**\n\n1. Monitor for suspicious WMI interactions (e.g. E0002-E0019, E0040-E0059, E0060-E0079).\n2. Monitor for suspicious system file loads (e.g. E0020-E0039).\n3. Monitor for suspicious network connections (e.g. E0125-E0134).\n4. Monitor for suspicious scheduled tasks or jobs.\n5. Monitor for suspicious system recovery or backup settings.",
+ "input_tokens": 26277,
+ "output_tokens": 889,
+ "seconds": 17.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

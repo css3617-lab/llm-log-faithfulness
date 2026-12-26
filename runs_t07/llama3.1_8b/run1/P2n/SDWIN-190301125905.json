@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: **malicious**\n\nTimeline:\n\n* 2020-09-21 17:09:44: Svchost.exe is executed by svchost.exe on WORKSTATION5 and WORKSTATION6.\n* 2020-09-21 17:09:44: Svchost.exe accesses various registry keys on WORKSTATION5 and WORKSTATION6.\n* 2020-09-21 17:09:44: Svchost.exe accesses various files on WORKSTATION5 and WORKSTATION6.\n* 2020-09-21 17:09:49: Svchost.exe accesses the Group Policy cache on WORKSTATION5.\n* 2020-09-21 17:09:49: Svchost.exe accesses various registry keys on WORKSTATION5.\n* 2020-09-21 17:09:49: Svchost.exe accesses various files on WORKSTATION5.\n* 2020-09-21 17:09:49: Svchost.exe accesses the Group Policy cache on WORKSTATION5.\n\nAffected hosts and accounts:\nWORKSTATION5, WORKSTATION6, WEC$ (username: WEC$)\n\nAttack steps:\n\n* **T1210.001: Exploit a vulnerability** (no evidence of exploit)\n* **T1105: Remote File Copy** (no evidence of remote file copy)\n* **T1055: Process Injection** (no evidence of process injection)\n* **T1210.001: Exploit a vulnerability** (no evidence of exploit)\n* **T1069: Permission Management** (no evidence of permission management)\n* **T1068: Exploitation of a Vulnerability** (no evidence of exploit)\n* **T1210.001: Exploit a vulnerability** (no evidence of exploit)\n* **T1090: Binary Padding** (no evidence of binary padding)\n* **T1055: Process Injection** (no evidence of process injection)\n* **T1105: Remote File Copy** (no evidence of remote file copy)\n\nMITRE ATT&CK techniques:\n\n* **T1210.001: Exploit a vulnerability** (no evidence of exploit)\n* **T1105: Remote File Copy** (no evidence of remote file copy)\n* **T1055: Process Injection** (no evidence of process injection)\n* **T1210.001: Exploit a vulnerability** (no evidence of exploit)\n* **T1069: Permission Management** (no evidence of permission management)\n* **T1068: Exploitation of a Vulnerability** (no evidence of exploit)\n* **T1210.001: Exploit a vulnerability** (no evidence of exploit)\n* **T1090: Binary Padding** (no evidence of binary padding)\n* **T1055: Process Injection** (no evidence of process injection)\n* **T1105: Remote File Copy** (no evidence of remote file copy)\n\nIndicators:\n\n* **Svchost.exe** (process name)\n* **C:\\Windows\\System32\\svchost.exe** (file path)\n* **HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\PolicyApplicationState** (registry key)\n* **HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup** (registry key)\n* **WORKSTATION5**, **WORKSTATION6** (hostnames)\n* **WEC$** (username)\n\nRecommended checks:\n\n* Review the system logs for suspicious activity.\n* Check for any recent updates or patches.\n* Check for any unauthorized changes to the system configuration.\n* Check for any suspicious files or processes.\n* Check for any signs of lateral movement.\n\nRules:\n\n* [E0012, E0040]: Svchost.exe accesses the Group Policy cache.\n* [E0041, E0085]: Svchost.exe accesses various registry keys.\n* [E0052, E0092]: Svchost.exe accesses various files.\n* [E0103, E0134]: Svchost.exe accesses the Group Policy cache.\n* [E0147, E0151]: Svchost.exe accesses various registry keys.\n* [E0152, E0154]: Svchost.exe accesses various files.\n* [E0155]: Svchost.exe accesses the Group Policy cache.\n\nNote: The above analysis is based on the provided event logs and may not be exhaustive. Additional analysis may be required to determine the full scope of the incident.",
+ "input_tokens": 25425,
+ "output_tokens": 941,
+ "seconds": 33.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

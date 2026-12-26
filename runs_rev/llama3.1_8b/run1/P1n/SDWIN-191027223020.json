@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:17:07: Events E0001-E0009 indicate a series of registry access events by OfficeClickToRun.exe, which may be a legitimate process but warrants further investigation.\n* 01:17:16: Events E0010-E0019 indicate a series of security events on MORDORDC, including logon and logoff events, which may be related to a system restart or maintenance.\n* 01:17:16: Events E0020-E0021 indicate a series of security events on MORDORDC, including a command line execution event, which may be related to a system maintenance or update.\n* 01:18:00: Events E0022-E0049 indicate a series of registry access events by svchost.exe on WORKSTATION6, which may be related to a legitimate system process but warrants further investigation.\n* 01:18:13: Events E0090-E0119 indicate a series of process creation and execution events on WORKSTATION5, including the execution of GruntHTTP.exe, which is a known malicious process.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6\n\n**Attack steps:**\n\n* The attacker may have exploited a vulnerability in OfficeClickToRun.exe to gain access to the system.\n* The attacker may have used the compromised system to execute malicious code, including GruntHTTP.exe.\n* The attacker may have used the compromised system to access and modify registry keys, including those related to Delivery Optimization.\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Exploit Public-Facing Application (OfficeClickToRun.exe)\n* T1204 - User Execution (GruntHTTP.exe)\n* T1117 - Speculative Code Execution (possible exploitation of a vulnerability in OfficeClickToRun.exe)\n* T1055 - Process Injection (possible execution of malicious code by svchost.exe)\n\n**Indicators:**\n\n* Process names: OfficeClickToRun.exe, GruntHTTP.exe, svchost.exe\n* File paths: C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe, C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Office, HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0, HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Investigate the OfficeClickToRun.exe process and its registry access events.\n* Investigate the GruntHTTP.exe process and its execution events.\n* Review the system's security logs for any suspicious activity.\n* Check for any malware or viruses on the system.\n* Review the system's configuration and settings to ensure that they are secure and up-to-date.",
+ "input_tokens": 24242,
+ "output_tokens": 609,
+ "seconds": 15.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

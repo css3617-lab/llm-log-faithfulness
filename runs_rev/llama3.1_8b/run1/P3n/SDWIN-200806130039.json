@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:** The incident occurred on September 22, 2020, at approximately 18:10:10.\n\n**Affected hosts and accounts:** The affected hosts are WORKSTATION5, WORKSTATION6, and MORDORDC. The affected account is pgustavo.\n\n**Attack steps:**\n\n1. The attacker executed a malicious process, GruntHTTP.exe, on WORKSTATION5.\n2. The process loaded various DLLs, including logoncli.dll, clbcatq.dll, and activeds.dll.\n3. The process accessed the registry, modifying the ZoneMap settings.\n4. The process accessed the Windows SchCache folder, creating a new file.\n5. The process accessed the Windows System32 folder, loading various DLLs.\n6. The process accessed the Windows System32 folder, loading the kerberos.dll and urlmon.dll DLLs.\n7. The process accessed the Windows System32 folder, loading the propsys.dll DLL.\n8. The process accessed the Windows System32 folder, loading the cryptdll.dll DLL.\n9. The process accessed the Windows System32 folder, loading the sxs.dll DLL.\n10. The process accessed the Windows System32 folder, loading the iertutil.dll DLL.\n\n**MITRE ATT&CK techniques:**\n\n1. T1001.003 Data Obfuscation: Protocol or Service Impersonation. The attacker used the GruntHTTP.exe process to disguise command and control activity.\n2. T1531 Account Access Removal. The attacker interrupted the availability of system and network resources by inhibiting access to accounts utilized by legitimate users.\n\n**Indicators:**\n\n1. Process names: GruntHTTP.exe\n2. File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n3. Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\n4. IP addresses: 172.18.39.5\n5. Hashes: SHA1=059BBC25290E43A80807842771970B90E6CEA596, MD5=B5EA8C9F6543FEA523960FFC0CBCFF1F, SHA256=5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5\n\n**Recommended checks:**\n\n1. Review the Windows SchCache folder for suspicious files.\n2. Review the Windows System32 folder for suspicious DLLs.\n3. Review the registry for suspicious modifications.\n4. Review the Windows Event Logs for suspicious activity.\n\n**Rules:**\n\n1. Monitor for the execution of GruntHTTP.exe on WORKSTATION5. [E0012, E0040]\n2. Monitor for the loading of suspicious DLLs by GruntHTTP.exe. [E0013, E0014, E0015]\n3. Monitor for registry modifications by GruntHTTP.exe. [E0018, E0021]\n4. Monitor for suspicious activity in the Windows SchCache folder. [E0042, E0043]\n5. Monitor for suspicious activity in the Windows System32 folder. [E0091, E0092]",
+ "input_tokens": 12036,
+ "output_tokens": 698,
+ "seconds": 10.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

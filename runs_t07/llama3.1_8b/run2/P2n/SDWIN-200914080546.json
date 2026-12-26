@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-14 12:05:50: First event is logged, indicating a suspicious process (C:\\windows\\System32\\svchost.exe) accessing a registry key (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections)\n* 12:06:00: A series of events are logged, showing a process (C:\\windows\\System32\\svchost.exe) attempting to access various system files and registry keys\n* 12:06:02: Multiple events are logged, indicating a PowerShell script is being executed, creating new processes and accessing system files\n* 12:06:02: A net user command is executed, creating a new user account\n* 12:06:02: Various system files are loaded into memory, including DLLs and EXE files\n* 12:06:02: A WMI (Windows Management Instrumentation) query is executed, accessing system files and registry keys\n* 12:06:02: A series of events are logged, indicating a malicious process (C:\\windows\\System32\\wbem\\WmiPrvSE.exe) is accessing system files and registry keys\n* 12:06:02: A net user command is executed, creating a new user account\n* 12:06:02: Various system files are loaded into memory, including DLLs and EXE files\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6.theshire.local\n* WORKSTATION5.theshire.local\n* THESHIRE\\pgustavo (user account)\n\n**Attack steps:**\n\n1. A malicious process (C:\\windows\\System32\\svchost.exe) accesses a registry key (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections)\n2. A PowerShell script is executed, creating new processes and accessing system files\n3. A net user command is executed, creating a new user account\n4. Various system files are loaded into memory, including DLLs and EXE files\n5. A WMI (Windows Management Instrumentation) query is executed, accessing system files and registry keys\n6. A malicious process (C:\\windows\\System32\\wbem\\WmiPrvSE.exe) accesses system files and registry keys\n7. A net user command is executed, creating a new user account\n\n**MITRE ATT&CK techniques:**\n\n* T1082: System API (multiple events)\n* T1003: OS Credential Dumping (multiple events)\n* T1055: Process Injection (multiple events)\n* T1057: Process Discovery (multiple events)\n* T1084: File and Directory Discovery (multiple events)\n* T1041: Network Device Discovery (multiple events)\n* T1059: Command and Control (multiple events)\n\n**Indicators:**\n\n* C:\\windows\\System32\\svchost.exe\n* C:\\windows\\System32\\wbem\\WmiPrvSE.exe\n* C:\\windows\\System32\\wbem\\WMIC.exe\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* THESHIRE\\pgustavo (user account)\n* various system files (DLLs and EXE files)\n\n**Recommended checks:**\n\n* Review system logs for similar events\n* Investigate the user account THESHIRE\\pgustavo\n* Check for suspicious processes and system files\n* Review system configuration and settings\n\n**Rules:**\n\n* Alert on suspicious processes accessing registry keys (e.g. [E0001, E0003])\n* Alert on PowerShell scripts being executed (e.g. [E0012, E0072])\n* Alert on net user commands being executed (e.g. [E0118, E0121])\n* Alert on system files being loaded into memory (e.g. [E0020, E0079])\n* Alert on WMI queries being executed (e.g. [E0108, E0115])",
+ "input_tokens": 26069,
+ "output_tokens": 831,
+ "seconds": 34.8,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

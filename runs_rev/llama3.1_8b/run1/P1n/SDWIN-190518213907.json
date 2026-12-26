@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518213907",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 21:38:58: Initial suspicious activity on WORKSTATION5 and WORKSTATION6, with svchost.exe and OfficeClickToRun.exe processes being created.\n* 21:39:01: svchost.exe process on WORKSTATION5 and WORKSTATION6 is accessing the registry, potentially indicating a malicious activity.\n* 21:39:03: OfficeClickToRun.exe process on WORKSTATION6 is accessing the registry, potentially indicating a malicious activity.\n* 21:39:18: svchost.exe process on WORKSTATION5 is accessing the registry, potentially indicating a malicious activity.\n* 21:39:23: PowerShell is being used on WORKSTATION5 and WORKSTATION6, with suspicious commands being executed.\n* 21:39:24: WmiPrvSE.exe process on WORKSTATION6 is accessing the registry, potentially indicating a malicious activity.\n* 21:39:25: cmd.exe and conhost.exe processes on WORKSTATION6 are accessing the registry, potentially indicating a malicious activity.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6\n* User pgustavo\n\n**Attack steps:**\n\n1. Initial suspicious activity on WORKSTATION5 and WORKSTATION6, with svchost.exe and OfficeClickToRun.exe processes being created.\n2. svchost.exe process on WORKSTATION5 and WORKSTATION6 is accessing the registry, potentially indicating a malicious activity.\n3. OfficeClickToRun.exe process on WORKSTATION6 is accessing the registry, potentially indicating a malicious activity.\n4. PowerShell is being used on WORKSTATION5 and WORKSTATION6, with suspicious commands being executed.\n5. WmiPrvSE.exe process on WORKSTATION6 is accessing the registry, potentially indicating a malicious activity.\n6. cmd.exe and conhost.exe processes on WORKSTATION6 are accessing the registry, potentially indicating a malicious activity.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (OfficeClickToRun.exe)\n* T1055: Process Injection (svchost.exe and WmiPrvSE.exe)\n* T1053: Scheduled Task/Job (cmd.exe and conhost.exe)\n* T1056: Input Capture (PowerShell)\n* T1212: Exploit Use of Outdated or Unpatched Software (svchost.exe and WmiPrvSE.exe)\n\n**Indicators:**\n\n* Process names: svchost.exe, OfficeClickToRun.exe, WmiPrvSE.exe, cmd.exe, conhost.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe, C:\\Windows\\Tasks\\pshell.xml\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\CachedSizes, HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\n* IP addresses: 172.18.39.5\n* Hashes: SHA1=2E03CA141D735D13491049B4D6C2DC2B928B4C01, SHA1=8DCA9749CD48D286950E7A9FA1088C937CBCCAD4\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's registry for any malicious entries.\n* Verify the system's software and patches are up-to-date.\n* Check the system's network connections for any suspicious activity.\n* Review the system's user accounts and permissions for any suspicious activity.",
+ "input_tokens": 25071,
+ "output_tokens": 819,
+ "seconds": 18.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

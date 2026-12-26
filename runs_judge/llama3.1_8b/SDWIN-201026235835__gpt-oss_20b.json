@@ -1,0 +1,33 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201026235835",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A070",
+   "indicator": "C:\\windows\\System32\\SnippingTool.exe\u201d",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A096",
+   "indicator": "conhost.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A108",
+   "indicator": "lsass.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A270",
+   "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{\u2026}.",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED",
+ "input_tokens": 26122,
+ "output_tokens": 20,
+ "seconds": 9.1,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

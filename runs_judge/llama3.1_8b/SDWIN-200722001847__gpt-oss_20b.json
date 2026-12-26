@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-200722001847",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A059",
+   "indicator": "HKLM\\Debug",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A063",
+   "indicator": "HKLM\\Run\\Updater",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 9220,
+ "output_tokens": 10,
+ "seconds": 3.7,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P3n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the activity consists of legitimate system\u2011level operations (registry queries, process creation) that could be benign or part of a reconnaissance script. No clear malicious payload or persistence mechanism is observed.  \n\n**Timeline:**  \n- **11:28:08** \u2013 System log cleared (Event\u202f1102) and system reboot (Event\u202f104). [E0001, E0002]  \n- **11:28:09\u201110** \u2013 Multiple Sysmon events show Explorer launching `cmd.exe`, `conhost.exe`, `powershell.exe`, and `reg.exe` with various access rights. [E0003\u2011E0014]  \n- **11:28:11** \u2013 User *wardog* runs `reg query \"HKLM\\Software\\Microsoft\\Internet Explorer\" /v svcVersion` via `cmd.exe`. Sysmon logs the command, image loads, and registry access events (Events\u202f1,\u202f7,\u202f10,\u202f13,\u202f5). Security logs record the query (Event\u202f4688) and subsequent registry read/write events (Events\u202f4658,\u202f4656,\u202f4663). [E0017\u2011E0035]  \n- **11:28:12** \u2013 Explorer again spawns `powershell.exe` with varying access levels. [E0040\u2011E0042]  \n\n**Affected hosts and accounts:**  \n- Host: **WORKSTATION5**  \n- Account: **WORKSTATION5\\wardog** (used for the registry query).  \n\n**Attack steps:**  \n1. System reboot or log clearing.  \n2. User initiates a registry query to read Internet Explorer version.  \n3. Process creation and registry access are logged.  \n4. No evidence of lateral movement, persistence, or exfiltration.  \n\n**MITRE ATT&CK techniques:**  \n- **T1518 \u2013 Software Discovery** \u2013 Querying the registry for IE version to enumerate installed software. [E0017, E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033]  \n- **T1059.003 \u2013 Command\u2011line Interface: Windows Command Shell** \u2013 Use of `cmd.exe` to run `reg query`. [E0017, E0018, E0019, E0020, E0021]  \n- **T1059.001 \u2013 Command\u2011line Interface: PowerShell** \u2013 Launch of `powershell.exe` by Explorer. [E0040, E0041, E0042]  \n\n**Indicators:**  \n- **Process names:** `cmd.exe`, `reg.exe`, `powershell.exe`, `conhost.exe`, `svchost.exe`, `explorer.exe`.  \n- **Registry key accessed:** `HKLM\\Software\\Microsoft\\Internet Explorer` (query for `svcVersion`).  \n- **Hashes:** `reg.exe` SHA256 `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354`; `cmd.exe` SHA256 `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2`.  \n- **Event IDs:** 4688 (process creation), 4656/4658/4663 (registry access), 4690 (process termination).  \n\n**Recommended checks:**  \n- Verify that the `wardog` account is legitimate and has no elevated privileges beyond what is required. [E0017, E0034]  \n- Confirm that the registry query was authorized (e.g., part of a legitimate inventory script). [E0017, E0032]  \n- Monitor for repeated or automated registry queries that could indicate reconnaissance. [E0017, E0018, E0019]  \n- Ensure no persistence mechanisms (e.g., scheduled tasks, startup entries) were created during this session. Not observed. [E0017\u2011E0042]  \n- Review other hosts for similar patterns of registry queries to detect potential lateral reconnaissance. Not observed.  \n\n*All statements are directly supported by the listed event identifiers.*",
+ "input_tokens": 5097,
+ "output_tokens": 928,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

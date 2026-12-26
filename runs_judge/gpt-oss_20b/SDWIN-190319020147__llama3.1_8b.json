@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190319020147",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A234",
+   "indicator": "C:\\windows\\System32\\net.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 14215,
+ "output_tokens": 60,
+ "seconds": 3.0,
+ "thinking_chars": 154,
+ "done_reason": "stop"
+}

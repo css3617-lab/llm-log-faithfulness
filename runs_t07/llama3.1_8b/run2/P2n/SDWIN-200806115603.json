@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806115603",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 15:56:07: MORDORDC.theshire.local: A DNS query is made to 64.4.48.201, port 53, from the system.\n* 15:56:08: WORKSTATION6.theshire.local: A Windows Service Host process (svchost.exe) is accessed by a user.\n* 15:56:11: MORDORDC.theshire.local: The DNS query is repeated.\n* 15:56:12: MORDORDC.theshire.local: A Logon attempt is made by WEC$ (a system account).\n* 15:56:14: MORDORDC.theshire.local and WORKSTATION6.theshire.local: Multiple processes (taskhostw.exe and TrustedInstaller.exe) are accessed by the system.\n* 15:56:15: WORKSTATION6.theshire.local: Multiple processes (taskhostw.exe, TrustedInstaller.exe, and TiWorker.exe) are accessed by the system, and several files are accessed.\n\n**Affected hosts and accounts:**\n\n* MORDORDC.theshire.local: The system and WEC$ account.\n* WORKSTATION6.theshire.local: The system and WORKSTATION6$ account.\n\n**Attack steps:**\n\n1. A DNS query is made to an external IP address (64.4.48.201) from MORDORDC.theshire.local.\n2. A Logon attempt is made by WEC$ on MORDORDC.theshire.local.\n3. Multiple processes (taskhostw.exe, TrustedInstaller.exe, and TiWorker.exe) are accessed by the system on WORKSTATION6.theshire.local.\n4. Several files are accessed on WORKSTATION6.theshire.local.\n\n**MITRE ATT&CK techniques:**\n\n* T1132: Data Encoding (DNS query made to 64.4.48.201)\n* T1210: Exploit Public-Facing Service (DNS query made to 64.4.48.201)\n* T1021.002: Open Port/Redirect Client (DNS query made to 64.4.48.201)\n* T1210: Exploit Public-Facing Service (Logon attempt by WEC$ on MORDORDC.theshire.local)\n* T1055: Process Injection (Multiple processes accessed by the system on WORKSTATION6.theshire.local)\n* T1055: Process Injection (Multiple files accessed on WORKSTATION6.theshire.local)\n\n**Indicators:**\n\n* Process names: taskhostw.exe, TrustedInstaller.exe, TiWorker.exe\n* File paths: C:\\Windows\\servicing\\TrustedInstaller.exe, C:\\Windows\\winsxs\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.957_none_5f2e9e6258ea82f2\\TiWorker.exe\n* Registry keys: Not observed\n* IP addresses: 64.4.48.201\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Check the DNS query logs to identify the external IP address and determine the purpose of the query.\n2. Investigate the Logon attempt by WEC$ on MORDORDC.theshire.local.\n3. Analyze the processes and files accessed on WORKSTATION6.theshire.local to determine if any malicious activity is occurring.\n4. Check the system for any signs of malware or unauthorized software installation.\n\n**Rules:**\n\n1. Alert on DNS queries made to external IP addresses [E0001, E0003].\n2. Alert on Logon attempts by system accounts [E0004, E0005].\n3. Alert on processes and files accessed by the system on WORKSTATION6.theshire.local [E0133, E0143].\n4. Alert on security events related to file access and modification [E0145-E0148].",
+ "input_tokens": 25818,
+ "output_tokens": 820,
+ "seconds": 32.0,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

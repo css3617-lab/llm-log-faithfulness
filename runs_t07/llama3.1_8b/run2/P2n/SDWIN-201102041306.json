@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:12:57: Multiple events indicate a process (svchost.exe) is accessing system directories and registry keys.\n* 04:13:00-04:13:01: A series of events show the svchost.exe process interacting with various system processes and registry keys.\n* 04:13:01: A process (powershell.exe) is loaded with a suspicious image (edputil.dll) and interacts with the TCP/IP parameters.\n\n**Affected hosts and accounts:** \nWORKSTATION5, Hostname=WORKSTATION5, User=S-1-5-21-3940915590-64593676-1414006259-500\n\n**Attack steps:**\n\n1. An unknown process (svchost.exe) accesses system directories and registry keys.\n2. The process (svchost.exe) interacts with various system processes and registry keys.\n3. A process (powershell.exe) is loaded with a suspicious image (edputil.dll) and interacts with the TCP/IP parameters.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (E0012, E0013)\n* T1212: Query Registry (E0014, E0015)\n* T1216: Registry Run Keys / Startup Folder (E0016)\n* T1218: File and Directory Discovery (E0019, E0020)\n* T1219: System Service Discovery (E0012, E0013)\n* T1047: Windows Management Instrumentation (WMI) (E0026)\n* T1049: System Network Configuration Discovery (E0032)\n* T1053: Scheduled Task/Job (not observed)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe\n* File paths: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe, C:\\windows\\Explorer.EXE, C:\\windows\\system32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\{1NP14R77-02R7-4R5Q-O744-2RO1NR5198O7}\\JvaqbjfCbjreFuryy\\i1.0\\cbjrefuryy.rkr\n* Hashes: SHA1=13D34F2596A43A2467CFC901CEEBE8457B7F195F, MD5=85B87A7B4F529EC541818C241B8C0F43, SHA256=2505CBAB7459C0ECD8EDDCD3E2C09827B08D718BAF197AB24BB4E69B3948A27F, IMPHASH=3173150472840D83979F027AE2D1081C\n\n**Recommended checks:**\n\n* Review the system directory and registry key access by the unknown process (svchost.exe) [E0001, E0002, E0003, E0004].\n* Investigate the suspicious image (edputil.dll) loaded by the powershell.exe process [E0026].\n* Verify the system network configuration [E0032].\n\n**Rules:**\n\n* Alert on unknown process (svchost.exe) accessing system directories and registry keys [E0001, E0002, E0003, E0004].\n* Monitor for suspicious image (edputil.dll) loaded by the powershell.exe process [E0026].\n* Block access to system network configuration [E0032].",
+ "input_tokens": 4355,
+ "output_tokens": 825,
+ "seconds": 26.6,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

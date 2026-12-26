@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 18:10:10: Multiple hosts (WORKSTATION5, WORKSTATION6, MORDORDC) experience a series of events related to a suspicious process (GruntHTTP.exe) being executed.\n* 18:10:23: The process GruntHTTP.exe is observed loading various DLLs, including those related to Windows components (e.g., logoncli.dll, clbcatq.dll).\n* 18:10:24: The process GruntHTTP.exe is seen accessing and modifying registry keys, including those related to Windows settings (e.g., HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap).\n* 18:10:38: The LOCAL SERVICE account is observed performing various actions on MORDORDC, including accessing and modifying registry keys.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* LOCAL SERVICE account\n\n**Attack steps:**\n\n1. Initial execution of GruntHTTP.exe on multiple hosts.\n2. Loading of various DLLs by GruntHTTP.exe.\n3. Accessing and modifying registry keys by GruntHTTP.exe.\n4. Actions performed by the LOCAL SERVICE account on MORDORDC.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (loading of DLLs by GruntHTTP.exe)\n* T1117: Speculative Code Execution (loading of DLLs by GruntHTTP.exe)\n* T1134: Access Token Manipulation (actions performed by the LOCAL SERVICE account on MORDORDC)\n* T1055: Process Injection (execution of GruntHTTP.exe on multiple hosts)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe\n* File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\n* IP addresses: 172.18.39.5, ::1\n* Hashes: SHA1=059BBC25290E43A80807842771970B90E6CEA596, MD5=B5EA8C9F6543FEA523960FFC0CBCFF1F, SHA256=5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5\n\n**Recommended checks:**\n\n* Review the execution of GruntHTTP.exe on multiple hosts.\n* Investigate the loading of DLLs by GruntHTTP.exe.\n* Analyze the actions performed by the LOCAL SERVICE account on MORDORDC.\n* Verify the integrity of Windows components and registry keys accessed by GruntHTTP.exe.\n\n**Rules:**\n\n* Monitor for execution of GruntHTTP.exe on multiple hosts [E0001, E0002, E0003].\n* Detect loading of DLLs by GruntHTTP.exe [E0012, E0013, E0014].\n* Identify actions performed by the LOCAL SERVICE account on MORDORDC [E0070, E0071, E0072].\n* Alert on suspicious registry key modifications [E0032, E0033, E0034].",
+ "input_tokens": 11942,
+ "output_tokens": 736,
+ "seconds": 11.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

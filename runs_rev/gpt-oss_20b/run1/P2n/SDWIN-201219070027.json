@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "",
+ "input_tokens": 25708,
+ "output_tokens": 16384,
+ "seconds": 143.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 30198,
+ "done_reason": "length"
+}

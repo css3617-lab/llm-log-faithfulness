@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 12:21:33: Initial suspicious activity detected on WORKSTATION5, with a repeat count of x1.\n* 2020-10-22 12:21:36: PowerShell.exe is executed, and multiple DLLs are loaded, indicating potential malware activity.\n* 2020-10-22 12:21:38: hh.exe is executed, and multiple DLLs are loaded, indicating potential malware activity.\n* 2020-10-22 12:21:38: cmd.exe is executed, and multiple DLLs are loaded, indicating potential malware activity.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5.\n2. PowerShell.exe is executed, and multiple DLLs are loaded.\n3. hh.exe is executed, and multiple DLLs are loaded.\n4. cmd.exe is executed, and multiple DLLs are loaded.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.001: Taint Sensitive Information (PowerShell.exe loading DLLs)\n* T1218.002: Taint Sensitive Information (hh.exe loading DLLs)\n* T1218.003: Taint Sensitive Information (cmd.exe loading DLLs)\n* T1055: Process Injection (PowerShell.exe, hh.exe, and cmd.exe executing DLLs)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, hh.exe, cmd.exe\n* File paths: C:\\ProgramData\\T1218.001.chm\n* IP addresses: 140.82.112.4, 151.101.248.133\n* Hashes: Various DLL hashes\n\n**Recommended checks:**\n\n1. Review PowerShell.exe, hh.exe, and cmd.exe execution logs for suspicious activity.\n2. Investigate DLL loading activity on WORKSTATION5.\n3. Check for any suspicious network activity on WORKSTATION5.\n4. Review system configuration and ensure that all software is up-to-date.\n5. Consider implementing additional security measures, such as process monitoring and DLL whitelisting.",
+ "input_tokens": 26238,
+ "output_tokens": 456,
+ "seconds": 14.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

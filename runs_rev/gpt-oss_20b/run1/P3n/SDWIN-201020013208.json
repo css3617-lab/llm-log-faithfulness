@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P3n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the logs show normal system activity with no clear malicious indicators.  \n\n**Timeline:**  \n- 05:31:50 \u2013 `svchost.exe` writes to EventLog data file and creates a prefetch file for `RACCINE.EXE`.  \n- 05:31:50 \u2013 `Explorer.EXE` spawns `ctfmon.exe`, `InputApp.exe`, `powershell.exe`, and `Raccine.exe`.  \n- 05:31:51 \u2013 `powershell.exe` loads numerous system DLLs (credui.dll, wincredui.dll, etc.) and writes to registry keys under the user hive.  \n- 05:32:01 \u2013 `powershell.exe` is launched again, this time from `svchost.exe` and `lsass.exe`, and loads additional DLLs (netutils.dll, devobj.dll, etc.).  \n- 05:32:04 \u2013 `powershell.exe` loads `netutils.dll`.  \n- 05:32:06 \u2013 `Explorer.EXE` updates session\u2011view registry keys.  \n\n**Affected hosts and accounts:**  \n- Host: `WORKSTATION5`  \n- User: `WORKSTATION5\\wardog` (only seen in EventID\u202f23).  \n\n**Attack steps:**  \nnot observed.  \n\n**MITRE ATT&CK techniques:**  \n- T1059.001 \u2013 Command\u2011line interface (PowerShell execution) \u2013 evidence of PowerShell launches and DLL loads [E0037\u2013E0049].  \n- T1060 \u2013 Indicator removal \u2013 no evidence of artifact deletion or registry cleanup.  \n- T1112 \u2013 Modify registry \u2013 multiple registry writes by `Explorer.EXE` and `powershell.exe` [E0013\u2013E0015, E0038\u2013E0045].  \n- T1105 \u2013 Remote file transfer \u2013 not observed.  \n\n**Indicators:**  \n- Process names: `svchost.exe`, `Explorer.EXE`, `powershell.exe`, `Raccine.exe`, `ctfmon.exe`, `InputApp.exe`.  \n- File paths: `C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf`, `C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf`, `C:\\Windows\\Prefetch\\POWERSHELL.EXE-920BBA2A.pf`.  \n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\\u2026`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`.  \n- Hashes: `SHA1=86C2BE80C0405350AD1572536B63DC2CC94AD113` (credui.dll), `SHA1=B53DBD4F982884398C658E2C5A3F0C83FC718B27` (wincredui.dll).  \n\n**Recommended checks:**  \n1. Verify that `Raccine.exe` is legitimate (check vendor, hash, and execution context) \u2013 not observed.  \n2. Inspect `wardog` user activity for anomalous PowerShell scripts or scheduled tasks \u2013 not observed.  \n3. Review system integrity: compare prefetch and registry entries against baseline \u2013 not observed.  \n4. Monitor for repeated PowerShell DLL loads or unusual registry modifications \u2013 not observed.  \n\n*All statements are based solely on the provided event identifiers.*",
+ "input_tokens": 7905,
+ "output_tokens": 799,
+ "seconds": 7.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

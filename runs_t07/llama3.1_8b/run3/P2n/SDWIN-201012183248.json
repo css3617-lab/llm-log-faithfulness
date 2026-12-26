@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201012183248",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 22:32:48: First suspicious event, svchost.exe attempts to access sihost.exe with elevated privileges.\n* 22:33:02: svchost.exe accesses a registry key with a suspicious value.\n* 22:33:14: GruntHTTP.exe is executed, and it accesses a suspicious file.\n* 22:33:15: DfsRs.exe is executed, and it accesses a suspicious registry key and file.\n* 22:33:17: Dns.exe is executed, and it accesses a suspicious IP address.\n* 22:33:38: cmd.exe is executed with a suspicious command line.\n* 22:34:01: svchost.exe is executed, and it accesses a suspicious registry key.\n* 22:34:10: svchost.exe is executed, and it accesses a suspicious registry key and file.\n* 22:34:20: svchost.exe is executed, and it accesses a suspicious registry key and file.\n* 22:34:38: cmd.exe is executed with a suspicious command line.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial access: svchost.exe attempts to access sihost.exe with elevated privileges (E0001).\n2. Lateral movement: svchost.exe accesses a registry key with a suspicious value (E0005).\n3. Privilege escalation: GruntHTTP.exe is executed, and it accesses a suspicious file (E0008).\n4. Data exfiltration: DfsRs.exe is executed, and it accesses a suspicious registry key and file (E0010).\n5. Command and control: cmd.exe is executed with a suspicious command line (E0105).\n6. Persistence: svchost.exe is executed, and it accesses a suspicious registry key and file (E0148).\n\n**MITRE ATT&CK techniques:**\n\n* T1003: Timestomping (E0005)\n* T1055: Process Injection (E0008)\n* T1053: Scheduled Task/Job (E0105)\n* T1051: Process Discovery (E0148)\n\n**Indicators:**\n\n* Process names: svchost.exe, sihost.exe, GruntHTTP.exe, DfsRs.exe, dns.exe, cmd.exe\n* File paths: C:\\ProgramData\\SimpleInjection.dll, C:\\System Volume Information\\DFSR\\Config\\Replica_97D9634C-611C-418C-B807-83070FC7A0CA.XML.TMP\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* IP addresses: 172.18.38.5, 172.18.39.6, 40.90.4.205\n* Hashes: SHA1=C49B12D6EC14D11FDEE27D1E5B37910345833EA9, SHA1=D9FF5E5E9BF065944E09C18D479BAFDF53B638FA\n\n**Recommended checks:**\n\n* Review system configuration and registry settings for suspicious values.\n* Investigate the execution of GruntHTTP.exe and DfsRs.exe.\n* Monitor for suspicious network activity and command and control communication.\n\n**Rules:**\n\n* Rule 1: Monitor for svchost.exe accessing sihost.exe with elevated privileges. [E0001]\n* Rule 2: Monitor for svchost.exe accessing a registry key with a suspicious value. [E0005]\n* Rule 3: Monitor for GruntHTTP.exe accessing a suspicious file. [E0008]\n* Rule 4: Monitor for DfsRs.exe accessing a suspicious registry key and file. [E0010]\n* Rule 5: Monitor for cmd.exe executing with a suspicious command line. [E0105]",
+ "input_tokens": 23626,
+ "output_tokens": 853,
+ "seconds": 33.9,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

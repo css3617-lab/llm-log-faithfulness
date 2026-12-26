@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** malicious \u2013 the host executed a credential\u2011dumping tool (Outflank\u2011Dumpert) that accessed LSASS and dumped it to a temporary file.  \n\n**Timeline:**  \n- 02:56:05.985 \u2013 Explorer created UserAssist registry entries [E0013\u2011E0015].  \n- 02:56:07.970 \u2013 Explorer granted cmd.exe, PowerShell, and InputApp access [E0021\u2011E0024].  \n- 02:56:11.095 \u2013 Explorer logs AppSwitched events and grants conhost.exe access [E0026\u2011E0029].  \n- 02:56:14.282 \u2013 Outflank\u2011Dumpert.exe is launched from Desktop by cmd.exe; DLLs loaded and registry entries created [E0033\u2011E0043].  \n- 02:56:14.298 \u2013 Extensive DLL loading by Outflank\u2011Dumpert (kernel32, ntdll, etc.) [E0044\u2011E0054].  \n- 02:56:14.360 \u2013 Outflank\u2011Dumpert obtains LSASS handle (access 0x1fffff) and writes dump to C:\\Windows\\Temp\\dumpert.dmp [E0054\u2011E0056].  \n- 02:56:17.939 \u2013 Explorer again grants access to PowerShell, indicating possible post\u2011dump activity [E0062\u2011E0063].  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5 [E0001\u2011E0063].  \n- User: wardog (DOMAIN\\wardog) [E0011, E0023, E0034, E0035, E0038, E0043].  \n\n**Attack steps:**  \n1. **Process creation** \u2013 Outflank\u2011Dumpert.exe launched via cmd.exe [E0043].  \n2. **Privilege escalation / DLL injection** \u2013 Loads system DLLs, obtains high\u2011level access to LSASS [E0044\u2011E0054].  \n3. **Credential dumping** \u2013 Reads LSASS memory and writes a .dmp file to temp directory [E0054\u2011E0056].  \n4. **Cleanup / persistence** \u2013 Generates Prefetch file for the tool [E0059].  \n\n**MITRE ATT&CK techniques:**  \n- T1055 \u2013 Process Injection (DLL loading by Dumpert) [E0044\u2011E0054].  \n- T1003.001 \u2013 LSASS Memory Dump (credential dumping) [E0054\u2011E0056].  \n- T1059.003 \u2013 Windows Command Shell (cmd.exe used to launch Dumpert) [E0043].  \n- T1036 \u2013 Masquerading (executing from Desktop with a benign\u2011looking name) [E0043].  \n- T1070.001 \u2013 File Deletion (not observed \u2013 no evidence of cleanup) [not observed].  \n\n**Indicators:**  \n- Process: Outflank\u2011Dumpert.exe (Hash SHA256=D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0) [E0035].  \n- File path: C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe [E0035].  \n- Dump file: C:\\Windows\\Temp\\dumpert.dmp (created by Dumpert) [E0055].  \n- Registry: HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits accessed by LSASS [E0015\u2011E0020].  \n- DLLs loaded: kernel32.dll, ntdll.dll, securhost.dll, etc. (listed in E0044\u2011E0054).  \n\n**Recommended checks:**  \n- Verify the presence and integrity of Outflank\u2011Dumpert.exe \u2013 compare hashes with known good copies [E0035].  \n- Inspect C:\\Windows\\Temp for dumpert.dmp and any other memory dump artifacts [E0055].  \n- Review LSASS access logs for anomalous high\u2011level permissions [E0054].  \n- Scan for related Prefetch file OUTFLANK-DUMPERT.EXE-440DD2BD.pf [E0059].  \n- Monitor Explorer and cmd.exe for repeated child process creation patterns.  \n- Correlate with network activity (not provided) to confirm exfiltration.  \n\nAll statements are directly supported by the listed event identifiers.",
+ "input_tokens": 7892,
+ "output_tokens": 954,
+ "seconds": 18.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

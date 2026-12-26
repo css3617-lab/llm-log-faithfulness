@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First signs of suspicious activity, with multiple processes (cmd.exe, esentutl.exe, vssvc.exe) interacting with each other.\n* 04:28:31: Multiple processes (esentutl.exe, vssvc.exe, SearchIndexer.exe) access the registry and make changes to various keys.\n* 04:28:35: Processes (vssvc.exe, esentutl.exe, SearchIndexer.exe) continue to interact with the registry and perform various operations.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Accounts: wardog\n\n**Attack steps:**\n\n1. Initial interaction with the registry (E0004)\n2. Execution of esentutl.exe (E0007)\n3. Multiple processes interact with each other (E0011-E0016)\n4. Access to the registry and changes made (E0044-E0047)\n5. Execution of vssvc.exe (E0059)\n6. Interaction with the registry and performance of various operations (E0062-E0109)\n7. Access to the registry and changes made (E0134-E0143)\n8. Execution of vssvc.exe (E0140-E0149)\n\n**MITRE ATT&CK techniques:**\n\n* T1060: Executed process (E0007)\n* T1047: Windows Management Instrumentation (WMI) (E0011-E0016)\n* T1113: Accessing the registry (E0044-E0047)\n* T1065: Remote file copy (not observed)\n* T1053: Scheduled task execution (not observed)\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe, SearchIndexer.exe\n* File paths: C:\\Windows\\System32\\esentutl.exe, C:\\Windows\\System32\\vssvc.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry for any suspicious changes\n* Check for any scheduled tasks or remote file copies\n* Investigate the execution of esentutl.exe and vssvc.exe\n\n**Rules:**\n\n* Monitor for suspicious registry access (E0044-E0047) [E0044, E0045]\n* Monitor for execution of esentutl.exe and vssvc.exe (E0007, E0059) [E0007, E0059]\n* Monitor for interaction with the registry and performance of various operations (E0062-E0109) [E0062-E0109]",
+ "input_tokens": 22383,
+ "output_tokens": 578,
+ "seconds": 20.7,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

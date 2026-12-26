@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2023-07-19 05:32:49: Initial suspicious activity detected, with PowerShell executing a command (E0002).\n* 05:32:49-05:33:01: A series of suspicious events, including registry access and DLL loading, occur (E0003-E0013).\n* 05:33:01: A malicious executable, launcher.exe, is executed from the desktop (E0074).\n* 05:33:01-05:33:02: The malware continues to execute, loading additional DLLs and accessing registry keys (E0083-E0149).\n\n**Affected hosts and accounts:**\n\n* Hostname: DC01.pandalab.com\n* Account: PANDALAB\\Administrator\n\n**Attack steps:**\n\n1. Initial access: PowerShell is executed, executing a command (E0002).\n2. Privilege escalation: The malware loads additional DLLs and accesses registry keys to escalate privileges (E0003-E0013).\n3. Malware execution: The launcher.exe executable is executed from the desktop (E0074).\n4. DLL loading: The malware loads additional DLLs, including smartscreen.exe (E0015-E0039).\n5. Registry access: The malware accesses registry keys, including HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\Microsoft.Windows.Explorer (E0057).\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (E0003-E0013)\n* T1055: Process Injection (E0015-E0039)\n* T1112: Modify Registry (E0057)\n* T1064: User Execution (E0074)\n\n**Indicators:**\n\n* Process names: launcher.exe, smartscreen.exe\n* File paths: C:\\Users\\Administrator\\Desktop\\launcher.exe, C:\\Windows\\System32\\smartscreen.exe\n* Registry keys: HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\Microsoft.Windows.Explorer\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the PowerShell execution event (E0002) to understand the initial command executed.\n2. Investigate the registry access events (E0003-E0013) to understand the malware's privilege escalation tactics.\n3. Analyze the DLL loading events (E0015-E0039) to understand the malware's behavior.\n4. Review the launcher.exe execution event (E0074) to understand the malware's execution mechanism.\n5. Investigate the registry access events (E0057) to understand the malware's registry access tactics.\n\n**Rules:**\n\n1. Monitor PowerShell execution for suspicious commands (E0002) [E0002].\n2. Monitor registry access for suspicious registry keys (E0057) [E0057].\n3. Monitor DLL loading for suspicious DLLs (E0015-E0039) [E0015-E0039].\n4. Monitor process execution for suspicious processes (E0074) [E0074].\n5. Monitor network traffic for suspicious connections (not observed).",
+ "input_tokens": 25404,
+ "output_tokens": 707,
+ "seconds": 32.8,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

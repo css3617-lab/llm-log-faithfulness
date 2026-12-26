@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201023020513",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:04:59: The incident starts with a suspicious event (E0001) on the WORKSTATION5 host.\n* 02:05:00: The Windows Sysmon service is accessed (E0002), and the svchost.exe process is loaded (E0003).\n* 02:05:01: The Explorer.exe process is accessed (E0004), and the Windows PowerShell process is launched (E0005).\n* 02:05:02: The Windows PowerShell process continues to load various DLLs (E0010-E0016).\n* 02:05:03: The Windows PowerShell process makes network connections (E0041-E0042).\n* 02:05:05: The svchost.exe process accesses the Windows PowerShell process (E0043-E0045).\n* 02:05:05: The Register-CimProvider.exe process is launched (E0046-E0049).\n* 02:05:07: The Calculator.exe process is launched (E0070-E0079).\n* 02:05:07: The ApplicationFrameHost.exe process is accessed (E0077-E0079).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 host\n* wardog user account\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to the WORKSTATION5 host using the wardog user account.\n2. Privilege escalation: The attacker used the Windows PowerShell process to load various DLLs, which likely allowed them to escalate their privileges.\n3. Network communication: The attacker made network connections to external IP addresses (E0041-E0042).\n4. Execution of malicious code: The attacker launched the Register-CimProvider.exe process (E0046-E0049), which is likely a malicious executable.\n5. Execution of additional malicious code: The attacker launched the Calculator.exe process (E0070-E0079), which is likely a malicious executable.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.002: Taint Sensitive Information (E0005)\n* T1218.003: Taint Sensitive Information (E0006)\n* T1218.004: Taint Sensitive Information (E0007)\n* T1218.005: Taint Sensitive Information (E0008)\n* T1218.006: Taint Sensitive Information (E0009)\n* T1218.007: Taint Sensitive Information (E0010-E0016)\n* T1218.008: Taint Sensitive Information (E0041-E0042)\n* T1218.009: Taint Sensitive Information (E0043-E0045)\n* T1218.010: Taint Sensitive Information (E0046-E0049)\n* T1218.011: Taint Sensitive Information (E0070-E0079)\n\n**Indicators:**\n\n* Process names: svchost.exe, Windows PowerShell, Register-CimProvider.exe, Calculator.exe, ApplicationFrameHost.exe\n* File paths: C:\\ProgramData\\T1218-2.dll, C:\\Windows\\SysWow64\\Register-CimProvider.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Tracing, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\SmartCardRoot\n* IP addresses: 140.82.113.4, 151.101.208.133\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n* Review the Windows PowerShell process for suspicious activity.\n* Investigate the Register-CimProvider.exe process and its connections to external IP addresses.\n* Review the Calculator.exe process and its connections to external IP addresses.\n* Check for any suspicious DLLs loaded by the Windows PowerShell process.\n* Review the Windows Sysmon service for any suspicious activity.\n* Investigate the ApplicationFrameHost.exe process and its connections to external IP addresses.",
+ "input_tokens": 25799,
+ "output_tokens": 830,
+ "seconds": 19.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

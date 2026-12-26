@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 05:31:50: A series of events indicate a potential malware infection on WORKSTATION5.\n* 2020-10-20 05:31:51: The malware appears to be interacting with various system processes, including svchost.exe, explorer.exe, and powershell.exe.\n* 2020-10-20 05:32:00: The malware continues to interact with system processes, including svchost.exe and powershell.exe.\n* 2020-10-20 05:32:01: The malware appears to be attempting to modify system settings, including registry keys and file paths.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. The malware appears to have infected WORKSTATION5 on 2020-10-20 05:31:50.\n2. The malware interacted with various system processes, including svchost.exe, explorer.exe, and powershell.exe.\n3. The malware attempted to modify system settings, including registry keys and file paths.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0010, E0011, E0012, E0013, E0014)\n* T1053: Scheduled Task/Job (E0031)\n* T1055: Process Injection (E0041, E0042, E0043, E0044, E0045)\n* T1053: Scheduled Task/Job (E0062)\n\n**Indicators:**\n\n* Process names: svchost.exe, explorer.exe, powershell.exe, conhost.exe, raccine.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\Explorer.EXE, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf, C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA\n* IP addresses: not observed\n* Hashes: SHA1=7ECFDAC5B33B3449DF9D435D90478EB86537D74D, MD5=3E063CAD5D44EC81819710380A3B4540, SHA256=E9A97C828855B5A8AC79A2DD2AE37D5A4E68B8F0190F31350E6FD434D43B4356, IMPHASH=00000000000000000000000000000000\n\n**Recommended checks:**\n\n* Review system logs for any suspicious activity.\n* Run a full system scan to detect and remove malware.\n* Verify that all system processes are legitimate and not being hijacked by malware.\n* Review system settings to ensure that they have not been modified by malware.\n\n**Rules:**\n\n* Monitor for process injection attempts (E0010, E0011, E0012, E0013, E0014)\n* Monitor for scheduled task/job creation (E0031)\n* Monitor for process injection attempts (E0041, E0042, E0043, E0044, E0045)\n* Monitor for scheduled task/job creation (E0062)",
+ "input_tokens": 7806,
+ "output_tokens": 788,
+ "seconds": 10.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

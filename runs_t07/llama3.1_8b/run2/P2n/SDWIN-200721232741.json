@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200721232741",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-07-22 03:27:43:468: Initial suspicious activity on WORKSTATION6 with svchost.exe accessing unknown files.\n* 2020-07-22 03:27:45:486: Security event 5158 triggered on MORDORDC, indicating a possible security breach.\n* 2020-07-22 03:27:46:504: Sysmon events indicate svchost.exe accessing registry keys and files on WORKSTATION5.\n* 2020-07-22 03:27:49:532: Sysmon events show regsvr32.exe being executed on WORKSTATION5, loading multiple DLLs.\n* 2020-07-22 03:27:53:548: regsvr32.exe continues to load DLLs and access registry keys on WORKSTATION5.\n* 2020-07-22 03:27:53:548: PowerShell is executed on WORKSTATION5, loading multiple DLLs and accessing registry keys.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* WORKSTATION5\n* User: MORDOR\\pgustavo\n\n**Attack steps:**\n\n1. Initial access: Unknown method (not observed in the events).\n2. Privilege escalation: svchost.exe accesses unknown files and registry keys.\n3. Lateral movement: regsvr32.exe is executed on WORKSTATION5, loading multiple DLLs and accessing registry keys.\n4. Execution: PowerShell is executed on WORKSTATION5, loading multiple DLLs and accessing registry keys.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (svchost.exe accessing unknown files)\n* T1055: Process Injection (regsvr32.exe loading multiple DLLs)\n* T1053: Scheduled Task/Job (PowerShell executed on WORKSTATION5)\n* T1212: Exploitation of Vulnerability (possible exploitation of a vulnerability on WORKSTATION5)\n\n**Indicators:**\n\n* Process names: svchost.exe, regsvr32.exe, PowerShell.exe\n* File paths: unknown files accessed by svchost.exe\n* Registry keys: accessed by svchost.exe and regsvr32.exe\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n1. Review the security event logs on MORDORDC to determine the cause of the security breach.\n2. Investigate the unknown files accessed by svchost.exe on WORKSTATION6.\n3. Check for any suspicious processes or DLLs loaded by regsvr32.exe on WORKSTATION5.\n4. Review the PowerShell execution on WORKSTATION5 to determine the purpose of the script.\n\n**Rules:**\n\n1. [E0012] svchost.exe accessing unknown files: \"Process created by svchost.exe accessing unknown files.\"\n2. [E0040] regsvr32.exe loading multiple DLLs: \"Process created by regsvr32.exe loading multiple DLLs.\"\n3. [E0120] PowerShell executed on WORKSTATION5: \"PowerShell executed on WORKSTATION5 with unknown command-line arguments.\"",
+ "input_tokens": 26326,
+ "output_tokens": 685,
+ "seconds": 38.5,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 08:28:23: Malicious PowerShell script is executed on WORKSTATION5.theshire.local.\n* 2020-09-22 08:28:25: The script attempts to download and execute a payload from a URL.\n* 2020-09-22 08:28:35: The payload is executed on WORKSTATION6.theshire.local.\n* 2020-09-22 08:28:41: reg.exe is executed on WORKSTATION5.theshire.local, potentially modifying the system's registry.\n* 2020-09-22 08:28:42: svchost.exe is executed on WORKSTATION6.theshire.local, potentially modifying the system's settings.\n* 2020-09-22 08:28:55: An unknown user (MORDORDC$) logs on to MORDORDC.theshire.local.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. The malicious PowerShell script is executed on WORKSTATION5.theshire.local.\n2. The script attempts to download and execute a payload from a URL.\n3. The payload is executed on WORKSTATION6.theshire.local.\n4. reg.exe is executed on WORKSTATION5.theshire.local, potentially modifying the system's registry.\n5. svchost.exe is executed on WORKSTATION6.theshire.local, potentially modifying the system's settings.\n\n**MITRE ATT&CK techniques:**\n\n* T1064: Code Signing (E0030)\n* T1059: Command and Control (E0039)\n* T1071: Application Layer Protocol (E0039)\n* T1067: Taint Sensitive Information (E0049)\n* T1055: Process Injection (E0036)\n\n**Indicators:**\n\n* Process names: powershell.exe, reg.exe, svchost.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\reg.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: ::1\n* Hashes: SHA1=EB3B03616EEE42F16D0703F64DE23E7E34FE8524, MD5=601BDDF7691C5AF626A5719F1D7E35F1\n\n**Recommended checks:**\n\n* Verify the presence of the malicious PowerShell script on WORKSTATION5.theshire.local.\n* Check the system's registry for modifications made by reg.exe.\n* Investigate the unknown user (MORDORDC$) who logged on to MORDORDC.theshire.local.\n\n**Rules:**\n\n* Alert on execution of reg.exe with suspicious command-line arguments [E0035]\n* Alert on execution of svchost.exe with suspicious command-line arguments [E0051]\n* Alert on unknown user logging on to the system [E0056]",
+ "input_tokens": 7821,
+ "output_tokens": 690,
+ "seconds": 27.4,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

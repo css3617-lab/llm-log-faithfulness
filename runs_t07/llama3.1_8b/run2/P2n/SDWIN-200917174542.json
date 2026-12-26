@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200917174542",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-17 21:45:42: A series of events occur on WORKSTATION6, indicating a malicious activity.\n* 2020-09-17 21:45:43: Events continue to occur on WORKSTATION6, indicating the malicious activity is ongoing.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* LOCAL SERVICE\n* WORKSTATION6$\n\n**Attack steps:**\n\n1. Initial compromise: E0001 and E0002 indicate a possible initial compromise of WORKSTATION6.\n2. Execution of malicious code: E0003-E0005 indicate the execution of malicious code, loading various DLLs.\n3. Registry modifications: E0006-E0019 indicate modifications to the registry, specifically related to the SmsRouter service.\n4. File creations: E0020-E0049 indicate the creation of various files, possibly related to the malicious activity.\n5. Network communication: E0050-E0054 indicate network communication, possibly related to the malicious activity.\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Exploitation of Remote Services (E0003-E0005)\n* T1055 - Process Injection (E0006-E0019)\n* T1041 - Network Device Misuse (E0050-E0054)\n* T1053 - Scheduled Task/Job (E0010-E0019)\n* T1054 - Scheduled Task/Job (E0040-E0049)\n\n**Indicators:**\n\n* Process names: svchost.exe, ProvTool.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\ProvTool.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\SmsRouter\\State\n* IP addresses: fe80::9582:39e0:356b:ef4e\n* Hashes: E26E39E887870FA8045D71C24F140925F04B5B3E (SHA1), 397B27BD1CB6CB49CE0A88B0C133094E (MD5), 773A69CD17C720BC8008052DEA017A967500C47DFD8B0E8AB0E79B3A05493B1A (SHA256), 39AAB269F8884DA222F7A397A1BF8645 (IMPHASH)\n\n**Recommended checks:**\n\n1. Review the registry modifications to understand the scope of the malicious activity.\n2. Investigate the file creations to determine if they are related to the malicious activity.\n3. Analyze the network communication to determine if it is related to the malicious activity.\n4. Review the process injection events to understand the scope of the malicious activity.\n\n**Rules:**\n\n1. Monitor for suspicious registry modifications related to the SmsRouter service [E0006-E0019].\n2. Monitor for suspicious file creations related to the malicious activity [E0020-E0049].\n3. Monitor for network communication related to the malicious activity [E0050-E0054].\n4. Monitor for process injection related to the malicious activity [E0006-E0019].",
+ "input_tokens": 22455,
+ "output_tokens": 683,
+ "seconds": 30.4,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

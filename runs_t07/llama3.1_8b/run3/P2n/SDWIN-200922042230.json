@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 08:22:31: First event from WORKSTATION6, indicating a suspicious process (svchost.exe) accessing a system registry key.\n* 2020-09-22 08:22:43: Simultaneous events from WORKSTATION5, showing a PowerShell command (Get-Random) and a suspicious process (powershell.exe) accessing temporary files.\n* 2020-09-22 08:22:52: Events from WORKSTATION6, indicating a suspicious process (sppsvc.exe) accessing system registry keys.\n* 2020-09-22 08:23:01: Events from WORKSTATION6 and WORKSTATION5, showing a suspicious process (svchost.exe) accessing system registry keys.\n* 2020-09-22 08:23:15: Event from WORKSTATION6, indicating a suspicious process (usocoreworker.exe) accessing a system file.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6 (multiple events)\n* WORKSTATION5 (multiple events)\n* MORDORDC (event 0147)\n* WORKSTATION6 (event 0151)\n\n**Attack steps:**\n\n1. Initial compromise: The attacker gained access to WORKSTATION6 and WORKSTATION5, potentially via a phishing or exploitation of a vulnerability.\n2. PowerShell commands: The attacker used PowerShell to execute various commands, including Get-Random, New-Object, and Add-Type, which are likely used for lateral movement and privilege escalation.\n3. Suspicious processes: The attacker used svchost.exe and usocoreworker.exe to access system registry keys and files, potentially for privilege escalation and data exfiltration.\n4. System file access: The attacker accessed system files, including temporary files and XML files, potentially for data exfiltration or modification of system settings.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (svchost.exe accessing system registry keys)\n* T1053: Scheduled Task/Job (sppsvc.exe accessing system registry keys)\n* T1056: Input Capture (powershell.exe accessing temporary files)\n* T1052: Input Validation (powershell.exe accessing temporary files)\n* T1059: Command and Control (powershell.exe executing commands)\n* T1051: Command and Control Server (svchost.exe and usocoreworker.exe accessing system files)\n\n**Indicators:**\n\n* Suspicious process names: svchost.exe, powershell.exe, usocoreworker.exe\n* Suspicious file paths: C:\\Users\\pgustavo\\AppData\\Local\\Temp\\swetvsln, C:\\Users\\pgustavo\\AppData\\Local\\Temp\\avdbqyi5, C:\\ProgramData\\USOPrivate\\UpdateStore\\updatestoretemp51b519d5-b6f5-4333-8df6-e74d7c9aead4.xml\n* Suspicious registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\n* Suspicious IP addresses: None\n\n**Recommended checks:**\n\n* Review the system logs for any suspicious activity related to the affected hosts and accounts.\n* Investigate the suspicious processes and file paths to determine the extent of the attack.\n* Check for any system file modifications or data exfiltration.\n* Implement additional security measures, such as file monitoring and process monitoring, to detect and prevent similar attacks in the future.\n\n**Rules:**\n\n* Monitor for PowerShell commands with suspicious parameters (E0012, E0013)\n* Monitor for suspicious process access to system registry keys (E0001, E0003)\n* Monitor for suspicious process access to system files (E0021, E0022)\n* Monitor for suspicious process access to temporary files (E0023, E0024)",
+ "input_tokens": 22204,
+ "output_tokens": 828,
+ "seconds": 38.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

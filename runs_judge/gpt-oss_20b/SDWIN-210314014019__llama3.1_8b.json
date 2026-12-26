@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-210314014019",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A215",
+   "indicator": "EDDBB3524F3776A7E81376B5918FB80E6C1025DC6CAC32C088F7B9E7A1CCDBCB",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A236",
+   "indicator": "C:\\Windows\\System32\\mfc42u.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 26703,
+ "output_tokens": 196,
+ "seconds": 6.6,
+ "thinking_chars": 459,
+ "done_reason": "stop"
+}

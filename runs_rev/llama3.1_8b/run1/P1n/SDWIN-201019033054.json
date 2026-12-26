@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 07:30:42: PsExec.exe is executed from the Downloads folder of user wardog.\n* 2020-10-19 07:30:46: PsExec.exe loads various DLLs from the Windows system folder, including ntdll.dll, wow64.dll, and wow64win.dll.\n* 2020-10-19 07:30:46: PsExec.exe creates a pipe named \\PSEXESVC-WORKSTATION5-7256-stdin.\n* 2020-10-19 07:30:46: reg.exe is executed from the Windows system folder, and it loads various DLLs, including ntdll.dll and kernel32.dll.\n* 2020-10-19 07:30:46: reg.exe is used to save secrets to a file in the user's Temp folder.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. PsExec.exe is executed from the Downloads folder of user wardog.\n2. PsExec.exe loads various DLLs from the Windows system folder.\n3. PsExec.exe creates a pipe named \\PSEXESVC-WORKSTATION5-7256-stdin.\n4. reg.exe is executed from the Windows system folder.\n5. reg.exe is used to save secrets to a file in the user's Temp folder.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: PsExec is used to execute a command on a remote system.\n* T1218.007: PsExec is used to execute a command on the local system.\n* T1218.008: PsExec is used to execute a command on the local system with elevated privileges.\n* T1218.009: PsExec is used to execute a command on the local system with a specific command-line argument.\n\n**Indicators:**\n\n* Process name: PsExec.exe\n* File path: C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe\n* Registry key: HKLM\\security\\policy\\secrets\n* IP address: fe80::90e:17af:263c:5209\n* Hashes:\n\t+ SHA1: E50D9E3BD91908E13A26B3E23EDEAF577FB3A095\n\t+ MD5: 27304B246C7D5B4E149124D5F93C5B01\n\t+ SHA256: 3337E3875B05E0BFBA69AB926532E3F179E8CFBF162EBB60CE58A0281437A7EF\n\n**Recommended checks:**\n\n* Review the execution of PsExec.exe and reg.exe on the system.\n* Check the registry key HKLM\\security\\policy\\secrets for any suspicious changes.\n* Investigate the IP address fe80::90e:17af:263c:5209 for any suspicious activity.\n* Review the hashes of PsExec.exe and reg.exe for any signs of tampering.",
+ "input_tokens": 26502,
+ "output_tokens": 662,
+ "seconds": 17.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

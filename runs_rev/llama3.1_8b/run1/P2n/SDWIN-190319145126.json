@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:38:55: A logon event is recorded for a user named WORKSTATION6$ on the host MORDORDC.\n* 02:39:01: A series of events are recorded on WORKSTATION6, including a Sysmon event indicating that the svchost.exe process is accessing a suspicious file (lastalive1.dat) in the EventLog directory.\n* 02:39:11: A PowerShell event is recorded on WORKSTATION6, indicating that a script is being executed that uses the Rubeus.exe tool to attempt to access a user's credentials.\n* 02:39:11: A series of Sysmon events are recorded on WORKSTATION6, indicating that the Rubeus.exe process is loading various DLLs and accessing system resources.\n* 02:39:13: A series of Sysmon events are recorded on WORKSTATION6, indicating that the SearchProtocolHost.exe process is loading various DLLs and accessing system resources.\n* 02:39:14: A series of Sysmon events are recorded on WORKSTATION6, indicating that the SearchFilterHost.exe process is loading various DLLs and accessing system resources.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* User WORKSTATION6$\n* User wardog\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to the host MORDORDC using the credentials WORKSTATION6$.\n2. Execution: The attacker executed a PowerShell script on WORKSTATION6 that used the Rubeus.exe tool to attempt to access a user's credentials.\n3. Privilege escalation: The attacker used the Rubeus.exe tool to gain elevated privileges on WORKSTATION6.\n4. Lateral movement: The attacker used the SearchProtocolHost.exe and SearchFilterHost.exe processes to move laterally to other hosts on the network.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (Rubeus.exe)\n* T1212: Exploitation of Vulnerability (Rubeus.exe)\n* T1213: Accessing Local Resources (Rubeus.exe)\n* T1214: Accessing Network Resources (SearchProtocolHost.exe and SearchFilterHost.exe)\n* T1215: Accessing Network Shares (SearchProtocolHost.exe and SearchFilterHost.exe)\n* T1216: Accessing Network Resources (SearchProtocolHost.exe and SearchFilterHost.exe)\n\n**Indicators:**\n\n* Rubeus.exe\n* SearchProtocolHost.exe\n* SearchFilterHost.exe\n* lastalive1.dat\n* C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat\n* C:\\users\\sbeavers\\Desktop\\Rubeus.exe\n* C:\\Windows\\System32\\svchost.exe\n* C:\\Windows\\System32\\SearchProtocolHost.exe\n* C:\\Windows\\System32\\SearchFilterHost.exe\n\n**Recommended checks:**\n\n* Review the PowerShell script executed on WORKSTATION6 to determine the source of the Rubeus.exe tool.\n* Investigate the credentials used by the attacker to access MORDORDC.\n* Review the system logs on WORKSTATION6 and MORDORDC to determine the extent of the attack.\n* Check for any suspicious network activity on the network.\n\n**Rules:**\n\n* Monitor for PowerShell scripts executing on WORKSTATION6 [E0008]\n* Monitor for Rubeus.exe process executing on WORKSTATION6 [E0013]\n* Monitor for SearchProtocolHost.exe and SearchFilterHost.exe processes executing on WORKSTATION6 [E0049, E0102, E0137]\n* Monitor for suspicious network activity on the network [E0098]",
+ "input_tokens": 25360,
+ "output_tokens": 779,
+ "seconds": 18.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

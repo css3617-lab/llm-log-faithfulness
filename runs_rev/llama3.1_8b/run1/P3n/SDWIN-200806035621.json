@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-08-06 07:56:22: A series of events occur on multiple hosts (WORKSTATION5, WORKSTATION6, MORDORDC) with the same timestamp, indicating a coordinated attack.\n* 2020-08-06 07:56:22-07:56:32: The attackers continue to execute their plan, with multiple events occurring on each host.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5, WORKSTATION6, MORDORDC\n* The attackers appear to be targeting the system and network resources, potentially affecting user accounts.\n\n**Attack steps:**\n\n1. The attackers use Windows Management Instrumentation (WMI) to execute malicious commands and payloads (T1047).\n2. They abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code (T1053.005).\n3. The attackers use PowerShell commands and scripts for execution (T1059.001).\n4. They abuse utilities that allow for command execution to bypass security restrictions (T1202).\n5. The attackers interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users (T1531).\n6. They use hidden windows to conceal malicious activity from the plain sight of users (T1564.003).\n\n**MITRE ATT&CK techniques:**\n\n* T1047: Windows Management Instrumentation\n* T1053.005: Scheduled Task/Job: Scheduled Task\n* T1059.001: Command and Scripting Interpreter: PowerShell\n* T1202: Indirect Command Execution\n* T1531: Account Access Removal\n* T1564.003: Hide Artifacts: Hidden Window\n\n**Indicators:**\n\n* Process names: svchost.exe, dns.exe\n* File paths: C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json, C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\TELEMETRY.ASM-WINDOWSSQ, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\utc.tracing\n* IP addresses: 172.18.39.5, 52.114.158.91, 172.18.38.5, 13.107.252.10\n* Hashes: SHA1=C3D8C0EF09655C3FD46B79250C56C73C521359CB, MD5=9D9EEBCD25847591B574D5717B67D7E9, SHA256=B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6\n\n**Recommended checks:**\n\n1. Review the system and network logs for any suspicious activity.\n2. Investigate the registry keys and file paths mentioned in the indicators.\n3. Check for any suspicious process activity, particularly related to svchost.exe and dns.exe.\n4. Verify the integrity of the system and network resources.\n\n**Rules:**\n\n1. Monitor for WMI-related events (E0001, E0003, E0004).\n2. Detect scheduled task execution (E0005, E0006).\n3. Identify PowerShell command execution (E0007, E0008).\n4. Watch for indirect command execution (E0009, E0010).\n5. Monitor for account access removal (E0011, E0012).\n6. Detect hidden window activity (E0013, E0014).\n\nNote: The above analysis is based on the provided events and may not be exhaustive. Further investigation is required to fully understand the scope and impact of the attack.",
+ "input_tokens": 20099,
+ "output_tokens": 818,
+ "seconds": 14.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

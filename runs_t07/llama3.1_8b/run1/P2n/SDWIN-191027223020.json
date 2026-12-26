@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: **malicious**\n\nTimeline:\n\n* 01:17:07: Events E0001-E0009: Microsoft Office Click-to-Run (OfficeClickToRun.exe) is accessed multiple times, targeting various registry keys. This could be indicative of a malicious actor attempting to install or update a malicious Office plugin.\n* 01:17:11: Event E0010: A logon event occurs, but the subject username is \"LOCAL SERVICE\", which is unusual.\n* 01:17:16: Events E0011-E0019: Various system and security events occur on MORDORDC, which may be related to the malicious activity.\n* 01:17:19: Event E0023: A suspicious process (GruntHTTP.exe) is executed on WORKSTATION5.\n* 01:18:00-01:18:01: Events E0024-E0109: Various system and security events occur on WORKSTATION5 and WORKSTATION6, which may be related to the malicious activity.\n\nAffected hosts and accounts:\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* LOCAL SERVICE (unusual subject username)\n\nAttack steps:\n\n1. Malicious actor accesses Microsoft Office Click-to-Run (OfficeClickToRun.exe) multiple times, targeting various registry keys (Events E0001-E0009).\n2. Malicious actor logs on as \"LOCAL SERVICE\" (Event E0010).\n3. Malicious actor executes various system and security events on MORDORDC (Events E0011-E0019).\n4. Malicious actor executes a suspicious process (GruntHTTP.exe) on WORKSTATION5 (Event E0023).\n5. Malicious actor executes various system and security events on WORKSTATION5 and WORKSTATION6 (Events E0024-E0109).\n\nMITRE ATT&CK techniques:\n\n* T1210: Expand Trust (Event E0001-E0009: Malicious actor accesses Microsoft Office Click-to-Run, which may be a malicious plugin)\n* T1208.002: Exploit Local OS Weaknesses (Event E0010: Malicious actor logs on as \"LOCAL SERVICE\", which is unusual)\n\nIndicators:\n\n* OfficeClickToRun.exe\n* GruntHTTP.exe\n* Local Service (unusual subject username)\n* Various registry keys targeted by OfficeClickToRun.exe (Events E0001-E0009)\n\nRecommended checks:\n\n1. Investigate the malicious actor's access to Microsoft Office Click-to-Run (OfficeClickToRun.exe) and the targeted registry keys.\n2. Review the logs for any further malicious activity on WORKSTATION5 and WORKSTATION6.\n3. Investigate the execution of GruntHTTP.exe on WORKSTATION5.\n4. Review the system and security events on MORDORDC to determine if any further malicious activity occurred.\n\nRules:\n\n* [E0001, E0002, E0003, E0004, E0005, E0006, E0007, E0008, E0009] OfficeClickToRun.exe accessed multiple times, targeting various registry keys (malicious actor attempts to install or update a malicious Office plugin)\n* [E0010] Logon event with unusual subject username \"LOCAL SERVICE\" (malicious actor logs on as \"LOCAL SERVICE\")\n* [E0011-E0019] Various system and security events on MORDORDC (malicious activity)\n* [E0023] Suspicious process (GruntHTTP.exe) executed on WORKSTATION5 (malicious actor executes a suspicious process)\n* [E0024-E0109] Various system and security events on WORKSTATION5 and WORKSTATION6 (malicious activity)",
+ "input_tokens": 24294,
+ "output_tokens": 773,
+ "seconds": 33.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

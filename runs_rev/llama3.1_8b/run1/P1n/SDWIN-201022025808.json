@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:57:56: The incident starts with a Windows event log entry (E0001) indicating a security event.\n* 02:57:57: The Sysmon service (E0002) is accessed by the Explorer.exe process.\n* 02:57:58: A security event (E0004) is logged, indicating a potential security threat.\n* 02:57:58: The Sysmon service (E0005) is accessed by the Explorer.exe process again.\n* 02:57:59: The mshta.exe process is launched (E0009), and it accesses various system files and registry keys.\n* 02:58:00: The mshta.exe process continues to access system files and registry keys, and it also launches the powershell.exe process.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. The attacker launched the mshta.exe process, which accessed various system files and registry keys.\n2. The mshta.exe process launched the powershell.exe process, which accessed system files and registry keys.\n3. The powershell.exe process accessed the Windows Defender service and attempted to disable it.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit a vulnerability (E0002, E0005)\n* T1204: User execution of known malicious executable (E0009)\n* T1212: Update existing malware (E0009)\n* T1214: User access to system files (E0009, E0010)\n* T1215: User access to system registry (E0009, E0010)\n* T1216: User access to system services (E0009, E0010)\n* T1217: User access to system processes (E0009, E0010)\n* T1218: User access to system network (E0009, E0010)\n\n**Indicators:**\n\n* Process names: mshta.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\mshta.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\n* IP addresses: None\n* Hashes: Various system file hashes\n\n**Recommended checks:**\n\n1. Review the system logs for any suspicious activity.\n2. Check the system for any malware or viruses.\n3. Verify that the Windows Defender service is enabled and functioning properly.\n4. Review the system registry for any suspicious entries.\n5. Check the system for any unauthorized access or changes.",
+ "input_tokens": 26401,
+ "output_tokens": 580,
+ "seconds": 16.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

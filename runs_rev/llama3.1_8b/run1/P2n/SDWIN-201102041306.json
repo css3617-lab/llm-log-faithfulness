@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:12:57: Malicious activity detected on WORKSTATION5\n* 04:13:00-04:13:01: PowerShell.exe is launched and interacts with various system components\n* 04:13:01: Sysmon events indicate potential malware activity\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n\n**Attack steps:**\n\n1. Malicious activity was detected on WORKSTATION5 at 04:12:57.\n2. PowerShell.exe was launched and interacted with various system components, including the registry and network connections.\n3. Sysmon events indicate potential malware activity, including the loading of DLLs and the modification of registry keys.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (E0012, E0013)\n* T1212: Query Registry (E0014, E0016, E0018)\n* T1213: Access Token Manipulation (E0015)\n* T1214: User and Account Information (E0017, E0019)\n* T1216: Network Service Discovery (E0022, E0023)\n* T1218: Network Configuration Discovery (E0032)\n* T1219: System Service Discovery (E0033)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, conhost.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity\n* Check the system's registry for any malicious modifications\n* Verify the integrity of the system's files and folders\n* Run a full system scan with an anti-virus solution\n\n**Rules:**\n\n* Monitor for suspicious PowerShell.exe activity [E0009, E0010, E0011]\n* Detect and prevent registry modifications [E0012, E0013, E0014, E0016, E0018]\n* Block access to sensitive registry keys [E0015, E0017, E0019]\n* Monitor for network connections to suspicious IP addresses [not observed]\n* Detect and prevent DLL loading [E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034]",
+ "input_tokens": 4355,
+ "output_tokens": 611,
+ "seconds": 7.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

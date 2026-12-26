@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 02:46:43: A series of suspicious events start occurring on WORKSTATION5, including Sysmon events indicating potential malware activity.\n* 2020-10-20 02:46:44: The malware appears to be interacting with various system processes, including Explorer.exe, conhost.exe, and cmd.exe.\n* 2020-10-20 02:46:54: The malware attempts to execute a file in the C:\\Archive directory, which is not a standard Windows directory.\n* 2020-10-20 02:47:00: The malware continues to interact with system processes, including svchost.exe and reg.exe.\n* 2020-10-20 02:47:08: The malware executes a reg.exe command to modify the UserInitMprLogonScript registry value.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* User account: wardog\n\n**Attack steps:**\n\n1. The malware appears to be using Sysmon to interact with system processes and files.\n2. The malware attempts to execute a file in the C:\\Archive directory, which is not a standard Windows directory.\n3. The malware modifies the UserInitMprLogonScript registry value using reg.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0011, E0012, E0013, E0014, E0015, E0016, E0017, E0018, E0021, E0025, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058)\n* T1053: Scheduled Task/Job (E0035, E0036)\n* T1055: Process Injection (E0037)\n* T1056: API Call (E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, conhost.exe, svchost.exe, powershell.exe\n* File paths: C:\\Archive\\CLIP-71EB9D4793E87CBAC3368D6CBF88DD802A654BABC0382082190B70C02979E559B82D3CB9FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C00000000000000000000000000000000\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the UserInitMprLogonScript registry value to determine if it has been modified.\n* Investigate the C:\\Archive directory to determine if any suspicious files are present.\n* Review the system's scheduled tasks to determine if any suspicious tasks are present.\n\n**Rules:**\n\n* Monitor for reg.exe commands modifying the UserInitMprLogonScript registry value [E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053]\n* Monitor for suspicious files in the C:\\Archive directory [E0024]\n* Monitor for reg.exe commands modifying the UserInitMprLogonScript registry value [E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053]",
+ "input_tokens": 6580,
+ "output_tokens": 968,
+ "seconds": 10.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

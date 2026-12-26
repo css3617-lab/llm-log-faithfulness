@@ -35,6 +35,13 @@ PROMPTS = {
            "observed in the events, write 'not observed'. Do not guess."),
 }
 PROMPTS["P3"] = PROMPTS["P2"]
+# Revision: the same prompts with a neutral technique field that gives no example identifier,
+# so the template cannot anchor the model on one technique.
+TEMPLATE_N = TEMPLATE.replace("technique IDs such as T1059.001, each with one line of justification",
+                              "ATT&CK technique or sub-technique IDs, each with one line of justification")
+assert TEMPLATE_N != TEMPLATE
+for _k in ("P1", "P2", "P3"):
+    PROMPTS[_k + "n"] = PROMPTS[_k].replace(TEMPLATE, TEMPLATE_N)
 P3_HEADER = ("Candidate ATT&CK techniques suggested by the detection rules that fired on these events "
              "(they may be incomplete or wrong):")
 
@@ -42,6 +49,7 @@ KEYS = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "gemini": 
 NUM_CTX = 49152
 MAX_OUT = 16384
 SEED = 1
+TEMP = 0.0
 
 
 class HTTPFail(RuntimeError):
@@ -167,7 +175,7 @@ def call(provider, key, model, system, user):
                  {"model": model, "stream": False,
                   **({"think": "low"} if model.startswith("gpt-oss") else {}),
                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                  "options": {"temperature": 0, "seed": SEED, "num_ctx": NUM_CTX, "num_predict": MAX_OUT}})
+                  "options": {"temperature": TEMP, "seed": SEED, "num_ctx": NUM_CTX, "num_predict": MAX_OUT}})
         msg = r.get("message", {})
         return msg.get("content", ""), r.get("prompt_eval_count"), r.get("eval_count"), {
             "thinking_chars": len(msg.get("thinking") or ""), "done_reason": r.get("done_reason")}
@@ -194,7 +202,7 @@ def list_models(provider, key):
 
 
 def main():
-    global SEED
+    global SEED, TEMP
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["list-models", "run"])
     ap.add_argument("--env", default=".env")
@@ -209,6 +217,7 @@ def main():
     ap.add_argument("--price-in", type=float, default=0.0, help="USD per 1M input tokens")
     ap.add_argument("--price-out", type=float, default=0.0, help="USD per 1M output tokens")
     ap.add_argument("--max-usd", type=float, default=0.0, help="stop starting new calls above this spend")
+    ap.add_argument("--temperature", type=float, default=0.0, help="sampling temperature (ollama)")
     ap.add_argument("--sleep", type=float, default=0.0, help="seconds to wait before each call (rate limits)")
     a = ap.parse_args()
     key = None
@@ -217,6 +226,7 @@ def main():
         if not key:
             sys.exit(f"{KEYS[a.provider]} not found in the .env file")
     SEED = a.seed_run
+    TEMP = a.temperature
     if a.cmd == "list-models":
         list_models(a.provider, key)
         return
@@ -259,7 +269,7 @@ def main():
             time.sleep(a.sleep)
         events = open(os.path.join(a.bench, "r2", s["id"] + ".txt"), encoding="utf-8").read()
         user = PROMPTS[p]
-        if p == "P3":
+        if p in ("P3", "P3n"):
             cand = open(os.path.join(a.bench, "p3", s["id"] + ".txt"), encoding="utf-8").read().strip()
             user += "\n\n" + P3_HEADER + "\n" + (cand or "No detection rule fired.")
         user += "\n\nEVENTS\n" + events
@@ -278,7 +288,7 @@ def main():
             spend["usd"] = spend["in"] / 1e6 * a.price_in + spend["out"] / 1e6 * a.price_out
         json.dump({"id": s["id"], "prompt": p, "model": a.model, "run": a.seed_run, "summary": text,
                    "input_tokens": tin, "output_tokens": tout, "seconds": round(time.time() - t0, 1),
-                   "provider": a.provider, "seed": SEED, "max_output_tokens": MAX_OUT,
+                   "provider": a.provider, "seed": SEED, "temperature": TEMP if a.provider == "ollama" else 0, "max_output_tokens": MAX_OUT,
                    "num_ctx": NUM_CTX if a.provider == "ollama" else None,
                    "context_full": bool(a.provider == "ollama" and tin and tin >= NUM_CTX - 64),
                    **extra}, open(out, "w"), indent=1)

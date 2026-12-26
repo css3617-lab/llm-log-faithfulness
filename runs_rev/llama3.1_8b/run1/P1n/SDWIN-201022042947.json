@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 08:29:51: First event logged, indicating a potential security incident.\n* 2020-10-22 08:29:53: Multiple events logged, indicating a rapid sequence of actions by the attacker.\n\n**Affected hosts and accounts:**\n\n* MORDORDC.theshire.local\n* WORKSTATION5.theshire.local\n* pgustavo (username)\n\n**Attack steps:**\n\n1. The attacker executed a malicious executable (PurpleSharp.exe) on WORKSTATION5.theshire.local.\n2. The executable loaded various DLLs, including sechost.dll, ntdll.dll, and kernel32.dll.\n3. The attacker accessed the registry, modifying values under HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats.\n4. The attacker accessed the Windows Event Log, modifying event IDs and values.\n\n**MITRE ATT&CK techniques:**\n\n* T1110.003: Exploitation of Remote Services (loading DLLs)\n* T1558.003: Impersonation (accessing registry and event log)\n* T1135: Defense Evasion (modifying event IDs and values)\n* T1021.006: Network Device Misconfiguration (accessing registry and event log)\n\n**Indicators:**\n\n* Process names: PurpleSharp.exe, svchost.exe, WmiPrvSE.exe\n* File paths: C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\n* IP addresses: None\n* Hashes: Various hashes associated with the loaded DLLs and executable\n\n**Recommended checks:**\n\n1. Review the Windows Event Log for any suspicious activity.\n2. Investigate the registry for any unauthorized modifications.\n3. Check for any suspicious processes running on the affected hosts.\n4. Review the system for any signs of malware or unauthorized software.",
+ "input_tokens": 23570,
+ "output_tokens": 451,
+ "seconds": 14.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

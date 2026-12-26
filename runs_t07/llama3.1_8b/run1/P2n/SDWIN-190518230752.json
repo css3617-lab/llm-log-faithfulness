@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518230752",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: **Malicious**\n\nTimeline:\nThe incident started at 07:36:12.777 on September 22, 2020, with event E0001. The majority of the events occurred within a 30-second time frame.\n\nAffected hosts and accounts:\nThe affected host is WORKSTATION5.theshire.local, and the accounts involved are WORKSTATION5$ and pgustavo.\n\nAttack steps:\nThe attacker appears to have exploited a vulnerability to gain elevated privileges. The events show a series of syscalls (system calls) made by the attacker, including creating and modifying registry keys, files, and processes.\n\nMITRE ATT&CK techniques:\nThe attacker used the following techniques:\n\n* T1543.003: Create or modify system objects (registry keys)\n* T1055: File and Directory Discovery\n* T1053: Scheduled Task/Job\n* T1055.001: Scheduled Task\n* T1055.002: Scheduled Task/Job: Create or modify scheduled task\n* T1055.003: Scheduled Task/Job: Modify scheduled task\n* T1055.004: Scheduled Task/Job: Delete scheduled task\n\nIndicators:\nThe indicators of compromise (IOCs) are:\n\n* Hashes:\n\t+ 7DE7C7E87CFA639E8C4DF269E38FB69A391D6790 (clbcatq.dll)\n\t+ 4B179D7C6AA9424831847BA6BACDB260 (clbcatq.dll)\n\t+ F0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E (clbcatq.dll)\n* Registry keys:\n\t+ HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}\n\t+ HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTask\\Index\n* Process names:\n\t+ C:\\windows\\system32\\svchost.exe\n\t+ C:\\windows\\system32\\wbem\\WmiPrvSE.exe\n* IP addresses:\n\t+ 172.18.39.5\n\t+ 172.18.39.255\n\nRecommended checks:\nBased on the indicators of compromise, the following checks are recommended:\n\n1. Verify the integrity of the affected system and its components.\n2. Check the system's event logs for any suspicious activity.\n3. Review the system's task scheduler for any scheduled tasks that may have been created or modified.\n4. Check the system's registry for any suspicious keys or values.\n5. Verify the system's file system for any suspicious files or directories.\n\nRules:\nThe following rules are recommended:\n\n1. Monitor for suspicious syscalls, such as those used by the attacker to create or modify system objects.\n2. Monitor for scheduled tasks or jobs that may have been created or modified.\n3. Monitor for file and directory discovery activity.\n4. Monitor for registry key modification or creation.\n5. Monitor for process creation or modification.",
+ "input_tokens": 25380,
+ "output_tokens": 682,
+ "seconds": 26.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

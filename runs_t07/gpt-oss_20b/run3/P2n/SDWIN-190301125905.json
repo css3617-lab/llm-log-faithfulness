@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** Unclear \u2013 the activity consists mainly of legitimate Group\u2011Policy and Windows system processes (gpupdate, svchost, backgroundTaskHost, OfficeClickToRun, etc.). No clear malicious indicators (e.g., malware hashes, command\u2011line drops, persistence mechanisms) are observed in the provided logs. The logs show routine Windows policy refreshes and system service activity on two workstations and a domain controller, with no evidence of compromise or unusual lateral movement.  \n\n**Timeline:**  \n- **17:09:44 \u2013 17:09:45:** On WORKSTATION5, backgroundTaskHost.exe is launched by svchost and writes registry keys under HKLM\\\u2026\\Windows Error Reporting (E0001\u2011E0005). The process continues with event 6 (process creation) and registry writes to Cortana\u2011related keys (E0007\u2011E0013).  \n- **17:09:45 \u2013 17:09:49:** gpupdate.exe is executed (E0017\u2011E0020), loading numerous system DLLs and performing Group\u2011Policy writes (E0115\u2011E0125). Concurrently, OfficeClickToRun.exe interacts with registry (E0022\u2011E0024) and contacts Microsoft telemetry (E0025).  \n- **17:09:49 \u2013 17:09:51:** On WORKSTATION6, OfficeClickToRun and svchost modify registry keys related to network settings and certificate stores (E0018\u2011E0024).  \n- **17:09:49 \u2013 17:09:51:** On MORDORDC, a logout event for the computer account WEC$ occurs (E0026).  \n\n**Affected hosts and accounts:**  \n- Hosts: WORKSTATION5, WORKSTATION6, MORDORDC (domain controller).  \n- Account: WEC$ (computer account) logged off on MORDORDC (E0026).  \n\n**Attack steps:** Not observed \u2013 all events correspond to standard Windows processes and Group\u2011Policy operations.  \n\n**MITRE ATT&CK techniques:**  \n- T1060 \u2013 Windows Management Instrumentation (WMIC) \u2013 *not observed.*  \n- T1068 \u2013 Exploitation for Privilege Escalation \u2013 *not observed.*  \n- T1033 \u2013 System Information Discovery \u2013 *system processes and registry writes are normal, no evidence of discovery.*  \n- T1018 \u2013 Remote System Discovery \u2013 *not observed.*  \n- T1087 \u2013 Account Discovery \u2013 *not observed.*  \n\n**Indicators:**  \n- Process names: backgroundTaskHost.exe, svchost.exe, gpupdate.exe, OfficeClickToRun.exe (E0001, E0017, E0020, E0024).  \n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\8720, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\* (E0002\u2011E0134).  \n- Hashes: gpupdate.exe SHA256=FE428F64B6920CBD542BF7097F009A576673888967CB5AE8803D310667ED428D (E0017).  \n- IP addresses / network activity: OfficeClickToRun contacts self.events.data.microsoft.com (E0025).  \n\n**Recommended checks:**  \n1. Verify that the Group\u2011Policy objects referenced (e.g., {31B2F340-016D-11D2-945F-00C04FB984F9}) are legitimate and not tampered.  \n2. Confirm that OfficeClickToRun is up\u2011to\u2011date and that its registry modifications match standard behavior.  \n3. Inspect the domain controller logs for any anomalous logon events around the time of the WEC$ logout (E0026).  \n4. Ensure that the backgroundTaskHost.exe instance has not been replaced with a malicious binary (check image hash if available).  \n5. Monitor for any future unusual registry writes or process creations that deviate from the baseline.",
+ "input_tokens": 25614,
+ "output_tokens": 863,
+ "seconds": 25.6,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 71,
+ "done_reason": "stop"
+}

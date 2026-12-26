@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 2,
+ "summary": "**Verdict:**  \nUncertain \u2013 the activity appears to be a legitimate user\u2011initiated query of a registry key that is commonly examined for configuration or troubleshooting. No evidence of persistence, lateral movement, or exfiltration is present. No malicious binaries or unknown hashes are observed. Therefore the event is *benign* from the data available.\n\n**Timeline:**  \n- **11:28:08.823** \u2013 Security log 1102 (audit policy clear) and System event 104 (audit policy change) on WORKSTATION5. [E0001, E0002]  \n- **11:28:09\u201111:28:10** \u2013 Several Sysmon activity\u2011type events (file creation, registry writes) triggered by Explorer.exe, conhost.exe, cmd.exe, and powershell.exe. These indicate user interaction with the desktop shell. [E0003\u2011E0014]  \n- **11:28:11.220** \u2013 User *wardog* runs `reg query \"HKLM\\Software\\Microsoft\\Internet Explorer\" /v svcVersion` via cmd.exe. Reg.exe launches, loads several DLLs, and accesses the registry key. [E0017\u2011E0038]  \n- **11:28:11.238** \u2013 Security events 4690, 4658, 4656, 4663, 4689 confirm *wardog* opened, queried, and closed the registry key. [E0030\u2011E0035]  \n- **11:28:12.472\u201112.473** \u2013 Additional Sysmon events show Explorer.exe opening PowerShell and further registry writes (UserAssist). [E0040\u2011E0042]  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5  \n- Account: WORKSTATION5\\wardog  \n\n**Attack steps:**  \nNone observed. The sequence corresponds to a routine registry query by a local user.\n\n**MITRE ATT&CK techniques:**  \n- T1053.003 \u2013 Scheduled Task/Job: *not observed*  \n- T1059.003 \u2013 PowerShell: *observed* \u2013 PowerShell was opened by Explorer.exe but no script executed. [E0040, E0041]  \n- T1112 \u2013 Modify Registry: *observed* \u2013 reg.exe accessed HKLM\\Software\\Microsoft\\Internet Explorer. [E0018, E0019, E0020, E0021]  \n- T1074 \u2013 Data Staged: *not observed*  \n- T1082 \u2013 System Information Discovery: *not observed*  \n\n**Indicators:**  \n- Process names: reg.exe, cmd.exe, powershell.exe, Explorer.exe, conhost.exe, svchost.exe  \n- Registry key accessed: `HKLM\\Software\\Microsoft\\Internet Explorer`  \n- User: wardog  \n- File paths: `C:\\Windows\\System32\\reg.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\powershell.exe`  \n- Hashes:  \n  - reg.exe SHA1: EB3B03616EEE42F16D0703F64DE23E7E34FE8524  \n  - reg.exe SHA256: 4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354  \n  - cmd.exe SHA1: A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE  \n  - cmd.exe SHA256: C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2  \n\n**Recommended checks:**  \n1. Verify that *wardog* is a legitimate user and that this query aligns with their role. [E0017\u2011E0035]  \n2. Confirm that no additional registry changes were made beyond the read operation. [E0018\u2011E0035]  \n3. Ensure that no scheduled tasks or persistence mechanisms were created during this session. [not observed]  \n4. Monitor future PowerShell executions for script activity or network connections. [E0040\u2011E0042]  \n5. Review security policy changes recorded at 11:28:08 to ensure they were authorized. [E0001, E0002]",
+ "input_tokens": 5041,
+ "output_tokens": 932,
+ "seconds": 23.6,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

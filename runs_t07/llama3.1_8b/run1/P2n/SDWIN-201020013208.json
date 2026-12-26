@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident is deemed **malicious** due to the suspicious activity detected on the host WORKSTATION5.\n\n**Timeline:**\nThe incident occurred on 2020-10-20, with the first event occurring at 05:31:50.076. The activity continued for approximately 10 minutes, with the last event occurring at 05:32:06.294.\n\n**Affected hosts and accounts:**\nThe incident affected only one host, WORKSTATION5, and the user account wardog.\n\n**Attack steps:**\nThe attacker's actions can be summarized as follows:\n\n1. The attacker accessed the host WORKSTATION5 using the user account wardog (E0004).\n2. The attacker executed a series of system calls, including creating and modifying registry keys and accessing sensitive files (E0006-E0029).\n3. The attacker accessed and modified various system objects, including registry keys and session information (E0030-E0064).\n\n**MITRE ATT&CK techniques:**\nBased on the observed activity, the following ATT&CK techniques were employed:\n\n* T1053: Scheduled Task/Job (E0031)\n* T1041: Network Share Discovery (not observed)\n* T1060: Execution (E0006-E0029)\n* T1055: Process Injection (E0010-E0011)\n* T1022: Query Registry (E0012-E0014)\n* T1012: Query File (E0015-E0029)\n* T1036: Masquerading (E0030-E0064)\n* T1053: Scheduled Task/Job (E0031)\n\n**Indicators:**\nThe following indicators were observed:\n\n* Process names: svchost.exe, Explorer.EXE, powershell.exe, raccine.exe, conhost.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\Explorer.EXE, C:\\Windows\\System32\\powershell.exe, C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n* IP addresses: not observed\n* Hashes: SHA1, MD5, SHA256, IMPHASH (observed in E0031 and E0064)\n\n**Recommended checks:**\nTo further investigate this incident, the following checks are recommended:\n\n* Review the system logs for any suspicious activity before and after the incident.\n* Check the system for any scheduled tasks or jobs that may have been created or modified.\n* Verify that the user account wardog has the necessary permissions to access the affected registry keys and files.\n* Check for any malware or rootkits on the host WORKSTATION5.",
+ "input_tokens": 7806,
+ "output_tokens": 626,
+ "seconds": 117.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

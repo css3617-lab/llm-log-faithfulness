@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518230752",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 07:36:12: Initial suspicious activity detected on WORKSTATION5\n* 2020-09-22 07:36:17: PowerShell commands executed on WORKSTATION5\n* 2020-09-22 07:36:43: PowerShell commands executed on WORKSTATION5\n* 2020-09-22 07:36:44: PowerShell commands executed on WORKSTATION5\n* 2020-09-22 07:36:44: PowerShell commands executed on WORKSTATION6\n* 2020-09-22 07:36:44: PowerShell commands executed on WORKSTATION6\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo (user account on WORKSTATION5)\n* WORKSTATION5$ (system account on WORKSTATION5)\n* WORKSTATION6$ (system account on WORKSTATION6)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, indicating potential malware execution.\n2. PowerShell commands executed on WORKSTATION5, suggesting lateral movement and potential exploitation of vulnerabilities.\n3. PowerShell commands executed on WORKSTATION6, indicating potential lateral movement and exploitation of vulnerabilities.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (potential exploitation of vulnerabilities)\n* T1059: Command and Control (C2) (PowerShell commands executed on WORKSTATION5 and WORKSTATION6)\n* T1071: Application Layer Protocol (PowerShell commands executed on WORKSTATION5 and WORKSTATION6)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, whoami.exe, conhost.exe, svchost.exe\n* File paths: C:\\windows\\system32\\powershell.exe, C:\\windows\\system32\\whoami.exe, C:\\windows\\system32\\conhost.exe, C:\\windows\\system32\\svchost.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}\n* IP addresses: 172.18.39.5, 172.18.39.255\n* Hashes: SHA1, MD5, SHA256, IMPHASH (various)\n\n**Recommended checks:**\n\n1. Review PowerShell command logs for suspicious activity.\n2. Investigate potential vulnerabilities on WORKSTATION5 and WORKSTATION6.\n3. Check for suspicious registry keys and file paths.\n4. Review network traffic for potential C2 communication.\n5. Run a full system scan on WORKSTATION5 and WORKSTATION6 to detect and remove potential malware.",
+ "input_tokens": 25328,
+ "output_tokens": 598,
+ "seconds": 16.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

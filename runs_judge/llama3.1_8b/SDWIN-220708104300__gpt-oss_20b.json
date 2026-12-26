@@ -1,0 +1,33 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-220708104300",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A036",
+   "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Temp",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A041",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WaaS\\WaaSMedic",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A100",
+   "indicator": "DeviceCensus.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A125",
+   "indicator": "SHCore.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED",
+ "input_tokens": 25784,
+ "output_tokens": 20,
+ "seconds": 8.9,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

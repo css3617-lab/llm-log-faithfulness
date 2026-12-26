@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-08-06 07:56:22: A series of events occur on multiple hosts (WORKSTATION5, WORKSTATION6, MORDORDC) with similar patterns of activity.\n* 2020-08-06 07:56:22-07:56:23: The events involve the svchost.exe process making various registry and file system modifications, including writing to the HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests registry key.\n* 2020-08-06 07:56:24: Network traffic is observed with the svchost.exe process communicating with external IP addresses (52.114.158.91, 52.167.249.196).\n* 2020-08-06 07:56:29: The svchost.exe process continues to make registry and file system modifications, and network traffic is observed with the dns.exe process communicating with external IP addresses (13.107.252.10).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5, WORKSTATION6, MORDORDC\n* NT AUTHORITY\\SYSTEM user account\n\n**Attack steps:**\n\n1. The attacker uses the svchost.exe process to make registry and file system modifications, potentially to install malware or gather sensitive information.\n2. The attacker uses the dns.exe process to communicate with external IP addresses, potentially to download additional malware or gather information.\n3. The attacker uses the svchost.exe process to make network connections to external IP addresses, potentially to communicate with a command and control server.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust ( registry modifications)\n* T1204: User Execution (svchost.exe process making registry and file system modifications)\n* T1041: Network Device Misuse (dns.exe process communicating with external IP addresses)\n* T1042: Network Service Discovery (svchost.exe process making network connections to external IP addresses)\n\n**Indicators:**\n\n* Process names: svchost.exe, dns.exe\n* File paths: C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json, C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\n* IP addresses: 52.114.158.91, 52.167.249.196, 13.107.252.10\n* Hashes: SHA1=C3D8C0EF09655C3FD46B79250C56C73C521359CB, MD5=9D9EEBCD25847591B574D5717B67D7E9, SHA256=B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6\n\n**Recommended checks:**\n\n* Review the registry modifications made by the svchost.exe process to determine if any malicious software has been installed.\n* Investigate the network traffic to determine if any additional malware has been downloaded or if the attacker is communicating with a command and control server.\n* Review the file system modifications to determine if any sensitive information has been gathered.\n* Consider implementing additional security measures to prevent similar attacks in the future.",
+ "input_tokens": 19838,
+ "output_tokens": 723,
+ "seconds": 14.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

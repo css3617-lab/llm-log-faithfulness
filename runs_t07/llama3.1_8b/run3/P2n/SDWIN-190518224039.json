@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:16:01 - A suspicious process, svchost.exe, is launched on WORKSTATION5.theshire.local.\n* 06:16:02 - Another instance of svchost.exe is launched on WORKSTATION6.theshire.local.\n* 06:16:03 - Svchost.exe on WORKSTATION5.theshire.local accesses various registry keys and file paths, indicating a potential lateral movement attempt.\n* 06:16:05 - Svchost.exe on WORKSTATION5.theshire.local establishes a network connection to a remote IP address (52.114.32.24) on port 443.\n* 06:16:06 - PowerShell is invoked on WORKSTATION5.theshire.local, executing a series of suspicious commands that suggest a potential privilege escalation attempt.\n* 06:16:07 - The PowerShell commands continue to execute, setting up aliases and attempting to gather information about the system and the network.\n* 06:16:08 - The PowerShell commands conclude with the creation of session state variable entries, which may be used for further malicious activities.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* Remote IP address: 52.114.32.24\n\n**Attack steps:**\n\n1. Lateral movement attempt: Svchost.exe on WORKSTATION5.theshire.local accesses various registry keys and file paths.\n2. Network connection: Svchost.exe on WORKSTATION5.theshire.local establishes a network connection to a remote IP address (52.114.32.24) on port 443.\n3. Privilege escalation attempt: PowerShell is invoked on WORKSTATION5.theshire.local, executing a series of suspicious commands.\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Expand Trust (lateral movement attempt)\n* T1047 - Windows Remote Services (network connection)\n* T1055 - Process Injection (PowerShell execution)\n* T1059 - Command and Control (PowerShell commands)\n\n**Indicators:**\n\n* Process name: svchost.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\LastSuccessfulUploadTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\LastSuccessfulRealtimeUploadTime\n* IP addresses: 52.114.32.24\n* Hashes: SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F, SHA1=51B8646308EE0B68AD1F7F1291B85395434DE49A\n\n**Recommended checks:**\n\n* Review the PowerShell execution logs for any suspicious activity.\n* Investigate the network connections made by svchost.exe on WORKSTATION5.theshire.local.\n* Verify the integrity of the system files and registry keys accessed by svchost.exe.\n* Check for any suspicious session state variable entries created by the PowerShell commands.\n\n**Rules:**\n\n* Monitor for suspicious process creation and execution of PowerShell commands.\n* Detect and block lateral movement attempts using tools like Sysmon and Windows Defender.\n* Implement network connection monitoring to detect and alert on suspicious connections.",
+ "input_tokens": 17601,
+ "output_tokens": 734,
+ "seconds": 32.1,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

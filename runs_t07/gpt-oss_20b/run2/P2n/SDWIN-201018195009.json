@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 2,
+ "summary": "**Verdict:**\u202fmalicious  \n\n**Timeline:**  \n- 23:49:40\u202f\u2013\u202fsvchost.exe opens for access (Event\u202fE0016).  \n- 23:49:48\u202f\u2013\u202fSearch\u2011related processes launch (E0017\u2011E0019).  \n- 23:50:00\u202f\u2013\u202fsvchost interacts with VFUProvider keys (E0020\u2011E0022).  \n- 23:50:04\u202f\u2013\u202fmultiple file\u2011access and registry events, followed by a burst of rundll32.exe activity (E0024\u2011E0034).  \n- 23:50:05\u202f\u2013\u202frundll32.exe is spawned by PowerShell to dump lsass.exe into a temp file (E0065\u2011E0069,\u202fE0070\u2011E0088).  \n- 23:50:05.963\u202f\u2013\u202flsass.exe is accessed and a dump file is created (E0090\u2011E0098).  \n- 23:50:06\u202f\u2013\u202fadditional rundll32.exe executions, PowerShell access to Defender, and final rundll32 exit (E0099\u2011E0106).  \n\n**Affected hosts and accounts:**  \n- Host:\u202fWORKSTATION5.  \n- User:\u202fwardog (interactive session) and SYSTEM (WORKSTATION5$).  \n\n**Attack steps:**  \n1. **Privilege\u2011seeking access to lsass.exe** \u2013 repeated open (Event\u202fE0033) and registry read of LSA keys (E0071\u2011E0074).  \n2. **Credential dumping** \u2013 rundll32.exe invoked via PowerShell to run comsvcs.dll MiniDump, producing a full lsass memory dump in the user\u2019s Temp folder (E0065\u2011E0069,\u202fE0088).  \n3. **Persistence/cover\u2011up** \u2013 numerous registry write events to Session Manager Environment and LSA keys (E0071\u2011E0083).  \n4. **Execution of malicious DLLs** \u2013 rundll32 loads a large set of system DLLs, indicating a typical \u201cDLL side\u2011loading\u201d technique to avoid detection.  \n5. **Cleanup** \u2013 creation of a rundll32 prefetch file (E0104) and multiple PowerShell accesses to Defender (E0105\u2011E0106).  \n\n**MITRE ATT&CK techniques:**  \n- **T1003 \u2013 Credential Dumping** \u2013 dumping lsass memory via rundll32 (E0065\u2011E0088).  \n- **T1055 \u2013 Process Injection** \u2013 rundll32 loading DLLs into its own process (E0070\u2011E0088).  \n- **T1105 \u2013 Ingress Tool Transfer** \u2013 PowerShell accessing Defender and other system binaries (E0105\u2011E0106).  \n- **T1112 \u2013 Modify Registry** \u2013 writes to LSA and environment keys (E0071\u2011E0083).  \n- **T1070 \u2013 Indicator Removal** \u2013 creation of prefetch and temporary files (E0104,\u202fE0088).  \n\n**Indicators:**  \n- Process names:\u202frundll32.exe, PowerShell.exe, svchost.exe, lsass.exe.  \n- File paths:\u202fC:\\Users\\wardog\\AppData\\Local\\Temp\\lsass\u2011comsvcs.dmp, C:\\Windows\\Prefetch\\RUNDLL32.EXE\u2011B1101E56.pf.  \n- Registry keys:\u202fHKLM\\SYSTEM\\ControlSet001\\Control\\Lsa, HKLM\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment.  \n- Hashes:\u202fSHA256=11064E9EDC605BD5B0C0A505538A0D5FD7DE53883AF342F091687CAE8628ACD0 (rundll32.exe), SHA256=94A83A9A6335EA736956CFB1240C6E8FFDB93273A1BBF4CF13EF99519873A8B2 (Powershell.dll).  \n\n**Recommended checks:**  \n- Verify integrity of lsass.exe and rundll32.exe files (hash comparison).  \n- Scan the temp dump file for credentials.  \n- Review security logs for any additional credential dumping or lateral movement.  \n- Check for persistence mechanisms such as scheduled tasks or services created by the attacker.  \n- Harden rundll32 usage policies and monitor for anomalous DLL loads.",
+ "input_tokens": 12712,
+ "output_tokens": 950,
+ "seconds": 25.4,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

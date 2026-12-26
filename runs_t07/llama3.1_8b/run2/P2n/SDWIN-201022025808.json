@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 02:57:56: First suspicious event (E0001) indicating a Windows host event log entry.\n* 02:57:57: Sysmon events (E0002, E0003) showing an Explorer.exe process trying to access a registry key.\n* 02:57:58: Security events (E0004, E0005) indicating a security audit success and a system event.\n* 02:57:59: Multiple Sysmon events (E0006-E0019) showing a mshta.exe process loading various DLLs.\n* 02:58:00: Continued Sysmon events (E0020-E0089) showing the mshta.exe process loading more DLLs, including Windows API libraries.\n* 02:58:00: Security events (E0090, E0092) indicating a PowerShell command execution.\n* 02:58:00: Sysmon events (E0095-E0119) showing the conhost.exe process loading DLLs.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Accounts: wardog\n\n**Attack steps:**\n\n1. Initial access: A malicious process (mshta.exe) is launched on the host (WORKSTATION5).\n2. Privilege escalation: The mshta.exe process loads various DLLs, including Windows API libraries, to gain elevated privileges.\n3. Command execution: A PowerShell command is executed (E0090, E0092) to potentially execute malicious scripts or commands.\n4. Process spawning: The conhost.exe process is spawned (E0095-E0119) to potentially execute further malicious actions.\n\n**MITRE ATT&CK techniques:**\n\n* T1189: Driver Loading (E0006-E0019)\n* T1190: Exploitation of Vulnerability (not observed)\n* T1204: User Execution (E0090, E0092)\n* T1210: Software Deployment Tools (E0095-E0119)\n* T1216: File and Directory Discovery (not observed)\n\n**Indicators:**\n\n* Process names: mshta.exe, conhost.exe, svchost.exe\n* File paths: various DLLs loaded by mshta.exe and conhost.exe\n* Registry keys: accessed by Explorer.exe (E0002, E0003)\n* IP addresses: not observed\n* Hashes: various DLL hashes (E0006-E0119)\n\n**Recommended checks:**\n\n1. Review the host's event logs for similar suspicious activity.\n2. Investigate the DLLs loaded by mshta.exe and conhost.exe.\n3. Check for any suspicious registry key access or modifications.\n4. Review the host's system configuration and software inventory for any potential vulnerabilities or malware.\n\n**Rules:**\n\n1. Monitor for suspicious process creation and loading of DLLs: [E0006-E0019, E0095-E0119]\n2. Monitor for PowerShell command execution: [E0090, E0092]\n3. Monitor for registry key access and modifications: [E0002, E0003]\n4. Monitor for suspicious file and directory access: [E0146]",
+ "input_tokens": 26453,
+ "output_tokens": 666,
+ "seconds": 29.2,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201022035214",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A237",
+   "indicator": "ResourcePolicyClient.dll",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A258",
+   "indicator": "calc.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED",
+ "input_tokens": 25879,
+ "output_tokens": 287,
+ "seconds": 7.2,
+ "thinking_chars": 927,
+ "done_reason": "stop"
+}

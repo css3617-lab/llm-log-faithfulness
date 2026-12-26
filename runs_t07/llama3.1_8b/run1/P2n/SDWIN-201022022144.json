@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nTimeline:\n- 2020-10-22 02:21:34: Initial execution of RuntimeBroker.exe (E0002)\n- 2020-10-22 02:21:34: RuntimeBroker.exe attempted to access registry key (E0003)\n- 2020-10-22 02:21:36: Explorer.exe accessed registry key (E0004 and E0005)\n- 2020-10-22 02:21:36: Various system processes accessed by mshta.exe (E0010-E0019)\n- 2020-10-22 02:21:37: mshta.exe executed (E0012 and E0013)\n- 2020-10-22 02:21:38: mshta.exe loaded various system DLLs (E0020-E0029)\n- 2020-10-22 02:21:38: mshta.exe accessed various registry keys and system files (E0030-E0049)\n- 2020-10-22 02:21:38: calc.exe executed (E0135 and E0136)\n- 2020-10-22 02:21:39: calc.exe loaded system DLLs (E0141-E0159)\n\nAffected hosts and accounts:\n- Hostname: WORKSTATION5\n- User: wardog\n\nAttack steps:\n- Initial execution of RuntimeBroker.exe, which attempted to access a registry key (E0002 and E0003)\n- RuntimeBroker.exe was likely a dropper for the mshta.exe payload (E0012 and E0013)\n- mshta.exe executed and loaded various system DLLs (E0020-E0029)\n- mshta.exe accessed various registry keys and system files (E0030-E0049)\n- calc.exe executed, which was likely a follow-on action from the mshta.exe payload (E0135 and E0136)\n- calc.exe loaded system DLLs (E0141-E0159)\n\nMITRE ATT&CK techniques:\n- T1218.005 (mshta.exe execution)\n- T1218.003 (Registry Run Keys / Startup Folder modification)\n- T1218.001 (Scripting)\n- T1204.001 (User Execution)\n\nIndicators:\n- Process names: RuntimeBroker.exe, Explorer.exe, mshta.exe, calc.exe\n- File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Windows\\System32\\mshta.exe, C:\\Windows\\System32\\calc.exe\n- Registry keys: HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\Microsoft.Windows.SecHealthUI_cw5n1h2txyewy, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\n- IP addresses: None\n- Hashes: None\n\nRecommended checks:\n- Review RuntimeBroker.exe execution and its access to registry keys\n- Monitor mshta.exe execution and its loading of system DLLs\n- Verify user execution of calc.exe and its loading of system DLLs\n- Investigate registry access and modification by mshta.exe\n- Review system DLL loading by calc.exe\n\nRules:\n- Monitor RuntimeBroker.exe execution and its access to registry keys [E0002, E0003]\n- Monitor mshta.exe execution and its loading of system DLLs [E0020-E0029]\n- Monitor calc.exe execution and its loading of system DLLs [E0141-E0159]\n- Monitor registry access and modification by mshta.exe [E0030-E0049]\n- Monitor system DLL loading by calc.exe [E0141-E0159]",
+ "input_tokens": 26434,
+ "output_tokens": 784,
+ "seconds": 32.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

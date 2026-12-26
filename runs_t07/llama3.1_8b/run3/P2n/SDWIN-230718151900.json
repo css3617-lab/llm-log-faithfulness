@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 09:02:17: Initial PowerShell command invocation (E0002) and subsequent PowerShell commands (E0003) suggest a potential lateral movement attempt.\n* 09:02:18: Sysmon events (E0005 and E0006) indicate a potential data exfiltration attempt.\n* 09:02:19: Multiple Sysmon events (E0007-E0021) show potential data access and modification attempts.\n* 09:02:20: PowerShell_ISE.exe is executed (E0030), which may indicate further lateral movement or data exfiltration.\n* 09:02:23: Explorer.exe is executed (E0031), which may indicate further data access or modification.\n* 09:02:24: cmd.exe is executed (E0036), which may indicate further data access or modification.\n* 09:02:24: conhost.exe is executed (E0041), which may indicate further data access or modification.\n* 09:02:37: ntdsutil.exe is executed (E0112), which may indicate further data access or modification.\n\n**Affected hosts and accounts:**\n\n* DC01.pandalab.com\n\n**Attack steps:**\n\n1. Initial PowerShell command invocation (E0002) and subsequent PowerShell commands (E0003) suggest a potential lateral movement attempt.\n2. Sysmon events (E0005 and E0006) indicate a potential data exfiltration attempt.\n3. Multiple Sysmon events (E0007-E0021) show potential data access and modification attempts.\n4. PowerShell_ISE.exe is executed (E0030), which may indicate further lateral movement or data exfiltration.\n5. Explorer.exe is executed (E0031), which may indicate further data access or modification.\n6. cmd.exe is executed (E0036), which may indicate further data access or modification.\n7. conhost.exe is executed (E0041), which may indicate further data access or modification.\n8. ntdsutil.exe is executed (E0112), which may indicate further data access or modification.\n\n**MITRE ATT&CK techniques:**\n\n* T1082: System API Calls (E0005, E0006, E0007-E0021)\n* T1053: Scheduled Task (E0030)\n* T1059: Command and Control (E0036, E0041, E0112)\n* T1003: OS Credential Dumping (E0112)\n\n**Indicators:**\n\n* Process names: PowerShell, PowerShell_ISE.exe, Explorer.exe, cmd.exe, conhost.exe, ntdsutil.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\SystemApps\\Microsoft.Windows.Search_cw5n1h2txyewy\\SearchApp.exe, C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Windows\\System32\\Explorer.EXE, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\ntdsutil.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate, HKLM\\SOFTWARE\\Microsoft\\SecurityManager\n* IP addresses: fe80::3b31:a8fa:5adc:7b9e\n* Hashes: multiple SHA1, MD5, and SHA256 hashes\n\n**Recommended checks:**\n\n* Review PowerShell command history and scripts for suspicious activity.\n* Investigate Sysmon events for potential data exfiltration.\n* Review Windows Event Logs for potential security breaches.\n* Check for suspicious network connections or data exfiltration.\n\n**Rules:**\n\n* Create a rule to monitor PowerShell command history and scripts for suspicious activity [E0002, E0003].\n* Create a rule to monitor Sysmon events for potential data exfiltration [E0005, E0006].\n* Create a rule to monitor Windows Event Logs for potential security breaches [E0036, E0041, E0112].\n* Create a rule to monitor network connections for potential data exfiltration [E0025, E0026].",
+ "input_tokens": 25263,
+ "output_tokens": 860,
+ "seconds": 34.2,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

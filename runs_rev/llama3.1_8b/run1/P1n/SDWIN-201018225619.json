@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* The incident occurred on October 19, 2020, at 02:56:05.\n* The events span a period of approximately 12 minutes.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. The attacker accessed the system using the account \"wardog\".\n2. The attacker attempted to access the Local Security Authority Subsystem Service (LSASS) process, which is a critical system process.\n3. The attacker attempted to access the Windows System32 directory, which is a sensitive area of the system.\n4. The attacker executed a malicious executable, Outflank-Dumpert.exe, which was loaded from the user's desktop.\n5. The attacker attempted to access various system files and directories, including the Windows Prefetch directory.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0011, E0041, E0042)\n* T1053: Scheduled Task/Job (E0013, E0014)\n* T1055: Process Injection (E0054)\n* T1056: Input Capture (E0055)\n* T1056: Input Capture (E0057)\n* T1056: Input Capture (E0058)\n\n**Indicators:**\n\n* Process names: Outflank-Dumpert.exe, lsass.exe, svchost.exe, cmd.exe, powershell.exe\n* File paths: C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe, C:\\Windows\\System32\\lsass.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n* IP addresses: None\n* Hashes: SHA1, MD5, SHA256, IMPHASH\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's security settings to ensure that they are up-to-date and configured correctly.\n* Run a full system scan to detect and remove any malware.\n* Review the system's user accounts to ensure that they are secure and not compromised.\n* Consider implementing additional security measures, such as a host-based intrusion detection system (HIDS) or a network-based intrusion detection system (NIDS).",
+ "input_tokens": 7749,
+ "output_tokens": 559,
+ "seconds": 7.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

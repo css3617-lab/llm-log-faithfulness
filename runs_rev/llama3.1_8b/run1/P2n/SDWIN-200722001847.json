@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:** The incident occurred on July 22, 2020, at approximately 04:18:47 UTC.\n\n**Affected hosts and accounts:** The affected hosts are WORKSTATION5, WORKSTATION6, and MORDORDC. The accounts affected are pgustavo and MORDORDC$.\n\n**Attack steps:**\n\n1. The attacker used PowerShell to execute a series of commands, including `Get-Random`, `New-Object`, and `Set-ItemProperty`. These commands were used to create a malicious script that was executed in the background.\n2. The script created a new registry key and set the value of the `Updater` key to a malicious executable.\n3. The script also created a new process, `svchost.exe`, which was used to execute the malicious executable.\n4. The attacker used the `svchost.exe` process to connect to a remote IP address and execute a series of commands.\n5. The attacker used the `svchost.exe` process to modify the system's time settings and create a new registry key.\n\n**MITRE ATT&CK techniques:**\n\n1. T1055: Process Injection - The attacker used the `svchost.exe` process to inject a malicious executable into the system.\n2. T1059: Command and Control - The attacker used the `svchost.exe` process to connect to a remote IP address and execute a series of commands.\n3. T1112: Modify Registry - The attacker used the `Set-ItemProperty` command to create a new registry key and set the value of the `Updater` key to a malicious executable.\n4. T1113: Create or Modify System Process - The attacker used the `svchost.exe` process to create a new process and execute the malicious executable.\n\n**Indicators:**\n\n1. Process names: `svchost.exe`, `powershell.exe`\n2. File paths: `C:\\Windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n3. Registry keys: `HKLM:SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater`\n4. IP addresses: `172.18.38.5`, `172.18.38.6`\n5. Hashes: `SHA1=4C7308C2A323D850C3E5DCB88A32A1C7DF9CBE4F`, `SHA256=A0177FD4B7690A680E5EAC9BDC78E21117B523622607BCA47305EB74984CF901`\n\n**Recommended checks:**\n\n1. Review the system's time settings to ensure they are accurate.\n2. Check the registry for any suspicious keys or values.\n3. Review the system's process list to ensure that any suspicious processes are terminated.\n4. Check the system's network connections to ensure that any suspicious connections are terminated.\n5. Run a full system scan to detect and remove any malware.\n\n**Rules:**\n\n1. Monitor the system's time settings for any changes [E0019, E0031].\n2. Monitor the registry for any changes to the `Updater` key [E0061, E0071].\n3. Monitor the system's process list for any suspicious processes [E0033, E0046].\n4. Monitor the system's network connections for any suspicious connections [E0046, E0076].\n5. Monitor the system's file system for any changes to the `svchost.exe` file [E0034, E0040].",
+ "input_tokens": 9295,
+ "output_tokens": 752,
+ "seconds": 10.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

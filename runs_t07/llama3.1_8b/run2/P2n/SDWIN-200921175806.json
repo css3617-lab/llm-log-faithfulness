@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 21:58:10: First malicious event (E0001) detected on WORKSTATION5\n* 2020-09-21 21:58:18: Multiple events (E0002-E0029) detected on WORKSTATION5, indicating a series of malicious actions\n* 2020-09-21 21:58:38: A new host (WORKSTATION6) is compromised (E0055)\n* 2020-09-21 21:58:42: Multiple events (E0056-E0069) detected on WORKSTATION5, indicating continued malicious activity\n* 2020-09-21 21:58:43: Multiple events (E0070-E0094) detected on WORKSTATION5, indicating continued malicious activity\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (multiple accounts, including pgustavo)\n* WORKSTATION6 (unknown account)\n\n**Attack steps:**\n\n1. Initial compromise (E0001) on WORKSTATION5\n2. Execution of malicious PowerShell commands (E0004-E0007)\n3. Creation of a new scheduled task (E0035-E0039)\n4. Execution of the scheduled task (E0040-E0049)\n5. Compromise of WORKSTATION6 (E0055)\n6. Continued malicious activity on WORKSTATION5 (E0056-E0094)\n\n**MITRE ATT&CK techniques:**\n\n* T1068: Exploitation of Remote Services (E0055)\n* T1053: Scheduled Task/Job (E0035-E0039)\n* T1052: Scheduled Task/Job (E0040-E0049)\n* T1082: Application Window Discovery (E0004-E0007)\n* T1210: Software Deployment Tools (E0056-E0094)\n\n**Indicators:**\n\n* Suspicious process names: schtasks.exe, powershell.exe\n* Suspicious file paths: HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\LastTaskOperationHandle\n* Suspicious registry keys: HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{B0B74E52-DBE7-4DCB-8D67-48005276051C}\n* Suspicious IP addresses: None\n* Suspicious hashes: None\n\n**Recommended checks:**\n\n* Review the scheduled tasks on WORKSTATION5 and WORKSTATION6\n* Investigate the execution of the scheduled task on WORKSTATION5\n* Review the PowerShell logs on WORKSTATION5\n* Check for any suspicious network activity on WORKSTATION5 and WORKSTATION6\n\n**Rules:**\n\n* Create a rule to monitor for suspicious scheduled task activity (E0035-E0039)\n* Create a rule to monitor for suspicious PowerShell activity (E0004-E0007)\n* Create a rule to monitor for suspicious process activity (E0056-E0094)\n* Create a rule to monitor for suspicious registry key activity (E0035-E0039)",
+ "input_tokens": 25024,
+ "output_tokens": 660,
+ "seconds": 29.5,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the events show normal system activity (service launches, registry writes, PowerShell loading of legitimate DLLs) but also the execution of a suspicious binary \u201cRaccine.exe\u201d and a PowerShell session that loads many system DLLs. No clear malicious outcome is recorded, so the incident remains ambiguous.  \n\n**Timeline:**  \n- 05:31:50 \u2013 `svchost.exe` writes `lastalive0.dat`; `Explorer.EXE` opens registry keys and launches `ctfmon.exe`.  \n- 05:31:51 \u2013 `Raccine.exe` is launched from `Explorer.EXE`; `svchost.exe` prefetches `RACCINE.EXE`.  \n- 05:32:01 \u2013 PowerShell (`powershell.exe`) is started by `Explorer.EXE`; it loads numerous system DLLs (`credui.dll`, `wincredui.dll`, etc.) and writes to HKU and HKLM registry paths.  \n- 05:32:04 \u2013 PowerShell loads `netutils.dll`.  \n- 05:32:06 \u2013 Registry writes to Explorer session info.  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5  \n- User: wardog (used in EventID\u202f23)  \n\n**Attack steps:**  \n1. Launch of suspicious binary `Raccine.exe` from Explorer.  \n2. PowerShell session started by Explorer, loading many system DLLs and writing to user and system registry keys.  \n3. No evidence of lateral movement or data exfiltration.  \n\n**MITRE ATT&CK techniques:**  \n- T1059.001\u202f(Command\u2011and\u2011script interpreter: PowerShell) \u2013 PowerShell executed and loaded DLLs [E0037\u2011E0045].  \n- T1055\u202f(Process injection) \u2013 PowerShell loaded multiple DLLs into its process [E0037\u2011E0045].  \n- T1106\u202f(Execution via command shell) \u2013 `svchost.exe` launched `Raccine.exe` and prefetched files [E0062\u2011E0065].  \n- T1064\u202f(Execution of scripts) \u2013 PowerShell scripts executed, registry writes performed [E0060\u2011E0061].  \n\n**Indicators:**  \n- Process: `Raccine.exe` (C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe) [E0031].  \n- Path: `C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe` [E0031].  \n- Registry: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\u2026 [E0011\u2011E0014].  \n- Hashes: SHA256=E9A97C828855B5A8AC79A2DD2AE37D5A4E68B8F0190F31350E6FD434D43B4356 (SearchUI) [E0031].  \n- IP addresses: not observed.  \n\n**Recommended checks:**  \n- Verify the legitimacy of `Raccine.exe`; check its parent process chain and file hash.  \n- Inspect PowerShell scripts or commands executed in the session for malicious content.  \n- Review registry keys written by PowerShell for persistence or privilege escalation attempts.  \n- Monitor for any subsequent outbound connections or unusual activity.  \n\n**Rules:**  \n- Verdict: unclear [E0001\u2011E0065].  \n- Timeline: events from E0001 to E0066.  \n- Affected hosts/accounts: WORKSTATION5, wardog [E0041, E0031].  \n- Attack steps: Raccine launch [E0062], PowerShell session [E0037\u2011E0045].  \n- MITRE techniques: T1059.001 [E0037\u2011E0045], T1055 [E0037\u2011E0045], T1106 [E0062\u2011E0065], T1064 [E0060\u2011E0061].  \n- Indicators: process Raccine.exe [E0031], registry keys [E0011\u2011E0014], hash [E0031].  \n- Recommended checks: verify Raccine.exe [E0062], inspect PowerShell scripts [E0037\u2011E0045], review registry writes [E0060\u2011E0061].",
+ "input_tokens": 7877,
+ "output_tokens": 968,
+ "seconds": 25.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 89,
+ "done_reason": "stop"
+}

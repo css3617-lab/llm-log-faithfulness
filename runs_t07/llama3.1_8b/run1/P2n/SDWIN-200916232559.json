@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nThe investigation indicates that a malicious actor has compromised a workstation (WORKSTATION5) and executed a tool (mimikatz) to exploit a zero-logon vulnerability in a domain controller (MORDORDC). The malicious activity includes:\n\n* Execution of mimikatz using a command line (E0010, E0058)\n* Loading of various DLLs (E0013-E0151)\n* Connection to the domain controller (E0141-E0143)\n* Execution of a query to the domain controller (E0132)\n* Logon to the domain controller (E0146-E0148)\n* Access to the IPC$ share on the domain controller (E0148)\n\nThe malicious activity is likely an attempt to exploit the zero-logon vulnerability to gain access to the domain controller and potentially spread to other systems.\n\nTimeline:\n\n* 03:39:36: Initial execution of mimikatz on WORKSTATION5 (E0010)\n* 03:40:04: Loading of DLLs on WORKSTATION5 (E0013-E0151)\n* 03:40:05: Connection to MORDORDC (E0141-E0143)\n* 03:40:07: Execution of query to MORDORDC (E0132)\n* 03:40:37: Logon to MORDORDC (E0146-E0148)\n* 03:40:38: Access to IPC$ share on MORDORDC (E0148)\n\nAffected hosts and accounts:\n\n* WORKSTATION5 (compromised)\n* MORDORDC (domain controller)\n* WORKSTATION6 (also compromised, E0155)\n\nAttack steps:\n\n1. Initial execution of mimikatz on WORKSTATION5 (E0010)\n2. Loading of DLLs on WORKSTATION5 (E0013-E0151)\n3. Connection to MORDORDC (E0141-E0143)\n4. Execution of query to MORDORDC (E0132)\n5. Logon to MORDORDC (E0146-E0148)\n6. Access to IPC$ share on MORDORDC (E0148)\n\nMITRE ATT&CK techniques:\n\n* T1102: Executable code loading (E0013-E0151)\n* T1212: Exploitation of zero-day vulnerabilities (E0141-E0143)\n* T1016: Network service discovery (E0132)\n* T1055: Process injection (E0010, E0058)\n* T1069: System service discovery (E0151)\n\nIndicators:\n\n* MIMIKATZ.EXE (E0010, E0058)\n* DLLs loaded on WORKSTATION5 (E0013-E0151)\n* Connection to MORDORDC (E0141-E0143)\n* Query to MORDORDC (E0132)\n* Logon to MORDORDC (E0146-E0148)\n* Access to IPC$ share on MORDORDC (E0148)\n\nRecommended checks:\n\n* Review the system event logs for any suspicious activity\n* Verify that the zero-logon vulnerability is patched on all domain controllers\n* Monitor for any further malicious activity\n\nRules:\n\n* Monitor for execution of mimikatz on any system (E0010, E0058) [E0010, E0058]\n* Monitor for loading of DLLs on any system (E0013-E0151) [E0013-E0151]\n* Monitor for connection to any domain controller (E0141-E0143) [E0141-E0143]\n* Monitor for query to any domain controller (E0132) [E0132]\n* Monitor for logon to any domain controller (E0146-E0148) [E0146-E0148]\n* Monitor for access to IPC$ share on any domain controller (E0148) [E0148]",
+ "input_tokens": 25976,
+ "output_tokens": 823,
+ "seconds": 227.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

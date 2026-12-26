@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 03:03:01: Initial access attempt on WORKSTATION5 and WORKSTATION6 via Windows Sysmon events (E0001-E0003).\n* 2020-09-22 03:03:02: Multiple DLLs loaded by Rubeus.exe on WORKSTATION6 (E0077-E0103).\n* 2020-09-22 03:03:04: PowerShell commands executed on WORKSTATION6, including Invoke-Expression (E0114) and New-Object (E0112).\n* 2020-09-22 03:03:05: Rubeus.exe executed on WORKSTATION5, attempting to access the IPC$ share (E0049).\n* 2020-09-22 03:03:06: System calls made on WORKSTATION5, including a NetBIOS name query (E0057).\n* 2020-09-22 03:03:08: Rubeus.exe executed on WORKSTATION6, attempting to access the IPC$ share (E0120).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6\n* NT AUTHORITY\\NETWORK SERVICE\n* THESHIRE\\wardog\n\n**Attack steps:**\n\n1. Initial access attempt via Windows Sysmon events (E0001-E0003)\n2. Loading of multiple DLLs by Rubeus.exe on WORKSTATION6 (E0077-E0103)\n3. Execution of PowerShell commands on WORKSTATION6 (E0114)\n4. Attempt to access the IPC$ share on WORKSTATION5 (E0049)\n5. System calls made on WORKSTATION5 (E0057)\n6. Attempt to access the IPC$ share on WORKSTATION6 (E0120)\n\n**MITRE ATT&CK techniques:**\n\n* T1082: System API hooking (E0001-E0003)\n* T1190: Exploit User- Executable (E0077-E0103)\n* T1055: Process Injection (E0114)\n* T1041: Network Device Exploitation (E0049)\n* T1036: Masquerading (E0057)\n* T1056: Input Capture (E0120)\n\n**Indicators:**\n\n* Rubeus.exe\n* IPC$ share\n* PowerShell commands\n* DLLs loaded by Rubeus.exe\n* System calls made on WORKSTATION5\n\n**Recommended checks:**\n\n* Review Windows Sysmon logs for suspicious activity\n* Investigate PowerShell commands executed on WORKSTATION6\n* Check for DLLs loaded by Rubeus.exe on WORKSTATION6\n* Review system calls made on WORKSTATION5\n\n**Rules:**\n\n* [E0001] Windows Sysmon event 11 indicating a suspicious process creation\n* [E0031] Security event 4688 indicating a suspicious command line\n* [E0049] Security event 5140 indicating a suspicious network connection\n* [E0114] PowerShell event 4103 indicating a suspicious command execution\n* [E0120] Security event 4656 indicating a suspicious registry access",
+ "input_tokens": 25936,
+ "output_tokens": 676,
+ "seconds": 30.3,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

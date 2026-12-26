@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 07:30:42: Sysmon events start being generated on WORKSTATION5\n* 2020-10-19 07:30:46: PsExec.exe is executed by wardog\n* 2020-10-19 07:30:46: PsExec.exe loads various DLLs and libraries\n* 2020-10-19 07:30:46: PsExec.exe creates a pipe and communicates with PSEXESVC.exe\n* 2020-10-19 07:30:46: PSEXESVC.exe is executed by SYSTEM\n* 2020-10-19 07:30:46: PSEXESVC.exe loads various DLLs and libraries\n* 2020-10-19 07:30:46: PSEXESVC.exe creates a pipe and communicates with PsExec.exe\n* 2020-10-19 07:30:46: reg.exe is executed by SYSTEM\n* 2020-10-19 07:30:46: reg.exe loads various DLLs and libraries\n* 2020-10-19 07:30:46: reg.exe saves secrets to a file\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n* SYSTEM (service account)\n\n**Attack steps:**\n\n1. PsExec.exe is executed by wardog, which loads various DLLs and libraries.\n2. PsExec.exe creates a pipe and communicates with PSEXESVC.exe.\n3. PSEXESVC.exe is executed by SYSTEM, which loads various DLLs and libraries.\n4. PSEXESVC.exe creates a pipe and communicates with PsExec.exe.\n5. reg.exe is executed by SYSTEM, which loads various DLLs and libraries.\n6. reg.exe saves secrets to a file.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.002 OS Credential Dumping: Security Account Manager (SAM) database is accessed by PsExec.exe.\n* T1003.004 OS Credential Dumping: LSA Secrets (PSEXESVC.exe accesses LSA secrets)\n* T1003.005 OS Credential Dumping: Cached Domain Credentials (reg.exe saves secrets to a file)\n* T1021 Remote Services: PsExec.exe and PSEXESVC.exe use remote services to communicate.\n* T1021.002 Remote Services: SMB/Windows Admin Shares (PsExec.exe and PSEXESVC.exe use SMB shares)\n* T1569 System Services: PsExec.exe and PSEXESVC.exe abuse system services.\n* T1569.002 System Services: Service Execution (PsExec.exe and PSEXESVC.exe execute commands or payloads)\n* T1587.001 Develop Capabilities: Malware (PsExec.exe and PSEXESVC.exe are malware)\n* T1588.002 Obtain Capabilities: Tool (PsExec.exe and PSEXESVC.exe use tools)\n\n**Indicators:**\n\n* PsExec.exe and PSEXESVC.exe are executed by wardog and SYSTEM.\n* Various DLLs and libraries are loaded by PsExec.exe and PSEXESVC.exe.\n* Pipes are created and communicated between PsExec.exe and PSEXESVC.exe.\n* reg.exe saves secrets to a file.\n\n**Recommended checks:**\n\n* Review the execution of PsExec.exe and PSEXESVC.exe.\n* Investigate the loading of various DLLs and libraries by PsExec.exe and PSEXESVC.exe.\n* Check the creation and communication of pipes between PsExec.exe and PSEXESVC.exe.\n* Review the execution of reg.exe and the saving of secrets to a file.\n\n**Rules:**\n\n* Monitor the execution of PsExec.exe and PSEXESVC.exe.\n* Monitor the loading of various DLLs and libraries by PsExec.exe and PSEXESVC.exe.\n* Monitor the creation and communication of pipes between PsExec.exe and PSEXESVC.exe.\n* Monitor the execution of reg.exe and the saving of secrets to a file.\n\nNote: The above analysis is based on the provided event logs and may not be exhaustive. Additional analysis and investigation may be required to fully understand the attack.",
+ "input_tokens": 26905,
+ "output_tokens": 879,
+ "seconds": 18.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

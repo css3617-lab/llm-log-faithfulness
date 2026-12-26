@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 02:13:38: Initial suspicious activity detected on WORKSTATION6\n* 2020-09-22 02:14:13: PowerShell commands and scripts executed on WORKSTATION6\n* 2020-09-22 02:14:15: WMI activity detected on WORKSTATION6\n* 2020-09-22 02:14:17: System certificate access detected on WORKSTATION6\n* 2020-09-22 02:14:23: Logon and file access detected on MORDORDC\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6 (multiple events)\n* WORKSTATION5 (1 event)\n* MORDORDC (2 events)\n* Multiple system accounts (e.g. NT AUTHORITY\\NETWORK SERVICE)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION6, possibly related to credential dumping (T1003.001)\n2. PowerShell commands and scripts executed on WORKSTATION6, potentially used for lateral movement (T1053.005)\n3. WMI activity detected on WORKSTATION6, possibly used for system enumeration (T1033)\n4. System certificate access detected on WORKSTATION6, potentially used for privilege escalation (T1201)\n5. Logon and file access detected on MORDORDC, possibly related to lateral movement (T1550)\n\n**MITRE ATT&CK techniques:**\n\n* T1003.001: OS Credential Dumping: LSASS Memory\n* T1033: System Owner/User Discovery\n* T1053.005: Scheduled Task/Job: Scheduled Task\n* T1201: Password Policy Discovery\n* T1550: Use Alternate Authentication Material\n* T1550.002: Use Alternate Authentication Material: Pass the Hash\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, whoami.exe, wbem\\wmiprvse.exe\n* File paths: C:\\Windows\\System32\\sppsvc.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\wbem\\wmiprvse.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}\n* IP addresses: 172.18.38.5, 13.107.4.50\n* Hashes: multiple hashes extracted from the events\n\n**Recommended checks:**\n\n1. Review system certificate access and ensure that it is not being used for privilege escalation.\n2. Investigate the PowerShell commands and scripts executed on WORKSTATION6 to determine their purpose and potential impact.\n3. Review WMI activity on WORKSTATION6 to determine if it is being used for system enumeration.\n4. Investigate the logon and file access detected on MORDORDC to determine the source and potential impact.\n\n**Rules:**\n\n1. Monitor system certificate access for suspicious activity [E0122, E0139]\n2. Monitor PowerShell commands and scripts for suspicious activity [E0027, E0030]\n3. Monitor WMI activity for suspicious activity [E0081, E0110]\n4. Monitor logon and file access for suspicious activity [E0171, E0172]",
+ "input_tokens": 24270,
+ "output_tokens": 720,
+ "seconds": 14.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

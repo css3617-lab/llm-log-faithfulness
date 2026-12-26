@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First suspicious activity detected, with esentutl.exe loading various DLLs.\n* 04:28:31: esentutl.exe continues to load DLLs and interact with the registry.\n* 04:28:35: esentutl.exe and vssvc.exe engage in a series of interactions with the registry, including setting current states and leaving registry entries.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. esentutl.exe is launched, loading various DLLs.\n2. esentutl.exe interacts with the registry, setting current states and leaving registry entries.\n3. vssvc.exe is launched, interacting with the registry and engaging in a series of interactions with esentutl.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Local Vulnerability (loading DLLs)\n* T1055: Process Injection (loading DLLs)\n* T1053: Scheduled Task/Job (registry interactions)\n* T1055: Process Injection (registry interactions)\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe\n* File paths: C:\\Windows\\System32\\esentutl.exe, C:\\Windows\\System32\\vssvc.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry interactions to determine if any malicious changes were made.\n* Investigate the DLLs loaded by esentutl.exe to determine if they are legitimate or malicious.\n* Review the system logs to determine if any other suspicious activity occurred around the same time.\n\n**Rules:**\n\n* Monitor for esentutl.exe loading DLLs [E0014, E0015]\n* Monitor for esentutl.exe interacting with the registry [E0044, E0062]\n* Monitor for vssvc.exe interacting with the registry [E0099, E0104]",
+ "input_tokens": 22383,
+ "output_tokens": 455,
+ "seconds": 11.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

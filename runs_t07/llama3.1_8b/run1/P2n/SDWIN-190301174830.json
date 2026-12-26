@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nTimeline:\n- 22:58:31.654: Malicious activity begins with the execution of the TrustedInstaller.exe process, which is a legitimate system process but is being used for malicious purposes.\n- 22:58:59.043: The process whoami.exe is executed, which is a legitimate system process but is being used for malicious purposes.\n- 22:59:00.322: The process svchost.exe is executed, which is a legitimate system process but is being used for malicious purposes.\n- 22:59:14.904: A remote login is attempted to the MORDORDC server.\n- 22:59:23.577: A PowerShell command is executed to run the mimikatz tool.\n- 22:59:29.903: The mimikatz tool is stopped.\n\nAttack steps:\n- The attacker used the TrustedInstaller.exe process to execute malicious code.\n- The attacker used the whoami.exe process to execute malicious code.\n- The attacker used the svchost.exe process to execute malicious code.\n- The attacker attempted to remotely log in to the MORDORDC server.\n- The attacker executed the mimikatz tool using PowerShell.\n\nMITRE ATT&CK techniques:\n- T1190: Exploit User Privilege Escalation (TrustedInstaller.exe process is used to execute malicious code)\n- T1055: Process Injection (whoami.exe process is used to execute malicious code)\n- T1060: Exploitation of Vulnerabilities (svchost.exe process is used to execute malicious code)\n- T1208: Valid Accounts (attacker uses valid account to remotely log in to MORDORDC server)\n- T1059: Command and Control (attacker uses PowerShell to execute malicious code and run the mimikatz tool)\n\nIndicators:\n- Process names: TrustedInstaller.exe, whoami.exe, svchost.exe, WindowsPowerShell\\v1.0\\powershell.exe\n- File paths: C:\\windows\\servicing\\TrustedInstaller.exe, C:\\Windows\\System32\\whoami.exe, C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning\n- IP addresses: 172.18.38.5, 172.18.39.5\n- Hashes: Not observed\n\nRecommended checks:\n- Monitor system processes for suspicious activity.\n- Monitor PowerShell commands for suspicious activity.\n- Monitor remote login attempts to sensitive systems.\n- Review system logs for any unauthorized access or activity.\n\nRules:\n- Monitor for suspicious activity in the TrustedInstaller.exe process [E0001, E0002, E0003].\n- Monitor for suspicious activity in the whoami.exe process [E0020, E0021, E0025].\n- Monitor for suspicious activity in the svchost.exe process [E0056, E0057, E0075].\n- Monitor for remote login attempts to sensitive systems [E0144, E0146, E0147].\n- Monitor for PowerShell commands that run malicious tools [E0156, E0157].",
+ "input_tokens": 24607,
+ "output_tokens": 668,
+ "seconds": 14.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

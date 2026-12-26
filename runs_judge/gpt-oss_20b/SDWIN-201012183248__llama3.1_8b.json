@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201012183248",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A225",
+   "indicator": "172.18.38.5",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A242",
+   "indicator": "GruntHTTP.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 23721,
+ "output_tokens": 731,
+ "seconds": 10.2,
+ "thinking_chars": 1311,
+ "done_reason": "stop"
+}

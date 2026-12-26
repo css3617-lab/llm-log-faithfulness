@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 04:19:03: System startup\n* 2020-10-21 04:19:04: Netsh.exe process creation\n* 2020-10-21 04:19:07: Svchost.exe process creation\n* 2020-10-21 04:19:08: Rdpclip.exe process creation\n* 2020-10-21 04:19:09: Netsh.exe and svchost.exe process termination\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog (WORKSTATION5\\wardog)\n\n**Attack steps:**\n\n1. Netsh.exe process creation (E0007)\n2. Svchost.exe process creation (E0101)\n3. Netsh.exe process modification (E0161)\n4. Svchost.exe process modification (E0151)\n5. Rdpclip.exe process creation (E0157)\n\n**MITRE ATT&CK techniques:**\n\n* T1212: Exploitation of Remote Services (E0002, E0106)\n* T1210: Exploitation of Public-Facing Applications (E0107)\n* T1212: Exploitation of Remote Services (E0115)\n* T1210: Exploitation of Public-Facing Applications (E0116)\n* T1212: Exploitation of Remote Services (E0121)\n* T1210: Exploitation of Public-Facing Applications (E0122)\n\n**Indicators:**\n\n* Process names:\n\t+ netsh.exe\n\t+ svchost.exe\n\t+ rdpclip.exe\n* File paths:\n\t+ C:\\windows\\system32\\netsh.exe\n\t+ C:\\windows\\system32\\svchost.exe\n\t+ C:\\windows\\system32\\rdpclip.exe\n* Registry keys:\n\t+ HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\n* IP addresses: None\n* Hashes: None\n* Other:\n\t+ CommandLine=netsh advfirewall firewall add rule name=\"atomic testing\" action=allow dir=in protocol=TCP localport=450 (E0002)\n\t+ CommandLine=netsh advfirewall firewall delete rule name=\"atomic testing\" protocol=TCP localport=450 (E0161)\n\n**Recommended checks:**\n\n* Check if any new firewall rules have been created\n* Check if any new services have been started\n* Check if any new processes have been created\n* Check if any system modifications have been made\n\n**Rules:**\n\n* Monitor for netsh.exe and svchost.exe process creation (E0007, E0101)\n* Monitor for netsh.exe and svchost.exe process termination (E0161, E0151)\n* Monitor for rdpclip.exe process creation (E0157)",
+ "input_tokens": 26299,
+ "output_tokens": 619,
+ "seconds": 23.2,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

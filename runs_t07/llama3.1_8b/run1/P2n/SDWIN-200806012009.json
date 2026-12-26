@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806012009",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nThe investigation shows a series of suspicious events on several hosts, indicating a potential malicious activity. The events suggest that an attacker has compromised the system and is executing various commands to gather information and potentially gain further access.\n\nTimeline:\n\n* The events start at 05:20:14 on August 6, 2020, with a series of Sysmon events on multiple hosts, including WORKSTATION5 and MORDORDC.\n* The events show a pattern of suspicious activity, including the execution of unknown binaries, such as GruntHTTP.exe and conhost.exe.\n* The events also show attempts to access and modify system settings, including the Windows registry and file system.\n* The attacker also appears to be gathering information about the system, including user accounts and network connections.\n\nAffected hosts and accounts:\n\n* WORKSTATION5 and MORDORDC are the primary hosts affected by the malicious activity.\n* The attacker appears to be using accounts with elevated privileges, including the NT AUTHORITY\\SYSTEM account.\n\nAttack steps:\n\n* The attacker executed an unknown binary, GruntHTTP.exe, which was likely used to establish a connection to a command and control server.\n* The attacker then executed conhost.exe, which was used to execute various commands and gather information about the system.\n* The attacker attempted to access and modify system settings, including the Windows registry and file system.\n* The attacker also attempted to gather information about user accounts and network connections.\n\nMITRE ATT&CK techniques:\n\n* T1134: Key Exchange: The attacker used the dsregcmd.exe binary to exchange keys with the cloud domain join service.\n* T1135: Network Share Discovery: The attacker used the dsregcmd.exe binary to discover network shares.\n* T1140: Deception Techniques: The attacker used the conhost.exe binary to deceive the system into executing malicious commands.\n* T1190: Exploit Public-Facing Application: The attacker used the GruntHTTP.exe binary to exploit a public-facing application.\n\nIndicators:\n\n* GruntHTTP.exe\n* conhost.exe\n* dsregcmd.exe\n* various registry and file system modifications\n\nRecommended checks:\n\n* Review the system's event logs to identify any other suspicious activity.\n* Investigate the execution of GruntHTTP.exe and conhost.exe to determine their origins and purposes.\n* Review the system's network connections to identify any suspicious activity.\n* Check for any modifications to the system's registry and file system.\n\nRules:\n\n* Monitor for the execution of GruntHTTP.exe and conhost.exe.\n* Monitor for attempts to access and modify system settings, including the Windows registry and file system.\n* Monitor for network connections to suspicious IP addresses.\n* Monitor for attempts to gather information about user accounts and network connections.",
+ "input_tokens": 24687,
+ "output_tokens": 560,
+ "seconds": 31.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

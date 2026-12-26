@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220630130349",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:55:56: The incident starts with a PowerShell command invocation (E0002) that executes a script (Collection-Start.ps1).\n* 06:55:58: The script creates a new process (E0005) that loads PowerShell ISE (PowerShell_ISE.exe).\n* 06:56:00: The process (E0009) accesses the registry key HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime.\n* 06:56:10: The process (E0010) accesses the registry key HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched.\n* 06:56:12: The process (E0014) creates a new pipe (srvsvc).\n* 06:56:13: The process (E0025) executes the smartscreen.exe process.\n* 06:56:13: The smartscreen.exe process loads various DLLs (E0027-E0049).\n\n**Affected hosts and accounts:**\n\n* Hostname: pedro-computer\n* User: PEDRO-COMPUTER\\pedro-admin\n\n**Attack steps:**\n\n1. Initial access: The attacker executes a PowerShell script (Collection-Start.ps1) that creates a new process (PowerShell_ISE.exe).\n2. Privilege escalation: The process accesses the registry key HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime.\n3. Lateral movement: The process accesses the registry key HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched.\n4. Execution: The process creates a new pipe (srvsvc) and executes the smartscreen.exe process.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0005)\n* T1053: Scheduled Task/Job (E0009)\n* T1056: Input Capture (E0010)\n* T1057: Process Discovery (E0014)\n* T1058: Stealing Privileged Credentials (E0025)\n* T1059: Command and Control (E0027-E0049)\n\n**Indicators:**\n\n* Process names: PowerShell_ISE.exe, smartscreen.exe\n* File paths: C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe, C:\\Windows\\System32\\smartscreen.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n* Review the PowerShell script (Collection-Start.ps1) and its execution.\n* Investigate the registry key accesses and the creation of the new pipe (srvsvc).\n* Analyze the DLLs loaded by the smartscreen.exe process.\n\n**Rules:**\n\n* [E0002] PowerShell command invocation: \"Get-Date\" and \"Collection-Start.ps1\" (not observed)\n* [E0005] Process creation: PowerShell_ISE.exe (not observed)\n* [E0009] Registry access: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime (not observed)\n* [E0010] Registry access: HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched (not observed)\n* [E0014] Pipe creation: srvsvc (not observed)\n* [E0025] Process execution: smartscreen.exe (not observed)\n* [E0027-E0049] DLL loading: Various DLLs (not observed)",
+ "input_tokens": 26393,
+ "output_tokens": 888,
+ "seconds": 18.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

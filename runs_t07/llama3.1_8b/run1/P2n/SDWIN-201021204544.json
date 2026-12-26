@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be a malicious activity, as there are multiple events indicating unauthorized access and modification of system settings.\n\nTimeline:\nThe incident started at 08:45:31.791 on October 21, 2020, with an event ID of 1102, indicating a system event. The majority of the events occurred between 08:45:32 and 08:45:36.\n\nAffected hosts and accounts:\nThe affected host is WORKSTATION5, and the affected account is wardog.\n\nAttack steps:\n1. The attacker accessed the system using the wardog account.\n2. The attacker modified the system settings by creating and modifying registry keys.\n3. The attacker executed commands using the Windows PowerShell.\n4. The attacker accessed and modified various system files and directories.\n\nMITRE ATT&CK techniques:\n1. T1543.003: Test (Event ID 4688, 4656, 4663, and 4670) - The attacker executed commands to test the system.\n2. T1055: Process Injection (Event ID 10, 12, and 13) - The attacker injected code into various system processes.\n3. T1060: Execution of a Child Process (Event ID 1, 5, and 24) - The attacker executed child processes to perform various actions.\n4. T1059: Command and Control (Event ID 4688, 4656, 4663, and 4670) - The attacker accessed and modified system settings to establish command and control.\n\nIndicators:\n1. Process names: powershell.exe, sc.exe, cmd.exe, svchost.exe, and services.exe.\n2. File paths: C:\\windows\\Explorer.EXE, C:\\windows\\System32\\conhost.exe, C:\\windows\\System32\\cmd.exe, C:\\windows\\System32\\sc.exe, and C:\\windows\\System32\\services.exe.\n3. Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count, and HKLM\\System\\CurrentControlSet\\Services\\Fax\\ImagePath.\n4. IP addresses: None.\n5. Hashes: None.\n\nRecommended checks:\n1. Review the system settings to ensure that they have not been modified.\n2. Check for any additional malware or suspicious processes.\n3. Verify that the system is up-to-date with the latest security patches.\n4. Review the system logs to determine the extent of the attack.\n\nRules:\n1. [E0012, E0040] - Monitor for execution of powershell.exe with suspicious command-line arguments.\n2. [E0013, E0040] - Monitor for execution of cmd.exe with suspicious command-line arguments.\n3. [E0014, E0040] - Monitor for execution of sc.exe with suspicious command-line arguments.\n4. [E0015, E0040] - Monitor for execution of services.exe with suspicious command-line arguments.\n5. [E0016, E0040] - Monitor for execution of svchost.exe with suspicious command-line arguments.",
+ "input_tokens": 24691,
+ "output_tokens": 723,
+ "seconds": 29.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

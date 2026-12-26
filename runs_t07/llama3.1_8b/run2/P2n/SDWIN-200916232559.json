@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 03:39:36: A suspicious process (svchost.exe) is launched on WORKSTATION5.\n* 03:39:54: The process attempts to access a suspicious file (lastalive0.dat) in the Windows ServiceState folder.\n* 03:40:01: The process attempts to access a suspicious registry key (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime).\n* 03:40:02: A second WORKSTATION (WORKSTATION6) is compromised with the same process (svchost.exe) attempting to access a suspicious file (lastalive1.dat).\n* 03:40:04: A process (cmd.exe) is launched on WORKSTATION5, which is likely a dropper for the Mimikatz tool.\n* 03:40:04: The Mimikatz tool is launched on WORKSTATION5, which is attempting to exploit the Windows Zerologon vulnerability.\n* 03:40:05: The Mimikatz tool successfully exploits the Windows Zerologon vulnerability on MORDORDC.\n* 03:40:37: An unknown process is launched on MORDORDC, which is likely the result of the Mimikatz tool exploiting the Zerologon vulnerability.\n* 03:40:37: The unknown process attempts to access the IPC$ share on MORDORDC.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n\n**Attack steps:**\n\n1. Initial compromise of WORKSTATION5 and WORKSTATION6 via the svchost.exe process.\n2. Launch of the Mimikatz tool on WORKSTATION5.\n3. Exploitation of the Windows Zerologon vulnerability on MORDORDC.\n4. Unknown process launched on MORDORDC, attempting to access the IPC$ share.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploitation of Vulnerability (exploitation of the Windows Zerologon vulnerability)\n* T1055: Process Injection (launch of the Mimikatz tool)\n* T1056: Input Capture (launch of the unknown process on MORDORDC)\n\n**Indicators:**\n\n* Process names: svchost.exe, cmd.exe, Mimikatz.exe\n* File paths: C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat, C:\\Windows\\Prefetch\\MIMIKATZ.EXE-E0AC9A2E.pf\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: not observed\n\n**Recommended checks:**\n\n1. Review the security event logs on MORDORDC to determine the extent of the compromise.\n2. Investigate the unknown process launched on MORDORDC to determine its purpose and origin.\n3. Review the system logs on WORKSTATION5 and WORKSTATION6 to determine the initial compromise vector.\n4. Update Windows to the latest patch level to prevent exploitation of the Zerologon vulnerability.\n\n**Rules:**\n\n1. Monitor for suspicious process launches, particularly svchost.exe and cmd.exe.\n2. Monitor for attempts to access sensitive files or registry keys.\n3. Monitor for exploitation of the Windows Zerologon vulnerability.\n4. Monitor for unknown processes launched on MORDORDC.",
+ "input_tokens": 25976,
+ "output_tokens": 739,
+ "seconds": 33.6,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

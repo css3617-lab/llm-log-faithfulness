@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First Sysmon events indicating esentutl.exe executing various system libraries and files\n* 04:28:31: Sysmon events indicating esentutl.exe interacting with VSS (Volume Shadow Copy) services\n* 04:28:35: Sysmon events indicating VSS services completing their tasks\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n* The attacker used esentutl.exe to execute various system libraries and files, indicating a possible attempt to bypass security measures or exploit system vulnerabilities.\n* The attacker interacted with VSS services, which could be used to create a shadow copy of the system or exploit vulnerabilities in the VSS service.\n\n**MITRE ATT&CK techniques:**\n\n* T1212: Exploit Public-Facing Application: The attacker used a system library (esentutl.exe) to execute various system files and libraries, which could be used to exploit public-facing applications.\n* T1213: Accessing Local Resources: The attacker accessed local system resources, including system libraries and files.\n* T1214: Accessing Network Shares: The attacker accessed network shares, specifically VSS services.\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe, SearchIndexer.exe\n* File paths: C:\\windows\\system32\\esentutl.exe, C:\\windows\\system32\\vssvc.exe, C:\\windows\\System32\\SearchIndexer.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n* Review system logs for similar activity\n* Check for any suspicious processes or files on the system\n* Verify that VSS services are configured correctly and not being exploited\n\n**Rules:**\n\n* Rule 1: Monitor for esentutl.exe executing system libraries and files [E0011, E0015]\n* Rule 2: Monitor for VSS services being accessed by esentutl.exe [E0016, E0017]\n* Rule 3: Monitor for suspicious activity on network shares [E0020, E0021]",
+ "input_tokens": 22383,
+ "output_tokens": 485,
+ "seconds": 19.4,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

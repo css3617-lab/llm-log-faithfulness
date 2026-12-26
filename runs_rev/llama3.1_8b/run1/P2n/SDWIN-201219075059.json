@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-12-19 07:50:07: First suspicious activity detected on WORKSTATION5.theshire.local, with svchost.exe attempting to launch powershell.exe.\n* 2020-12-19 07:50:10: usocoreworker.exe is launched on WORKSTATION6.theshire.local, and begins loading various DLLs.\n* 2020-12-19 07:50:13: consent.exe is launched on WORKSTATION5.theshire.local, and begins loading various DLLs.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* pgustavo (user account on WORKSTATION5.theshire.local)\n\n**Attack steps:**\n\n1. Initial compromise: svchost.exe on WORKSTATION5.theshire.local attempts to launch powershell.exe, which is likely a malicious payload.\n2. Execution of usocoreworker.exe: usocoreworker.exe is launched on WORKSTATION6.theshire.local, and begins loading various DLLs. This is likely a malicious process that is attempting to establish persistence on the system.\n3. Execution of consent.exe: consent.exe is launched on WORKSTATION5.theshire.local, and begins loading various DLLs. This is likely a malicious process that is attempting to establish persistence on the system.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (usocoreworker.exe loading DLLs)\n* T1212: Update Configuration (usocoreworker.exe modifying registry keys)\n* T1213: Update Software (usocoreworker.exe modifying system files)\n* T1214: Establish Accounts (consent.exe creating new user accounts)\n* T1215: Create or Modify System Process (usocoreworker.exe and consent.exe creating new system processes)\n\n**Indicators:**\n\n* usocoreworker.exe\n* consent.exe\n* Various DLLs loaded by usocoreworker.exe and consent.exe (e.g. ntdll.dll, kernel32.dll, etc.)\n* Registry keys modified by usocoreworker.exe (e.g. HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler)\n* System files modified by usocoreworker.exe (e.g. C:\\Windows\\System32\\usocoreworker.exe)\n\n**Recommended checks:**\n\n* Review system logs for any suspicious activity related to usocoreworker.exe and consent.exe.\n* Check for any new user accounts or system processes created by usocoreworker.exe and consent.exe.\n* Verify that any modified registry keys or system files are legitimate and not malicious.\n\n**Rules:**\n\n* Block any traffic to or from usocoreworker.exe and consent.exe.\n* Block any attempts to modify registry keys or system files by usocoreworker.exe and consent.exe.\n* Monitor system logs for any suspicious activity related to usocoreworker.exe and consent.exe.",
+ "input_tokens": 25091,
+ "output_tokens": 622,
+ "seconds": 14.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

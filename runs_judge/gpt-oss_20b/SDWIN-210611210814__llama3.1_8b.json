@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-210611210814",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A054",
+   "indicator": "TASKKILL.EXE",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A055",
+   "indicator": "TIMEOUT.EXE",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 25508,
+ "output_tokens": 68,
+ "seconds": 5.3,
+ "thinking_chars": 158,
+ "done_reason": "stop"
+}

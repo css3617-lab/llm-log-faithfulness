@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201017061100",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A255",
+   "indicator": "umpdc.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A257",
+   "indicator": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 25901,
+ "output_tokens": 87,
+ "seconds": 5.5,
+ "thinking_chars": 225,
+ "done_reason": "stop"
+}

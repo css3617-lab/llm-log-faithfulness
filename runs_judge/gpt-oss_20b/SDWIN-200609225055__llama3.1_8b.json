@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-200609225055",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A195",
+   "indicator": "C:\\windows\\system32\\WmiPrvSE.exe",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED",
+ "input_tokens": 25455,
+ "output_tokens": 365,
+ "seconds": 7.6,
+ "thinking_chars": 1392,
+ "done_reason": "stop"
+}

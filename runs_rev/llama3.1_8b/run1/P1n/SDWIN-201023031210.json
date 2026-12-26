@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-23 03:12:00: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-23 03:12:02: PurpleSharp.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:03: Notepad.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:04: Notepad.exe continues to load various DLLs and libraries\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. PurpleSharp.exe is executed on WORKSTATION5, which is a suspicious executable.\n2. PurpleSharp.exe loads various DLLs and libraries, including notepad.exe.\n3. Notepad.exe is executed on WORKSTATION5, which is a legitimate executable.\n4. Notepad.exe continues to load various DLLs and libraries, including system32.dll, kernel32.dll, and user32.dll.\n\n**MITRE ATT&CK techniques:**\n\n* T1055.002: Executable code loading (PurpleSharp.exe loads notepad.exe)\n* T1055: Executable code loading (PurpleSharp.exe loads various DLLs and libraries)\n* T1106: Executable code loading (notepad.exe loads various DLLs and libraries)\n\n**Indicators:**\n\n* PurpleSharp.exe\n* notepad.exe\n* Various DLLs and libraries loaded by PurpleSharp.exe and notepad.exe (e.g. system32.dll, kernel32.dll, user32.dll)\n* IP addresses: none\n* Hashes: none\n* Registry keys: none\n\n**Recommended checks:**\n\n1. Investigate the source of PurpleSharp.exe and determine how it was executed on WORKSTATION5.\n2. Review the system32.dll, kernel32.dll, and user32.dll files on WORKSTATION5 to determine if they have been tampered with.\n3. Check the Windows Event Logs for any other suspicious activity related to PurpleSharp.exe or notepad.exe.",
+ "input_tokens": 26334,
+ "output_tokens": 437,
+ "seconds": 15.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

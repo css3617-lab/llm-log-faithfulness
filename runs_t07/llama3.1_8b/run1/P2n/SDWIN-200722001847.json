@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict: Malicious**\n\nThe security events indicate a coordinated attack on multiple hosts within the Mordor.local domain. The attacker appears to be using a combination of PowerShell and Sysmon events to gain control and manipulate system settings.\n\n**Timeline:**\n\nThe attack started at 04:18:47 UTC on July 22, 2020, with event E0001, which indicates a system logon event on MORDORDC.mordor.local.\n\n**Affected hosts and accounts:**\n\nMultiple hosts within the Mordor.local domain were affected, including WORKSTATION5.mordor.local, WORKSTATION6.mordor.local, and MORDORDC.mordor.local. The attackers used the account MORDORDC$ to gain access to these systems.\n\n**Attack steps:**\n\n1. The attackers used PowerShell to execute various commands, including `Get-Random`, `New-Object`, and `Set-ItemProperty`, to manipulate system settings and create a backdoor.\n2. Sysmon events indicate that the attackers used the `svchost.exe` process to interact with system services and manipulate system settings.\n3. The attackers also used the `WindowsPowerShell\\v1.0\\powershell.exe` process to execute PowerShell commands and create a backdoor.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0022, E0039, E0053)\n* T1053: Scheduled Task/Job (E0061, E0062)\n* T1055: Process Injection (E0071)\n* T1027: Obfuscated Files or Information (E0081, E0082)\n* T1069: System Network Configuration Discovery (E0084, E0085)\n\n**Indicators:**\n\n* Process names:\n\t+ `svchost.exe`\n\t+ `WindowsPowerShell\\v1.0\\powershell.exe`\n\t+ `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n* File paths:\n\t+ `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n* Registry keys:\n\t+ `HKLM:SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater`\n* IP addresses:\n\t+ `172.18.38.5`\n\t+ `172.18.38.6`\n* Hashes:\n\t+ `SHA1=4C7308C2A323D850C3E5DCB88A32A1C7DF9CBE4F` (E0037)\n\t+ `SHA1=C50FDD4A17CA9451C66413BA04ED2CC79883AD16` (E0038)\n\n**Recommended checks:**\n\n* Review system logs for any suspicious activity.\n* Check for any new or unusual processes running on affected systems.\n* Verify that system services are running as expected.\n* Review system settings and registry keys for any changes.\n* Check for any obfuscated files or information on affected systems.\n\n**Rules:**\n\n* Rule 1: Monitor for suspicious PowerShell activity [E0002, E0003, E0004]\n* Rule 2: Monitor for suspicious Sysmon activity [E0022, E0039, E0053]\n* Rule 3: Monitor for system network configuration discovery [E0084, E0085]\n* Rule 4: Monitor for scheduled task/job activity [E0061, E0062]\n* Rule 5: Monitor for process injection activity [E0022, E0039, E0053]",
+ "input_tokens": 9295,
+ "output_tokens": 739,
+ "seconds": 220.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

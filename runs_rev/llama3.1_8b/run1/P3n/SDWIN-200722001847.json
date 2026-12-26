@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:18:47 - 04:19:05: A series of suspicious events occur on WORKSTATION5 and MORDORDC, including PowerShell commands, registry modifications, and system service interactions.\n* 04:19:05 - 04:19:25: The suspicious activity escalates, with multiple system services being modified and system time being changed.\n* 04:19:25 - 04:19:30: The activity peaks, with multiple system services being accessed and modified.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (MORDOR\\pgustavo)\n* MORDORDC (MORDORDC$)\n\n**Attack steps:**\n\n1. PowerShell commands are executed on WORKSTATION5, indicating potential lateral movement.\n2. Registry modifications are made on WORKSTATION5, suggesting an attempt to persist on the system.\n3. System services are interacted with on MORDORDC, indicating potential privilege escalation.\n4. System time is changed on MORDORDC, suggesting an attempt to evade detection.\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001 Command and Scripting Interpreter: PowerShell (multiple events)\n* T1531 Account Access Removal (multiple events)\n* T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder (multiple events)\n* T1546.004 Scheduling Tool: Task Scheduler (multiple events)\n* T1210 Exploit Public-Facing Application (multiple events)\n\n**Indicators:**\n\n* Process names: powershell.exe, svchost.exe, dns.exe, lsass.exe\n* File paths: C:\\Windows\\System32\\dns.exe, C:\\Windows\\System32\\lsass.exe\n* Registry keys: HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.38.5, 172.18.38.6\n* Hashes: not observed\n\n**Recommended checks:**\n\n1. Review PowerShell command history on WORKSTATION5.\n2. Investigate registry modifications on WORKSTATION5.\n3. Analyze system service interactions on MORDORDC.\n4. Verify system time on MORDORDC.\n\n**Rules:**\n\n1. Monitor PowerShell command history on WORKSTATION5 [E0002, E0003, E0004, E0005].\n2. Detect registry modifications on WORKSTATION5 [E0008, E0009].\n3. Alert on system service interactions on MORDORDC [E0006, E0007].\n4. Verify system time on MORDORDC [E0017, E0018].",
+ "input_tokens": 9419,
+ "output_tokens": 589,
+ "seconds": 8.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

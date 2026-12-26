@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 07:15:27: Multiple events occur on WORKSTATION5 and MORDORDC, indicating a potential security incident.\n* 2020-09-21 07:15:29: Additional events occur on WORKSTATION5, suggesting the incident is ongoing.\n* 2020-09-21 07:15:30: Events continue to occur on WORKSTATION5, indicating the attacker is still active.\n* 2020-09-21 07:16:00: Events occur on WORKSTATION6, suggesting the attacker has expanded their reach.\n* 2020-09-21 07:17:09: Events occur on MORDORDC, indicating the attacker has compromised the system.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6\n* Multiple user accounts, including pgustavo and MORDORDC$\n\n**Attack steps:**\n\n1. The attacker used PowerShell to execute malicious code on WORKSTATION5 (E0002).\n2. The attacker created a scheduled task on WORKSTATION5 using schtasks.exe (E0031).\n3. The attacker modified the Windows registry on WORKSTATION5 (E0034).\n4. The attacker created a new user account on MORDORDC (E0125).\n5. The attacker accessed the SYSVOL share on MORDORDC (E0128).\n\n**MITRE ATT&CK techniques:**\n\n* T1027 Obfuscated Files or Information: The attacker used PowerShell to execute obfuscated code (E0002).\n* T1053.005 Scheduled Task/Job: The attacker created a scheduled task on WORKSTATION5 (E0031).\n* T1059.001 Command and Scripting Interpreter: The attacker used PowerShell to execute malicious code (E0002).\n* T1140 Deobfuscate/Decode Files or Information: The attacker used PowerShell to decode and execute malicious code (E0002).\n* T1218 System Binary Proxy Execution: The attacker used schtasks.exe to execute malicious code (E0031).\n* T1531 Account Access Removal: The attacker created a new user account on MORDORDC (E0125).\n\n**Indicators:**\n\n* Process names: powershell.exe, schtasks.exe, svchost.exe\n* File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: fe80::9582:39e0:356b:ef4e, 172.18.38.5\n* Hashes: SHA1=2CA6101525953606730412294C36D415FEE06B18, MD5=003D681048A63B9862C299F30492CFDF, SHA256=D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4\n\n**Recommended checks:**\n\n* Review the scheduled tasks on WORKSTATION5 and MORDORDC.\n* Investigate the user accounts on MORDORDC.\n* Check the SYSVOL share on MORDORDC for any suspicious activity.\n* Review the PowerShell event logs on WORKSTATION5 for any additional malicious activity.\n\n**Rules:**\n\n* Monitor for PowerShell execution on WORKSTATION5 [E0002].\n* Monitor for scheduled task creation on WORKSTATION5 [E0031].\n* Monitor for registry modifications on WORKSTATION5 [E0034].\n* Monitor for user account creation on MORDORDC [E0125].\n* Monitor for SYSVOL access on MORDORDC [E0128].",
+ "input_tokens": 15088,
+ "output_tokens": 849,
+ "seconds": 12.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-220803205800",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A159",
+   "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Temp\\__PSScriptPolicyTest_gvsn2qol.afi.ps1",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 22449,
+ "output_tokens": 226,
+ "seconds": 6.0,
+ "thinking_chars": 554,
+ "done_reason": "stop"
+}

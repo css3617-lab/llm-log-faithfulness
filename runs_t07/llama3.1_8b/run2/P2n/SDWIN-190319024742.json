@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident started at 07:15:27 on September 21, 2020, with a series of PowerShell commands running on WORKSTATION5. The commands appeared to be attempting to execute malicious code, including a PowerShell script that was decoded from a base64 string stored in the registry.\n\n**Affected hosts and accounts:**\nWORKSTATION5, WORKSTATION6, MORDORDC\n\n**Attack steps:**\n\n1. PowerShell commands were executed on WORKSTATION5, which appeared to be attempting to download and execute malicious code.\n2. A PowerShell script was decoded from a base64 string stored in the registry on WORKSTATION5.\n3. The script appeared to be attempting to download and execute a malicious payload.\n4. The malicious payload was executed on WORKSTATION5, and it appeared to be attempting to establish a connection to an external IP address.\n5. The malicious payload also appeared to be attempting to create a new task on WORKSTATION5, which was scheduled to run at 09:00.\n\n**MITRE ATT&CK techniques:**\n\n* T1059: Command and Control (C2) - The PowerShell commands were attempting to execute malicious code, which was likely communicated through a C2 channel.\n* T1056: Input Capture - The PowerShell script was decoding a base64 string from the registry, which was likely used to capture input from the attacker.\n* T1055: Process Injection - The malicious payload was injected into the svchost.exe process on WORKSTATION5.\n* T1050: Remote Services - The malicious payload was attempting to establish a connection to an external IP address.\n* T1055: Process Injection - The malicious payload was injected into the svchost.exe process on WORKSTATION6.\n\n**Indicators:**\n\n* Process names: powershell.exe, svchost.exe\n* File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: fe80::9582:39e0:356b:ef4e, 172.18.38.5\n* Hashes: SHA1: 2CA6101525953606730412294C36D415FEE06B18, MD5: 003D681048A63B9862C299F30492CFDF, SHA256: D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4\n\n**Recommended checks:**\n\n1. Review the PowerShell commands executed on WORKSTATION5 to determine the source of the malicious code.\n2. Investigate the base64 string stored in the registry on WORKSTATION5 to determine its origin.\n3. Analyze the malicious payload executed on WORKSTATION5 to determine its functionality.\n4. Review the security logs on WORKSTATION5 and WORKSTATION6 to determine the scope of the attack.\n5. Check for any suspicious connections to external IP addresses on WORKSTATION5 and WORKSTATION6.\n\n**Rules:**\n\n1. Block all PowerShell commands on WORKSTATION5 and WORKSTATION6 [E0002, E0003, E0004]\n2. Monitor all registry keys on WORKSTATION5 and WORKSTATION6 for suspicious activity [E0001]\n3. Block all connections to external IP addresses on WORKSTATION5 and WORKSTATION6 [E0005]\n4. Monitor all process injection activity on WORKSTATION5 and WORKSTATION6 [E0015, E0031]\n5. Monitor all remote services activity on WORKSTATION5 and WORKSTATION6 [E0052]",
+ "input_tokens": 14830,
+ "output_tokens": 832,
+ "seconds": 25.0,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

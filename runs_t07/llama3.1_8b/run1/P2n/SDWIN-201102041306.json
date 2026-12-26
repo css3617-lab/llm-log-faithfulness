@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident appears to be malicious, as there are repeated attempts to access and modify system files, registry keys, and network connections.\n\n**Timeline:**\nThe incident occurred on 2020-11-02 at approximately 04:12:57 UTC. The first event (E0001) indicates a process access event, and subsequent events show repeated attempts to access system files, registry keys, and network connections.\n\n**Affected hosts and accounts:**\nThe affected host is WORKSTATION5, and the events suggest that the malicious activity is related to the Windows Explorer process (C:\\windows\\Explorer.EXE).\n\n**Attack steps:**\nThe attack steps are not fully clear, but the following sequence of events suggests a potential lateral movement and privilege escalation:\n\n1. E0001-E0011: The Windows Explorer process (C:\\windows\\Explorer.EXE) accesses system files and registry keys.\n2. E0012-E0013: The Windows Explorer process attempts to modify the VFUProvider registry key.\n3. E0014-E0025: The Windows Explorer process accesses and modifies various registry keys and system files.\n4. E0026-E0035: The Windows PowerShell process (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) accesses and modifies system files, registry keys, and network connections.\n\n**MITRE ATT&CK techniques:**\nBased on the observed events, the following MITRE ATT&CK techniques are suspected:\n\n* T1053: Scheduled Task/Job (E0001-E0011)\n* T1036: Masquerading (E0012-E0013)\n* T1055: Process Injection (E0014-E0025)\n* T1053: Scheduled Task/Job (E0026-E0035)\n\n**Indicators:**\nThe following indicators are present in the events:\n\n* Process names: C:\\windows\\Explorer.EXE, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* File paths: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\nBased on the observed events, the following checks are recommended:\n\n* Review the Windows Explorer process (C:\\windows\\Explorer.EXE) for suspicious behavior.\n* Investigate the VFUProvider registry key for potential modifications.\n* Review the Windows PowerShell process (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) for suspicious behavior.\n* Check for any scheduled tasks or jobs related to the Windows Explorer process.\n* Review system logs for any signs of lateral movement or privilege escalation.",
+ "input_tokens": 4355,
+ "output_tokens": 612,
+ "seconds": 27.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

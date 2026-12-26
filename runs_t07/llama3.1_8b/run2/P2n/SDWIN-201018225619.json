@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on October 19, 2020, at approximately 02:56:05. The events suggest a suspicious activity on the WORKSTATION5 host, with multiple events related to process creation, access, and modifications.\n\n**Affected hosts and accounts:**\nWORKSTATION5 is the affected host. The user account \"wardog\" is also implicated in the suspicious activity.\n\n**Attack steps:**\n\n1. A process called \"Outflank-Dumpert.exe\" was created on the host, which loaded multiple DLLs from the system directory.\n2. The process accessed the Local Security Authority Subsystem Service (LSASS) process, which is a critical component of the Windows security system.\n3. The process also accessed the Windows System directory and modified registry keys related to the Windows Security system.\n4. The process created a dump file in the Windows Temp directory.\n\n**MITRE ATT&CK techniques:**\n\n1. T1189: Driver Loading ( Outflank-Dumpert.exe loaded multiple DLLs from the system directory)\n2. T1074: Windows Diagnostic Data Collection (Outflank-Dumpert.exe accessed the Windows System directory and modified registry keys related to the Windows Security system)\n3. T1089: System Service Misuse (Outflank-Dumpert.exe accessed the LSASS process)\n4. T1069: System Service Execution (Outflank-Dumpert.exe created a dump file in the Windows Temp directory)\n\n**Indicators:**\n\n* Process names:\n\t+ Outflank-Dumpert.exe\n\t+ lsass.exe\n\t+ svchost.exe\n\t+ explorer.exe\n\t+ powershell.exe\n* File paths:\n\t+ C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe\n\t+ C:\\Windows\\System32\\lsass.exe\n\t+ C:\\Windows\\System32\\svchost.exe\n\t+ C:\\Windows\\Temp\\dumpert.dmp\n* Registry keys:\n\t+ HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime\n\t+ HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeEstimated\n\t+ HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeHigh\n* IP addresses: not observed\n* Hashes:\n\t+ SHA1: 98B13ABB701577AC88E360D702BB89160B50E378\n\t+ SHA1: A4A7343F1879C37FB6F22BCA23F633A36BFEDFAB\n\t+ SHA1: A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE\n\n**Recommended checks:**\n\n1. Review the system logs for any further suspicious activity.\n2. Investigate the user account \"wardog\" and their privileges.\n3. Check for any malware or rootkit infections on the host.\n4. Review the system configuration and settings to ensure they are not compromised.\n\n**Rules:**\n\n1. Monitor for suspicious process creation and access [E0011, E0057]\n2. Monitor for modifications to critical system files and registry keys [E0031, E0054]\n3. Monitor for access to sensitive system processes [E0005, E0054]\n4. Monitor for suspicious system service execution [E0059]",
+ "input_tokens": 7801,
+ "output_tokens": 718,
+ "seconds": 19.1,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

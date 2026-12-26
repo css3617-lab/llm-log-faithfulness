@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 07:30:42: Sysmon events indicate that PsExec.exe was executed from the user's downloads folder.\n* 2020-10-19 07:30:46: PsExec.exe loaded various system DLLs, including ntdll.dll, kernel32.dll, and user32.dll.\n* 2020-10-19 07:30:46: PsExec.exe created a pipe named \\PSEXESVC-WORKSTATION5-7256-stdin, which was connected to by the services.exe process.\n* 2020-10-19 07:30:46: PsExec.exe executed the reg.exe process, which was used to save a registry key to a temporary file.\n* 2020-10-19 07:30:46: The conhost.exe process was executed by the reg.exe process.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. PsExec.exe was executed from the user's downloads folder.\n2. PsExec.exe loaded various system DLLs.\n3. PsExec.exe created a pipe named \\PSEXESVC-WORKSTATION5-7256-stdin.\n4. PsExec.exe executed the reg.exe process.\n5. The reg.exe process was used to save a registry key to a temporary file.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: PsExec.exe was used to execute the reg.exe process.\n* T1218.007: PsExec.exe loaded various system DLLs.\n* T1055: PsExec.exe created a pipe named \\PSEXESVC-WORKSTATION5-7256-stdin.\n\n**Indicators:**\n\n* Process names: PsExec.exe, reg.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe\n* Registry keys: HKLM\\security\\policy\\secrets\n* IP addresses: None\n* Hashes: None\n* DLLs loaded by PsExec.exe: ntdll.dll, kernel32.dll, user32.dll\n\n**Recommended checks:**\n\n* Review the user's downloads folder for any suspicious files.\n* Check the registry for any suspicious keys or values.\n* Review the system's event logs for any other suspicious activity.\n\n**Rules:**\n\n* Rule 1: Monitor for PsExec.exe execution from the user's downloads folder. [E0003, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058, E0059, E0060, E0061, E0062, E0063, E0064, E0065, E0066, E0067, E0068, E0069, E0070, E0071, E0072, E0073, E0074, E0075, E0076, E0077, E0078, E0079, E0080, E0081, E0082, E0083, E0084, E0085, E0086, E0087, E0088, E0089, E0090, E0091, E0092, E0093, E0094, E0095, E0096, E0097, E0098, E0099, E0100, E0101, E0102, E0103, E0104, E0105, E0106, E0107, E0108, E0109, E0110, E0111, E0112, E0113, E0114, E0115, E0116, E0117, E0118, E0119, E0120, E0121, E0122, E0123, E0124, E0125, E0126, E0127, E0128, E0129, E0130, E0131, E0132, E0133, E0134, E0135, E0136, E0137, E0138, E0139, E0140, E0141, E0142, E0143, E0144, E0145, E0146, E0147, E0148, E0149, E0150, E0151, E0152, E0153, E0154, E0155, E0156, E0157, E0158, E0159, E0160, E0161, E0162, E0163, E0164, E0165, E0166, E0167]\n* Rule 2: Monitor for reg.exe execution by PsExec.exe. [E0143, E0144, E0145, E0146, E0147, E0148, E0149, E0150, E0151, E0152, E0153, E0154, E0155, E0156, E0157, E0158, E0159, E0160, E0161, E0162, E0163, E0164, E0165, E0166, E0167]",
+ "input_tokens": 26554,
+ "output_tokens": 1221,
+ "seconds": 21.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

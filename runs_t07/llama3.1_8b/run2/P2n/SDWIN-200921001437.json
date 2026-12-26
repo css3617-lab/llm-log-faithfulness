@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200921001437",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 04:14:47: First event is logged, indicating a potential security incident\n* 04:14:52: A series of events are logged showing svchost.exe loading various DLLs and executing tasks\n* 04:14:55: PowerShell is launched and begins executing commands\n* 04:14:55: A series of events are logged showing various system files being loaded and executed by PowerShell\n* 04:14:56: An event is logged showing a PowerShell command being executed\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* pgustavo (username used to launch PowerShell)\n\n**Attack steps:**\n\n1. An unknown attacker or malicious actor launches a PowerShell command on WORKSTATION6.theshire.local\n2. The PowerShell command executes and begins loading various system files and DLLs\n3. The attacker or malicious actor uses PowerShell to execute a series of commands to manipulate the system and potentially gain elevated privileges\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: Obfuscated Files or Information (PowerShell command execution)\n* T1218.010: Trusted Developer Utilities (PowerShell execution)\n* T1218.011: Trusted Developer Utilities (PowerShell execution)\n* T1218.012: Trusted Developer Utilities (PowerShell execution)\n* T1218.014: Trusted Developer Utilities (PowerShell execution)\n* T1218.015: Trusted Developer Utilities (PowerShell execution)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, svchost.exe, conhost.exe, wbem\\wmiprvse.exe\n* File paths: C:\\Windows\\System32\\sppsvc.exe, C:\\Windows\\System32\\taskschd.dll, C:\\Windows\\System32\\sspicli.dll, C:\\Windows\\System32\\wbem\\WmiPrvSE.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Investigate the source of the PowerShell command execution\n2. Review the system files and DLLs loaded by PowerShell\n3. Check for any malicious code or scripts executed by PowerShell\n4. Review the system's event logs for any suspicious activity\n\n**Rules:**\n\n* [E0012, E0040] PowerShell execution on WORKSTATION6.theshire.local\n* [E0143, E0144] PowerShell execution on WORKSTATION6.theshire.local\n* [E0153] PowerShell command execution on WORKSTATION6.theshire.local\n\nNote: The above analysis is based on the provided event logs and may not be exhaustive. Further investigation and analysis may be required to fully understand the incident.",
+ "input_tokens": 25688,
+ "output_tokens": 635,
+ "seconds": 28.8,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

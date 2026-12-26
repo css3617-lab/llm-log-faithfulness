@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 17:09:44: Initial suspicious activity detected on WORKSTATION5.theshire.local, with svchost.exe accessing various registry keys and files.\n* 2020-09-21 17:09:45: svchost.exe continues to access registry keys and files, including HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\8720 and HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager\\CommitHistory.\n* 2020-09-21 17:09:47: OfficeClickToRun.exe is detected on WORKSTATION6.theshire.local, accessing various registry keys and files.\n* 2020-09-21 17:09:49: gpupdate.exe is detected on WORKSTATION5.theshire.local, accessing various registry keys and files.\n* 2020-09-21 17:09:49: svchost.exe continues to access registry keys and files on WORKSTATION5.theshire.local.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local (detected in Event 26)\n\n**Attack steps:**\n\n1. Initial access: svchost.exe accesses various registry keys and files on WORKSTATION5.theshire.local.\n2. Privilege escalation: svchost.exe accesses registry keys and files that indicate privilege escalation, such as HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\8720.\n3. Data exfiltration: OfficeClickToRun.exe is detected on WORKSTATION6.theshire.local, accessing various registry keys and files.\n4. Command and control: gpupdate.exe is detected on WORKSTATION5.theshire.local, accessing various registry keys and files.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Local Vulnerability (svchost.exe accessing registry keys and files)\n* T1212: Exploit Protected System (svchost.exe accessing registry keys and files)\n* T1213: Exploit Protected System (OfficeClickToRun.exe accessing registry keys and files)\n* T1214: User Execution (gpupdate.exe accessing registry keys and files)\n* T1215: User Execution (svchost.exe accessing registry keys and files)\n\n**Indicators:**\n\n* Process names: svchost.exe, OfficeClickToRun.exe, gpupdate.exe\n* File paths: C:\\Windows\\System32\\backgroundTaskHost.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\8720, HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager\\CommitHistory\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review the system's event logs for any suspicious activity.\n2. Investigate the registry keys and files accessed by svchost.exe, OfficeClickToRun.exe, and gpupdate.exe.\n3. Check for any malware or suspicious software installed on the system.\n4. Verify the system's security settings and ensure that all necessary patches and updates are applied.",
+ "input_tokens": 25373,
+ "output_tokens": 744,
+ "seconds": 97.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

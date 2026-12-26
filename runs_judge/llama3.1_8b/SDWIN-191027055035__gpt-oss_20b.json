@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-191027055035",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A105",
+   "indicator": "TSTheme.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A261",
+   "indicator": "HKU\\\u2026\\Remote",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A268",
+   "indicator": "HKU\\S-1-5-21-\u2026\\Remote",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 22954,
+ "output_tokens": 15,
+ "seconds": 6.5,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

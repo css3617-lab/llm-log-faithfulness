@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be malicious. The attacker has created a rule in the Windows Firewall using the `netsh advfirewall` command, which suggests an attempt to establish a backdoor or create a persistent connection. Additionally, the attacker has modified the registry to allow inbound traffic on port 450, which is a common port for remote access. The use of `svchost.exe` as the parent process in several events also suggests that the attacker may be using this service to hide their activities.\n\nTimeline:\nThe incident occurred on October 21, 2020, at approximately 04:19:03.\n\nAffected hosts and accounts:\nThe affected host is WORKSTATION5, and the user involved is wardog.\n\nAttack steps:\n1. The attacker used the `netsh advfirewall` command to create a rule in the Windows Firewall, allowing inbound traffic on port 450.\n2. The attacker modified the registry to allow inbound traffic on port 450.\n3. The attacker used `svchost.exe` as the parent process in several events to hide their activities.\n4. The attacker used `powershell.exe` to execute malicious commands.\n\nMITRE ATT&CK techniques:\n- T1210: Exploit Remote Services (creation of a rule in the Windows Firewall using the `netsh advfirewall` command)\n- T1134: Accessing Privileged Data (modification of the registry to allow inbound traffic on port 450)\n- T1055: Process Injection (use of `svchost.exe` as the parent process in several events)\n- T1106: Executing a Binary within a Process (use of `powershell.exe` to execute malicious commands)\n\nIndicators:\n- netsh advfirewall firewall add rule name=\"atomic testing\" action=allow dir=in protocol=TCP localport=450\n- HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\{F7259D6F-D580-4DF1-8371-60520B42164D}\n- C:\\windows\\Explorer.EXE\n- C:\\Windows\\System32\\svchost.exe\n- C:\\Windows\\System32\\powershell.exe\n- IP address: not observed\n\nRecommended checks:\n- Monitor Windows Firewall logs for any suspicious activity.\n- Monitor registry changes for any modifications to the firewall rules.\n- Monitor system logs for any signs of process injection or executing binaries within processes.\n- Review Windows Event Logs for any suspicious activity related to `svchost.exe` or `powershell.exe`.\n\nRules:\n- Monitor for netsh advfirewall firewall add/delete rules [E0027, E0013]\n- Monitor for registry modifications to firewall rules [E0036, E0122]\n- Monitor for process injection using svchost.exe [E0081, E0129]\n- Monitor for executing binaries within processes using powershell.exe [E0161]",
+ "input_tokens": 26299,
+ "output_tokens": 602,
+ "seconds": 22.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

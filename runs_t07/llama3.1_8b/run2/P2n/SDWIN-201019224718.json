@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on October 20, 2020, at approximately 02:46:43 UTC.\n\n**Affected hosts and accounts:**\nThe affected host is WORKSTATION5, and the compromised account is wardog.\n\n**Attack steps:**\n\n1. The attacker used a registry modification (E0040, E0041) to set the UserInitMprLogonScript to a malicious batch file (art.bat) in the user's temp directory.\n2. The attacker used the reg.exe utility (E0038, E0040) to add a new registry key and set its value to the malicious batch file.\n3. The attacker used the reg.exe utility (E0046) to grant access to the malicious batch file.\n4. The attacker used the reg.exe utility (E0047) to load a malicious DLL (sechost.dll).\n5. The attacker used the reg.exe utility (E0049) to load a malicious DLL (rpcrt4.dll).\n6. The attacker used the reg.exe utility (E0052) to target the user's environment variables.\n\n**MITRE ATT&CK techniques:**\n\n* T1134: Accessing Local Protected Data (E0040, E0041)\n* T1162: File and Directory Discovery (E0046)\n* T1218: Signed Binary Proxy Execution (E0047)\n* T1218: Signed Binary Proxy Execution (E0049)\n* T1162: File and Directory Discovery (E0052)\n\n**Indicators:**\n\n* Process names: reg.exe, svchost.exe, conhost.exe, cmd.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript\n* Hashes: EB3B03616EEE42F16D0703F64DE23E7E34FE8524, 601BDDF7691C5AF626A5719F1D7E35F1, 4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354\n\n**Recommended checks:**\n\n* Review the user's environment variables for suspicious changes.\n* Investigate the malicious batch file and its contents.\n* Check for any other suspicious registry modifications or changes.\n\n**Rules:**\n\n* Monitor for reg.exe utility usage with suspicious command-line arguments [E0038, E0040].\n* Monitor for reg.exe utility usage with suspicious registry modifications [E0040, E0041].\n* Monitor for access to local protected data [T1134] [E0040, E0041].\n* Monitor for signed binary proxy execution [T1218] [E0047, E0049].",
+ "input_tokens": 6580,
+ "output_tokens": 643,
+ "seconds": 21.8,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

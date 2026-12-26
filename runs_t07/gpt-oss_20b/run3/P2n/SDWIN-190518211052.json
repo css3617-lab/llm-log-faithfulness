@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518211052",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict**: *Unclear* \u2013 The logs show only normal Windows activity (system services, WMI, Azure Guest Agent, and standard file\u2011system operations). No clear malicious indicators such as suspicious binaries, privilege escalation, or exfiltration are present.  \n**Timeline**  \n- **17:07:52.058** \u2013 WMI service (WmiApSrv.exe) starts under SYSTEM, loads standard Windows DLLs and system libraries. [E0001\u2011E0010]  \n- **17:07:52.060** \u2013 WMI service loads additional system DLLs (ntdll, kernel32, etc.). [E0011\u2011E0016]  \n- **17:07:52.068** \u2013 WMI service loads Microsoft Defender module (MpOAV.dll). [E0040]  \n- **17:07:52.081** \u2013 Azure Guest Agent updates registry entries for NetworkWatcher and Anti\u2011Malware handlers. [E0037\u2011E0039, E0090\u2011E0092]  \n- **17:07:52.084** \u2013 csrss.exe processes start (system service). [E0044\u2011E0046]  \n- **17:07:52.088\u201317:07:52.108** \u2013 svchost.exe (SYSTEM) creates a large number of temp files under *C:\\Users\\TEMP\\AppData\\Local\\Microsoft\\Windows\\Explorer* (iconcache, thumbcache, etc.). [E0050\u2011E0088]  \n- **17:07:52.200** \u2013 svchost.exe writes prefetch file for WMIAPSRV.EXE. [E0114]  \n- **17:07:53.372** \u2013 Registry key HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime updated by svchost.exe. [E0131]  \n\n**Affected hosts and accounts**  \n- Host: *WORKSTATION6.theshire.local*  \n- Users: *NT AUTHORITY\\SYSTEM* (for WMI, svchost, csrss) and *NT AUTHORITY\\NETWORK SERVICE* (for RDP session).  \n\n**Attack steps**  \nNone observed. All processes are legitimate system components.  \n\n**MITRE ATT&CK techniques**  \n- **T1059.003 \u2013 Command\u2011line Interface** \u2013 WMI service invoked via `wbemcomn.dll` and `wbemprox.dll`. [E0001]  \n- **T1047 \u2013 Windows Management Instrumentation** \u2013 Use of WMI service to perform system queries. [E0001, E0015]  \n- **T1105 \u2013 Remote File Copy** \u2013 None; only local file creation.  \n- **T1050 \u2013 New Service** \u2013 None; only system services.  \n\n**Indicators**  \n- Process: `C:\\Windows\\System32\\wbem\\WmiApSrv.exe` (hashes SHA256 8A221672\u2026). [E0001]  \n- File: `C:\\Windows\\System32\\wbem\\WmiApSrv.exe` (system DLLs loaded). [E0010]  \n- Registry: `HKLM\\SOFTWARE\\Microsoft\\Windows Azure\\HandlerState\\Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows_1.4.1654.1\\InstallState` (Enabled). [E0037]  \n- IP: `71.114.99.41` (RDP source). [E0088]  \n\n**Recommended checks**  \n1. Verify that the WMI service and Azure Guest Agent are the expected versions and have not been tampered with.  \n2. Inspect the temporary files created under *C:\\Users\\TEMP\\AppData\\Local\\Microsoft\\Windows\\Explorer* for any unexpected content.  \n3. Confirm that no additional processes or services were spawned by WMI or svchost during this window.  \n4. Monitor for any unusual outbound connections from the host.  \n\n**Rules**  \n- Legitimate WMI activity: [E0001, E0002, E0003, E0004]  \n- System DLL loading: [E0011\u2011E0016, E0040]  \n- Azure Guest Agent registry writes: [E0037\u2011E0039, E0090\u2011E0092]  \n- csrss process start: [E0044\u2011E0046]  \n- svchost temp file creation: [E0050\u2011E0088]  \n- RDP connection: [E0088]  \n- Prefetch file creation: [E0114]  \n- VFUProvider start time update: [E0131]",
+ "input_tokens": 25403,
+ "output_tokens": 995,
+ "seconds": 24.9,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 67,
+ "done_reason": "stop"
+}

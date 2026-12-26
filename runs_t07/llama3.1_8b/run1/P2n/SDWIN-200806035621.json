@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be a malicious activity, likely a remote access tool (RAT) or a malicious executable running on the hosts. The events show a series of suspicious activities, including network connections to unknown IP addresses, registry modifications, and file access.\n\nTimeline:\nThe incident started at approximately 07:56:22 on August 6, 2020, and continued until 07:56:32. The events are spread across multiple hosts, including WORKSTATION5, WORKSTATION6, and MORDORDC.\n\nAffected hosts and accounts:\nThe affected hosts are WORKSTATION5, WORKSTATION6, and MORDORDC. The account used for the malicious activity is likely the SYSTEM account, as it is the user associated with the events.\n\nAttack steps:\nThe attack steps are not entirely clear, but it appears that the malicious executable, likely a RAT, was executed on the hosts. The executable connected to unknown IP addresses, modified registry keys, and accessed files. The events also show that the executable was running under the SYSTEM account.\n\nMITRE ATT&CK techniques:\nThe following ATT&CK techniques are likely being used in this incident:\n- T1055: Process Injection (loading the svchost.exe process with malicious code)\n- T1056: API Hooking (modifying registry keys to inject malicious code)\n- T1053: Scheduled Task/Job (scheduling tasks to run the malicious code)\n- T1052: Executable Code Loading (loading the malicious executable)\n- T1071: Application Protocol (using the svchost.exe process to communicate with the unknown IP addresses)\n- T1041: Network Sniffing (capturing network traffic using the dns.exe process)\n\nIndicators:\n- Process names: svchost.exe, dns.exe\n- File paths: C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json.new, C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json.new\n- Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\TELEMETRY.ASM-WINDOWSSQ\\SettingsType\n- IP addresses: 172.18.39.5, 52.114.158.91, 172.18.38.5, 13.107.252.10\n- Hashes: SHA1=C3D8C0EF09655C3FD46B79250C56C73C521359CB, MD5=9D9EEBCD25847591B574D5717B67D7E9, SHA256=B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6\n\nRecommended checks:\n- Review the system logs for any suspicious activity\n- Check the registry for any malicious entries\n- Investigate the processes running on the hosts\n- Check for any unknown IP addresses communicating with the hosts\n- Run a thorough system scan for malware\n\nRules:\n- Monitor for suspicious registry modifications [E0001, E0018]\n- Monitor for network connections to unknown IP addresses [E0002, E0048]\n- Monitor for process injection [E0011, E0151]\n- Monitor for API hooking [E0012, E0152]",
+ "input_tokens": 19890,
+ "output_tokens": 725,
+ "seconds": 26.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

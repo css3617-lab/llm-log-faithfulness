@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-08-06 07:56:22.797 - Initial suspicious activity detected on WORKSTATION5.theshire.local\n* 2020-08-06 07:56:22.800 - Suspicous activity continues on WORKSTATION5.theshire.local\n* 2020-08-06 07:56:22.808 - Activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.891 - More activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.893 - Further activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.895 - More activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.897 - Still more activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.899 - Even more activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.902 - Still more activity observed on WORKSTATION6.theshire.local\n* 2020-08-06 07:56:29.907 - Final activity observed on WORKSTATION6.theshire.local\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n\n**Attack steps:**\n\n1. Initial suspicious activity was detected on WORKSTATION5.theshire.local, with svchost.exe accessing various registry keys and files. [E0001]\n2. The activity continued on WORKSTATION5.theshire.local, with svchost.exe accessing more registry keys and files. [E0002-E0019]\n3. On WORKSTATION6.theshire.local, svchost.exe was accessed various registry keys and files. [E0051-E0085]\n4. On MORDORDC.theshire.local, a login event was detected for WORKSTATION6$. [E0104]\n5. Further activity was detected on WORKSTATION6.theshire.local, with svchost.exe accessing various registry keys and files. [E0086-E0149]\n\n**MITRE ATT&CK techniques:**\n\n1. T1043 - Network Share Discovery [E0002, E0003, E0004]\n2. T1041 - Network Device Enumeration [E0005, E0006]\n3. T1055 - Process Injection [E0011, E0012]\n4. T1003 - System Owner/Group Discovery [E0013-E0016]\n5. T1005 - Domain Policy Discovery [E0017, E0018]\n6. T1055 - Process Injection [E0029]\n7. T1053 - Scheduled Task/Job [E0030, E0031]\n8. T1021 - Remote Services [E0048]\n9. T1040 - Network Sniffing [E0049]\n10. T1052 - Input Capture [E0104, E0105]\n\n**Indicators:**\n\n* svchost.exe\n* C:\\Windows\\System32\\svchost.exe\n* C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json\n* C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\TELEMETRY.ASM-WINDOWSSQ\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\utc.tracing\n\n**Recommended checks:**\n\n1. Review the permissions on the affected hosts and accounts.\n2. Check the registry keys and files accessed by svchost.exe.\n3. Investigate the network traffic between the affected hosts and accounts.\n4. Review the system logs for any other suspicious activity.\n5. Check for any malware or viruses on the affected hosts and accounts.\n\n**Rules:**\n\n1. Block svchost.exe from accessing certain registry keys and files. [E0001]\n2. Monitor network traffic between the affected hosts and accounts. [E0048]\n3. Check for any login events for WORKSTATION6$. [E0104]\n4. Review the system logs for any other suspicious activity. [E0086-E0149]",
+ "input_tokens": 19890,
+ "output_tokens": 967,
+ "seconds": 71.6,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

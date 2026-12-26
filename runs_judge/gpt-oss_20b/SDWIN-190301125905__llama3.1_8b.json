@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190301125905",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A253",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 25545,
+ "output_tokens": 141,
+ "seconds": 5.9,
+ "thinking_chars": 484,
+ "done_reason": "stop"
+}

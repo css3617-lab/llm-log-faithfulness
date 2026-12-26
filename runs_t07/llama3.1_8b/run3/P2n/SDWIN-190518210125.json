@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518210125",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:57:18: Host WORKSTATION6 detects a suspicious system call (E0001)\n* 06:57:19: User pgustavo logs in to WORKSTATION6 (E0002)\n* 06:57:47: PowerShell scripts are executed on WORKSTATION5, attempting to execute malicious code (E0003-E0019)\n* 06:57:47: The scripts attempt to create a new service on WORKSTATION6 (E0020-E0029)\n* 06:57:48: The service is created and started on WORKSTATION6 (E0030-E0039)\n* 06:57:48: The service executes a command on WORKSTATION6 (E0040-E0049)\n* 06:57:49: The command attempts to connect to a remote IP address (E0050-E0059)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* User pgustavo\n\n**Attack steps:**\n\n1. Initial compromise: The attack begins with a suspicious system call on WORKSTATION6 (E0001).\n2. PowerShell execution: PowerShell scripts are executed on WORKSTATION5, attempting to execute malicious code (E0003-E0019).\n3. Service creation: The scripts attempt to create a new service on WORKSTATION6 (E0020-E0029).\n4. Service execution: The service is created and started on WORKSTATION6 (E0030-E0039).\n5. Command execution: The service executes a command on WORKSTATION6 (E0040-E0049).\n\n**MITRE ATT&CK techniques:**\n\n* T1052: Exfiltration Over Command and Control (E0003-E0019)\n* T1053: Scheduled Task/Job (E0020-E0029)\n* T1055: Process Injection (E0030-E0039)\n* T1056: API Monitoring (E0040-E0049)\n\n**Indicators:**\n\n* PowerShell scripts (E0003-E0019)\n* New service creation (E0020-E0029)\n* Service execution (E0030-E0039)\n* Remote IP address connection (E0050-E0059)\n* Suspicious system call (E0001)\n\n**Recommended checks:**\n\n* Review PowerShell script execution on WORKSTATION5\n* Verify the creation and execution of the new service on WORKSTATION6\n* Monitor remote IP address connections on WORKSTATION6\n* Investigate the suspicious system call on WORKSTATION6\n\n**Rules:**\n\n* Monitor PowerShell script execution on WORKSTATION5 [E0003-E0019]\n* Detect new service creation on WORKSTATION6 [E0020-E0029]\n* Alert on service execution on WORKSTATION6 [E0030-E0039]\n* Monitor remote IP address connections on WORKSTATION6 [E0050-E0059]\n* Investigate suspicious system calls on WORKSTATION6 [E0001]",
+ "input_tokens": 25772,
+ "output_tokens": 640,
+ "seconds": 35.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-191027223020",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A005",
+   "indicator": "GuestAgent.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A262",
+   "indicator": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\\u2026",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 24228,
+ "output_tokens": 10,
+ "seconds": 7.5,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

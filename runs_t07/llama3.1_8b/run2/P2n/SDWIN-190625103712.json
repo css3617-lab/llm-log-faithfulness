@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190625103712",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 08:11:20: A suspicious process, svchost.exe, is launched on WORKSTATION5.\n* 08:11:23: A suspicious login attempt is made on MORDORDC from an unknown IP address.\n* 08:11:23: A series of suspicious file accesses occur on MORDORDC, including accesses to the SYSVOL share and the Windows Registry.\n* 08:11:29: A suspicious process, sdxhelper.exe, is launched on WORKSTATION5.\n* 08:11:35: A series of suspicious file accesses occur on WORKSTATION5, including accesses to the Windows Registry and the creation of new files in the user's temp directory.\n* 08:11:36: A suspicious process, whoami.exe, is launched on WORKSTATION5.\n* 08:11:39: A series of suspicious system calls occur on WORKSTATION5, including calls to the Windows API and the creation of new registry keys.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* pgustavo (user account on WORKSTATION5)\n\n**Attack steps:**\n\n* The attacker appears to have launched a series of malicious processes on WORKSTATION5, including sdxhelper.exe and whoami.exe.\n* The attacker accessed the Windows Registry on MORDORDC and made changes to the SYSVOL share.\n* The attacker created new files in the user's temp directory on WORKSTATION5.\n\n**MITRE ATT&CK techniques:**\n\n* T1134.001: Synchronize the clock ( observed on MORDORDC)\n* T1210: Expand autorun functionality ( observed on WORKSTATION5)\n* T1055: Process injection ( observed on WORKSTATION5)\n* T1053: Scheduled task/Job ( observed on WORKSTATION5)\n* T1060: File and directory discovery ( observed on WORKSTATION5)\n* T1047: Windows Management Instrumentation (WMI) ( observed on WORKSTATION5)\n\n**Indicators:**\n\n* Process names: sdxhelper.exe, whoami.exe\n* File paths: C:\\Users\\pgustavo\\AppData\\Local\\Temp\\{5602244B-CFAF-4064-AE4F-AE902FC8DCAC} - OProcSessId.dat\n* Registry keys: HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Office\\ClickToRun\n* IP addresses: fe80::9582:39e0:356b:ef4e, 172.18.38.6\n* Hashes: SHA1=F8DF7CF8EEED94FC470A96FEB2D767C7658AAF5A, MD5=B2D526BAADCAD753CE70957911768E5C, SHA256=5B04471F7162572404F78A3629CCCD9AEB0F38233CF6DFF3FDF0F8F746B8BFFE, IMPHASH=3079B0CF499FBDD4C917988FA36F46E6\n\n**Recommended checks:**\n\n* Verify the integrity of the Windows Registry on MORDORDC.\n* Review the system logs on WORKSTATION5 for any suspicious activity.\n* Check the user account pgustavo for any suspicious activity.\n* Review the network traffic on MORDORDC for any suspicious communication.\n\n**Rules:**\n\n* [E0012] Block suspicious login attempts from unknown IP addresses.\n* [E0040] Monitor for suspicious file accesses to the Windows Registry.\n* [E0086] Block suspicious system calls to the Windows API.\n* [E0122] Monitor for suspicious file accesses to the user's temp directory.\n* [E0145] Monitor for suspicious file accesses to the Windows Registry.",
+ "input_tokens": 23996,
+ "output_tokens": 816,
+ "seconds": 204.1,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

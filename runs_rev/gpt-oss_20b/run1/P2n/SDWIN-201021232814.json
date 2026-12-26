@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the logs show legitimate user activity (wardog) querying the registry for Internet Explorer version information, but the rapid creation of multiple registry keys and the use of `reg.exe` from `cmd.exe` and `Explorer.EXE` could indicate automated enumeration or a benign script. No clear malicious payload or persistence mechanism is observed.  \n\n**Timeline:**  \n- 11:28:08 \u2013 Security log 1102 (audit log cleared) and System log 104 (service start) on WORKSTATION5. [E0001, E0002]  \n- 11:28:09 \u2013 Sysmon file creation of `lastalive0.dat` by svchost.exe. [E0003]  \n- 11:28:10 \u2013 Explorer.exe writes to FeatureUsage and UserAssist registry keys; multiple conhost.exe, cmd.exe, and PowerShell.exe processes are spawned with various access rights. [E0004\u2011E0014]  \n- 11:28:11 \u2013 User `wardog` runs `reg query \"HKLM\\Software\\Microsoft\\Internet Explorer\" /v svcVersion` via cmd.exe; reg.exe is executed, loads several DLLs, and accesses the registry key. Security events 4656, 4663, 4690, 4658, 4689, 4688, 4689 are logged. [E0017\u2011E0035]  \n- 11:28:12 \u2013 Additional PowerShell.exe processes are created by Explorer.exe with granted access 0x1000 and 0x1410; UserAssist registry key updated. [E0040\u2011E0042]  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5  \n- Account: WORKSTATION5\\wardog  \n\n**Attack steps:**  \n1. User `wardog` initiates a registry query for IE version. [E0017]  \n2. `reg.exe` is launched from cmd.exe, loads standard system DLLs, and accesses the target registry key. [E0018\u2011E0035]  \n3. Explorer.exe records activity in UserAssist and FeatureUsage keys, possibly to track usage or for benign telemetry. [E0004\u2011E0014, E0042]  \n\n**MITRE ATT&CK techniques:**  \n- T1053.005 \u2013 Scheduled Task/Job: Not observed.  \n- T1059.003 \u2013 Windows Command Shell: `cmd.exe` used to run `reg.exe`. [E0018, E0019]  \n- T1112 \u2013 Modify Registry: `reg.exe` reads `HKLM\\Software\\Microsoft\\Internet Explorer`. [E0019, E0032, E0033]  \n- T1064 \u2013 Scripting: PowerShell processes spawned by Explorer.exe, but no script content observed. [E0040, E0041]  \n\n**Indicators:**  \n- Process names: `reg.exe`, `cmd.exe`, `Explorer.EXE`, `svchost.exe`, `conhost.exe`, `powershell.exe`  \n- Registry keys: `HKLM\\Software\\Microsoft\\Internet Explorer`, `HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}`  \n- Hashes: `SHA1=A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE` (sechost.dll), `SHA256=C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2` (sechost.dll), `SHA256=4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` (reg.exe)  \n- IP addresses: not observed.  \n\n**Recommended checks:**  \n- Verify that `wardog` is a legitimate user and that the registry query is part of an authorized task. [E0017, E0032]  \n- Inspect the UserAssist registry entries for anomalous values or timestamps that could indicate automated activity. [E0014, E0042]  \n- Confirm that no additional PowerShell scripts or scheduled tasks were created during this window. [E0040, E0041]  \n- Review system integrity: check for unexpected DLL loads or altered system binaries. [E0018, E0019, E0020\u2011E0035]  \n- Monitor for repeated registry queries or unusual access patterns from `reg.exe` in the future. [E0019, E0032, E0033]",
+ "input_tokens": 5041,
+ "output_tokens": 1006,
+ "seconds": 8.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

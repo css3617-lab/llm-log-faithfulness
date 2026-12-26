@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200916232559",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-17 03:39:36: Initial access attempt by an unknown process on WORKSTATION5\n* 2020-09-17 03:39:39: Unknown process attempts to connect to a service on MORDORDC\n* 2020-09-17 03:40:01: Mimikatz is executed on WORKSTATION5\n* 2020-09-17 03:40:04: Mimikatz attempts to exploit the Windows LSA vulnerability on MORDORDC\n* 2020-09-17 03:40:37: An account is compromised on MORDORDC\n* 2020-09-17 03:40:38: The compromised account attempts to connect to a service on MORDORDC\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6\n* User: pgustavo (WORKSTATION5)\n* User: WORKSTATION5$ (MORDORDC)\n\n**Attack steps:**\n\n1. Initial access attempt by an unknown process on WORKSTATION5\n2. Mimikatz is executed on WORKSTATION5\n3. Mimikatz attempts to exploit the Windows LSA vulnerability on MORDORDC\n4. The compromised account attempts to connect to a service on MORDORDC\n\n**MITRE ATT&CK techniques:**\n\n* T1135: Defense Evasion (Mimikatz attempts to exploit the Windows LSA vulnerability)\n* T1021: Remote Services (Mimikatz attempts to connect to a service on MORDORDC)\n* T1212: Exploitation of Vulnerabilities (Mimikatz exploits the Windows LSA vulnerability)\n* T1071: Application Layer Protocol (Mimikatz uses the LSADUMP protocol to exploit the Windows LSA vulnerability)\n* T1069: System Service Discovery (Mimikatz discovers the LSASS service on MORDORDC)\n\n**Indicators:**\n\n* Process names: mimikatz.exe, dllhost.exe, svchost.exe, conhost.exe, cmd.exe\n* File paths: C:\\Users\\pgustavo\\Downloads\\mimikatz_trunk\\x64\\mimikatz.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\cmd.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: SHA1: 36B4981922677FB0BDAA7CF449B135ECF469DF8F (mimikatz.exe)\n\n**Recommended checks:**\n\n1. Verify that the Windows LSA vulnerability is patched on MORDORDC\n2. Review the system event logs for any suspicious activity\n3. Check for any unauthorized accounts or connections on MORDORDC\n4. Verify that the system services on MORDORDC are running correctly\n5. Review the system configuration to ensure that it is secure and up-to-date\n\n**Rules:**\n\n1. Monitor for suspicious network activity from WORKSTATION5 [E0019]\n2. Monitor for suspicious process activity on WORKSTATION5 [E0019]\n3. Monitor for suspicious account activity on MORDORDC [E0144]\n4. Monitor for suspicious system service activity on MORDORDC [E0151]",
+ "input_tokens": 25976,
+ "output_tokens": 754,
+ "seconds": 31.7,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

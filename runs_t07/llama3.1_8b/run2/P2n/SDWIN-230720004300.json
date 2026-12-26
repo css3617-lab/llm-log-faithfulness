@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2023-07-19 05:32:49: Initial suspicious activity detected, with PowerShell being invoked with unknown commands.\n* 05:32:54: An unknown process (svchost.exe) is accessing the Windows Registry, specifically modifying the HKU\\.DEFAULT\\Software\\Microsoft\\IdentityCRL\\ProviderPasswordLength and HKU\\.DEFAULT\\Software\\Microsoft\\IdentityCRL\\ProviderPasswordCharacterGroups.\n* 05:33:01: The process svchost.exe is executing with various command lines, including executing the Windows PowerShell and loading various DLLs.\n* 05:33:01: The process conhost.exe is loaded, and it is loading various DLLs, including kernel32.dll, ntdll.dll, and others.\n* 05:33:02: The process svchost.exe continues to execute, loading various DLLs and accessing the Windows Registry.\n\n**Affected hosts and accounts:**\n\n* Hostname: DC01.pandalab.com\n* Accounts: Administrator\n\n**Attack steps:**\n\n1. Initial suspicious activity was detected with PowerShell being invoked with unknown commands.\n2. An unknown process (svchost.exe) was accessing the Windows Registry.\n3. The process svchost.exe was executing with various command lines, including executing the Windows PowerShell and loading various DLLs.\n4. The process conhost.exe was loaded, and it was loading various DLLs.\n\n**MITRE ATT&CK techniques:**\n\n* T1089: System Component: The unknown process (svchost.exe) was accessing the Windows Registry, indicating a system component technique.\n* T1204.001: File and Directory Discovery: The process svchost.exe was executing with various command lines, including executing the Windows PowerShell and loading various DLLs, indicating file and directory discovery.\n* T1055: Process Injection: The process conhost.exe was loaded, and it was loading various DLLs, indicating process injection.\n\n**Indicators:**\n\n* Process names: svchost.exe, conhost.exe, PowerShell.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\IdentityCRL\\ProviderPasswordLength, HKU\\.DEFAULT\\Software\\Microsoft\\IdentityCRL\\ProviderPasswordCharacterGroups\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the Windows PowerShell logs to determine the unknown commands executed.\n2. Investigate the unknown process (svchost.exe) and its behavior.\n3. Review the Windows Registry to determine the modifications made.\n4. Investigate the DLLs loaded by the process conhost.exe.\n\n**Rules:**\n\n1. Detect and alert on unknown PowerShell commands (E0002).\n2. Detect and alert on unknown processes accessing the Windows Registry (E0007).\n3. Detect and alert on processes executing with various command lines (E0021, E0022).\n4. Detect and alert on DLLs loaded by the process conhost.exe (E0117-E0149).",
+ "input_tokens": 25404,
+ "output_tokens": 669,
+ "seconds": 223.3,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

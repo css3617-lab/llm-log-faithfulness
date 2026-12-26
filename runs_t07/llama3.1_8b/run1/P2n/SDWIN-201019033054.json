@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nTimeline:\n- The incident started on 2020-10-19 at 07:30:42.056 with event E0018.\n- The PsExec.exe file was executed at 07:30:46.245 with event E0024.\n- The PsExec.exe file loaded various DLLs between 07:30:46.245 and 07:30:46.291 with events E0025 to E0049.\n- The PSEXESVC service was created at 07:30:46.416 with event E0087.\n- The PSEXESVC service was started at 07:30:46.416 with event E0088.\n\nAffected hosts and accounts:\n- The affected host is WORKSTATION5.\n- The affected user account is wardog.\n\nAttack steps:\n1. The PsExec.exe file was executed at 07:30:46.245 with event E0024.\n2. The PsExec.exe file loaded various DLLs between 07:30:46.245 and 07:30:46.291 with events E0025 to E0049.\n3. The PSEXESVC service was created at 07:30:46.416 with event E0087.\n4. The PSEXESVC service was started at 07:30:46.416 with event E0088.\n\nMITRE ATT&CK techniques:\n- T1083: File and Directory Discovery: The PsExec.exe file was executed to discover the file system.\n- T1053: Scheduled Task/Job: The PSEXESVC service was created and started to run a scheduled task.\n- T1055: Process Injection: The PsExec.exe file loaded various DLLs into the process memory.\n- T1027: Obfuscated Files or Information: The PsExec.exe file was executed with an obfuscated command line.\n- T1218: Signed Binary Proxy Execution: The PsExec.exe file was executed with a signed binary.\n\nIndicators:\n- Process names: PsExec.exe, PSEXESVC.exe, conhost.exe, reg.exe.\n- File paths: C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe, C:\\windows\\PSEXESVC.exe, C:\\windows\\system32\\reg.exe, C:\\windows\\system32\\conhost.exe.\n- Registry keys: HKLM\\security\\policy\\secrets.\n- IP addresses: fe80::90e:17af:263c:5209.\n- Hashes: various hashes of the DLLs loaded by PsExec.exe.\n\nRecommended checks:\n- Check the system for any suspicious files or processes.\n- Check the system for any scheduled tasks or jobs.\n- Check the system for any registry keys related to the attack.\n- Check the system for any IP addresses related to the attack.\n- Check the system for any hashes related to the attack.\n\nRules:\n- Monitor for execution of PsExec.exe or PSEXESVC.exe.\n- Monitor for creation of scheduled tasks or jobs.\n- Monitor for loading of suspicious DLLs into process memory.\n- Monitor for execution of obfuscated files or information.\n- Monitor for signed binary proxy execution. [E0024, E0040, E0085, E0146, E0165]",
+ "input_tokens": 26554,
+ "output_tokens": 673,
+ "seconds": 50.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

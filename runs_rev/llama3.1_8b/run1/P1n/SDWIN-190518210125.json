@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518210125",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:57:18: First event (E0001) indicates a suspicious activity on WORKSTATION6.\n* 06:57:47: A series of events (E0003-E0018) on WORKSTATION5 indicate a PowerShell script is being executed, which is likely malicious.\n* 06:57:47: Events (E0020-E0029) on WORKSTATION6 indicate a malicious process is being executed.\n* 06:57:48: Events (E0030-E0039) on WORKSTATION6 indicate a new service is being created.\n* 06:57:49: Events (E0040-E0059) on WORKSTATION6 indicate a series of system calls are being made, which is likely an attempt to establish a connection.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo (username)\n\n**Attack steps:**\n\n1. Initial compromise: The attacker gained access to WORKSTATION5 using pgustavo's credentials.\n2. PowerShell script execution: The attacker executed a PowerShell script on WORKSTATION5, which likely contained malicious code.\n3. Service creation: The attacker created a new service on WORKSTATION6.\n4. System calls: The attacker made a series of system calls on WORKSTATION6, which is likely an attempt to establish a connection.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (E0003-E0018)\n* T1212: Exploit Use of Outdated or Unpatched Software (E0020-E0029)\n* T1213: Exploit Use of Outdated or Unpatched Software (E0030-E0039)\n* T1214: Exploit Use of Outdated or Unpatched Software (E0040-E0059)\n\n**Indicators:**\n\n* Process names: powershell.exe, conhost.exe, cmd.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\services.exe, C:\\Windows\\System32\\cmd.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\PGUJLOAKFQFVOMHGFQPX\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n* Review the PowerShell script executed on WORKSTATION5 to determine the malicious code.\n* Investigate the new service created on WORKSTATION6 to determine its purpose.\n* Review the system calls made on WORKSTATION6 to determine the attacker's intent.\n* Check for any other suspicious activity on WORKSTATION5 and WORKSTATION6.",
+ "input_tokens": 25720,
+ "output_tokens": 590,
+ "seconds": 16.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

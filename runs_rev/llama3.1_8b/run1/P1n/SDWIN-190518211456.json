@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518211456",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 21:08:38: First event detected on WORKSTATION5, indicating a potential threat.\n* 21:08:39: Multiple events detected on WORKSTATION5, indicating a possible lateral movement.\n* 21:08:49: First event detected on WORKSTATION6, indicating a potential threat.\n* 21:08:53: Multiple events detected on WORKSTATION6, indicating a possible lateral movement.\n* 21:09:01: Event detected on WORKSTATION6, indicating a possible attempt to access sensitive data.\n* 21:09:09: Multiple events detected on WORKSTATION6, indicating a possible execution of malicious code.\n* 21:09:10: Event detected on WORKSTATION5, indicating a possible attempt to access sensitive data.\n* 21:09:11: Multiple events detected on WORKSTATION6, indicating a possible execution of malicious code.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial compromise: The attacker gained access to WORKSTATION5, likely through a phishing email or exploit.\n2. Lateral movement: The attacker moved laterally to WORKSTATION6, using the compromised WORKSTATION5 as a pivot point.\n3. Execution of malicious code: The attacker executed malicious code on WORKSTATION6, which was likely delivered through a PowerShell script.\n4. Access to sensitive data: The attacker attempted to access sensitive data on WORKSTATION6, including Windows credentials and system settings.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (WORKSTATION5)\n* T1204: User Execution of Binary (WORKSTATION6)\n* T1055: Process Injection (WORKSTATION6)\n* T1053: Scheduled Task/Job (WORKSTATION6)\n* T1056: Input Capture (WORKSTATION6)\n* T1057: Scheduled Task/Job (WORKSTATION6)\n\n**Indicators:**\n\n* Process names: wsmprovhost.exe, svchost.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-4228717743-1032521047-1810997296-1104\n* IP addresses: 172.18.39.5, 13.107.4.50\n* Hashes: SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F, MD5=9D1E318E09783AFBBF2F51D6E9950662, SHA256=48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8\n\n**Recommended checks:**\n\n* Review the system logs for any suspicious activity.\n* Check for any new or suspicious processes running on the affected hosts.\n* Verify the integrity of the system files and registry.\n* Run a full system scan to detect and remove any malware.\n* Review the user accounts and permissions to ensure that they are secure.",
+ "input_tokens": 23884,
+ "output_tokens": 716,
+ "seconds": 17.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

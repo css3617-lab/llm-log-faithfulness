@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190518211052",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A050",
+   "indicator": "C:\\Windows\\System",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A171",
+   "indicator": "C:\\Windows\\System32\\fastprox.dll.",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: UNSUPPORTED",
+ "input_tokens": 25337,
+ "output_tokens": 387,
+ "seconds": 7.8,
+ "thinking_chars": 1058,
+ "done_reason": "stop"
+}

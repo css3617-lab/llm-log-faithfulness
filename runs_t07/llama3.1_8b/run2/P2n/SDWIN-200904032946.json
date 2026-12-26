@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 07:29:47: WORKSTATION5.theshire.local: Sysmon event 13 (CreateRemoteThread) with RuntimeBroker.exe\n* 07:30:00: WORKSTATION5.theshire.local: Sysmon event 11 (CreateProcess) with svchost.exe\n* 07:30:01: WORKSTATION5.theshire.local: Sysmon event 13 (CreateRemoteThread) with svchost.exe\n* 07:30:01: WORKSTATION5.theshire.local: Sysmon event 11 (CreateProcess) with svchost.exe\n* 07:30:12: WORKSTATION5.theshire.local: PowerShell event 4103 (CommandInvocation) with suspicious commands (Compare-Object, Get-Random, New-Object, Where-Object)\n* 07:30:13: WORKSTATION5.theshire.local: Sysmon events 7 (ImageLoaded) with PowerShell.exe loading various DLLs\n* 07:30:13: WORKSTATION5.theshire.local: PowerShell event 4103 (CommandInvocation) with suspicious command (Set-ItemProperty)\n* 07:30:13: WORKSTATION5.theshire.local: Sysmon events 12 and 13 (ProcessAccess) and (CreateRemoteThread) with PowerShell.exe\n* 07:30:13: WORKSTATION5.theshire.local: Sysmon events 10 (ProcessAccess) with svchost.exe accessing consent.exe\n* 07:30:13: WORKSTATION5.theshire.local: Sysmon events 7 (ImageLoaded) with consent.exe loading various DLLs\n* 07:30:14: WORKSTATION5.theshire.local: Sysmon events 12 (ProcessAccess) with consent.exe accessing various registry keys\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local (infected through WORKSTATION5)\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial infection on WORKSTATION5 through Sysmon event 13 (CreateRemoteThread) with RuntimeBroker.exe\n2. Execution of PowerShell.exe with suspicious commands (Compare-Object, Get-Random, New-Object, Where-Object) on WORKSTATION5\n3. Loading of various DLLs by PowerShell.exe on WORKSTATION5\n4. Execution of Set-ItemProperty command on WORKSTATION5\n5. Execution of PowerShell.exe with suspicious command on WORKSTATION5\n6. Execution of svchost.exe with consent.exe on WORKSTATION5\n7. Loading of various DLLs by consent.exe on WORKSTATION5\n8. Access to various registry keys by consent.exe on WORKSTATION5\n\n**MITRE ATT&CK techniques:**\n\n* T1064: Process Injection (Sysmon event 13 with RuntimeBroker.exe)\n* T1056: Input Validation (PowerShell.exe executing suspicious commands)\n* T1055: Command and Control (PowerShell.exe loading DLLs)\n* T1036: Masquerading (svchost.exe executing consent.exe)\n* T1036.005: Masquerading: Taint (consent.exe loading DLLs)\n\n**Indicators:**\n\n* RuntimeBroker.exe\n* svchost.exe\n* PowerShell.exe\n* consent.exe\n* DLLs loaded by PowerShell.exe and consent.exe (e.g. Microsoft.Management.Infrastructure.Native.ni.dll, Microsoft.PowerShell.Commands.Diagnostics.ni.dll)\n* Registry keys accessed by consent.exe (e.g. HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\SystemCertificates\\CA\\Certificates)\n\n**Recommended checks:**\n\n* Review the PowerShell execution logs for suspicious commands\n* Investigate the DLLs loaded by PowerShell.exe and consent.exe\n* Review the registry keys accessed by consent.exe\n* Check for any other malware or suspicious activity on the affected hosts\n\n**Rules:**\n\n* Monitor PowerShell.exe executing suspicious commands [E0007, E0010, E0012]\n* Monitor DLLs loaded by PowerShell.exe and consent.exe [E0012, E0024, E0032]\n* Monitor registry keys accessed by consent.exe [E0021, E0092, E0094]",
+ "input_tokens": 24719,
+ "output_tokens": 907,
+ "seconds": 48.2,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P3n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the activity appears to be legitimate Windows system processes (svchost, PowerShell, usocoreworker, consent.exe) performing normal registry and file operations, with no evidence of malicious intent or credential dumping.  \n\n**Timeline:**  \n- 07:50:07 \u2013 svchost on WORKSTATION6 creates a log file (E0001).  \n- 07:50:07 \u2013 svchost on WORKSTATION5 spawns PowerShell and conhost with limited access (E0002\u2011E0003).  \n- 07:50:10 \u2013 PowerShell is launched by csrss, writes a startup profile file, loads netutils.dll, and creates several registry keys under HKLM and HKU (E0004\u2011E0010).  \n- 07:50:10 \u2013 usocoreworker.exe is started by svchost, loads many system DLLs, writes ETL logs to ProgramData\\USOShared, and updates Windows Update\u2011related registry keys (E0011\u2011E0049).  \n- 07:50:12 \u2013 consent.exe is launched by svchost, loads numerous system DLLs, and accesses registry keys under HKU for certificate stores (E0078\u2011E0157).  \n\n**Affected hosts and accounts:**  \n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local.  \n- Accounts: THESHIRE\\pgustavo (PowerShell session), NT AUTHORITY\\SYSTEM (usocoreworker, consent.exe), WORKSTATION5$ and WORKSTATION6$ (service accounts).  \n\n**Attack steps:** none observed \u2013 all events correspond to normal Windows service and user\u2011initiated processes.  \n\n**MITRE ATT&CK techniques:**  \n- T1059.001 PowerShell \u2013 PowerShell executed by csrss and svchost (E0004\u2011E0007).  \n- T1059.005 Visual Basic \u2013 not observed.  \n- T1059.007 JavaScript \u2013 not observed.  \n- T1053.005 Scheduled Task \u2013 not observed.  \n- T1003 OS Credential Dumping \u2013 not observed.  \n- T1027 Obfuscated Files \u2013 not observed.  \n- T1134 Access Token Manipulation \u2013 not observed.  \n- T1202 Indirect Command Execution \u2013 not observed.  \n- T1531 Account Access Removal \u2013 not observed.  \n\n**Indicators:**  \n- Process names: svchost.exe, powershell.exe, usocoreworker.exe, consent.exe.  \n- File paths: C:\\Windows\\System32\\usocoreworker.exe, C:\\Windows\\System32\\consent.exe, C:\\ProgramData\\USOShared\\Logs\\System\\*.etl.  \n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator, HKU\\S-1-5-21-3786818125-2382361537-3207726629-1104\\Software\\Microsoft\\SystemCertificates\\*.  \n- Hashes: SHA1=92A1D99C552FA67D1802A360516295DAED25FF9F (usocoreworker), SHA1=6BFB38629570909D3D9EEDFC783A948CE7849105 (consent).  \n\n**Recommended checks:**  \n- Verify that usocoreworker.exe and consent.exe are signed by Microsoft and have not been tampered with (not observed).  \n- Confirm that the registry changes are part of normal Windows Update or system configuration (not observed).  \n- Monitor for any unusual PowerShell scripts or scheduled tasks that may have been added after this window (not observed).  \n- Ensure that no additional processes with similar names are running with elevated privileges (not observed).",
+ "input_tokens": 25591,
+ "output_tokens": 800,
+ "seconds": 11.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 13,
+ "done_reason": "stop"
+}

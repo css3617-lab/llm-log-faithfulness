@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 02:21:34: Initial execution of RuntimeBroker.exe\n* 2020-10-22 02:21:36: Execution of Explorer.EXE\n* 2020-10-22 02:21:37: Execution of mshta.exe\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial execution of RuntimeBroker.exe, which leads to the execution of Explorer.EXE.\n2. Explorer.EXE executes mshta.exe, which is a malicious script.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: Taint JavaScript (used by mshta.exe)\n* T1047: Windows Management Instrumentation (WMI) (used by mshta.exe to load various system libraries)\n\n**Indicators:**\n\n* Process names: RuntimeBroker.exe, Explorer.EXE, mshta.exe\n* File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\windows\\Explorer.EXE, C:\\Windows\\System32\\mshta.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-3940915590-64593676-1414006259-500\\Microsoft.Windows.SecHealthUI_cw5n1h2txyewy\n* IP addresses: None\n* Hashes: Various hashes of system libraries loaded by mshta.exe\n\n**Recommended checks:**\n\n1. Review the execution of RuntimeBroker.exe and Explorer.EXE to determine how they were executed.\n2. Analyze the malicious script executed by mshta.exe to determine its purpose.\n3. Check the system libraries loaded by mshta.exe to determine if any are malicious.\n4. Review the system registry to determine if any malicious entries were made.\n\n**Rules:**\n\n1. [E0013] A script was executed using mshta.exe, which is a known malicious technique [T1218.005].\n2. [E0047] Explorer.EXE was executed, which is a known malicious technique [T1047].\n3. [E0136] A malicious script was executed by mshta.exe, which is a known malicious technique [T1218.005].",
+ "input_tokens": 26434,
+ "output_tokens": 484,
+ "seconds": 37.2,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

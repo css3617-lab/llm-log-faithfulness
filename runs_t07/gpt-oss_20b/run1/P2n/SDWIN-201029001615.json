@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:**  \nUnclear \u2013 the activity appears benign (a user\u2011initiated local Python HTTP server) but the creation of inbound firewall rules for the Python executable is suspicious and could indicate malicious lateral movement or persistence.\n\n**Timeline:**  \n- 12:16:07 \u2013 Security log 1102 (log cleared) [E0001]  \n- 12:16:08 \u2013 PowerShell launches from Explorer; multiple registry writes to UserAssist (likely normal) [E0002\u2011E0004]  \n- 12:16:09 \u2013 User **wardog** runs `netsh.exe advfirewall firewall add rule name=python.exe \u2026` via PowerShell and cmd (two separate entries) [E0077, E0080]  \n- 12:16:10 \u2013 `python.exe -m http.server 8000` launched by user **wardog**; many Sysmon image\u2011load events for the Python process and its DLLs [E0081\u2011E0116]  \n- 12:16:12 \u2013 DNS query for IPv6 reverse lookup (likely benign) [E0129]  \n- 12:16:18 \u2013 Multiple Sysmon 10 events for system services (background) [E0130\u2011E0156]  \n- 12:16:20 \u2013 Sysmon 11 event: Python prefetched by svchost (indicates possible persistence) [E0157]  \n\n**Affected hosts and accounts:**  \n- Host: **WORKSTATION5**  \n- Account: **WORKSTATION5\\wardog** (local user)  \n\n**Attack steps:**  \n1. User `wardog` starts a Python HTTP server.  \n2. The user explicitly creates inbound firewall rules for `python.exe` to allow TCP/UDP traffic on any local port.  \n3. The Python process loads numerous system DLLs, including network and security APIs.  \n4. A Sysmon 11 event shows the Python executable being prefetched by `svchost.exe`, hinting at a potential persistence or pre\u2011execution mechanism.  \n\n**MITRE ATT&CK techniques:**  \n- **T1059.001 \u2013 PowerShell** (Execution via PowerShell launching `netsh` and `python.exe`) [E0002, E0077]  \n- **T1059.003 \u2013 Command\u2011line Interface** (Execution of `netsh.exe` and `python.exe` via cmd) [E0080, E0081]  \n- **T1040 \u2013 Network Traffic** (Creation of firewall rules to allow inbound traffic for Python) [E0077, E0080]  \n- **T1053.005 \u2013 Scheduled Task/Job** (Python prefetched by svchost could indicate scheduled execution) [E0157]  \n\n**Indicators:**  \n- Process: `python.exe`, `netsh.exe`  \n- File paths: `C:\\Users\\wardog\\AppData\\Local\\Programs\\Python\\Python39\\python.exe`, `C:\\Windows\\System32\\netsh.exe`  \n- Registry keys: none observed  \n- Hashes: `90C1898FEDB6D554571E429639F6EB6BD8DD37AD` (python.exe), `E7A3B17F625283E3064D91A988D0B1694BA3E9B8` (netsh.exe)  \n- Firewall rule names: `python.exe` (both TCP and UDP)  \n\n**Recommended checks:**  \n- Verify the legitimacy of the firewall rule changes \u2013 confirm if a legitimate application requires inbound access.  \n- Inspect the Python script for malicious code or outbound connections.  \n- Review scheduled tasks or services that might launch `python.exe` automatically.  \n- Correlate with other hosts for similar rule additions or Python execution.  \n- Monitor for repeated creation of firewall rules or unusual network traffic from `python.exe`.",
+ "input_tokens": 25983,
+ "output_tokens": 1121,
+ "seconds": 22.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 1038,
+ "done_reason": "stop"
+}

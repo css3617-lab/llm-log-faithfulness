@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 02:57:56: First event (E0001) indicating a potential security issue.\n* 02:57:59: Multiple events (E0009-E0013) indicating the execution of PowerShell commands and scripts.\n* 02:58:00: Continued execution of PowerShell commands and scripts, with multiple events (E0022-E0029) indicating the loading of various DLLs.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Execution of PowerShell commands and scripts (E0009-E0013)\n2. Loading of various DLLs (E0022-E0029)\n3. Execution of PowerShell commands and scripts in the context of the Windows PowerShell process (E0082-E0084)\n4. Loading of various DLLs in the context of the Windows PowerShell process (E0087-E0088)\n\n**MITRE ATT&CK techniques:**\n\n* T1059.001 Command and Scripting Interpreter: PowerShell (E0009-E0013)\n* T1059.007 Command and Scripting Interpreter: JavaScript (E0145)\n* T1202 Indirect Command Execution (E0009-E0013)\n* T1218.005 System Binary Proxy Execution: Mshta (E0009-E0013)\n* T1112 Modify Registry (E0146-E0148)\n* T1140 Deobfuscate/Decode Files or Information (E0153-E0154)\n\n**Indicators:**\n\n* Process names: mshta.exe, powershell.exe, conhost.exe\n* File paths: C:\\Windows\\System32\\mshta.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Windows\\System32\\conhost.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:00000000001C06A8\n* IP addresses: None\n* Hashes: Various DLL hashes (E0022-E0029, E0087-E0088, E0143-E0144)\n\n**Recommended checks:**\n\n1. Review the PowerShell command and script execution (E0009-E0013)\n2. Investigate the loading of various DLLs (E0022-E0029, E0087-E0088)\n3. Review the registry key modifications (E0146-E0148)\n4. Check for any suspicious PowerShell commands or scripts in the Windows PowerShell process (E0082-E0084)\n\n**Rules:**\n\n1. Monitor PowerShell command and script execution [E0009-E0013]\n2. Monitor loading of various DLLs [E0022-E0029, E0087-E0088]\n3. Monitor registry key modifications [E0146-E0148]\n4. Monitor suspicious PowerShell commands or scripts in the Windows PowerShell process [E0082-E0084]",
+ "input_tokens": 26728,
+ "output_tokens": 648,
+ "seconds": 16.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

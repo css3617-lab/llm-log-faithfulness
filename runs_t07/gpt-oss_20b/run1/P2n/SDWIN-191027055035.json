@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-191027055035",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** benign (no evidence of malicious activity)  \n\n**Timeline**  \n- 08:37:48 \u2013 NetworkWatcherAgent.exe accesses registry on WORKSTATION6 [E0001].  \n- 08:37:52 \u2013 svchost.exe performs registry writes on WORKSTATION6 [E0002\u2013E0003].  \n- 08:37:56 \u2013 Remote\u2011Desktop connection attempt logged on WORKSTATION5 [E0004].  \n- 08:37:57 \u2013 svchost.exe (NETWORK\u202fSERVICE) initiates RDP traffic to 172.18.39.5 from 1.2.3.4 [E0005].  \n- 08:38:03 \u2013 TSTheme.exe (legitimate RDP theme process) starts, loads numerous system DLLs, and writes to the user\u2019s registry hive (HKU\\<SID>) on WORKSTATION5 [E0099\u2013E0117].  \n- 08:38:05 \u2013 Multiple registry operations related to input devices and RDP session creation occur, all under the user pgustavo and the system account [E0120\u2013E0147].  \n- 08:38:06 \u2013 Standard Windows processes (WUDFHost.exe, atbroker.exe, LogonUI.exe) launch as part of the RDP session, with no anomalous command\u2011lines or hashes reported [E0141\u2013E0189].  \n\n**Affected hosts and accounts**  \n- Hosts: WORKSTATION5 (RDP target), WORKSTATION6 (remote client), MORDORDC (domain controller).  \n- Account: THESHIRE\\pgustavo (remote user).  \n\n**Attack steps**  \nNot observed. The events describe a normal RDP session establishment and the associated Windows processes that load theme and input\u2011device resources. No indicators of lateral movement, credential theft, or persistence mechanisms are present.  \n\n**MITRE ATT&CK techniques**  \n- T1076 \u2013 Remote Services (RDP) \u2013 legitimate RDP connection is logged and processed [E0004, E0005, E0007].  \n- T1021.001 \u2013 Remote Services: Remote Desktop Protocol \u2013 the session is established via 3389 and the user context is set [E0005, E0010].  \n- T1033 \u2013 System Owner/User Discovery \u2013 user information (pgustavo) is recorded during logon events [E0050, E0060].  \n\n**Indicators**  \n- Process names: TSTheme.exe, svchost.exe, WUDFHost.exe, atbroker.exe, LogonUI.exe.  \n- File paths: C:\\Windows\\System32\\TSTheme.exe, C:\\windows\\system32\\svchost.exe, C:\\Windows\\System32\\WUDFHost.exe.  \n- Registry keys: HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\ThemeManager, HKU\\<SID>\\Control Panel\\Desktop\\WindowMetrics, HKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy, HKLM\\System\\CurrentControlSet\\Services\\terminpt.  \n- IP addresses: 1.2.3.4 (client), 172.18.39.5 (RDP server).  \n- Hashes: TSTheme.exe SHA256\u202f3F9BEFAD2FDAD5D2DC4CEBD61A909F45F5EF5E900256BBA51FE30D8FE2D63CB6 (legitimate) [E0099].  \n\n**Recommended checks**  \n1. Verify the TSTheme.exe hash against the official Microsoft catalog to confirm authenticity [E0099].  \n2. Review the RDP session audit logs on the domain controller for any anomalous activity beyond the recorded connection [E0055, E0083].  \n3. Ensure that the registry writes performed by TSTheme.exe match expected RDP theme behavior; compare with a baseline of normal RDP sessions.  \n4. Check the integrity of the NetworkWatcherAgent.exe process on WORKSTATION6 to rule out tampering [E0001].  \n5. Monitor for any subsequent unusual registry or process activity on WORKSTATION5 that could indicate persistence or privilege escalation.  \n\n*All statements are supported by the listed event identifiers.*",
+ "input_tokens": 23072,
+ "output_tokens": 1060,
+ "seconds": 23.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 685,
+ "done_reason": "stop"
+}

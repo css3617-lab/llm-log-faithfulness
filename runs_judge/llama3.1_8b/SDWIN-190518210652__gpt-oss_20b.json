@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190518210652",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A003",
+   "indicator": "GuestAgent.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A018",
+   "indicator": "GuestAgent.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A098",
+   "indicator": "RuntimeBroker.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 23483,
+ "output_tokens": 15,
+ "seconds": 7.3,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nThe events collected suggest a series of suspicious activities, including PowerShell command invocations, Sysmon events indicating file and registry access, and Security events indicating potential lateral movement. The presence of multiple processes loading various DLLs and the repeated execution of ntdsutil.exe with suspicious command lines suggest a coordinated attack.\n\nTimeline:\n\n* 2023-07-19 09:02:17: PowerShell command invocations are detected, indicating potential initial access.\n* 09:02:18: Sysmon events indicate file and registry access, suggesting lateral movement.\n* 09:02:19: Security events indicate potential lateral movement and privilege escalation.\n* 09:02:24: The execution of ntdsutil.exe with suspicious command lines suggests further lateral movement and potential data theft.\n\nAffected hosts and accounts:\n\n* Hostname: DC01.pandalab.com\n* User: PANDALAB\\Administrator\n\nAttack steps:\n\n1. Initial access: PowerShell command invocations are detected, indicating potential initial access.\n2. Lateral movement: Sysmon events indicate file and registry access, suggesting lateral movement.\n3. Privilege escalation: Security events indicate potential privilege escalation.\n4. Data theft: The execution of ntdsutil.exe with suspicious command lines suggests further lateral movement and potential data theft.\n\nMITRE ATT&CK techniques:\n\n* T1059: PowerShell Command Line\n* T1041: Network Share Discovery\n* T1070: Indicator Command and Control\n* T1135: Credentials from Password Store\n* T1136: Exploit Public-Facing Service\n\nIndicators:\n\n* Process names: PowerShell.exe, ntdsutil.exe, cmd.exe, conhost.exe\n* File paths: C:\\Windows\\Temp\\ntds_T1003\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate\n* IP addresses: fe80::3b31:a8fa:5adc:7b9e\n* Hashes: SHA1 hashes of various DLLs\n\nRecommended checks:\n\n* Review PowerShell command logs for suspicious activity.\n* Analyze Sysmon logs for potential file and registry access.\n* Investigate Security logs for potential privilege escalation and lateral movement.\n* Review Network logs for potential indicators of Command and Control (C2) communication.\n\nRules:\n\n* [E0012, E0040]: Monitor PowerShell command invocations for suspicious activity.\n* [E0033, E0034]: Monitor Sysmon events for potential file and registry access.\n* [E0036, E0037]: Monitor Security logs for potential privilege escalation and lateral movement.\n* [E0104, E0105]: Monitor Network logs for potential indicators of C2 communication.",
+ "input_tokens": 25263,
+ "output_tokens": 556,
+ "seconds": 40.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

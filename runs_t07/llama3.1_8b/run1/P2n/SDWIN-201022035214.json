@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nThe investigation indicates a malicious activity on the WORKSTATION5 host. The event logs show a series of suspicious events, including:\n\n* A process named `mshta.exe` being executed from the `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup` directory, which is a known tactic used by malware to evade detection.\n* The `mshta.exe` process loading a number of DLLs, including `IPHLPAPI.DLL`, `ncrypt.dll`, and `mshtml.dll`, which are not typically loaded by legitimate processes.\n* The `mshta.exe` process accessing a number of registry keys, including `HKLM\\SOFTWARE\\Microsoft\\Windows Security Health\\Health Advisor`, which is a suspicious activity.\n\nThese events suggest that a malicious process is running on the host, and it is attempting to evade detection by using legitimate system processes and DLLs.\n\nTimeline:\n\n* 2020-10-22 03:52:01.720: The `mshta.exe` process is executed from the `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup` directory.\n* 2020-10-22 03:52:03.425: The `mshta.exe` process loads the `IPHLPAPI.DLL` DLL.\n* 2020-10-22 03:52:05.411: The `mshta.exe` process accesses the `HKLM\\SOFTWARE\\Microsoft\\Windows Security Health\\Health Advisor` registry key.\n\nAffected hosts and accounts:\n\n* The WORKSTATION5 host is affected.\n* The `wardog` account is affected.\n\nAttack steps:\n\n1. The `mshta.exe` process is executed from the `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup` directory.\n2. The `mshta.exe` process loads a number of DLLs, including `IPHLPAPI.DLL`, `ncrypt.dll`, and `mshtml.dll`.\n3. The `mshta.exe` process accesses a number of registry keys, including `HKLM\\SOFTWARE\\Microsoft\\Windows Security Health\\Health Advisor`.\n\nMITRE ATT&CK techniques:\n\n* T1218.005: Tactic: Defense Evasion; Technique: Mshta Execution\n\nIndicators:\n\n* Process name: `mshta.exe`\n* File path: `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta`\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows Security Health\\Health Advisor`\n\nRecommended checks:\n\n* Review the host's security logs for any suspicious activity.\n* Check the host's registry for any suspicious keys or values.\n* Run a full scan on the host using an anti-virus software to detect and remove any malware.\n\nRules:\n\n* [E0063] The `mshta.exe` process is executed from the `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup` directory. [E0006]\n* [E0151] The `cmd.exe` process is executed with a suspicious command line argument. [E0152]",
+ "input_tokens": 25782,
+ "output_tokens": 681,
+ "seconds": 227.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

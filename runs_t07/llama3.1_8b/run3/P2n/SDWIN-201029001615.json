@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 12:16:07: The event log shows a suspicious activity with an event ID of 1102, which indicates a system event.\n* 12:16:08: The system logs an event with ID 10, indicating a process creation. The process is powershell.exe, which is run by explorer.exe.\n* 12:16:09: The system logs another event with ID 10, indicating another process creation. This time, the process is netsh.exe, which is run by powershell.exe.\n* 12:16:09: The system logs an event with ID 4688, indicating a process execution. The process is netsh.exe, which is run by the user wardog.\n* 12:16:09: The system logs several events with ID 7, indicating DLL loading. These DLLs are loaded by netsh.exe.\n* 12:16:09: The system logs an event with ID 4946, indicating a system event.\n* 12:16:09: The system logs an event with ID 4688, indicating another process execution. The process is python.exe, which is run by the user wardog.\n* 12:16:09: The system logs several events with ID 7, indicating DLL loading. These DLLs are loaded by python.exe.\n* 12:16:10: The system logs an event with ID 7, indicating DLL loading. The DLL is loaded by python.exe.\n* 12:16:18: The system logs several events with ID 10, indicating process creations. These processes are system processes, such as smss.exe, wininit.exe, and services.exe.\n* 12:16:18: The system logs an event with ID 22, indicating a DNS query.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. An attacker executed a PowerShell script (powershell.exe) using the explorer.exe process.\n2. The PowerShell script executed a netsh.exe process, which loaded several DLLs.\n3. The netsh.exe process executed a python.exe process, which loaded several DLLs.\n4. The python.exe process executed a series of system processes, such as smss.exe, wininit.exe, and services.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1064: Process Injection (netsh.exe loaded DLLs)\n* T1055: Process Injection (python.exe loaded DLLs)\n* T1053: Scheduled Task/Job (system processes created)\n* T1084: Network Service Scanning (DNS query)\n\n**Indicators:**\n\n* Process names: powershell.exe, netsh.exe, python.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\system32\\netsh.exe, C:\\Users\\wardog\\AppData\\Local\\Programs\\Python\\Python39\\python.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\n* IP addresses: 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa\n* Hashes: Various hashes associated with the DLLs loaded by netsh.exe and python.exe\n\n**Recommended checks:**\n\n* Review system logs for similar activity.\n* Check for suspicious processes running on the system.\n* Verify that the firewall rules are not being modified by an attacker.\n* Check for any DNS queries that may indicate an attacker is scanning the network.\n\n**Rules:**\n\n* Create a rule to detect process injections using netsh.exe and python.exe.\n* Create a rule to detect DNS queries that may indicate an attacker is scanning the network.\n* Create a rule to detect modifications to firewall rules.",
+ "input_tokens": 25867,
+ "output_tokens": 854,
+ "seconds": 25.4,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

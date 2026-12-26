@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 2,
+ "summary": "**Verdict:** malicious  \n\n**Timeline:**  \n- 12:16:07 \u2013 Event log cleared on WORKSTATION5 [E0001].  \n- 12:16:08 \u2013 PowerShell is launched from Explorer, loads UserAssist registry keys [E0002\u2011E0004].  \n- 12:16:09 \u2013 `netsh.exe` is executed by PowerShell to add a firewall rule named **python.exe** (TCP/UDP, any port) for the user *wardog*; the rule is written to the registry and applied by `svchost.exe` [E0071\u2011E0074, E0076\u2011E0078].  \n- 12:16:10 \u2013 Python 3.9 is executed from the user profile, starts an HTTP server on port\u202f8000 (`python -m http.server 8000`) [E0080\u2011E0084].  \n- 12:16:18 \u2013 Numerous benign system processes are logged, but no further malicious activity is observed within the window.  \n\n**Affected hosts and accounts:**  \n- Host: **WORKSTATION5**  \n- Account: **WORKSTATION5\\wardog** (local user)  \n\n**Attack steps:**  \n1. User\u2011initiated PowerShell launch.  \n2. PowerShell spawns `netsh.exe` to create a permissive inbound rule for `python.exe` (allowing any local port, both TCP and UDP).  \n3. The rule is persisted via the Windows firewall configuration registry.  \n4. Python is executed from the local profile and runs a simple HTTP server, exposing the workstation to the network.  \n\n**MITRE ATT&CK techniques:**  \n- **T1059.001 \u2013 PowerShell** \u2013 Execution of PowerShell scripts to launch utilities [E0002, E0006, E0071].  \n- **T1040 \u2013 Network Sniffing** \u2013 The added firewall rule permits inbound traffic to the Python server, potentially facilitating data exfiltration or remote code execution [E0071\u2011E0078].  \n- **T1053.005 \u2013 Scheduled Task/Job** \u2013 Not observed; the attack is manual.  \n\n**Indicators:**  \n- Process: `netsh.exe` (C:\\Windows\\System32\\netsh.exe) with command `advfirewall firewall add rule name=python.exe \u2026` [E0071, E0076].  \n- Process: `python.exe` (C:\\Users\\wardog\\AppData\\Local\\Programs\\Python\\Python39\\python.exe) running `-m http.server 8000` [E0080, E0081].  \n- Registry key: `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\{A6A35CAD-6E59-4C6C-ABAA-4F169DCF531B}` and `{4A0F32BB-6FBE-44CC-8587-8519925F271A}` created by the firewall rule [E0073, E0078].  \n- Hashes: SHA256 `90C1898FEDB6D554571E429639F6EB6BD8DD37AD` for `python.exe` [E0081]; SHA256 `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38` for `netsh.exe` [E0088].  \n\n**Recommended checks:**  \n- Verify the legitimacy of the `python.exe` installation and its contents; compare with known good hashes.  \n- Inspect the firewall rules for `python.exe` and remove any unintended inbound permissions.  \n- Review the user *wardog*\u2019s activity logs for additional suspicious commands.  \n- Scan the Python script (if any) for malicious payloads or outbound connections.  \n- Ensure that the Windows firewall is correctly configured to block unsolicited inbound traffic.  \n\n**Rules:**  \nEach statement above is supported by the corresponding event identifiers in brackets.",
+ "input_tokens": 25983,
+ "output_tokens": 1040,
+ "seconds": 24.1,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 787,
+ "done_reason": "stop"
+}

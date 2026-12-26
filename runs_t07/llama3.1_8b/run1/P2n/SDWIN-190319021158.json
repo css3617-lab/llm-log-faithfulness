@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: **malicious**\n\nTimeline:\n\n* 23:35:37: A series of PowerShell commands are executed, suggesting lateral movement and privilege escalation.\n* 23:35:38: Net.exe and Net1.exe are executed, with suspicious hashes and IP addresses.\n* 23:35:38: The attacker attempts to access and modify registry keys, suggesting an attempt to disable security features.\n* 23:35:39: The attacker attempts to access and modify system services, suggesting an attempt to disable security features or gain elevated privileges.\n* 23:36:01: A suspicious process (svchost.exe) is executed on WORKSTATION6.\n\nAffected hosts and accounts:\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo ( attacker's account)\n* THESHIRE\\pgustavo ( attacker's account with domain credentials)\n\nAttack steps:\n\n1. The attacker executed a series of PowerShell commands, which suggests lateral movement and privilege escalation (E0002-E0006).\n2. The attacker executed Net.exe and Net1.exe, which suggests an attempt to access and modify system services (E0011, E0029).\n3. The attacker attempted to access and modify registry keys, suggesting an attempt to disable security features (E0067, E0068).\n4. The attacker attempted to access and modify system services, suggesting an attempt to disable security features or gain elevated privileges (E0070, E0071).\n5. The attacker executed a suspicious process (svchost.exe) on WORKSTATION6, which suggests an attempt to disable security features or gain elevated privileges (E0085).\n\nMITRE ATT&CK techniques:\n\n* T1210: Expand Attack Surface (E0002-E0006)\n* T1210: Expand Attack Surface (E0011, E0029)\n* T1211: Create or Modify System Process (E0070, E0071)\n* T1211: Create or Modify System Process (E0085)\n* T1212: Modify System Registry (E0067, E0068)\n\nIndicators:\n\n* Suspicious hashes (E0011, E0029)\n* Suspicious IP addresses (E0099, E0100)\n* Suspicious process (svchost.exe) (E0085)\n\nRecommended checks:\n\n* Review the PowerShell commands executed on WORKSTATION5 (E0002-E0006) to identify the attacker's intentions.\n* Review the Net.exe and Net1.exe executions on WORKSTATION5 (E0011, E0029) to identify the attacker's intentions.\n* Review the registry key modifications on WORKSTATION5 (E0067, E0068) to identify the attacker's intentions.\n* Review the system service modifications on WORKSTATION5 (E0070, E0071) to identify the attacker's intentions.\n* Review the suspicious process (svchost.exe) on WORKSTATION6 (E0085) to identify the attacker's intentions.\n\nRules:\n\n* Block suspicious PowerShell commands (E0002-E0006) [E0002-E0006]\n* Block suspicious Net.exe and Net1.exe executions (E0011, E0029) [E0011, E0029]\n* Block registry key modifications (E0067, E0068) [E0067, E0068]\n* Block system service modifications (E0070, E0071) [E0070, E0071]\n* Block suspicious process (svchost.exe) on WORKSTATION6 (E0085) [E0085]",
+ "input_tokens": 23498,
+ "output_tokens": 737,
+ "seconds": 52.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

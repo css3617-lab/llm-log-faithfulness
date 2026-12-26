@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-210314014019",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:39:33:33 - The incident started with an event of type 13 (Image loaded) from the Microsoft Exchange Search Service.\n* 01:39:33:39 - A process named netsh.exe was loaded and started loading various DLLs.\n* 01:39:37:57 - Two Microsoft Exchange services (MSExchangeHMWorker.exe and msexchangerepl.exe) connected to IP address 192.168.2.5.\n* 01:39:39:39 - The netsh.exe process started loading more DLLs, including system DLLs such as kernel32.dll, user32.dll, and advapi32.dll.\n* 01:39:40:66 - The Microsoft Exchange services (MSExchangeHMWorker.exe and msexchangerepl.exe) connected to IP address 192.168.2.5 and port 25.\n* 01:39:52:01 - A process named cscript.exe was started and started loading various DLLs.\n\n**Affected hosts and accounts:**\n\n* Hostname: MXS01.azsentinel.local\n* User: NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n\n1. The Microsoft Exchange Search Service loaded an image (Microsoft.Exchange.Search.Service.exe).\n2. The netsh.exe process was loaded and started loading various DLLs.\n3. The Microsoft Exchange services (MSExchangeHMWorker.exe and msexchangerepl.exe) connected to IP address 192.168.2.5.\n4. The cscript.exe process was started and started loading various DLLs.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploitation of Remote Services (Loading netsh.exe and connecting to IP address 192.168.2.5)\n* T1204: User Execution of Known Bads (Loading netsh.exe and cscript.exe)\n* T1212: Software Packing (Loading DLLs such as kernel32.dll, user32.dll, and advapi32.dll)\n\n**Indicators:**\n\n* Process names: netsh.exe, cscript.exe, MSExchangeHMWorker.exe, msexchangerepl.exe\n* File paths: C:\\Program Files\\Microsoft\\Exchange Server\\V15\\bin\\Microsoft.Exchange.Search.Service.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\ExchangeServer\\v15\\Search\\IndexStatus\\{dd677e67-4f48-4105-8591-ac96ac813543}\n* IP addresses: 192.168.2.5\n\n**Recommended checks:**\n\n* Review the Microsoft Exchange configuration and ensure that the services are not configured to connect to suspicious IP addresses.\n* Review the system for any signs of malware or suspicious activity.\n* Ensure that the system is up-to-date with the latest security patches.\n\n**Rules:**\n\n* Create a rule to detect and block the loading of netsh.exe and cscript.exe from unknown sources.\n* Create a rule to detect and block the connection to IP address 192.168.2.5 from Microsoft Exchange services.\n* Create a rule to detect and block the loading of DLLs such as kernel32.dll, user32.dll, and advapi32.dll from unknown sources.",
+ "input_tokens": 26927,
+ "output_tokens": 688,
+ "seconds": 203.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190319024742",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A247",
+   "indicator": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 14938,
+ "output_tokens": 52,
+ "seconds": 3.0,
+ "thinking_chars": 126,
+ "done_reason": "stop"
+}

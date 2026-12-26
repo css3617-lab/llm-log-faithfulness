@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:**\u202fBenign \u2013 the event stream shows routine Windows maintenance and startup activity with no evidence of compromise.  \n\n**Timeline:**  \n- 07:50:07 \u2013 `svchost.exe` creates a Windows\u202fEventLog data file on WORKSTATION6.  \n- 07:50:07 \u2013 `svchost.exe` spawns `powershell.exe` and `conhost.exe` on WORKSTATION5 with limited access.  \n- 07:50:10 \u2013 `powershell.exe` (user\u202fTHESHIRE\\pgustavo) creates and loads a startup\u2011profile script (`StartupProfileData-Interactive`) and logs its hash.  \n- 07:50:10 \u2013 `usocoreworker.exe` (SYSTEM) is launched via `svchost.exe`, loads a large number of system DLLs, writes ETL log files to `C:\\ProgramData\\USOShared\\Logs\\System`, and updates various Windows\u202fUpdate registry keys.  \n- 07:50:12 \u2013 `consent.exe` is started by `svchost.exe` (SYSTEM) to handle a user\u2011consent operation; it loads standard Windows DLLs.  \n- 07:50:13 \u2013 `consent.exe` continues to load additional system libraries and reads a wide range of registry keys under the user hive (Certificates, TrustedPeople, etc.).  \n- 07:50:13 \u2013 `consent.exe` also accesses the Windows\u202fDefender engine (`MsMpEng.exe`) with read permission.  \n\n**Affected hosts and accounts:**  \n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local.  \n- Accounts: SYSTEM (for `usocoreworker.exe` and `consent.exe`), THESHIRE\\pgustavo (for the PowerShell session).  \n\n**Attack steps:** *none observed*.  \n\n**MITRE ATT&CK techniques:**  \n- **T1059.001 \u2013 Command\u2011line Interface**: PowerShell is executed to load a startup profile file (E0050\u2011E0057).  \n- **T1117 \u2013 Windows Update**: `usocoreworker.exe` updates registry keys under `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate` (E0014\u2011E0066).  \n- **T1136 \u2013 Account Creation**: No new accounts observed.  \n- **T1070 \u2013 Indicator Removal**: No evidence of log or artifact removal.  \n\n**Indicators:**  \n- Process names: `powershell.exe`, `usocoreworker.exe`, `consent.exe`.  \n- File paths:  \n  - `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-Interactive` (E0050\u2011E0056).  \n  - `C:\\ProgramData\\USOShared\\Logs\\System\\UsoCoreWorker.*.etl` (E0045\u2011E0049, E0054\u2011E0059, E0060\u2011E0064).  \n- Registry keys:  \n  - `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator` (E0014\u2011E0066).  \n  - User\u2011hive certificate paths (E0136\u2011E0157).  \n\n**Recommended checks:**  \n- Verify that the PowerShell startup profile file (`StartupProfileData-Interactive`) contains only legitimate scripts \u2013 inspect its contents and hash (E0050\u2011E0056).  \n- Confirm that the USOCoreWorker ETL logs are normal Windows Update artifacts \u2013 compare with baseline logs.  \n- Ensure that no unauthorized processes are running under SYSTEM or user accounts; review process creation logs for any anomalies.  \n- Check the integrity of the Windows Update registry keys and ensure no tampering \u2013 compare with known good baselines.  \n- Review the Windows Defender process `MsMpEng.exe` for any unusual activity.  \n\n**Rules:**  \n- Event IDs 10, 11, 12, 13, 23, 7, 8, 5, 1 \u2013 all show legitimate system activity as per the events [E0001\u2011E0157].  \n- No suspicious file hashes, IP addresses, or external communication observed.  \n\n---",
+ "input_tokens": 25266,
+ "output_tokens": 933,
+ "seconds": 31.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 169,
+ "done_reason": "stop"
+}

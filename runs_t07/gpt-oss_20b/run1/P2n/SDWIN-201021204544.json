@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** malicious  \n\n**Timeline:**  \n- 08:45:31 \u2013 System log cleared (E0001) and event 104 logged (E0002).  \n- 08:45:32 \u2013 Explorer.exe modifies user\u2011assist and feature\u2011usage registry keys (E0033\u2011E0040).  \n- 08:45:33 \u2013 `sc.exe` is invoked to configure a new \u201cFax\u201d service with a PowerShell executable as its binPath (E0141\u2013E0143).  \n- 08:45:35 \u2013 PowerShell is spawned from the service configuration, loads a large number of DLLs and writes a temporary PowerShell script to the NetworkService profile (E0150\u2011E0153).  \n- 08:45:35 \u2013 The service is started (`sc start Fax`) (E0169\u2013E0172).  \n- 08:45:40 \u2013 RDP clipboard (`rdpclip.exe`) is accessed by svchost (E0165\u2013E0167).  \n- 08:45:41 \u2013 A second `sc.exe` call re\u2011configures the Fax service to point to `fxssvc.exe` and the service is started again (E0170\u2011E0172).  \n\n**Affected hosts and accounts:**  \n- Host: **WORKSTATION5** (Windows 10 workstation).  \n- Local user: **wardog** (used to invoke `sc.exe`).  \n- System account: **WORKSTATION5$** (service and privileged actions).  \n\n**Attack steps:**  \n1. **Privilege escalation** \u2013 `sc.exe` runs under wardog to create/modify a Windows service.  \n2. **Command execution** \u2013 PowerShell is launched with `-noexit -c \"write-host 'T1543.003 Test'\"` and later `fxssvc.exe`.  \n3. **Persistence** \u2013 The Fax service is configured to run the attacker\u2011supplied executable on boot/start.  \n4. **Defense evasion** \u2013 Registry writes to UserAssist/FeatureUsage (E0033\u2011E0040) and loading many system DLLs mask activity.  \n5. **Credential theft** \u2013 Access to `lsass.exe` and `services.exe` via granted access (E0099\u2011E0106).  \n\n**MITRE ATT&CK techniques:**  \n- **T1543.003 \u2013 Create or Modify System Process: Windows Service** \u2013 creation of Fax service (E0141\u2011E0143).  \n- **T1059.001 \u2013 Command Shell** \u2013 PowerShell execution via sc (E0141\u2011E0153).  \n- **T1106 \u2013 Native API** \u2013 direct DLL loading and process creation (E0120\u2011E0140).  \n- **T1055 \u2013 Process Injection** \u2013 PowerShell loads many DLLs, indicating potential injection (E0120\u2011E0140).  \n- **T1070 \u2013 Indicator Removal** \u2013 registry modifications and clearing logs (E0001\u2011E0002).  \n\n**Indicators:**  \n- Process: `powershell.exe`, `sc.exe`, `cmd.exe`.  \n- File path: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\WINDOWS\\system32\\fxssvc.exe`.  \n- Registry key: `HKLM\\System\\CurrentControlSet\\Services\\Fax\\ImagePath`.  \n- Hashes: PowerShell SHA256 `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53`; `fxssvc.exe` SHA256 `39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A`.  \n- IP addresses: not observed.  \n\n**Recommended checks:**  \n- Verify the existence and configuration of the \u201cFax\u201d service (query `sc qc Fax`).  \n- Inspect `fxssvc.exe` location and hash against known malware.  \n- Review PowerShell execution policy and scripts in `AppData\\Local\\Temp`.  \n- Monitor for further `sc.exe` or `sc config` activity.  \n- Check event logs for any additional 4688 (process creation) entries from system accounts.  \n\nAll statements are directly supported by the listed event identifiers.",
+ "input_tokens": 24890,
+ "output_tokens": 1036,
+ "seconds": 29.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 448,
+ "done_reason": "stop"
+}

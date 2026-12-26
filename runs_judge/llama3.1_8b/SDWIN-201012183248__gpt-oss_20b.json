@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201012183248",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A050",
+   "indicator": "C:\\Windows\\System32\\SimpleInjection.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A099",
+   "indicator": "cmd.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 23553,
+ "output_tokens": 10,
+ "seconds": 7.3,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022015432",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be a malicious activity, as it involves the execution of a script (powershell.exe) and the loading of various DLLs, which is likely a sign of a malware infection.\n\nTimeline:\nThe incident started at 2020-10-22 01:54:20.493 with the execution of the powershell.exe script. The script then loaded various DLLs, including cmstp.exe, which was executed at 01:54:23.985. The execution of cmd.exe was also observed at 01:54:24.295.\n\nAffected hosts and accounts:\nThe affected host is WORKSTATION5, and the account used to execute the malicious activity is wardog.\n\nAttack steps:\n1. The powershell.exe script was executed at 01:54:20.493.\n2. The script loaded various DLLs, including cmstp.exe, which was executed at 01:54:23.985.\n3. The execution of cmd.exe was also observed at 01:54:24.295.\n\nMITRE ATT&CK techniques:\n- T1218: Taint JavaScript (powershell.exe execution)\n- T1219: Remote Services (cmstp.exe execution)\n- T1106: Executable Code (loading and execution of DLLs)\n- T1204: User Execution (execution of cmd.exe)\n\nIndicators:\n- Process names: powershell.exe, cmstp.exe, dllhost.exe, cmd.exe\n- File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\ProgramData\\T1218.003_uacbypass.inf\n- Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500_Classes\\Local Settings\\MuiCache\\9e\\52C64B7E\\@%SystemRoot%\\system32\\cmlua.dll,-100\n- IP addresses: 140.82.113.3, 151.101.248.133\n- Hashes: C:\\ProgramData\\T1218.003_uacbypass.inf (SHA1: 8DCA9749CD48D286950E7A9FA1088C937CBCCAD4)\n\nRecommended checks:\n- Review the execution of powershell.exe and its loading of various DLLs.\n- Investigate the execution of cmstp.exe and its interaction with the registry.\n- Review the execution of cmd.exe and its interaction with the system.\n- Check for any suspicious network activity, particularly connections to 140.82.113.3 and 151.101.248.133.\n\nRules:\n- Monitor for the execution of powershell.exe and its loading of various DLLs. [E0001, E0002, E0004]\n- Monitor for the execution of cmstp.exe and its interaction with the registry. [E0040, E0081, E0104]\n- Monitor for the execution of cmd.exe and its interaction with the system. [E0165, E0167]\n- Monitor for any suspicious network activity, particularly connections to 140.82.113.3 and 151.101.248.133. [E0044, E0045]",
+ "input_tokens": 25684,
+ "output_tokens": 671,
+ "seconds": 29.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

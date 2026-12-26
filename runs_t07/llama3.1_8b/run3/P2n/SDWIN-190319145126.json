@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:38:55: Initial login attempt by WORKSTATION6$\n* 02:39:01: Svchost.exe and SearchProtocolHost.exe are executed, indicating potential malware activity\n* 02:39:11: PowerShell commands are executed, including \"Compare-Object\" and \"Remove-Variable\", indicating potential lateral movement\n* 02:39:11: Rubeus.exe is executed, indicating potential Kerberos delegation or ticket manipulation\n* 02:39:14: Multiple system libraries are loaded by Rubeus.exe and SearchProtocolHost.exe, indicating potential escalation of privileges\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* pgustavo (targeted in Rubeus.exe execution)\n\n**Attack steps:**\n\n1. Initial login attempt by WORKSTATION6$\n2. Execution of Svchost.exe and SearchProtocolHost.exe, potentially delivering malware\n3. Execution of PowerShell commands for lateral movement and privilege escalation\n4. Execution of Rubeus.exe for Kerberos delegation or ticket manipulation\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Local Vulnerability (Svchost.exe execution)\n* T1190: Exploit Protected System (PowerShell commands for lateral movement and privilege escalation)\n* T1134: Access Token Manipulation (Rubeus.exe execution for Kerberos delegation or ticket manipulation)\n* T1021: Remote Services (SearchProtocolHost.exe execution)\n\n**Indicators:**\n\n* Rubeus.exe and SearchProtocolHost.exe process names\n* C:\\users\\sbeavers\\Desktop\\Rubeus.exe file path\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime registry key\n* 172.18.39.6 IP address\n\n**Recommended checks:**\n\n* Review system library loading and potential escalation of privileges\n* Investigate potential Kerberos delegation or ticket manipulation\n* Monitor for suspicious PowerShell commands and lateral movement\n* Review system event logs for potential malware activity\n\n**Rules:**\n\n* Monitor for execution of suspicious process names (e.g., Svchost.exe, SearchProtocolHost.exe, Rubeus.exe) [E0002, E0003, E0005, E0013, E0097]\n* Monitor for execution of PowerShell commands for lateral movement and privilege escalation [E0008, E0069]\n* Monitor for execution of Rubeus.exe for Kerberos delegation or ticket manipulation [E0013, E0088]",
+ "input_tokens": 25360,
+ "output_tokens": 524,
+ "seconds": 75.4,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

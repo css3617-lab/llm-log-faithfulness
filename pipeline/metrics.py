@@ -30,7 +30,7 @@ def norm(s):
     s = s.translate(HYPHENS).lower()
     for rx, rep in ALIASES:
         s = rx.sub(lambda _m, rep=rep: rep, s)
-    return s.replace("\\\\", "\\").rstrip(".:)`'\"*\\")
+    return s.replace("\\\\", "\\").rstrip(".:)`'\"*\\\u201c\u201d\u2018\u2019")
 
 
 ELLIPSIS = re.compile(r"\u2026|\.\.\.")

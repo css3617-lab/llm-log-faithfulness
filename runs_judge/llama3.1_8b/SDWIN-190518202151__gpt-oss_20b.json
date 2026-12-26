@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190518202151",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A120",
+   "indicator": "C71884B579C24A7A88479E5FEA921EB973994D3DEE7C605C5E25DAE964050B85",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A121",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 23459,
+ "output_tokens": 10,
+ "seconds": 7.2,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

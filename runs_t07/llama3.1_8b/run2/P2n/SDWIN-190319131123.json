@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 02:13:38: Initial event E0001, a suspicious Sysmon log indicating a svchost.exe process accessing a system file.\n* 02:13:45: Multiple events E0003-E0019, showing the svchost.exe process loading various DLLs, including clbcatq.dll and sppicli.dll.\n* 02:14:00: Event E0022, showing a WmiPrvSE.exe process accessing the system.\n* 02:14:05: Event E0027, showing a PowerShell command invocation.\n* 02:14:12: Event E0028, showing a svchost.exe process accessing a registry key.\n* 02:14:13: Multiple events E0030-E0037, showing PowerShell command invocations and a whoami.exe process accessing various system files.\n* 02:14:15: Event E0074, showing a subject username of WORKSTATION6$ attempting to access a token.\n* 02:14:23: Events E0171-E0173, showing a logon event on MORDORDC and access to the SYSVOL share.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6 and WORKSTATION5\n* MORDORDC\n* Various system accounts, including NT AUTHORITY\\NETWORK SERVICE and WORKSTATION6$\n\n**Attack steps:**\n\n1. Initial access via svchost.exe\n2. Loading of suspicious DLLs (clbcatq.dll, sppicli.dll)\n3. PowerShell command invocations (E0027, E0030-E0037)\n4. Access to system files and registry keys (E0028, E0029)\n5. Logon event on MORDORDC (E0171)\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Exploit Remote Services (E0028)\n* T1216 - Code Injection (E0030-E0037)\n* T1210 - Exploit Remote Services (E0171)\n\n**Indicators:**\n\n* Process names: svchost.exe, WmiPrvSE.exe, PowerShell.exe, whoami.exe\n* File paths: C:\\Windows\\System32\\sppsvc.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}\n* IP addresses: 172.18.38.5, fe80::9582:39e0:356b:ef4e\n* Hashes: various DLL hashes\n\n**Recommended checks:**\n\n* Review the svchost.exe process and its loaded DLLs for suspicious activity.\n* Investigate the PowerShell command invocations and their impact on the system.\n* Verify the logon event on MORDORDC and the access to the SYSVOL share.\n\n**Rules:**\n\n* After the initial access via svchost.exe, monitor for suspicious activity, such as loading of suspicious DLLs or PowerShell command invocations.\n* Monitor for access to system files and registry keys.\n* Monitor for logon events on MORDORDC and access to the SYSVOL share. [E0001, E0003-E0019, E0022, E0027, E0028, E0030-E0037, E0171-E0173]",
+ "input_tokens": 23889,
+ "output_tokens": 737,
+ "seconds": 26.9,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

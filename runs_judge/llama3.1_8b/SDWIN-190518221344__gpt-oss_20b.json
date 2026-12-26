@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190518221344",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A111",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent\\ClientState",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A112",
+   "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 23067,
+ "output_tokens": 10,
+ "seconds": 7.4,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

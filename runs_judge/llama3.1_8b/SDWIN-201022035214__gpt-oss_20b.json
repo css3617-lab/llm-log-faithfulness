@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201022035214",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A097",
+   "indicator": "Explorer.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A109",
+   "indicator": "twinapi.appcore.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A124",
+   "indicator": "bcrypt.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 25710,
+ "output_tokens": 15,
+ "seconds": 8.3,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-23 03:12:00: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-23 03:12:02: PurpleSharp.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:04: Notepad.exe is executed on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. PurpleSharp.exe is executed on WORKSTATION5, which is a suspicious activity.\n2. PurpleSharp.exe injects code into notepad.exe, which is a known technique used by malware.\n3. Notepad.exe is executed on WORKSTATION5, and it loads various DLLs, including kernel32.dll, user32.dll, and gdi32.dll.\n4. The DLLs loaded by notepad.exe are likely used for malicious purposes, such as injecting code into other processes or stealing sensitive information.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.001 OS Credential Dumping: LSASS Memory (PurpleSharp.exe attempts to access credential material stored in the process memory of the Local Security Authority Subsystem Service (LSASS))\n* T1036 Masquerading (PurpleSharp.exe and notepad.exe are used to masquerade as legitimate processes)\n* T1055.003 Process Injection: Thread Execution Hijacking (PurpleSharp.exe injects code into notepad.exe)\n* T1055.011 Process Injection: Extra Window Memory Injection (PurpleSharp.exe injects code into notepad.exe)\n* T1202 Indirect Command Execution (PurpleSharp.exe and notepad.exe are used to execute commands indirectly)\n* T1587 Develop Capabilities (PurpleSharp.exe and notepad.exe are used to develop capabilities for malicious activities)\n\n**Indicators:**\n\n* PurpleSharp.exe\n* notepad.exe\n* kernel32.dll\n* user32.dll\n* gdi32.dll\n* Various DLLs loaded by notepad.exe\n\n**Recommended checks:**\n\n1. Review the execution of PurpleSharp.exe and notepad.exe on WORKSTATION5.\n2. Investigate the DLLs loaded by notepad.exe and their potential malicious activities.\n3. Check for any suspicious network activity related to WORKSTATION5.\n4. Review the system logs for any other suspicious activities.\n\n**Rules:**\n\n1. [E0012, E0040] Monitor for suspicious process execution (PurpleSharp.exe and notepad.exe)\n2. [E0012, E0040] Monitor for DLL loading by notepad.exe (kernel32.dll, user32.dll, gdi32.dll)\n3. [E0012, E0040] Monitor for suspicious network activity related to WORKSTATION5",
+ "input_tokens": 26623,
+ "output_tokens": 583,
+ "seconds": 15.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

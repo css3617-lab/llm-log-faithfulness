@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on 2020-10-18, with the first suspicious activity detected at 23:49:40.854.\n\n**Affected hosts and accounts:**\nThe affected host is WORKSTATION5, and the affected user is wardog.\n\n**Attack steps:**\n1. An unknown process (TargetImage=C:\\windows\\System32\\svchost.exe) accessed the registry key HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime at 23:50:00.007 (E0020).\n2. An unknown process (TargetImage=C:\\windows\\System32\\svchost.exe) accessed the registry key HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider at 23:50:00.007 (E0021).\n3. An unknown process (TargetImage=C:\\Windows\\Raccine.exe) accessed the registry key HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\platform\\4.18.2009.7-0\\MsMpEng.exe at 23:50:04.073 (E0024).\n4. An unknown process (TargetImage=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) accessed several registry keys related to Windows Defender and certificates at 23:50:05.838 (E0042-E0063).\n5. An unknown process (TargetImage=C:\\Windows\\System32\\rundll32.exe) was executed, loading several system DLLs (E0064-E0089).\n\n**MITRE ATT&CK techniques:**\n1. T1210 - Expand Child Process (loading DLLs in E0064-E0089)\n2. T1106 - Execution through API (E0088)\n3. T1016 - System Network Configuration Discovery (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, E0020-E0021)\n4. T1022 - User Execution (unknown process executed by wardog, E0090-E0093)\n5. T1065 - System Service Discovery (HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\platform, E0024)\n\n**Indicators:**\n1. Process names: rundll32.exe, svchost.exe, WindowsPowerShell\\v1.0\\powershell.exe, Raccine.exe\n2. File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp, C:\\Windows\\Prefetch\\RUNDLL32.EXE-B1101E56.pf\n3. Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\platform, HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\n4. IP addresses: not observed\n5. Hashes: not observed\n\n**Recommended checks:**\n1. Review the DLLs loaded by rundll32.exe to identify potential malware (E0064-E0089).\n2. Investigate the registry keys accessed by unknown processes (E0020-E0021, E0024, E0042-E0063).\n3. Monitor for suspicious process execution by wardog (E0090-E0093).\n4. Review system network configuration and service discovery events (T1016, T1022).\n\n**Rules:**\n1. Monitor for unknown processes accessing registry keys related to Windows Defender and certificates (E0020-E0021, E0024, E0042-E0063).\n2. Alert on DLLs loaded by rundll32.exe (E0064-E0089).\n3. Monitor for suspicious process execution by wardog (E0090-E0093).\n4. Monitor for system network configuration and service discovery events (T1016, T1022).",
+ "input_tokens": 12573,
+ "output_tokens": 786,
+ "seconds": 40.7,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

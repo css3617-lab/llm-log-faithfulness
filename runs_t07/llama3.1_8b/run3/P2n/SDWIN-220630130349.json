@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220630130349",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:55:56: First event is logged, which is a System event (E0001) indicating that a PowerShell script is running.\n* 06:56:00: svchost.exe is loaded and accesses various registry keys (E0094-E0104).\n* 06:56:13: smartscreen.exe is loaded and accesses various DLLs (E0046-E0075).\n* 06:56:14: svchost.exe and smartscreen.exe continue to access various registry keys and DLLs (E0106-E0155).\n\n**Affected hosts and accounts:**\n\n* Hostname: pedro-computer\n* User: PEDRO-COMPUTER\\pedro-admin\n\n**Attack steps:**\n\n1. The attacker uses PowerShell to run a script (E0002) that loads and runs a PowerShell module (Collection-Start.ps1).\n2. The script accesses various registry keys and DLLs, including Microsoft.SystemCertificates and Microsoft.IdentityCRL (E0106-E0108).\n3. The attacker uses svchost.exe to access various registry keys and DLLs, including Microsoft.SystemCertificates and Microsoft.IdentityCRL (E0106-E0108).\n4. The attacker uses smartscreen.exe to access various DLLs, including winhttp.dll, winnsi.dll, and FirewallAPI.dll (E0130-E0137).\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Remote Services (svchost.exe accessing registry keys)\n* T1210: Exploit Remote Services (smartscreen.exe accessing DLLs)\n* T1055: Process Injection (smartscreen.exe loading DLLs)\n* T1059: Command and Control (svchost.exe and smartscreen.exe accessing registry keys and DLLs)\n\n**Indicators:**\n\n* Process names: svchost.exe, smartscreen.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\smartscreen.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\IdentityCRL, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\n* DLLs: winhttp.dll, winnsi.dll, FirewallAPI.dll\n\n**Recommended checks:**\n\n1. Check the PowerShell event logs for any suspicious activity.\n2. Verify that the registry keys accessed by svchost.exe and smartscreen.exe are legitimate.\n3. Check the DLLs loaded by smartscreen.exe for any signs of tampering.\n4. Review the system's network connections to ensure that no unauthorized connections are being made.\n\n**Rules:**\n\n* Rule 1: Monitor PowerShell events for suspicious activity [E0002]\n* Rule 2: Monitor svchost.exe for accessing registry keys [E0106-E0108]\n* Rule 3: Monitor smartscreen.exe for loading DLLs [E0046-E0075]\n* Rule 4: Monitor network connections for any signs of unauthorized activity",
+ "input_tokens": 26393,
+ "output_tokens": 621,
+ "seconds": 40.3,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

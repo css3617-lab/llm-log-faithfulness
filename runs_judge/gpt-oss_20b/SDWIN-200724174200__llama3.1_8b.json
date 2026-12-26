@@ -1,0 +1,38 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-200724174200",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A214",
+   "indicator": "nlaapi.dll",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A222",
+   "indicator": "version.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A228",
+   "indicator": "nlaapi.dll",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A246",
+   "indicator": "winrnr.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A249",
+   "indicator": "oleaut32.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED  \n2: SUPPORTED  \n3: UNSUPPORTED  \n4: SUPPORTED  \n5: SUPPORTED",
+ "input_tokens": 26184,
+ "output_tokens": 2022,
+ "seconds": 21.2,
+ "thinking_chars": 4809,
+ "done_reason": "stop"
+}

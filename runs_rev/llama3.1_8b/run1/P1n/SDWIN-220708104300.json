@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220708104300",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:39:08: Multiple events occur on the host Pedro01, indicating a potential security incident.\n* 01:39:09: The events continue to occur, with various system processes and files being loaded.\n* 01:39:10: The events slow down, but continue to occur.\n\n**Affected hosts and accounts:**\n\n* Host: Pedro01\n* User: PEDRO01\\IT01-Pedro\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to the host Pedro01, likely through a compromised account or exploit.\n2. Execution: The attacker executed multiple system processes, including usocoreworker.exe, taskhostw.exe, and svchost.exe.\n3. Privilege escalation: The attacker loaded various system files and DLLs, potentially escalating privileges.\n4. Data collection: The attacker collected data from the host, including system files and registry keys.\n\n**MITRE ATT&CK techniques:**\n\n1. T1210 - Exploit Public-Facing Application (usocoreworker.exe)\n2. T1212 - Exploit a Vulnerability (svchost.exe)\n3. T1213 - Accessing Local Resources (taskhostw.exe)\n4. T1214 - Accessing Local Resources (svchost.exe)\n5. T1215 - Accessing Local Resources (usocoreworker.exe)\n6. T1216 - Accessing Local Resources (taskhostw.exe)\n7. T1217 - Accessing Local Resources (svchost.exe)\n8. T1218 - Accessing Local Resources (usocoreworker.exe)\n9. T1219 - Accessing Local Resources (taskhostw.exe)\n10. T1220 - Accessing Local Resources (svchost.exe)\n\n**Indicators:**\n\n* Process names: usocoreworker.exe, taskhostw.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\usocoreworker.exe, C:\\Windows\\System32\\taskhostw.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\PolicyHash, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\PolicyTimeStamp\n* IP addresses: None\n* Hashes: Various system files and DLLs\n\n**Recommended checks:**\n\n1. Review system logs for suspicious activity.\n2. Investigate the compromised account or exploit used by the attacker.\n3. Review system files and registry keys for potential tampering.\n4. Run a full system scan to detect and remove any malware.\n5. Implement additional security measures to prevent similar incidents in the future.",
+ "input_tokens": 25770,
+ "output_tokens": 573,
+ "seconds": 16.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

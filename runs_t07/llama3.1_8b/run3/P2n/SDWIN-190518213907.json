@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518213907",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 21:38:58: Events E0001-E0004 indicate that svchost.exe is accessing registry keys.\n* 21:39:01: Events E0003-E0004 indicate that svchost.exe is accessing a specific registry key.\n* 21:39:03: Events E0005-E0011 indicate that OfficeClickToRun.exe is accessing registry keys and files.\n* 21:39:18: Events E0012-E0013 indicate that svchost.exe is accessing the Tcpip registry key.\n* 21:39:23: Events E0013-E0015 indicate that PowerShell is being used to execute commands.\n* 21:39:23: Events E0014-E0015 indicate that svchost.exe is accessing files and registry keys.\n* 21:39:24: Events E0016-E0029 indicate that WmiPrvSE.exe is accessing registry keys and files.\n* 21:39:25: Events E0029-E0039 indicate that cmd.exe is being executed.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* pgustavo\n\n**Attack steps:**\n\n1. Initial access: The attackers accessed the hosts using a valid username and password.\n2. Registry access: The attackers accessed registry keys using svchost.exe.\n3. OfficeClickToRun.exe execution: The attackers executed OfficeClickToRun.exe, which accessed registry keys and files.\n4. PowerShell execution: The attackers executed PowerShell commands to access files and registry keys.\n5. WmiPrvSE.exe execution: The attackers executed WmiPrvSE.exe, which accessed registry keys and files.\n6. cmd.exe execution: The attackers executed cmd.exe, which accessed files and registry keys.\n\n**MITRE ATT&CK techniques:**\n\n* T1134: Accessing registry keys (Events E0001-E0004, E0012-E0013)\n* T1135: Accessing files (Events E0005-E0011, E0014-E0015)\n* T1052: Executing PowerShell commands (Events E0013-E0015)\n* T1055: Executing WmiPrvSE.exe (Events E0016-E0029)\n* T1056: Executing cmd.exe (Events E0029-E0039)\n* T1568: Dynamic resolution of DNS records (Event E0053)\n\n**Indicators:**\n\n* Process names: svchost.exe, OfficeClickToRun.exe, PowerShell, WmiPrvSE.exe, cmd.exe\n* File paths: C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0, HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\n* IP addresses: 172.18.39.5, 172.18.39.6\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review PowerShell execution logs to identify any suspicious commands.\n2. Review WmiPrvSE.exe execution logs to identify any suspicious activities.\n3. Review cmd.exe execution logs to identify any suspicious activities.\n4. Review registry access logs to identify any suspicious accesses.\n5. Review file access logs to identify any suspicious accesses.\n\n**Rules:**\n\n1. Monitor PowerShell execution logs for suspicious commands [E0013-E0015].\n2. Monitor WmiPrvSE.exe execution logs for suspicious activities [E0016-E0029].\n3. Monitor cmd.exe execution logs for suspicious activities [E0029-E0039].\n4. Monitor registry access logs for suspicious accesses [E0001-E0004, E0012-E0013].\n5. Monitor file access logs for suspicious accesses [E0005-E0011, E0014-E0015].",
+ "input_tokens": 25123,
+ "output_tokens": 816,
+ "seconds": 47.0,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

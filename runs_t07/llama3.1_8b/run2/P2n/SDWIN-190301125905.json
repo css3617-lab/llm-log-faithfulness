@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 17:09:44: Initial event logs show a series of system calls related to svchost.exe and conhost.exe. These processes are involved in Windows system services and command-line utilities, respectively.\n* 2020-09-21 17:09:44-17:09:49: A series of sysmon events show svchost.exe loading various system DLLs, such as ntdll.dll, kernel32.dll, and ucrtbase.dll. These DLLs are part of the Windows API and are used for various system functions.\n* 2020-09-21 17:09:45-17:09:49: svchost.exe is seen accessing various registry keys and values, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup and HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\PolicyApplicationState.\n* 2020-09-21 17:09:47: A query is made to the domain controller using the name \"self.events.data.microsoft.com\".\n* 2020-09-21 17:09:49: gpupdate.exe and conhost.exe are seen loading various system DLLs and accessing registry keys.\n* 2020-09-21 17:09:49: A logon event is seen for the WEC$ user with a logon type of 3 (Network).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* WEC$ (user)\n\n**Attack steps:**\n\n1. An attacker gains access to the domain controller MORDORDC.theshire.local.\n2. The attacker uses the WEC$ user to access the domain controller.\n3. The attacker uses svchost.exe to load various system DLLs and access registry keys.\n4. The attacker uses gpupdate.exe and conhost.exe to load various system DLLs and access registry keys.\n\n**MITRE ATT&CK techniques:**\n\n* T1047: Windows Management Instrumentation (WMI) use\n* T1049: System time manipulation\n* T1052: Input validation\n* T1055: File and directory discovery\n* T1056: Process injection\n* T1057: Scheduled task\n* T1069: System service discovery\n* T1070: Network service discovery\n\n**Indicators:**\n\n* Process names: svchost.exe, conhost.exe, gpupdate.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\gpupdate.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\GPStartup, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\PolicyApplicationState\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n* Review the system DLLs loaded by svchost.exe, conhost.exe, and gpupdate.exe.\n* Review the registry keys accessed by svchost.exe.\n* Verify that the WEC$ user has the necessary permissions to access the domain controller.\n* Review the system time and date to ensure it has not been manipulated.\n\n**Rules:**\n\n* After E0012, check for suspicious registry key access by svchost.exe [E0012].\n* After E0025, check for suspicious network activity [E0025].\n* After E0075, check for suspicious system DLL loading by gpupdate.exe [E0075].\n* After E0101, check for suspicious system DLL loading by svchost.exe [E0101].\n* After E0147, check for suspicious registry key access by svchost.exe [E0147].",
+ "input_tokens": 25425,
+ "output_tokens": 810,
+ "seconds": 35.0,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

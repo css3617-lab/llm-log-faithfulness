@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 08:08:50: Multiple events occur on MORDORDC and WORKSTATION6, indicating a potential security incident.\n* 08:09:01: WORKSTATION6 experiences a series of events related to PowerShell and net.exe, which may indicate a malicious script or command is being executed.\n* 08:09:05: WORKSTATION5 experiences a series of events related to svchost.exe, which may indicate a malicious process is running.\n* 08:09:13: WORKSTATION6 experiences a series of events related to lsass.exe, which may indicate a malicious process is running.\n* 08:09:16: WORKSTATION6 experiences a series of events related to net.exe, which may indicate a malicious script or command is being executed.\n* 08:09:17: Multiple events occur on WORKSTATION6, indicating a potential security incident.\n* 08:09:28: MORDORDC experiences a login event, which may indicate a malicious user is attempting to access the system.\n* 08:09:33: WORKSTATION5 experiences a security event, which may indicate a malicious process is running.\n* 08:09:36: MORDORDC experiences a login event, which may indicate a malicious user is attempting to access the system.\n* 08:09:56: WORKSTATION6 experiences a series of events related to svchost.exe, which may indicate a malicious process is running.\n* 08:10:01: WORKSTATION5 experiences a series of events related to svchost.exe, which may indicate a malicious process is running.\n* 08:10:10: WORKSTATION5 experiences a series of events related to svchost.exe, which may indicate a malicious process is running.\n\n**Affected hosts and accounts:**\n\n* MORDORDC\n* WORKSTATION6\n* WORKSTATION5\n* sbeavers (user account)\n\n**Attack steps:**\n\n* The attacker may be using a malicious script or command to execute PowerShell commands and net.exe.\n* The attacker may be using a malicious process to run svchost.exe.\n* The attacker may be attempting to access the system using a malicious user account (sbeavers).\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (svchost.exe)\n* T1056: API Hooking (svchost.exe)\n* T1059: Command and Control (net.exe)\n* T1059: Command and Control (PowerShell)\n* T1071: Application Layer Protocol (net.exe)\n* T1071: Application Layer Protocol (PowerShell)\n\n**Indicators:**\n\n* Process names: svchost.exe, net.exe, PowerShell.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\net.exe, C:\\windows\\System32\\PowerShell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\n* IP addresses: 172.18.38.5, 172.18.39.6\n* Hashes: SHA1: 5B9EA3C45A11D4AEB1B1AC0F72C4C19308FC7D0B, MD5: A63DF9A6E9098CC189F2A3EFC37600F6, SHA256: 96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B\n\n**Recommended checks:**\n\n* Review the system logs for any suspicious activity.\n* Investigate the user account sbeavers and determine if it is legitimate.\n* Review the system for any malware or malicious software.\n* Check the system for any unauthorized changes to the registry or file system.\n* Review the system for any suspicious network activity.",
+ "input_tokens": 22274,
+ "output_tokens": 852,
+ "seconds": 17.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

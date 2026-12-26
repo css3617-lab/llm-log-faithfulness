@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-200806030120",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A075",
+   "indicator": "powershell.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A130",
+   "indicator": "Dscpspluginwkr.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 22563,
+ "output_tokens": 10,
+ "seconds": 6.8,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

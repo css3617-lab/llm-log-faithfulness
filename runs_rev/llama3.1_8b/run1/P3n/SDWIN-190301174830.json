@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 22:58:31: First suspicious activity detected on WORKSTATION5 (E0001)\n* 22:58:43: Suspicious activity detected on WORKSTATION6 (E0007)\n* 22:58:59: PowerShell activity detected on WORKSTATION5 (E0009)\n* 22:59:00: WMI activity detected on WORKSTATION5 (E0056)\n* 22:59:14: Suspicious activity detected on MORDORDC (E0144)\n* 22:59:23: PowerShell activity detected on WORKSTATION5 (E0156)\n* 22:59:29: Suspicious activity detected on WORKSTATION5 (E0161)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (multiple events)\n* WORKSTATION6 (E0007)\n* MORDORDC (E0144)\n* pgustavo (multiple events)\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to WORKSTATION5 and WORKSTATION6 (E0001 and E0007).\n2. PowerShell activity: The attacker used PowerShell to execute various commands on WORKSTATION5 (E0009-E0018).\n3. WMI activity: The attacker used WMI to execute various commands on WORKSTATION5 (E0056-E0069).\n4. Suspicious activity: The attacker performed suspicious activity on MORDORDC (E0144).\n5. PowerShell activity: The attacker used PowerShell to execute various commands on WORKSTATION5 (E0156-E0158).\n\n**MITRE ATT&CK techniques:**\n\n* T1003.006 OS Credential Dumping: DCSync (E0001)\n* T1033 System Owner/User Discovery (E0009)\n* T1059.001 Command and Scripting Interpreter: PowerShell (E0009-E0018)\n* T1087.001 Account Discovery: Local Account (E0009)\n* T1531 Account Access Removal (E0144)\n\n**Indicators:**\n\n* Process names: powershell.exe, wbem\\wmiprvse.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: various hashes associated with the suspicious activity\n\n**Recommended checks:**\n\n1. Review the PowerShell activity on WORKSTATION5 to determine the intent of the attacker.\n2. Investigate the WMI activity on WORKSTATION5 to determine the intent of the attacker.\n3. Review the suspicious activity on MORDORDC to determine the intent of the attacker.\n4. Check for any suspicious network activity on WORKSTATION5 and MORDORDC.\n5. Review the system logs on WORKSTATION5 and MORDORDC for any other suspicious activity.\n\n**Rules:**\n\n1. Monitor PowerShell activity on WORKSTATION5 (E0009-E0018) [E0009, E0010, E0011, E0012, E0013, E0014, E0015, E0016, E0017, E0018]\n2. Monitor WMI activity on WORKSTATION5 (E0056-E0069) [E0056, E0057, E0058, E0059, E0060, E0061, E0062, E0063, E0064, E0065, E0066, E0067, E0068, E0069]\n3. Monitor suspicious activity on MORDORDC (E0144) [E0144]\n4. Monitor PowerShell activity on WORKSTATION5 (E0156-E0158) [E0156, E0157, E0158]\n5. Monitor system logs on WORKSTATION5 and MORDORDC for any other suspicious activity.",
+ "input_tokens": 24814,
+ "output_tokens": 869,
+ "seconds": 34.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

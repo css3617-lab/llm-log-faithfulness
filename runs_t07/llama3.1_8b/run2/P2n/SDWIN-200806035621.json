@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on August 6, 2020, at approximately 07:56:22 UTC.\n\n**Affected hosts and accounts:**\nThe affected hosts are WORKSTATION5, WORKSTATION6, and MORDORDC. The affected accounts appear to be related to system services and processes running under the NT AUTHORITY\\SYSTEM user.\n\n**Attack steps:**\n\n1. **Initial connection**: At 07:56:22 UTC, a connection was established from WORKSTATION5 to IP address 172.18.39.5, which is likely a malicious actor's IP address. [E0002]\n2. **System service compromise**: The svchost.exe process was compromised, allowing the attacker to execute malicious code. [E0011, E0012]\n3. **Registry modifications**: The attacker modified various registry keys, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\TELEMETRY.ASM-WINDOWSSQ and HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\utc.tracing. [E0018, E0029, E0031, E0041, E0046]\n4. **File access**: The attacker accessed various files, including C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json and C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json. [E0027, E0044]\n5. **Network communication**: The attacker established connections to various IP addresses, including 52.114.158.91, 52.167.249.196, and 13.107.252.10. [E0048, E0049, E0050]\n\n**MITRE ATT&CK techniques:**\n\n1. **T1132**: Modify System Settings - The attacker modified registry keys to enable malicious settings. [E0018, E0029, E0031, E0041, E0046]\n2. **T1204**: User Execution - The attacker compromised the svchost.exe process, allowing the execution of malicious code. [E0011, E0012]\n3. **T1041**: Network Device Misconfiguration - The attacker accessed and modified network settings, including DNS and system services. [E0049, E0050]\n4. **T1048**: Exfiltration Over Command and Control Channel - The attacker exfiltrated data to various IP addresses. [E0048, E0049, E0050]\n\n**Indicators:**\n\n1. IP addresses: 172.18.39.5, 52.114.158.91, 52.167.249.196, 13.107.252.10\n2. Hashes: SHA1=C3D8C0EF09655C3FD46B79250C56C73C521359CB, MD5=9D9EEBCD25847591B574D5717B67D7E9, SHA256=B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6, IMPHASH=94725A81675DD91B612F82F4D84A1B3A\n3. File paths: C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json, C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json\n\n**Recommended checks:**\n\n1. Review system settings and registry keys to ensure they are not compromised.\n2. Monitor system services and processes for suspicious activity.\n3. Investigate network communication and exfiltration of data.\n4. Review logs for any suspicious activity or anomalies.\n\n**Rules:**\n\n1. Block IP address 172.18.39.5. [E0002]\n2. Monitor system services and processes for suspicious activity. [E0011, E0012]\n3. Investigate network communication and exfiltration of data. [E0048, E0049, E0050]\n4. Review logs for any suspicious activity or anomalies. [E0048, E0049, E0050]",
+ "input_tokens": 19890,
+ "output_tokens": 908,
+ "seconds": 29.1,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

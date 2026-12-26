@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on 2020-10-22 at 08:29:53. The events indicate that an attacker, likely using the PurpleSharp executable, was executing a series of commands on WORKSTATION5.theshire.local, which resulted in the modification of various system registry keys and files.\n\n**Affected hosts and accounts:**\nWORKSTATION5.theshire.local was affected, and the account PGUSTAVO was involved in the incident.\n\n**Attack steps:**\nThe attacker executed the following steps:\n1. Executed PurpleSharp.exe with command-line arguments /t T1110.003,T1558.003,T1135,T1021.006 (E0008).\n2. Loaded various system DLLs, including ntdll.dll, kernel32.dll, and user32.dll (E0016-E0029).\n3. Accessed and modified system registry keys, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default (E0021-E0049).\n4. Executed other malicious activities, including file access and network communication (E0050-E0158).\n\n**MITRE ATT&CK techniques:**\nThe following ATT&CK techniques were observed:\n1. T1110.003: Tainted Svc (E0008).\n2. T1558.003: Impersonate User (E0008).\n3. T1135: Tainted Svc (E0008).\n4. T1021.006: Tainted Svc (E0008).\n5. T1560.001: Dynamic Resolution (E0016-E0029).\n\n**Indicators:**\nThe following indicators were observed:\n1. PurpleSharp.exe (E0008, E0010).\n2. C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe (E0010).\n3. Various system DLLs loaded by PurpleSharp.exe (E0016-E0029).\n4. System registry keys modified by PurpleSharp.exe (E0021-E0049).\n\n**Recommended checks:**\n1. Review system registry keys for unauthorized modifications.\n2. Check for suspicious file access and network communication.\n3. Verify the authenticity of system DLLs and files.\n4. Investigate the source of the PurpleSharp.exe executable.\n5. Review system logs for similar incidents.\n\n**Rules:**\n1. Monitor system registry keys for unauthorized modifications [E0021-E0049].\n2. Detect suspicious file access and network communication [E0050-E0158].\n3. Verify the authenticity of system DLLs and files [E0016-E0029].\n4. Investigate the source of the PurpleSharp.exe executable [E0008].\n5. Review system logs for similar incidents [E0010].",
+ "input_tokens": 23622,
+ "output_tokens": 575,
+ "seconds": 222.7,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

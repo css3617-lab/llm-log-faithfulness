@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518211052",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-18 17:07:52: A series of events occur on WORKSTATION6, indicating potential malicious activity.\n* 2020-09-18 17:07:52: E0001-E0049: A sequence of events shows WmiApSrv.exe loading various DLLs, including kernel32.dll, ntdll.dll, and bcrypt.dll.\n* 2020-09-18 17:07:52: E0050-E0059: Events indicate that svchost.exe is accessing various files and folders, including Teams and Windows Explorer files.\n* 2020-09-18 17:07:52: E0060-E0069: svchost.exe continues to access various files and folders, including iconcache and thumbcache files.\n* 2020-09-18 17:07:52: E0070-E0079: svchost.exe accesses more files and folders, including iconcache and thumbcache files.\n* 2020-09-18 17:07:52: E0080-E0089: svchost.exe accesses additional files and folders, including iconcache and thumbcache files.\n* 2020-09-18 17:07:52: E0090-E0099: svchost.exe accesses more files and folders, including iconcache and thumbcache files.\n* 2020-09-18 17:07:52: E0100-E0119: svchost.exe accesses various files and folders, including Windows Explorer and WinX files.\n* 2020-09-18 17:07:52: E0120-E0131: svchost.exe accesses additional files and folders, including Windows Explorer and WinX files.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n\n1. WmiApSrv.exe loads various DLLs, potentially indicating a malicious payload.\n2. svchost.exe accesses various files and folders, potentially indicating lateral movement or data exfiltration.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.001: OS Credential Dumping: LSASS Memory (E0001-E0049)\n* T1033: System Owner/User Discovery (E0050-E0059)\n* T1047: Windows Management Instrumentation (E0060-E0069)\n* T1053.005: Scheduled Task/Job: Scheduled Task (E0070-E0079)\n* T1055: Process Injection (E0080-E0089)\n* T1059: Command and Scripting Interpreter (E0090-E0099)\n* T1059.001: Command and Scripting Interpreter: PowerShell (E0100-E0119)\n* T1087.001: Account Discovery: Local Account (E0120-E0131)\n* T1112: Modify Registry (E0132)\n\n**Indicators:**\n\n* WmiApSrv.exe loading various DLLs\n* svchost.exe accessing various files and folders\n* NT AUTHORITY\\SYSTEM user accessing various files and folders\n\n**Recommended checks:**\n\n1. Review the DLLs loaded by WmiApSrv.exe to determine if they are legitimate or malicious.\n2. Investigate the files and folders accessed by svchost.exe to determine if they are legitimate or malicious.\n3. Review the registry to determine if any malicious modifications have been made.\n\n**Rules:**\n\n1. Monitor WmiApSrv.exe for loading suspicious DLLs [E0001-E0049].\n2. Monitor svchost.exe for accessing suspicious files and folders [E0050-E0059].\n3. Monitor NT AUTHORITY\\SYSTEM user for accessing suspicious files and folders [E0060-E0069].\n4. Monitor the registry for malicious modifications [E0070-E0079].\n5. Monitor for suspicious network activity [E0080-E0089].\n6. Monitor for suspicious process creation [E0090-E0099].\n7. Monitor for suspicious command and script interpreter usage [E0100-E0119].\n8. Monitor for suspicious account discovery [E0120-E0131].",
+ "input_tokens": 25816,
+ "output_tokens": 877,
+ "seconds": 17.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

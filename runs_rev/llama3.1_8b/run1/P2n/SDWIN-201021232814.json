@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 11:28:08: The incident started with a security event (E0001) on WORKSTATION5.\n* 2020-10-21 11:28:11: The attacker accessed the registry (E0017, E0030-E0035) and executed several commands (E0017, E0020-E0023, E0025-E0029).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. The attacker accessed the registry (E0017, E0030-E0035) to modify settings.\n2. The attacker executed several commands (E0017, E0020-E0023, E0025-E0029) to load and execute files.\n\n**MITRE ATT&CK techniques:**\n\n* T1082: System API (E0017, E0020-E0023, E0025-E0029)\n* T1016: System Network Configuration Discovery (E0017)\n* T1055: Process Injection (E0020-E0023, E0025-E0029)\n* T1053: Scheduled Task/Job (not observed)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the registry for any suspicious modifications.\n* Check for any scheduled tasks or jobs.\n* Verify the integrity of system files.\n\n**Rules:**\n\n* Monitor for registry access by unknown users [E0017, E0030-E0035].\n* Monitor for suspicious process creation [E0020-E0023, E0025-E0029].\n* Monitor for system API calls [E0017, E0020-E0023, E0025-E0029].",
+ "input_tokens": 4965,
+ "output_tokens": 500,
+ "seconds": 6.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

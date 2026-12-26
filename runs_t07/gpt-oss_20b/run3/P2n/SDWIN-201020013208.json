@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** unclear \u2013 the logs show a benign system\u2011maintenance activity (PowerShell launching for user\u2011initiated search) rather than malicious exploitation.  \n\n**Timeline:**  \n- 05:31:50 \u2013 `svchost.exe` creates `lastalive0.dat` and triggers a cascade of file\u2011system and registry accesses.  \n- 05:31:50 \u2013 `Explorer.EXE` spawns `ctfmon.exe`, `InputApp.exe`, `powershell.exe`, and the suspicious `Raccine.exe`.  \n- 05:31:51 \u2013 Pre\u2011fetch files for `RACCINE.EXE`, `CONHOST.EXE`, `BACKGROUNDTASKHOST.EXE`, `RUNTIMEBROKER.EXE`, `SVCHOST.EXE`.  \n- 05:32:01 \u2013 `powershell.exe` loads numerous system DLLs and accesses the registry under `HKU\u2026\\SystemCertificates\\MY`.  \n- 05:32:01 \u2013 `powershell.exe` writes to `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\u2026\\powershell.exe` and `SequenceNumber`.  \n- 05:32:01 \u2013 Further registry writes to Terminal Services policies.  \n- 05:32:04 \u2013 `powershell.exe` loads `netutils.dll`.  \n- 05:32:06 \u2013 `Explorer.EXE` updates session\u2011view registry keys.  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5  \n- User: wardog (used in EventID\u202f23 for Cortana search)  \n\n**Attack steps:** not observed \u2013 no evidence of privilege escalation, persistence, or exfiltration.  \n\n**MITRE ATT&CK techniques:**  \n- T1059.001 \u2013 Command\u2011Shell (PowerShell) execution [E0037\u2011E0041]  \n- T1055 \u2013 Process Injection (DLL loading by PowerShell) [E0037\u2011E0049]  \n- T1112 \u2013 Modify Registry (several writes to HKU and HKLM) [E0043\u2011E0064]  \n- T1105 \u2013 Remote File Copy (none \u2013 no remote download detected) \u2013 not observed  \n- T1086 \u2013 PowerShell (native) \u2013 already covered by T1059.001  \n\n**Indicators:**  \n- Process: `powershell.exe` (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) [E0037\u2011E0064]  \n- File: `Raccine.exe` (C:\\Windows\\Raccine.exe) [E0011, E0022\u2011E0024]  \n- Registry: `HKU\\S-1-5-21\u2011\u2026\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\u2026` [E0013\u2011E0016]  \n- Registry: `HKU\\S-1-5-21\u2011\u2026\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\u2026` [E0024\u2011E0066]  \n- Registry: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\u2026\\powershell.exe` [E0057\u2011E0059]  \n- DLLs loaded by PowerShell: `credui.dll`, `wincredui.dll`, `comctl32.dll`, `msctf.dll`, `devobj.dll`, `TextInputFramework.dll`, `WinSCard.dll`, `CoreMessaging.dll`, `CoreUIComponents.dll`, `ntmarta.dll`, `WinTypes.dll`, `winsta.dll`, `wtsapi32.dll`, `netutils.dll` [E0037\u2011E0064]  \n\n**Recommended checks:**  \n1. Verify that `Raccine.exe` is a legitimate system file or part of a known package \u2013 check its hash against vendor signatures (not present in logs).  \n2. Confirm that the PowerShell session was initiated by an authorized user (wardog) and not by a malicious script.  \n3. Audit the registry keys modified under `HKU\u2026\\UserSettings` and `HKLM\u2026\\Services\\bam` for unauthorized persistence mechanisms.  \n4. Ensure that no additional processes were spawned after 05:32:06 that are not logged here.  \n5. Cross\u2011reference the Cortana search file `www.bing[1].xml` (EventID\u202f23) with known benign search queries.  \n\n*All statements are based solely on the provided event identifiers.*",
+ "input_tokens": 7877,
+ "output_tokens": 946,
+ "seconds": 24.2,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

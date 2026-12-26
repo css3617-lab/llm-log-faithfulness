@@ -1,0 +1,33 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-200806115603",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A048",
+   "indicator": "C:\\Windows\\servicing\\TiWorker.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A056",
+   "indicator": "C:\\Windows\\servicing\\TiWorker.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A090",
+   "indicator": "dns.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A113",
+   "indicator": "C:\\Windows\\System32\\taskhostw.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED",
+ "input_tokens": 25772,
+ "output_tokens": 20,
+ "seconds": 7.9,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

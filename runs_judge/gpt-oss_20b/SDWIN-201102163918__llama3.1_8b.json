@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201102163918",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A052",
+   "indicator": "spicli.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A239",
+   "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:000000000075064A",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 26530,
+ "output_tokens": 2424,
+ "seconds": 24.5,
+ "thinking_chars": 6371,
+ "done_reason": "stop"
+}

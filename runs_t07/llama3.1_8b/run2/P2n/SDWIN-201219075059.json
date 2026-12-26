@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 07:50:07: A suspicious process, svchost.exe, is launched on WORKSTATION6.\n* 07:50:10: The process usocoreworker.exe is launched on WORKSTATION6.\n* 07:50:10: Multiple system calls are made by usocoreworker.exe, including loading various DLLs.\n* 07:50:10: A logon event is recorded for pgustavo on WORKSTATION6.\n* 07:50:12: The process Explorer.EXE is launched on WORKSTATION5.\n* 07:50:13: The process consent.exe is launched on WORKSTATION5.\n* 07:50:13: Multiple system calls are made by consent.exe, including loading various DLLs.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* WORKSTATION5\n* pgustavo (on WORKSTATION6)\n\n**Attack steps:**\n\n1. Initial compromise: A suspicious process, svchost.exe, is launched on WORKSTATION6.\n2. Execution of malicious payload: The process usocoreworker.exe is launched on WORKSTATION6, which makes multiple system calls, including loading various DLLs.\n3. Logon event: A logon event is recorded for pgustavo on WORKSTATION6.\n4. Execution of additional malicious payloads: The process Explorer.EXE is launched on WORKSTATION5, and the process consent.exe is launched on WORKSTATION5.\n\n**MITRE ATT&CK techniques:**\n\n* T1134.001: Create or modify system process: usocoreworker.exe is created on WORKSTATION6.\n* T1134.004: Create or modify system process: svchost.exe is created on WORKSTATION6.\n* T1055: Process injection: usocoreworker.exe injects code into various DLLs.\n* T1053.003: Scheduled task/Scheduled job: The process usocoreworker.exe is launched at a scheduled time.\n* T1053.005: Scheduled task/Scheduled job: The process Explorer.EXE is launched at a scheduled time.\n* T1053.006: Scheduled task/Scheduled job: The process consent.exe is launched at a scheduled time.\n* T1055: Process injection: consent.exe injects code into various DLLs.\n\n**Indicators:**\n\n* Process names:\n\t+ usocoreworker.exe\n\t+ svchost.exe\n\t+ Explorer.EXE\n\t+ consent.exe\n* File paths:\n\t+ C:\\Windows\\System32\\usocoreworker.exe\n\t+ C:\\Windows\\System32\\svchost.exe\n\t+ C:\\ProgramData\\USOShared\\Logs\\System\\UsoCoreWorker.*\n* Registry keys:\n\t+ HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\n\t+ HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler\n* IP addresses: None\n* Hashes:\n\t+ SHA1: 92A1D99C552FA67D1802A360516295DAED25FF9F (usocoreworker.exe)\n\t+ SHA1: 6BFB38629570909D3D9EEDFC783A948CE7849105 (consent.exe)\n* Other:\n\t+ usocoreworker.exe makes multiple system calls, including loading various DLLs.\n\n**Recommended checks:**\n\n* Investigate the source of the svchost.exe and usocoreworker.exe processes.\n* Review the system calls made by usocoreworker.exe and consent.exe.\n* Check for any scheduled tasks or jobs that may be related to the malicious activity.\n* Review the system event logs for any other suspicious activity.\n\n**Rules:**\n\n* Monitor for the creation of new system processes, especially those with suspicious names.\n* Monitor for process injection and code execution.\n* Monitor for scheduled tasks and jobs.\n* Monitor for system calls and DLL loading.\n* Monitor for logon events and user activity.\n* Monitor for registry key modifications.\n* Monitor for IP address activity.",
+ "input_tokens": 25091,
+ "output_tokens": 868,
+ "seconds": 31.8,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

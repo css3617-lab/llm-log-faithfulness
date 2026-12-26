@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201023020513",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A080",
+   "indicator": "HKLM\\VFUProvider",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A093",
+   "indicator": "powershell.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A264",
+   "indicator": "HKU\\\u2026\\FeatureUsage\\AppSwitched",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 25789,
+ "output_tokens": 15,
+ "seconds": 8.8,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

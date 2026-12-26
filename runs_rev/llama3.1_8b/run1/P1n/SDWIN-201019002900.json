@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-19 04:28:25: First suspicious activity detected, with esentutl.exe loading various DLLs.\n* 04:28:31: esentutl.exe continues to load DLLs and interact with the registry.\n* 04:28:35: VSS (Volume Shadow Copy Service) is activated, and various VSS-related events are logged.\n* 04:28:35: esentutl.exe continues to interact with the registry and load DLLs.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. esentutl.exe is loaded and begins to load various DLLs.\n2. esentutl.exe interacts with the registry, specifically with the VSS-related keys.\n3. VSS is activated, and various VSS-related events are logged.\n4. esentutl.exe continues to interact with the registry and load DLLs.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploitation of Remote Services (loading DLLs via esentutl.exe)\n* T1212: Exploitation of Local Services (interacting with VSS-related keys in the registry)\n* T1213: Exploitation of Local System Services (activating VSS and logging VSS-related events)\n\n**Indicators:**\n\n* Process names: esentutl.exe, vssvc.exe, svchost.exe\n* File paths: C:\\windows\\system32\\esentutl.exe, C:\\windows\\system32\\vssvc.exe, C:\\windows\\System32\\svchost.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\n* IP addresses: None\n* Hashes: Various DLL hashes are logged in the events.\n\n**Recommended checks:**\n\n1. Review the VSS-related events to determine if any suspicious activity is occurring.\n2. Investigate the esentutl.exe process to determine if it is legitimate or malicious.\n3. Check the registry for any suspicious keys or values related to VSS.\n4. Review the system's event logs for any other suspicious activity.",
+ "input_tokens": 22331,
+ "output_tokens": 466,
+ "seconds": 12.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

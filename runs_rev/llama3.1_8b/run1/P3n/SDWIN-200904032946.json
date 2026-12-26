@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-04 07:29:47: First suspicious event (E0001) is logged, indicating a potential threat.\n* 07:30:00: Multiple events (E0002-E0005) are logged, showing suspicious activity involving svchost.exe and RuntimeBroker.exe.\n* 07:30:12: PowerShell events (E0007-E0012) are logged, indicating potential malicious activity.\n* 07:30:13: Multiple events (E0013-E0029) are logged, showing suspicious activity involving PowerShell and consent.exe.\n* 07:30:13: Multiple events (E0030-E0059) are logged, showing suspicious activity involving PowerShell and consent.exe.\n* 07:30:14: Multiple events (E0060-E0109) are logged, showing suspicious activity involving consent.exe.\n* 07:30:15: Multiple events (E0110-E0155) are logged, showing suspicious activity involving consent.exe.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5.theshire.local\n* User: pgustavo\n\n**Attack steps:**\n\n1. Initial compromise: The attacker likely exploited a vulnerability to gain access to the system.\n2. PowerShell activity: The attacker used PowerShell to execute malicious commands, including executing scripts and loading assemblies.\n3. Consent.exe execution: The attacker executed consent.exe, which loaded multiple DLLs and executed code.\n4. Registry modifications: The attacker modified the registry to change the behavior of consent.exe.\n5. System certificate manipulation: The attacker manipulated system certificates to gain elevated privileges.\n\n**MITRE ATT&CK techniques:**\n\n* T1033: System Owner/User Discovery\n* T1053.005: Scheduled Task/Job: Scheduled Task\n* T1055: Process Injection\n* T1059.001: Command and Scripting Interpreter: PowerShell\n* T1087.001: Account Discovery: Local Account\n* T1112: Modify Registry\n* T1202: Indirect Command Execution\n* T1531: Account Access Removal\n* T1546.001: Event Triggered Execution: Change Default File Association\n* T1548.002: Abuse Elevation Control Mechanism: Bypass User Account Control\n* T1685: Disable or Modify Tools\n\n**Indicators:**\n\n* Process names: consent.exe, PowerShell.exe, svchost.exe\n* File paths: C:\\Windows\\System32\\consent.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* Registry keys: HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\SystemCertificates\\CA\\Certificates\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review system logs for suspicious activity.\n2. Investigate the source of the initial compromise.\n3. Review PowerShell event logs for malicious activity.\n4. Check the registry for modifications made by the attacker.\n5. Verify system certificates and ensure they are not manipulated.\n\n**Rules:**\n\n1. Monitor PowerShell event logs for suspicious activity [E0007-E0012].\n2. Monitor consent.exe execution and registry modifications [E0013-E0029].\n3. Monitor system certificate manipulation [E0060-E0109].\n4. Monitor process injection and DLL loading [E0110-E0155].",
+ "input_tokens": 25133,
+ "output_tokens": 721,
+ "seconds": 15.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

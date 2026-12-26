@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190518184306",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A131",
+   "indicator": "SecurityHealthService.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A256",
+   "indicator": "HKLM\\\u2026\\Notifications\\Data",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A259",
+   "indicator": "HKLM\\\u2026\\SoftwareProtectionPlatform\\ServiceSessionId",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 25536,
+ "output_tokens": 15,
+ "seconds": 8.1,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

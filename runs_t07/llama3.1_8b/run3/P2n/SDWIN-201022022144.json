@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 02:21:34: Initial access and execution of mshta.exe\n* 2020-10-22 02:21:37: Execution of multiple system calls and loading of various DLLs\n* 2020-10-22 02:21:38: Continued execution of system calls and loading of DLLs\n* 2020-10-22 02:21:38: Execution of calc.exe\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial access and execution of mshta.exe\n2. Execution of multiple system calls and loading of various DLLs\n3. Execution of calc.exe\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: Execution of JavaScript code\n* T1204.001: User execution of malicious code\n* T1218: Dynamic Link Library (DLL) search order hijacking\n\n**Indicators:**\n\n* Process name: mshta.exe, calc.exe\n* File paths: C:\\Windows\\System32\\mshta.exe, C:\\Windows\\System32\\calc.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\n* IP addresses: Not observed\n* Hashes: Various hashes of loaded DLLs\n\n**Recommended checks:**\n\n* Review the execution of mshta.exe and calc.exe to determine the source of the malicious code\n* Investigate the loading of various DLLs and their potential impact on system functionality\n* Check for any suspicious registry keys or values that may be indicative of malware activity\n\n**Rules:**\n\n* Rule 1: Monitor execution of mshta.exe and calc.exe, citing E0013 and E0135 [E0013, E0135]\n* Rule 2: Monitor loading of various DLLs, citing E0020 and E0143 [E0020, E0143]\n* Rule 3: Monitor execution of system calls, citing E0066 and E0142 [E0066, E0142]",
+ "input_tokens": 26434,
+ "output_tokens": 471,
+ "seconds": 31.1,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

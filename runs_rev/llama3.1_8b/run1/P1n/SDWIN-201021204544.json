@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 08:45:31: Initial suspicious activity detected on WORKSTATION5, with multiple events related to PowerShell execution and registry access.\n* 2020-10-21 08:45:32: PowerShell.exe is loaded into memory, and multiple DLLs are loaded, including bcrypt.dll, bcryptprimitives.dll, and rsaenh.dll.\n* 2020-10-21 08:45:33: PowerShell.exe continues to load additional DLLs, including cryptbase.dll, cryptsp.dll, and rsaenh.dll.\n* 2020-10-21 08:45:35: PowerShell.exe is used to access various registry keys, including HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\CA and HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\Root.\n* 2020-10-21 08:45:36: PowerShell.exe is used to access the Windows Service Control Manager (SCM) and create a new service.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events related to PowerShell execution and registry access.\n2. PowerShell.exe is loaded into memory, and multiple DLLs are loaded, including bcrypt.dll, bcryptprimitives.dll, and rsaenh.dll.\n3. PowerShell.exe continues to load additional DLLs, including cryptbase.dll, cryptsp.dll, and rsaenh.dll.\n4. PowerShell.exe is used to access various registry keys, including HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\CA and HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\Root.\n5. PowerShell.exe is used to access the Windows Service Control Manager (SCM) and create a new service.\n\n**MITRE ATT&CK techniques:**\n\n* T1543.003: Test Certificates ( PowerShell.exe is used to access various registry keys related to certificate management)\n* T1543.003: Test Certificates (PowerShell.exe is used to access the Windows Service Control Manager (SCM) and create a new service)\n* T1055: Process Injection (PowerShell.exe is used to load additional DLLs into memory)\n* T1055: Process Injection (PowerShell.exe is used to access various registry keys and create a new service)\n\n**Indicators:**\n\n* PowerShell.exe\n* bcrypt.dll\n* bcryptprimitives.dll\n* rsaenh.dll\n* cryptbase.dll\n* cryptsp.dll\n* HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\CA\n* HKU\\S-1-5-20\\Software\\Microsoft\\SystemCertificates\\Root\n* C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* C:\\Windows\\System32\\sc.exe\n\n**Recommended checks:**\n\n* Review the PowerShell execution logs to identify any suspicious activity.\n* Investigate the registry access and DLL loading activity to determine the purpose of the PowerShell.exe execution.\n* Review the Windows Service Control Manager (SCM) logs to identify any new services created.\n* Check for any suspicious files or processes on the affected host.\n* Review the system configuration and settings to ensure that the affected host is properly configured and secured.",
+ "input_tokens": 24639,
+ "output_tokens": 702,
+ "seconds": 17.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

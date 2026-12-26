@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 02:38:55: Initial login attempt by WORKSTATION6$ on MORDORDC\n* 2020-09-22 02:39:01: Suspicious activity on WORKSTATION6, including svchost.exe and SearchProtocolHost.exe\n* 2020-09-22 02:39:11: Rubeus.exe is executed on WORKSTATION6, attempting to obtain Kerberos tickets\n* 2020-09-22 02:39:14: Rubeus.exe continues to load various DLLs and execute commands on WORKSTATION6\n* 2020-09-22 02:39:14: A successful login attempt by wardog on WORKSTATION6\n* 2020-09-22 02:39:14: A login attempt by pgustavo on MORDORDC\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* wardog\n* pgustavo\n\n**Attack steps:**\n\n1. Initial login attempt by WORKSTATION6$ on MORDORDC\n2. Execution of Rubeus.exe on WORKSTATION6, attempting to obtain Kerberos tickets\n3. Loading of various DLLs and execution of commands on WORKSTATION6\n4. Successful login attempt by wardog on WORKSTATION6\n5. Login attempt by pgustavo on MORDORDC\n\n**MITRE ATT&CK techniques:**\n\n* T1003 OS Credential Dumping: Adversaries may attempt to dump credentials to obtain account login and credential material, normally in the form of a hash or a clear text password.\n* T1531 Account Access Removal: Adversaries may interrupt availability of system and network resources by inhibiting access to accounts utilized by legitimate users.\n* T1550.003 Use Alternate Authentication Material: Pass the Ticket: Adversaries may \u201cpass the ticket\u201d using stolen Kerberos tickets to move laterally within an environment, bypassing normal system access controls.\n* T1558 Steal or Forge Kerberos Tickets: Adversaries may attempt to subvert Kerberos authentication by stealing or forging Kerberos tickets to enable Pass the Ticket.\n* T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting: Adversaries may abuse a valid Kerberos ticket-granting ticket (TGT) or sniff network traffic to obtain a ticket-granting service (TGS) ticket that may be vulnerable to Brute Force.\n\n**Indicators:**\n\n* Rubeus.exe\n* Various DLLs loaded by Rubeus.exe (e.g. bcryptprimitives.dll, cryptbase.dll, etc.)\n* Kerberos ticket-granting ticket (TGT) and ticket-granting service (TGS) tickets\n* Successful login attempts by wardog and pgustavo\n\n**Recommended checks:**\n\n* Review Kerberos ticket-granting ticket (TGT) and ticket-granting service (TGS) tickets for suspicious activity\n* Monitor for execution of Rubeus.exe and loading of various DLLs\n* Review login attempts by wardog and pgustavo for suspicious activity\n\n**Rules:**\n\n* Monitor for execution of Rubeus.exe [E0013]\n* Monitor for loading of various DLLs by Rubeus.exe [E0014-E0151]\n* Monitor for successful login attempts by wardog and pgustavo [E0044, E0099]\n* Monitor for Kerberos ticket-granting ticket (TGT) and ticket-granting service (TGS) tickets [E0098]",
+ "input_tokens": 25593,
+ "output_tokens": 763,
+ "seconds": 16.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

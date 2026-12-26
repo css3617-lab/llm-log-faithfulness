@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 23:18:44: PowerShell execution starts on WORKSTATION5.\n* 23:18:45: Sysmon events indicate a suspicious process (C:\\windows\\System32\\svchost.exe) on WORKSTATION6 and WORKSTATION5.\n* 23:18:47: PowerShell execution continues on WORKSTATION5, with commands related to encryption and file operations.\n* 23:18:50: A suspicious logon event occurs on MORDORDC.\n* 23:18:52: PowerShell execution completes on WORKSTATION5, with commands related to accessing Windows features.\n* 23:18:53: A network connection is established from WORKSTATION5 to a potentially malicious IP address (172.18.38.5).\n* 23:19:01: A suspicious event occurs on WORKSTATION6, indicating a potential exploit of the Windows kernel.\n* 23:19:13: A series of suspicious events occur on WORKSTATION6, indicating potential changes to the system configuration.\n* 23:19:16: A suspicious event occurs on MORDORDC, indicating a potential privilege escalation.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* THESHIRE\\pgustavo (username)\n\n**Attack steps:**\n\n1. PowerShell execution starts on WORKSTATION5, with suspicious commands related to encryption and file operations.\n2. A suspicious process (C:\\windows\\System32\\svchost.exe) is launched on WORKSTATION6 and WORKSTATION5.\n3. The process accesses Windows features, including encryption and file operations.\n4. A network connection is established from WORKSTATION5 to a potentially malicious IP address (172.18.38.5).\n5. A series of suspicious events occur on WORKSTATION6, indicating potential changes to the system configuration.\n6. A suspicious event occurs on MORDORDC, indicating a potential privilege escalation.\n\n**MITRE ATT&CK techniques:**\n\n* T1187: Web Session Prediction (used in PowerShell commands)\n* T1190: Exploit Public-Facing Application (used in PowerShell commands)\n* T1212: Network Exploitation Tools (used in network connection to 172.18.38.5)\n* T1180: Virtualization/Sandbox Evasion (used in suspicious events on WORKSTATION6)\n\n**Indicators:**\n\n* Process names: powershell.exe, C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\lsass.exe\n* File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.38.5\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review PowerShell execution logs on WORKSTATION5 for suspicious commands.\n* Investigate the suspicious process (C:\\windows\\System32\\svchost.exe) on WORKSTATION6 and WORKSTATION5.\n* Check the network connection to 172.18.38.5 for potential malicious activity.\n* Review system configuration changes on WORKSTATION6.\n* Investigate privilege escalation on MORDORDC.\n\n**Rules:**\n\n* Alert on PowerShell execution with suspicious commands [E0002, E0003, E0005]\n* Alert on suspicious process (C:\\windows\\System32\\svchost.exe) on WORKSTATION6 and WORKSTATION5 [E0004, E0006]\n* Alert on network connection to 172.18.38.5 [E0090]\n* Alert on suspicious system configuration changes on WORKSTATION6 [E0100, E0101, E0102, E0103]\n* Alert on potential privilege escalation on MORDORDC [E0112, E0113]",
+ "input_tokens": 14143,
+ "output_tokens": 861,
+ "seconds": 29.0,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

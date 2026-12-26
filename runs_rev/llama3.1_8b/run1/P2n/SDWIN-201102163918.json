@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102163918",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-11-02 04:39:07: Initial suspicious activity detected, with the Explorer.exe process accessing a registry key.\n* 2020-11-02 04:39:11: The Seatbelt.exe process is launched, and it starts loading various DLLs.\n* 2020-11-02 04:39:11: The Seatbelt.exe process continues to load DLLs, including kernel32.dll, kernelbase.dll, and bcrypt.dll.\n* 2020-11-02 04:39:11: The Seatbelt.exe process starts accessing various registry keys, including HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.sln\\OpenWithList.\n* 2020-11-02 04:39:12: The MsMpEng.exe process is launched, and it starts accessing various files, including C:\\ProgramData\\Microsoft\\Windows Defender\\Scans\\History\\Store\\DC52AAE4E7FB3F0C76FEDEC2C00DA0DC.\n* 2020-11-02 04:39:13: The wbem\\wmiprvse.exe process is launched, and it starts accessing various registry keys, including HKCR.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial suspicious activity detected, with the Explorer.exe process accessing a registry key.\n2. The Seatbelt.exe process is launched, and it starts loading various DLLs.\n3. The Seatbelt.exe process continues to load DLLs, including kernel32.dll, kernelbase.dll, and bcrypt.dll.\n4. The Seatbelt.exe process starts accessing various registry keys, including HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.sln\\OpenWithList.\n5. The MsMpEng.exe process is launched, and it starts accessing various files, including C:\\ProgramData\\Microsoft\\Windows Defender\\Scans\\History\\Store\\DC52AAE4E7FB3F0C76FEDEC2C00DA0DC.\n6. The wbem\\wmiprvse.exe process is launched, and it starts accessing various registry keys, including HKCR.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (loading DLLs)\n* T1212: New Service (launching the wbem\\wmiprvse.exe process)\n* T1214: New Process (launching the Seatbelt.exe process)\n* T1216: Create or Modify System Process (launching the MsMpEng.exe process)\n* T1218: Signed Binary Proxy Execution (loading DLLs)\n* T1219: System Service Discovery (accessing registry keys)\n\n**Indicators:**\n\n* Process names: Explorer.exe, Seatbelt.exe, MsMpEng.exe, wbem\\wmiprvse.exe\n* File paths: C:\\Users\\wardog\\Desktop\\Seatbelt.exe, C:\\ProgramData\\Microsoft\\Windows Defender\\Scans\\History\\Store\\DC52AAE4E7FB3F0C76FEDEC2C00DA0DC\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FileExts\\.sln\\OpenWithList, HKCR\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's registry for any unauthorized changes.\n* Verify the integrity of the system's files and folders.\n* Check for any malware or viruses on the system.\n\n**Rules:**\n\n* Rule 1: Monitor for Explorer.exe accessing registry keys [E0001, E0002]\n* Rule 2: Monitor for Seatbelt.exe loading DLLs [E0012, E0013]\n* Rule 3: Monitor for MsMpEng.exe accessing files [E0081, E0082]\n* Rule 4: Monitor for wbem\\wmiprvse.exe accessing registry keys [E0120, E0121]",
+ "input_tokens": 26381,
+ "output_tokens": 935,
+ "seconds": 17.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

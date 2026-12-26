@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-12-19 06:59:32: Initial suspicious activity detected on WORKSTATION6\n* 2020-12-19 07:00:00: Suspicious activity detected on WORKSTATION5\n* 2020-12-19 07:00:03: Malicious activity detected on WORKSTATION5\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION6, involving the execution of SearchProtocolHost.exe.\n2. On WORKSTATION5, suspicious activity was detected involving the execution of svchost.exe and conhost.exe.\n3. On WORKSTATION5, malicious activity was detected involving the execution of dumpcap.exe, which is a legitimate Wireshark tool.\n4. The dumpcap.exe process loaded a large number of DLLs, including some that are not typically loaded by legitimate processes.\n5. The dumpcap.exe process also created a number of registry keys and modified the Windows Defender settings.\n\n**MITRE ATT&CK techniques:**\n\n* T1003 OS Credential Dumping: The dumpcap.exe process loaded the bcrypt.dll, which is a DLL that is used for credential dumping.\n* T1027 Obfuscated Files or Information: The dumpcap.exe process loaded a number of DLLs that are not typically loaded by legitimate processes, including some that are obfuscated.\n* T1053.005 Scheduled Task/Job: Scheduled Task: The dumpcap.exe process created a number of registry keys that are associated with scheduled tasks.\n* T1059.005 Command and Scripting Interpreter: Visual Basic: The dumpcap.exe process loaded the vbscript.dll, which is a DLL that is used for Visual Basic scripting.\n* T1059.007 Command and Scripting Interpreter: JavaScript: The dumpcap.exe process loaded the msasn1.dll, which is a DLL that is used for JavaScript scripting.\n* T1134 Access Token Manipulation: The dumpcap.exe process loaded the bcrypt.dll, which is a DLL that is used for token manipulation.\n* T1531 Account Access Removal: The dumpcap.exe process modified the Windows Defender settings, which could be used to remove access to accounts.\n\n**Indicators:**\n\n* Process names: dumpcap.exe, svchost.exe, conhost.exe\n* File paths: C:\\Program Files\\Wireshark\\dumpcap.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\conhost.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the Windows Defender settings to ensure that they are not being modified by the dumpcap.exe process.\n* Review the registry keys that are associated with scheduled tasks to ensure that they are not being modified by the dumpcap.exe process.\n* Review the DLLs that are loaded by the dumpcap.exe process to ensure that they are legitimate.\n\n**Rules:**\n\n* Rule 1: If dumpcap.exe is executed, then check the Windows Defender settings for modifications.\n* Rule 2: If svchost.exe or conhost.exe are executed, then check the registry keys associated with scheduled tasks for modifications.\n* Rule 3: If the dumpcap.exe process loads a DLL that is not typically loaded by legitimate processes, then flag the process as malicious.",
+ "input_tokens": 25864,
+ "output_tokens": 755,
+ "seconds": 17.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

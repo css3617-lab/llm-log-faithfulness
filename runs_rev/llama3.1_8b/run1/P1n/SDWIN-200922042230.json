@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 08:22:31: First event logged on WORKSTATION6, indicating a potential threat.\n* 2020-09-22 08:22:43: Multiple events logged on WORKSTATION5, indicating a potential threat.\n* 2020-09-22 08:22:52: Multiple events logged on WORKSTATION6, indicating a potential threat.\n* 2020-09-22 08:23:01: Multiple events logged on WORKSTATION6 and WORKSTATION5, indicating a potential threat.\n* 2020-09-22 08:23:15: Multiple events logged on WORKSTATION6, indicating a potential threat.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* WORKSTATION5\n* MORDORDC\n* NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n\n1. Initial compromise: WORKSTATION6 was compromised, likely through a phishing email or exploit.\n2. Lateral movement: The attacker moved laterally to WORKSTATION5, using the compromised WORKSTATION6 as a pivot point.\n3. Privilege escalation: The attacker escalated privileges on WORKSTATION5, using the compromised WORKSTATION6 as a pivot point.\n4. Data exfiltration: The attacker exfiltrated data from WORKSTATION6 and WORKSTATION5.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (WORKSTATION6)\n* T1204: User Execution (WORKSTATION5)\n* T1212: Exploit Vulnerability (WORKSTATION5)\n* T1214: User and Entity Behavior Analytics (WORKSTATION6 and WORKSTATION5)\n* T1215: Data Exfiltration (WORKSTATION6 and WORKSTATION5)\n\n**Indicators:**\n\n* Process names: usocoreworker.exe, sppsvc.exe, svchost.exe\n* File paths: C:\\ProgramData\\USOPrivate\\UpdateStore\\updatestore51b519d5-b6f5-4333-8df6-e74d7c9aead4.xml~RF12bd894f.TMP\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review the event logs on WORKSTATION6 and WORKSTATION5 to identify the initial compromise and lateral movement.\n2. Investigate the compromised WORKSTATION6 to determine the initial entry point.\n3. Review the system configuration and security settings on WORKSTATION6 and WORKSTATION5 to identify any vulnerabilities.\n4. Conduct a thorough investigation of the data exfiltration to determine the extent of the compromise.",
+ "input_tokens": 22152,
+ "output_tokens": 602,
+ "seconds": 14.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

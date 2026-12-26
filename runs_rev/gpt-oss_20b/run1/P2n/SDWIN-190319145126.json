@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** malicious \u2013 the activity is a classic Kerberos\u2011TGT request abuse using the open\u2011source tool *Rubeus* to obtain a Ticket\u2011Granting\u2011Ticket (TGT) for the domain account *pgustavo* and then pass\u2011the\u2011ticket (PTT) to elevate privileges. The chain of events shows a user\u2011initiated PowerShell session that launches Rubeus, which in turn interacts with Kerberos and LSASS, and the subsequent creation of a logon session for the target account.  \n\n**Timeline**  \n- 02:38:55 \u2013 WORKSTATION6 logs off a session (Event\u202f4634).  \n- 02:39:01 \u2013 System processes (svchost, SearchProtocolHost) perform routine file and registry activity.  \n- 02:39:11 \u2013 PowerShell starts (Event\u202f4103) and runs a command that invokes Rubeus (`Rubeus.exe asktgt /user:pgustavo \u2026 /ptt`).  \n- 02:39:11 \u2013 Rubeus is launched from the user\u2019s Desktop; Sysmon logs the process creation (Event\u202f1) and the DLLs it loads (Events\u202f7).  \n- 02:39:13 \u2013 Rubeus interacts with Kerberos: a TGT request is sent to the KDC (Event\u202f4768).  \n- 02:39:13 \u2013 The KDC issues a TGT for *pgustavo* (Event\u202f4768).  \n- 02:39:13 \u2013 Rubeus performs a pass\u2011the\u2011ticket (PTT) operation, creating a new logon session for *pgustavo* (Event\u202f4670).  \n- 02:39:14 \u2013 The new session is logged off (Event\u202f4689).  \n\n**Affected hosts and accounts**  \n- Host: WORKSTATION6.theshire.local (user *wardog*).  \n- Account: pgustavo (domain user).  \n\n**Attack steps**  \n1. User *wardog* launches PowerShell and runs a Rubeus command.  \n2. Rubeus requests a TGT for *pgustavo* from the KDC.  \n3. Rubeus receives the TGT and performs a pass\u2011the\u2011ticket to create a new logon session for *pgustavo*.  \n4. The new session is used for elevated activity (not shown in the logs).  \n\n**MITRE ATT&CK techniques**  \n- T1550.002 \u2013 Pass the Ticket (Kerberos) \u2013 Rubeus obtains a TGT and injects it into a new session [E0013, E0048].  \n- T1078.001 \u2013 Valid Accounts \u2013 The attacker uses a legitimate domain account *pgustavo* to authenticate [E0048, E0058].  \n- T1059.001 \u2013 PowerShell \u2013 The attacker uses PowerShell to launch Rubeus and orchestrate the attack [E0088, E0090].  \n\n**Indicators**  \n- Process: `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe` (hashes: SHA256\u202f16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC, MD5\u202f30FE511DD46BAB0635913CEC84C93BF5).  \n- PowerShell command: `Rubeus.exe asktgt /user:pgustavo /rc4:81d310fa34e6a56a31145445891bb7b8 /ptt`.  \n- Kerberos TGT request event (4768) for user *pgustavo* from IP `172.18.39.6`.  \n- New logon session for *pgustavo* (Event\u202f4670).  \n\n**Recommended checks**  \n- Verify the legitimacy of the *pgustavo* account and review its recent activity.  \n- Inspect the Rubeus binary for tampering; compare hashes with a known good copy.  \n- Monitor for additional pass\u2011the\u2011ticket activity or anomalous Kerberos requests.  \n- Review LSASS and system logs for evidence of privilege escalation or lateral movement.  \n- Ensure that the domain controller\u2019s Kerberos policy is configured to detect and block abnormal TGT requests.  \n\nAll statements are directly supported by the listed event identifiers.",
+ "input_tokens": 25606,
+ "output_tokens": 941,
+ "seconds": 12.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 56,
+ "done_reason": "stop"
+}

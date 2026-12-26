@@ -1,0 +1,74 @@
+[2026-12-26 16:22:15.71] gpt-oss:20b neutral prompts P1n,P2n,P3n, temperature 0 
+^C[2026-12-26 16:32:47.93] gpt-oss:20b neutral prompts P1n,P2n,P3n, temperature 0 
+^C[2026-12-26 16:33:03.10] gpt-oss:20b neutral prompts P1n,P2n,P3n, temperature 0 
+10/288  spent about 0.00 USD (224,112 in / 33,595 out tokens)
+20/288  spent about 0.00 USD (468,497 in / 64,964 out tokens)
+30/288  spent about 0.00 USD (676,400 in / 93,436 out tokens)
+40/288  spent about 0.00 USD (903,104 in / 126,232 out tokens)
+50/288  spent about 0.00 USD (1,127,244 in / 147,976 out tokens)
+60/288  spent about 0.00 USD (1,340,633 in / 161,583 out tokens)
+70/288  spent about 0.00 USD (1,541,932 in / 174,576 out tokens)
+80/288  spent about 0.00 USD (1,782,179 in / 208,754 out tokens)
+90/288  spent about 0.00 USD (2,006,046 in / 238,440 out tokens)
+100/288  spent about 0.00 USD (2,244,773 in / 267,315 out tokens)
+110/288  spent about 0.00 USD (2,476,404 in / 280,923 out tokens)
+120/288  spent about 0.00 USD (2,715,662 in / 296,356 out tokens)
+130/288  spent about 0.00 USD (2,920,331 in / 309,343 out tokens)
+140/288  spent about 0.00 USD (3,141,374 in / 337,462 out tokens)
+150/288  spent about 0.00 USD (3,382,257 in / 356,285 out tokens)
+160/288  spent about 0.00 USD (3,565,268 in / 369,533 out tokens)
+170/288  spent about 0.00 USD (3,803,142 in / 387,408 out tokens)
+180/288  spent about 0.00 USD (4,019,306 in / 445,712 out tokens)
+190/288  spent about 0.00 USD (4,263,542 in / 474,619 out tokens)
+200/288  spent about 0.00 USD (4,493,529 in / 486,867 out tokens)
+210/288  spent about 0.00 USD (4,742,627 in / 499,939 out tokens)
+220/288  spent about 0.00 USD (4,959,707 in / 513,025 out tokens)
+230/288  spent about 0.00 USD (5,185,232 in / 528,036 out tokens)
+240/288  spent about 0.00 USD (5,416,187 in / 541,597 out tokens)
+250/288  spent about 0.00 USD (5,646,738 in / 554,554 out tokens)
+260/288  spent about 0.00 USD (5,828,608 in / 575,627 out tokens)
+270/288  spent about 0.00 USD (6,092,338 in / 605,249 out tokens)
+280/288  spent about 0.00 USD (6,300,155 in / 618,025 out tokens)
+finished 288, errors 0, spent about 0.00 USD
+[18:20:01.63] exit code 0 
+[18:20:01.63] NEUTRAL_DONE 
+[18:20:01.63] gpt-oss:20b P2n temperature 0.7 seed 1 
+10/96  spent about 0.00 USD (224,632 in / 13,396 out tokens)
+20/96  spent about 0.00 USD (469,537 in / 26,999 out tokens)
+30/96  spent about 0.00 USD (677,960 in / 40,498 out tokens)
+40/96  spent about 0.00 USD (905,184 in / 55,207 out tokens)
+50/96  spent about 0.00 USD (1,129,844 in / 68,259 out tokens)
+60/96  spent about 0.00 USD (1,343,753 in / 83,355 out tokens)
+70/96  spent about 0.00 USD (1,545,572 in / 97,018 out tokens)
+80/96  spent about 0.00 USD (1,786,339 in / 110,669 out tokens)
+90/96  spent about 0.00 USD (2,010,726 in / 124,215 out tokens)
+finished 96, errors 0, spent about 0.00 USD
+[18:20:01.63] gpt-oss:20b P2n temperature 0.7 seed 2 
+10/96  spent about 0.00 USD (224,632 in / 12,895 out tokens)
+20/96  spent about 0.00 USD (469,537 in / 26,197 out tokens)
+30/96  spent about 0.00 USD (677,960 in / 55,514 out tokens)
+40/96  spent about 0.00 USD (905,184 in / 69,898 out tokens)
+50/96  spent about 0.00 USD (1,129,844 in / 82,405 out tokens)
+60/96  spent about 0.00 USD (1,343,753 in / 96,182 out tokens)
+70/96  spent about 0.00 USD (1,545,572 in / 108,132 out tokens)
+80/96  spent about 0.00 USD (1,786,339 in / 121,184 out tokens)
+90/96  spent about 0.00 USD (2,010,726 in / 133,896 out tokens)
+finished 96, errors 0, spent about 0.00 USD
+[18:20:01.63] gpt-oss:20b P2n temperature 0.7 seed 3 
+10/96  spent about 0.00 USD (224,632 in / 13,461 out tokens)
+20/96  spent about 0.00 USD (469,537 in / 26,724 out tokens)
+30/96  spent about 0.00 USD (677,960 in / 55,803 out tokens)
+40/96  spent about 0.00 USD (905,184 in / 69,182 out tokens)
+50/96  spent about 0.00 USD (1,129,844 in / 82,731 out tokens)
+60/96  spent about 0.00 USD (1,343,753 in / 95,393 out tokens)
+70/96  spent about 0.00 USD (1,545,572 in / 106,830 out tokens)
+80/96  spent about 0.00 USD (1,786,339 in / 119,353 out tokens)
+90/96  spent about 0.00 USD (2,010,726 in / 132,435 out tokens)
+finished 96, errors 0, spent about 0.00 USD
+[19:34:32.00] judge step 
+10/43 judged
+20/43 judged
+30/43 judged
+40/43 judged
+JUDGE_FINISHED 43
+[19:39:40.78] CHAIN_DONE 

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:**\u202fUnclear \u2013 the events describe a benign \u201ccalc.exe\u201d launch via an HTA placed in the user\u2019s Startup folder, but the use of\u202fmshta\u202fand the extensive DLL loading could be indicative of a suspicious persistence mechanism. No direct malicious payload is observed.  \n\n**Timeline:**  \n-\u202f03:52:01 \u2013 Event\u2011log reset (E0001) and system\u2011event 104 (E0002).  \n-\u202f03:52:02 \u2013 Explorer.exe starts, writes registry keys for feature usage (E003\u2011E005).  \n-\u202f03:52:04 \u2013 Windows PowerShell is opened by svchost (E010).  \n-\u202f03:52:05 \u2013 A user\u2011specific HTA file (T1218.005.hta) is created in the Startup folder (E0033).  \n-\u202f03:52:05 \u2013 PowerShell spawns\u202fmshta.exe\u202fwith the HTA as argument (E0064\u2011E0069).  \n-\u202f03:52:05 \u2013 mshta loads numerous system DLLs (E0070\u2011E0147).  \n-\u202f03:52:06 \u2013 The HTA executes\u202fcmd.exe\u202f/\u200bc\u202fcalc.exe (E0151\u2011E0158).  \n\n**Affected hosts and accounts:**  \n-\u202fHostname:\u202fWORKSTATION5  \n-\u202fUser:\u202fWORKSTATION5\\wardog  \n\n**Attack steps:**  \n1. PowerShell (launched by svchost) creates a startup HTA file (E0033).  \n2. PowerShell launches\u202fmshta.exe\u202fto run the HTA (E0064\u2011E0069).  \n3. mshta loads a large number of system DLLs (E0070\u2011E0147).  \n4. The HTA executes a command prompt that runs\u202fcalc.exe (E0151\u2011E0158).  \n\n**MITRE ATT&CK techniques:**  \n-\u202fT1059.001\u202fCommand\u2011line interface \u2013 cmd.exe execution (E0151\u2011E0158).  \n-\u202fT1059.003\u202fPowerShell \u2013 used to create the HTA (E010,\u202fE0064).  \n-\u202fT1204.002\u202fUser execution \u2013 the HTA runs from the Startup folder (E0033).  \n-\u202fT1106\u202fNative API \u2013 mshta loads many system DLLs (E0070\u2011E0147).  \n\n**Indicators:**  \n-\u202fProcess:\u202fpowershell.exe \u2192 mshta.exe \u2192 cmd.exe  \n-\u202fFile:\u202fC:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta  \n-\u202fRegistry:\u202fHKU\\<SID>\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\{\u2026}\\WindowsPowerShell\\v1.0\\powershell.exe (E0045)  \n-\u202fHashes:\u202fmshta.exe \u2013 SHA1\u202f99A0A1B05E60A5F1FC8A068F953F0510E0230EFA (E0066)  \n-\u202fcmd.exe \u2013 SHA1\u202f8DCA9749CD48D286950E7A9FA1088C937CBCCAD4 (E0154)  \n\n**Recommended checks:**  \n-\u202fVerify the content of\u202fT1218.005.hta for malicious code (not observed).  \n-\u202fConfirm that\u202fcalc.exe\u202flaunch is intended and not part of a persistence chain.  \n-\u202fInspect the Startup folder for other HTA or script files.  \n-\u202fAudit PowerShell execution policy and scripts run from System32.  \n-\u202fReview the extensive DLL loading list for any non\u2011standard or unsigned modules (not observed).",
+ "input_tokens": 25953,
+ "output_tokens": 862,
+ "seconds": 26.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 277,
+ "done_reason": "stop"
+}

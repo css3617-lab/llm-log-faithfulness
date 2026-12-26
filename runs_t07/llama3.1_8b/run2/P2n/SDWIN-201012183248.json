@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201012183248",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-12 22:32:48: Initial suspicious activity on WORKSTATION5 with svchost.exe attempting to access a suspicious DLL file (C:\\ProgramData\\SimpleInjection.dll).\n* 22:33:02-22:33:15: Continued suspicious activity on MORDORDC with svchost.exe attempting to access various registry keys and DLL files.\n* 22:33:34: Suspicious activity on WORKSTATION6 with svchost.exe attempting to access a registry key.\n* 22:34:01-22:34:10: Intense activity on WORKSTATION5 with svchost.exe loading various DLL files and attempting to access registry keys.\n* 22:34:10-22:34:20: Continued activity on MORDORDC with svchost.exe attempting to access registry keys and DLL files.\n* 22:34:20: Suspicious activity on MORDORDC with a login event (Event ID 4624) from an unknown IP address.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6\n* pgustavo account on WORKSTATION5\n\n**Attack steps:**\n\n1. Initial access: An unknown actor gained access to the network, likely through a phishing or exploitation attack.\n2. Execution: The actor executed a malicious script or payload on WORKSTATION5, which led to the loading of various DLL files by svchost.exe.\n3. Persistence: The actor attempted to maintain persistence on the system by creating registry keys and modifying system settings.\n4. Lateral movement: The actor moved laterally to MORDORDC, where they continued to execute malicious scripts and access registry keys.\n\n**MITRE ATT&CK techniques:**\n\n* T1082: Timestomp\n* T1055: Network Share Discovery\n* T1041: Network Device Exploitation\n* T1053: Scheduled Task/Job\n* T1056: Input Capture\n\n**Indicators:**\n\n* Image loaded: C:\\ProgramData\\SimpleInjection.dll\n* Registry keys accessed: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\\utc.tracing\n* IP addresses: 172.18.38.5, 172.18.39.5\n* Hashes: SHA1: 8DCA9749CD48D286950E7A9FA1088C937CBCCAD4, MD5: D7AB69FAD18D4A643D84A271DFC0DBDF\n\n**Recommended checks:**\n\n* Review network logs for any suspicious activity around the time of the incident.\n* Conduct a thorough system scan on WORKSTATION5 and MORDORDC for any signs of malware or unauthorized files.\n* Investigate the pgustavo account on WORKSTATION5 for any suspicious activity.\n* Review the event logs for any other suspicious activity.\n\n**Rules:**\n\n* Monitor for svchost.exe attempting to access suspicious DLL files or registry keys.\n* Monitor for any attempts to modify system settings or create scheduled tasks.\n* Monitor for any suspicious login events or network activity. [E0004, E0009, E0012, E0051, E0099]",
+ "input_tokens": 23626,
+ "output_tokens": 716,
+ "seconds": 29.6,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

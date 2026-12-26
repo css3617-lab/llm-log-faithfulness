@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:56:05: The incident begins with a series of events related to the execution of the Outflank-Dumpert.exe process.\n* 02:56:06: The lsass.exe process is accessed and modified.\n* 02:56:07: The cmd.exe and powershell.exe processes are accessed.\n* 02:56:11: The conhost.exe process is accessed.\n* 02:56:14: The Outflank-Dumpert.exe process is executed and accesses various system files.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. The Outflank-Dumpert.exe process is executed, which accesses various system files and processes.\n2. The lsass.exe process is accessed and modified.\n3. The cmd.exe and powershell.exe processes are accessed.\n4. The conhost.exe process is accessed.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (Outflank-Dumpert.exe injects into lsass.exe)\n* T1053: Scheduled Task/Job (Outflank-Dumpert.exe is executed as a scheduled task)\n* T1055: Process Injection (Outflank-Dumpert.exe injects into cmd.exe and powershell.exe)\n* T1053: Scheduled Task/Job (Outflank-Dumpert.exe is executed as a scheduled task)\n\n**Indicators:**\n\n* Process names: Outflank-Dumpert.exe, lsass.exe, cmd.exe, powershell.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe, C:\\Windows\\System32\\lsass.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n* IP addresses: not observed\n* Hashes: SHA1, MD5, SHA256, IMPHASH (various)\n\n**Recommended checks:**\n\n* Review the execution of the Outflank-Dumpert.exe process and its interactions with system files and processes.\n* Investigate the modification of the lsass.exe process.\n* Check for any scheduled tasks or jobs that may be related to the Outflank-Dumpert.exe process.\n\n**Rules:**\n\n* Monitor for the execution of the Outflank-Dumpert.exe process [E0011, E0037, E0041, E0042, E0043, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058, E0059, E0060, E0061]\n* Monitor for access to the lsass.exe process [E0005, E0006, E0054]\n* Monitor for access to the cmd.exe and powershell.exe processes [E0021, E0022, E0023, E0024, E0025, E0026, E0028, E0029, E0030, E0031, E0032, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058, E0059, E0062, E0063]",
+ "input_tokens": 7801,
+ "output_tokens": 828,
+ "seconds": 9.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

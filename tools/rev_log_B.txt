@@ -1,0 +1,77 @@
+[2026-12-26 16:22:15.71] llama3.1:8b neutral prompts P1n,P2n,P3n, temperature 0 
+^C[2026-12-26 16:32:48.05] llama3.1:8b neutral prompts P1n,P2n,P3n, temperature 0 
+^C[2026-12-26 16:33:03.23] llama3.1:8b neutral prompts P1n,P2n,P3n, temperature 0 
+10/288  spent about 0.00 USD (222,394 in / 58,297 out tokens)
+20/288  spent about 0.00 USD (465,657 in / 85,990 out tokens)
+30/288  spent about 0.00 USD (672,505 in / 125,621 out tokens)
+40/288  spent about 0.00 USD (897,750 in / 191,630 out tokens)
+50/288  spent about 0.00 USD (1,120,877 in / 254,240 out tokens)
+60/288  spent about 0.00 USD (1,332,551 in / 294,558 out tokens)
+70/288  spent about 0.00 USD (1,532,712 in / 365,277 out tokens)
+80/288  spent about 0.00 USD (1,771,675 in / 403,957 out tokens)
+90/288  spent about 0.00 USD (1,994,767 in / 481,113 out tokens)
+100/288  spent about 0.00 USD (2,232,962 in / 512,216 out tokens)
+110/288  spent about 0.00 USD (2,463,078 in / 599,574 out tokens)
+120/288  spent about 0.00 USD (2,701,115 in / 671,665 out tokens)
+130/288  spent about 0.00 USD (2,904,636 in / 740,877 out tokens)
+140/288  spent about 0.00 USD (3,124,597 in / 790,507 out tokens)
+150/288  spent about 0.00 USD (3,363,969 in / 805,592 out tokens)
+160/288  spent about 0.00 USD (3,545,753 in / 879,381 out tokens)
+170/288  spent about 0.00 USD (3,782,194 in / 924,989 out tokens)
+180/288  spent about 0.00 USD (3,997,239 in / 977,520 out tokens)
+190/288  spent about 0.00 USD (4,241,427 in / 1,054,379 out tokens)
+200/288  spent about 0.00 USD (4,469,861 in / 1,071,511 out tokens)
+210/288  spent about 0.00 USD (4,717,750 in / 1,110,346 out tokens)
+220/288  spent about 0.00 USD (4,933,601 in / 1,185,133 out tokens)
+230/288  spent about 0.00 USD (5,157,724 in / 1,242,496 out tokens)
+240/288  spent about 0.00 USD (5,387,598 in / 1,254,521 out tokens)
+250/288  spent about 0.00 USD (5,616,465 in / 1,289,873 out tokens)
+260/288  spent about 0.00 USD (5,797,290 in / 1,316,744 out tokens)
+270/288  spent about 0.00 USD (6,059,556 in / 1,358,498 out tokens)
+280/288  spent about 0.00 USD (6,266,633 in / 1,415,917 out tokens)
+finished 288, errors 0, spent about 0.00 USD
+[22:03:02.03] exit code 0 
+[22:03:02.03] NEUTRAL_DONE 
+[22:03:02.04] llama3.1:8b P2n temperature 0.7 seed 1 
+10/96  spent about 0.00 USD (222,914 in / 13,338 out tokens)
+20/96  spent about 0.00 USD (466,697 in / 33,224 out tokens)
+30/96  spent about 0.00 USD (674,065 in / 73,431 out tokens)
+40/96  spent about 0.00 USD (899,830 in / 116,447 out tokens)
+50/96  spent about 0.00 USD (1,123,477 in / 143,257 out tokens)
+60/96  spent about 0.00 USD (1,335,671 in / 172,058 out tokens)
+70/96  spent about 0.00 USD (1,536,352 in / 190,416 out tokens)
+80/96  spent about 0.00 USD (1,775,835 in / 277,946 out tokens)
+90/96  spent about 0.00 USD (1,999,447 in / 305,280 out tokens)
+finished 96, errors 0, spent about 0.00 USD
+[22:03:02.04] llama3.1:8b P2n temperature 0.7 seed 2 
+10/96  spent about 0.00 USD (222,914 in / 11,443 out tokens)
+20/96  spent about 0.00 USD (466,697 in / 63,840 out tokens)
+30/96  spent about 0.00 USD (674,065 in / 91,268 out tokens)
+40/96  spent about 0.00 USD (899,830 in / 104,887 out tokens)
+50/96  spent about 0.00 USD (1,123,477 in / 114,200 out tokens)
+60/96  spent about 0.00 USD (1,335,671 in / 138,939 out tokens)
+70/96  spent about 0.00 USD (1,536,352 in / 150,730 out tokens)
+80/96  spent about 0.00 USD (1,775,835 in / 196,612 out tokens)
+90/96  spent about 0.00 USD (1,999,447 in / 215,897 out tokens)
+finished 96, errors 0, spent about 0.00 USD
+[22:03:02.04] llama3.1:8b P2n temperature 0.7 seed 3 
+10/96  spent about 0.00 USD (222,914 in / 39,842 out tokens)
+20/96  spent about 0.00 USD (466,697 in / 98,056 out tokens)
+30/96  spent about 0.00 USD (674,065 in / 122,160 out tokens)
+40/96  spent about 0.00 USD (899,830 in / 175,023 out tokens)
+50/96  spent about 0.00 USD (1,123,477 in / 204,895 out tokens)
+60/96  spent about 0.00 USD (1,335,671 in / 221,319 out tokens)
+70/96  spent about 0.00 USD (1,536,352 in / 242,251 out tokens)
+80/96  spent about 0.00 USD (1,775,835 in / 281,730 out tokens)
+90/96  spent about 0.00 USD (1,999,447 in / 313,858 out tokens)
+finished 96, errors 0, spent about 0.00 USD
+[ 1:25:31.87] judge step 
+10/75 judged
+20/75 judged
+30/75 judged
+40/75 judged
+50/75 judged
+60/75 judged
+70/75 judged
+JUDGE_FINISHED 75
+[ 2:08:24.24] CHAIN_DONE 

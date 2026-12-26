@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:17:07: Malicious OfficeClickToRun.exe process starts and accesses various registry keys.\n* 01:17:16: Local Service account accesses a registry key.\n* 01:17:16: A series of events related to the svchost.exe process occur on multiple hosts, indicating potential lateral movement.\n* 01:18:00: Multiple events related to the svchost.exe process occur on WORKSTATION6, indicating potential exploitation of vulnerabilities.\n* 01:18:13: A malicious GruntHTTP.exe process is executed on WORKSTATION5.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5: Local Service account\n* WORKSTATION6: svchost.exe process\n* WORKSTATION6: various registry keys accessed by svchost.exe\n* WORKSTATION5: pgustavo account (THESHIRE\\pgustavo)\n\n**Attack steps:**\n\n1. Initial access: Malicious OfficeClickToRun.exe process starts and accesses various registry keys.\n2. Privilege escalation: Local Service account accesses a registry key.\n3. Lateral movement: svchost.exe process on multiple hosts indicates potential exploitation of vulnerabilities.\n4. Exploitation: svchost.exe process on WORKSTATION6 indicates potential exploitation of vulnerabilities.\n5. Execution: Malicious GruntHTTP.exe process is executed on WORKSTATION5.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Remote File Copy (OfficeClickToRun.exe)\n* T1067: Map Service (svchost.exe on WORKSTATION6)\n* T1068: Network Service Discovery (svchost.exe on WORKSTATION6)\n* T1071: File and Directory Discovery (svchost.exe on WORKSTATION6)\n* T1072: Query Registry (Local Service account accessing registry key)\n* T1083: File and Directory Discovery (GruntHTTP.exe on WORKSTATION5)\n\n**Indicators:**\n\n* Process names: OfficeClickToRun.exe, svchost.exe, GruntHTTP.exe\n* File paths: C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe, C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Office, HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\n* IP addresses: None observed\n* Hashes: None observed\n\n**Recommended checks:**\n\n1. Review the execution of OfficeClickToRun.exe and svchost.exe processes on multiple hosts.\n2. Investigate the lateral movement of the svchost.exe process on WORKSTATION6.\n3. Review the access of registry keys by the Local Service account.\n4. Investigate the execution of the GruntHTTP.exe process on WORKSTATION5.\n5. Verify the integrity of the OfficeClickToRun.exe and GruntHTTP.exe files.\n\n**Rules:**\n\n1. [E0001] OfficeClickToRun.exe process starts and accesses registry keys.\n[Supporting event identifiers: E0001]\n2. [E0010] Local Service account accesses registry key.\n[Supporting event identifiers: E0010]\n3. [E0012] svchost.exe process on WORKSTATION6 accesses registry keys.\n[Supporting event identifiers: E0012]\n4. [E0023] GruntHTTP.exe process is executed on WORKSTATION5.\n[Supporting event identifiers: E0023]",
+ "input_tokens": 24294,
+ "output_tokens": 739,
+ "seconds": 32.2,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

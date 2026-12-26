@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 11:28:08: The incident started with a series of events on WORKSTATION5, including a security event (E0001) and a system event (E0002).\n* 11:28:09-11:28:11: A series of Sysmon events (E0003-E0029) indicate that the system was accessed by the user \"wardog\" and that there were multiple attempts to access and modify registry keys.\n* 11:28:11: The user \"wardog\" performed a series of registry queries (E0017-E0039) using the reg.exe command.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n* The attacker accessed the system using the user \"wardog\".\n* The attacker attempted to access and modify registry keys, including the Internet Explorer settings.\n* The attacker used the reg.exe command to query the registry.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0003-E0029)\n* T1056: Registry Operations (E0017-E0039)\n* T1055.003: DLL Search Order Hijacking (E0029)\n\n**Indicators:**\n\n* Process names: reg.exe, cmd.exe, powershell.exe\n* File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Internet Explorer\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the system's registry settings to ensure that they have not been modified.\n* Check for any suspicious processes running on the system.\n* Review the system's event logs for any further suspicious activity.",
+ "input_tokens": 4913,
+ "output_tokens": 394,
+ "seconds": 5.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201023031210",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A163",
+   "indicator": "win32k.sys",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A235",
+   "indicator": "C:\\Windows\\System32\\bcryptprimitives.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED",
+ "input_tokens": 26499,
+ "output_tokens": 1875,
+ "seconds": 19.9,
+ "thinking_chars": 4868,
+ "done_reason": "stop"
+}

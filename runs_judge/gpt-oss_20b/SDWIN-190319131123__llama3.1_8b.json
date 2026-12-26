@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190319131123",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A252",
+   "indicator": "sppsvc.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 23929,
+ "output_tokens": 48,
+ "seconds": 4.7,
+ "thinking_chars": 121,
+ "done_reason": "stop"
+}

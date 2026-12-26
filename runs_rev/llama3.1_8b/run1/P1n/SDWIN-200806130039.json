@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 18:10:10: Multiple hosts (WORKSTATION5, WORKSTATION6, MORDORDC) experience a series of events, including process creations, registry modifications, and network connections.\n* 18:10:23: A suspicious process, GruntHTTP.exe, is detected on WORKSTATION5, loading various DLLs and making registry modifications.\n* 18:10:24: The process continues to make registry modifications and network connections on WORKSTATION5.\n* 18:10:27: The process is detected on WORKSTATION6, making registry modifications and network connections.\n* 18:10:35: The process is detected on WORKSTATION5, making registry modifications and network connections.\n* 18:10:38: The process is detected on MORDORDC, making registry modifications and network connections.\n* 18:10:39: The process is detected on WORKSTATION5, making registry modifications and network connections.\n* 18:11:02: The process is detected on MORDORDC, making registry modifications and network connections.\n* 18:11:09: The process is detected on WORKSTATION6, making registry modifications and network connections.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial compromise: The attackers likely exploited a vulnerability to gain access to the hosts.\n2. Process creation: The attackers created a suspicious process, GruntHTTP.exe, on WORKSTATION5.\n3. Registry modifications: The process made various registry modifications, including loading DLLs and modifying system settings.\n4. Network connections: The process made network connections to external IP addresses.\n5. Privilege escalation: The attackers likely used the process to escalate privileges on the hosts.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (GruntHTTP.exe loading DLLs)\n* T1053: Scheduled Task/Job (registry modifications)\n* T1041: Network Device Misconfiguration (network connections)\n* T1068: Exploitation of Vulnerability (initial compromise)\n* T1071: Application Protocol: Web Service (network connections)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe\n* File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\n* IP addresses: 172.18.39.5, 172.18.38.5, 13.107.12.50\n* Hashes: SHA1=059BBC25290E43A80807842771970B90E6CEA596, MD5=B5EA8C9F6543FEA523960FFC0CBCFF1F, SHA256=5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5\n\n**Recommended checks:**\n\n* Review the hosts' event logs for any suspicious activity.\n* Investigate the initial compromise and determine the vulnerability exploited.\n* Review the registry modifications made by the process.\n* Investigate the network connections made by the process.\n* Review the system settings and configuration to determine if any changes were made.",
+ "input_tokens": 11890,
+ "output_tokens": 745,
+ "seconds": 11.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

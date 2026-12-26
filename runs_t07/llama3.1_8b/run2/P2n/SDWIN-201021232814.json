@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on 2020-10-21 at 11:28:08.823 on the host WORKSTATION5.\n\n**Affected hosts and accounts:**\nThe affected host is WORKSTATION5, and the user account is wardog.\n\n**Attack steps:**\nThe attacker executed a series of events, starting with a reg query command [E0017] to gather information. They then executed a reg query command with administrative privileges [E0018, E0019, E0020, E0021] to modify the registry. The attacker also executed a series of PowerShell commands [E0040, E0041] to load the PowerShell module.\n\n**MITRE ATT&CK techniques:**\n- T1082: System Information Discovery - The attacker gathered system information using reg query commands [E0017, E0018, E0019, E0020, E0021].\n- T1016: System Network Configuration Discovery - The attacker modified the registry to gather system network configuration information [E0018, E0019, E0020, E0021].\n- T1055: Process Injection - The attacker injected a process into the system using PowerShell commands [E0040, E0041].\n\n**Indicators:**\n- Process names: reg.exe, PowerShell.exe\n- File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n- Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\n- IP addresses: not observed\n- Hashes: SHA1=A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE, MD5=A094E2B38D3DD864B07580D243CB6E43, SHA256=C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2\n\n**Recommended checks:**\n- Review the system's event logs for any suspicious activity.\n- Verify the integrity of the system's registry.\n- Check for any malicious processes running on the system.\n\n**Rules:**\n- Monitor reg.exe and PowerShell.exe processes for suspicious activity [E0017, E0018, E0019, E0020, E0021, E0040, E0041].\n- Monitor the registry for suspicious modifications [E0018, E0019, E0020, E0021, E0032, E0033].\n- Monitor system event logs for suspicious activity [E0001, E0002, E0003, E0004, E0005, E0006, E0007, E0008, E0009, E0010, E0011, E0012, E0013, E0014, E0015, E0016, E0017, E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042].",
+ "input_tokens": 4965,
+ "output_tokens": 770,
+ "seconds": 26.9,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

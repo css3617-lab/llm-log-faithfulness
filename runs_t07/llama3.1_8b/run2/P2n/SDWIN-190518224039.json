@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 06:16:01.919: Initial suspicious activity detected on WORKSTATION5.theshire.local, with multiple events indicating a potential lateral movement and command execution.\n* 2020-09-22 06:16:03.942: Multiple events suggest the execution of PowerShell commands, including `Set-Alias`, which may be used to obfuscate or hide malicious activity.\n* 2020-09-22 06:16:08.054: PowerShell commands continue to be executed, including `Set-Alias` and `New-Object`, which may be used to create or modify system objects.\n* 2020-09-22 06:16:08.130: Multiple events indicate the execution of `Get-Variable` and `Set-Variable` commands, which may be used to access or modify system variables.\n* 2020-09-22 06:16:08.264: PowerShell commands continue to be executed, including `Get-ChildItem` and `Set-Variable`.\n* 2020-09-22 06:16:08.357: Multiple events indicate the execution of `New-Object` and `Set-Variable` commands, which may be used to create or modify system objects.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5.theshire.local.\n2. Execution of PowerShell commands, including `Set-Alias`, which may be used to obfuscate or hide malicious activity.\n3. Execution of PowerShell commands, including `New-Object`, which may be used to create or modify system objects.\n4. Execution of `Get-Variable` and `Set-Variable` commands, which may be used to access or modify system variables.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploitation of Remote Services: Execution of PowerShell commands, including `Set-Alias` and `New-Object`.\n* T1212: Exploitation of Remote Services: Execution of `Get-Variable` and `Set-Variable` commands.\n* T1189: Web Shell: Execution of PowerShell commands, including `Set-Alias` and `New-Object`.\n\n**Indicators:**\n\n* Process names: `C:\\windows\\System32\\svchost.exe`, `C:\\windows\\System32\\wbem\\WmiPrvSE.exe`.\n* File paths: `C:\\windows\\System32\\svchost.exe`, `C:\\windows\\System32\\wbem\\WmiPrvSE.exe`.\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\LastSuccessfulUploadTime`.\n* IP addresses: None.\n* Hashes: `SHA1=CB0FED80A33581425BBEA334D9185F63C5EE315F`, `SHA1=51B8646308EE0B68AD1F7F1291B85395434DE49A`.\n\n**Recommended checks:**\n\n* Review system logs for any suspicious activity.\n* Check for any unusual or unauthorized system changes.\n* Verify the integrity of system files and registry keys.\n\n**Rules:**\n\n* Rule 1: If multiple PowerShell commands are executed in a short period, alert on potential malicious activity. [E0101, E0102, E0103, E0104]\n* Rule 2: If a system variable is accessed or modified, alert on potential malicious activity. [E0105, E0106, E0107, E0108]\n* Rule 3: If a system object is created or modified, alert on potential malicious activity. [E0109, E0110, E0111, E0112]",
+ "input_tokens": 17601,
+ "output_tokens": 816,
+ "seconds": 32.7,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

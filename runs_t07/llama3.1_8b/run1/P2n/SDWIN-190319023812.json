@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Here's a summary of the incident:\n\n**Verdict:** Malicious\n\n**Timeline:** The incident occurred on September 4, 2020, at 07:06:21.\n\n**Affected hosts and accounts:** The affected hosts were WORKSTATION5.theshire.local and MORDORDC.theshire.local. The accounts involved were likely administrative accounts, but the exact account names are not specified in the events.\n\n**Attack steps:**\n\n1. The attacker executed a PowerShell script on WORKSTATION5.theshire.local, which modified the registry to enable the execution of PowerShell scripts.\n2. The script then executed a series of PowerShell commands to load various modules, including xNetworking and xActiveDirectory.\n3. The script attempted to install the xNetworking and xActiveDirectory modules, but failed due to issues with the module versions.\n4. The script then executed a series of commands to modify the system configuration, including setting up the DNS server and creating a new domain.\n\n**MITRE ATT&CK techniques:**\n\n1. T1190: Exploit Public-Facing Application - The attacker exploited a vulnerability in the PowerShell Remoting service.\n2. T1210: Exploit Remote Services - The attacker exploited the PowerShell Remoting service to execute malicious code on the remote host.\n3. T1212: Exploit Local Vulnerabilities - The attacker exploited a vulnerability in the Windows operating system to gain elevated privileges.\n4. T1213: Exploit Software Vulnerabilities - The attacker exploited a vulnerability in the xNetworking and xActiveDirectory modules to gain elevated privileges.\n5. T1214: User and Entity Behavior Analytics (UEBA) - The attacker used PowerShell to execute malicious code and evade detection.\n\n**Indicators:**\n\n1. Process names: PowerShell.exe, WmiPrvSE.exe\n2. File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules\\PSDesiredStateConfiguration\\DscResources\\MSFT_RoleResource\\MSFT_RoleResource.psm1\n3. Registry keys: HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Debug\n4. IP addresses: Not observed\n5. Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the PowerShell Remoting service for any suspicious activity.\n2. Review the Windows operating system for any vulnerabilities.\n3. Review the xNetworking and xActiveDirectory modules for any suspicious activity.\n4. Review the system configuration for any modifications made by the attacker.\n\n**Rules:**\n\n1. Monitor for PowerShell Remoting service activity [E0001, E0002, E0003].\n2. Monitor for Windows operating system vulnerabilities [E0088].\n3. Monitor for xNetworking and xActiveDirectory module activity [E0142, E0143].\n4. Monitor for system configuration modifications [E0035, E0036].",
+ "input_tokens": 22642,
+ "output_tokens": 579,
+ "seconds": 28.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

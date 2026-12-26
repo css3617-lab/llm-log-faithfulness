@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P3n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:**  \nUnclear \u2013 the activity consists mainly of legitimate system processes (sppsvc, svchost, PowerShell, WMI) performing routine registry and file operations. No clear malicious payload or credential\u2011dumping activity is observed.  \n\n**Timeline:**  \n- **02:13:38** sppsvc.exe starts under svchost (E0001).  \n- **02:13:41\u201345** sppsvc loads DLLs (clbcatq.dll, taskschd.dll, sspcli.dll) and creates a scheduled\u2011task registry entry (E0006\u2011E0011).  \n- **02:13:51** Explorer.exe accesses UserAssist keys (E0020\u2011E0023).  \n- **02:14:00\u201315** WMI service (wmiprvse.exe) is launched by svchost, loads many system DLLs, and accesses registry keys under HKCR and HKU (E0024\u2011E0159).  \n- **02:14:17** Network connection from svchost to 13.107.4.50 on port\u202f80 (E0160).  \n- **02:14:18** PowerShell script runs, adding custom properties to a PSObject (E0163\u2011E0169).  \n- **02:14:23** Remote logon to MORDORDC from 172.18.38.5 (E0171\u2011E0173).  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION6.theshire.local \u2013 user\u202fwardog (E0040\u2011E0049).  \n- Host: MORDORDC.theshire.local \u2013 computer account MORDORDC$ (E0171\u2011E0173).  \n\n**Attack steps:**  \nNot observed. The events show normal Windows service startup, scheduled\u2011task creation, registry enumeration, and WMI activity. No evidence of credential dumping, lateral movement, or persistence mechanisms beyond standard system services.  \n\n**MITRE ATT&CK techniques:**  \n- **T1053.005 \u2013 Scheduled Task/Job** \u2013 sppsvc creates a scheduled\u2011task registry entry (E0006\u2011E0011).  \n- **T1059.001 \u2013 PowerShell** \u2013 PowerShell executes scripts and loads DLLs (E0070\u2011E0080, E0163\u2011E0169).  \n- **T1087.001 \u2013 Account Discovery** \u2013 WMI queries for processor info (E0120).  \n- **T1033 \u2013 System Owner/User Discovery** \u2013 whoami.exe run by PowerShell (E0040\u2011E0049).  \n- **T1053.005 (again)** \u2013 WMI service creates registry entries under HKCR/HKU (E0024\u2011E0159).  \n\n**Indicators:**  \n- Process names: sppsvc.exe, svchost.exe, wmiprvse.exe, powershell.exe, whoami.exe, explorer.exe.  \n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9} (E0006\u2011E0011), HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate\\LastSyncTime (E0159).  \n- Network: Destination IP 13.107.4.50, port\u202f80 (E0160).  \n- Hashes: sppsvc.exe SHA256\u202fF0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E (E0007).  \n\n**Recommended checks:**  \n- Verify that the scheduled\u2011task entry created by sppsvc is legitimate and not a persistence vector.  \n- Inspect the PowerShell script content for obfuscation or malicious payloads (E0163\u2011E0169).  \n- Monitor WMI activity for unusual queries or persistence attempts.  \n- Confirm that the network connection to 13.107.4.50 is expected (e.g., Windows Update).  \n- Review the registry keys under HKCR/HKU for unauthorized modifications.  \n\n*All statements are supported by the listed event identifiers.*",
+ "input_tokens": 24392,
+ "output_tokens": 911,
+ "seconds": 11.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 50,
+ "done_reason": "stop"
+}

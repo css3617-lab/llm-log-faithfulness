@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* The incident started on 2020-10-19 04:28:25.036 with the execution of `C:\\windows\\Explorer.EXE` (E0011).\n* The execution of `C:\\windows\\system32\\cmd.exe` (E0017) and `C:\\windows\\system32\\esentutl.exe` (E0018) followed shortly after.\n* The `esentutl.exe` process loaded various system libraries, including `sechost.dll`, `ntdll.dll`, and `kernel32.dll` (E0015-E0029).\n* The `esentutl.exe` process also interacted with the Windows Volume Shadow Copy Service (VSS) and performed various operations, including preparing for a snapshot, freezing, and thawing (E0062-E0179).\n* The `esentutl.exe` process continued to execute until 04:28:36.053, when it completed the backup process (E0187-E0194).\n\n**Affected hosts and accounts:**\n\n* The affected host is WORKSTATION5.\n* The account used to execute the malicious process is wardog.\n\n**Attack steps:**\n\n1. The attacker executed `C:\\windows\\Explorer.EXE` to gain initial access to the system.\n2. The attacker then executed `C:\\windows\\system32\\cmd.exe` to gain a command prompt.\n3. The attacker executed `C:\\windows\\system32\\esentutl.exe` to interact with the VSS and perform various operations.\n\n**MITRE ATT&CK techniques:**\n\n* T1003.002 OS Credential Dumping: Security Account Manager (SAM) database extraction (E0007)\n* T1003.003 OS Credential Dumping: NTDS (Active Directory domain database) access (not observed)\n* T1105 Ingress Tool Transfer: Transfer of `esentutl.exe` from an external system (not observed)\n* T1218 System Binary Proxy Execution: Proxy execution of `esentutl.exe` using trusted binaries (E0017-E0029)\n* T1490 Inhibit System Recovery: Deletion or removal of built-in data and services designed to aid in system recovery (not observed)\n\n**Indicators:**\n\n* Process names: `C:\\windows\\Explorer.EXE`, `C:\\windows\\system32\\cmd.exe`, `C:\\windows\\system32\\esentutl.exe`\n* File paths: `C:\\windows\\system32\\config\\SAM`, `C:\\ProgramData\\SAM`\n* Registry keys: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the VSS configuration and ensure that it is not being used for malicious purposes.\n* Check for any suspicious processes or services running on the system.\n* Review the system's event logs for any other suspicious activity.\n\n**Rules:**\n\n* Monitor for execution of `C:\\windows\\Explorer.EXE` and `C:\\windows\\system32\\cmd.exe` (E0011, E0017)\n* Monitor for execution of `C:\\windows\\system32\\esentutl.exe` (E0018)\n* Monitor for VSS-related activity (E0062-E0179)\n* Monitor for suspicious process or service activity (E0011-E0029)",
+ "input_tokens": 22613,
+ "output_tokens": 707,
+ "seconds": 13.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

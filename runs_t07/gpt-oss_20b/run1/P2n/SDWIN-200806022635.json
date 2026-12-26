@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806022635",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the activity appears to be a routine Group\u2011Policy refresh interleaved with a single anomalous executable launch (GruntHTTP.exe) on WORKSTATION5, but no definitive malicious artefacts are observed in the provided logs.  \n\n---\n\n### Timeline  \n- **06:26:41** \u2013 Workstation6 logs off from MORDORDC (E0001).  \n- **06:26:47** \u2013 MORDORDC initiates a Group\u2011Policy refresh on Workstation6: registry keys under HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Group Policy are created/modified (E0040\u2011E0069).  \n- **06:26:47** \u2013 Workstation6 logs in to MORDORDC (E0011).  \n- **06:26:47\u201106:26:48** \u2013 Network traffic: DNS query from MORDORDC to 172.18.39.5 (E0038), LDAP/SMB activity on SYSVOL (E0070\u2011E0079).  \n- **06:26:50** \u2013 GruntHTTP.exe is launched on WORKSTATION5, creating anonymous pipes (E0036\u2011E0037).  \n- **06:26:51** \u2013 GruntHTTP.exe initiates RDP\u2011style traffic to 172.18.39.6 on port\u202f135 (E0039\u2011E0040).  \n- **06:26:51\u201106:27:04** \u2013 Multiple system processes (svchost, taskhostw, TrustedInstaller, TiWorker) perform standard Windows servicing actions, loading numerous DLLs (E0041\u2011E0169).  \n\n---\n\n### Affected hosts and accounts  \n- **Hosts:** MORDORDC, WORKSTATION6, WORKSTATION5  \n- **Accounts:** WORKSTATION6$, MORDORDC$, THESHIRE\\pgustavo (local user), SYSTEM, NETWORK SERVICE, LOCAL SERVICE  \n\n---\n\n### Attack steps (if any)  \n1. **Domain logon** from Workstation6 to MORDORDC (normal).  \n2. **Group\u2011Policy refresh** on Workstation6 (normal).  \n3. **Launch of GruntHTTP.exe** on WORKSTATION5 (potentially malicious).  \n4. **Remote procedure call (RDP\u2011style) to 172.18.39.6** from GruntHTTP.exe (potential lateral movement).  \n\n---\n\n### MITRE ATT&CK techniques  \n- **T1482 \u2013 Domain Trust Discovery** \u2013 DNS and SMB queries to SYSVOL (E0038\u2011E0079).  \n- **T1078 \u2013 Valid Accounts** \u2013 Use of local service accounts for system processes (E0041\u2011E0169).  \n- **T1059.001 \u2013 PowerShell** \u2013 Not observed.  \n- **T1105 \u2013 Remote File Copy** \u2013 Not observed.  \n- **T1071 \u2013 Standard Application Layer Protocol** \u2013 RDP/SMB traffic from GruntHTTP.exe (E0039\u2011E0040).  \n\n---\n\n### Indicators  \n- **Process names:** GruntHTTP.exe (E0036\u2011E0037)  \n- **File paths:** C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe (E0036\u2011E0037)  \n- **Registry keys:** HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Group Policy\\* (E0040\u2011E0069)  \n- **Network activity:** TCP/135 to 172.18.39.6 (E0039\u2011E0040)  \n- **Hashes:** None provided for GruntHTTP.exe.  \n\n---\n\n### Recommended checks  \n1. **File integrity** \u2013 Verify the hash of GruntHTTP.exe against a known clean baseline.  \n2. **Process monitoring** \u2013 Watch for persistence mechanisms (scheduled tasks, services) created by GruntHTTP.exe.  \n3. **Network telemetry** \u2013 Inspect outbound connections from WORKSTATION5 to external IPs.  \n4. **Security event correlation** \u2013 Look for other 4673 or 4624 events that might indicate privilege escalation.  \n5. **Endpoint protection** \u2013 Run a full malware scan on WORKSTATION5.  \n\n---",
+ "input_tokens": 24255,
+ "output_tokens": 994,
+ "seconds": 30.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 497,
+ "done_reason": "stop"
+}

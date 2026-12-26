@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:** The incident occurred on September 22, 2020, at approximately 18:10:10.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* pgustavo@THESHIRE.LOCAL\n\n**Attack steps:**\n\n1. Initial compromise: The attackers gained access to WORKSTATION5.theshire.local through the GruntHTTP.exe executable, which was loaded into memory multiple times. The hashes for GruntHTTP.exe are present in the event logs.\n2. System modifications: The attackers made modifications to the system registry, including changing the values of several registry keys.\n3. Service manipulation: The attackers manipulated the services running on the systems, including changing the startup type of the Windows Azure Guest Agent.\n4. Data exfiltration: The attackers accessed and potentially exfiltrated data from the systems, including user credentials.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (GruntHTTP.exe loaded into memory)\n* T1055.001: DLL Injection (GruntHTTP.exe loaded DLLs into memory)\n* T1060: Registry Key Modification (regedit.exe modified registry keys)\n* T1053: Scheduled Task/Job (task scheduler modified to run malicious code)\n* T1056: Input Capture ( GruntHTTP.exe captured user input)\n* T1069: System Service Execution (Windows Azure Guest Agent executed)\n* T1071.001: File and Directory Discovery (GruntHTTP.exe accessed system files and directories)\n* T1071.002: Network Service Discovery (GruntHTTP.exe accessed network services)\n\n**Indicators:**\n\n* Process names: GruntHTTP.exe\n* File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: ::ffff:172.18.39.5\n* Hashes: SHA1: 059BBC25290E43A80807842771970B90E6CEA596, MD5: B5EA8C9F6543FEA523960FFC0CBCFF1F, SHA256: 5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5\n\n**Recommended checks:**\n\n* Review system logs for suspicious activity\n* Check for malware infections on affected systems\n* Verify system registry keys and values\n* Review system service configuration\n* Check for suspicious network activity\n\n**Rules:**\n\n* Rule 1: Monitor for GruntHTTP.exe process creation [E0012, E0040]\n* Rule 2: Monitor for registry key modification [E0013, E0041]\n* Rule 3: Monitor for system service execution [E0069, E0070]\n* Rule 4: Monitor for network service discovery [E0047, E0071]",
+ "input_tokens": 11942,
+ "output_tokens": 644,
+ "seconds": 26.3,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

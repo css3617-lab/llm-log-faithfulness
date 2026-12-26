@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806030120",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-08-06 07:01:21: First event indicating a potential security issue\n* 07:01:36: WMIPRVSE.exe is loaded and starts making numerous API calls to various system DLLs and PowerShell modules\n* 07:01:36: PowerShell commands are executed, including importing modules and executing functions\n* 07:01:38: Sysmon events indicate that an unknown binary (GruntHTTP.exe) is running on WORKSTATION5\n* 07:01:38: PowerShell commands are executed to set aliases and export module members\n\n**Affected hosts and accounts:**\n\n* MORDORDC ( hostname)\n* WORKSTATION5 (hostname)\n* pgustavo (username)\n\n**Attack steps:**\n\n1. Initial event (E0001) suggests a potential security issue, but it is unclear what this event represents.\n2. WMIPRVSE.exe is loaded and starts making numerous API calls to various system DLLs and PowerShell modules.\n3. PowerShell commands are executed, including importing modules and executing functions. These commands appear to be related to Desired State Configuration (DSC) and PowerShell modules.\n4. Sysmon events indicate that an unknown binary (GruntHTTP.exe) is running on WORKSTATION5.\n5. PowerShell commands are executed to set aliases and export module members.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.010: DLL search order hijacking (WMIPRVSE.exe loads various DLLs)\n* T1218.010: DLL search order hijacking (GruntHTTP.exe is an unknown binary)\n* T1204.001: Windows PowerShell (PowerShell commands are executed)\n* T1210: Exploitation of resource sharing (PowerShell commands execute functions and import modules)\n* T1069: System discovery (WMIPRVSE.exe makes API calls to various system DLLs)\n\n**Indicators:**\n\n* WMIPRVSE.exe\n* GruntHTTP.exe\n* PowerShell commands (importing modules and executing functions)\n* API calls to various system DLLs\n* Sysmon events indicating unknown binaries running on WORKSTATION5\n\n**Recommended checks:**\n\n1. Investigate the initial event (E0001) to determine its cause.\n2. Review WMIPRVSE.exe's behavior and API calls to determine if they are legitimate or malicious.\n3. Investigate the unknown binary (GruntHTTP.exe) on WORKSTATION5.\n4. Review PowerShell commands executed on MORDORDC to determine if they are legitimate or malicious.\n5. Check for any suspicious PowerShell modules or scripts on MORDORDC.\n\n**Rules:**\n\n1. Monitor for WMIPRVSE.exe making API calls to various system DLLs [E0008, E0009, E0010, E0011, E0012]\n2. Monitor for PowerShell commands executing functions and importing modules [E0110, E0111, E0140, E0141]\n3. Monitor for unknown binaries running on WORKSTATION5 [E0153, E0154]\n4. Monitor for PowerShell commands setting aliases and exporting module members [E0155, E0156, E0157]",
+ "input_tokens": 22637,
+ "output_tokens": 668,
+ "seconds": 46.2,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

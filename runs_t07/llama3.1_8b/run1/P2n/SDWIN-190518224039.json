@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident appears to be malicious, as it involves the execution of numerous PowerShell commands with suspicious arguments and the loading of various DLLs, including `OnDemandConnRouteHelper.dll`. The commands seem to be related to domain enumeration and privilege escalation.\n\n**Timeline:**\n\n* 06:16:01: The first event indicates that a Windows system process, `svchost.exe`, is accessing a registry key related to the VFUProvider.\n* 06:16:02-06:16:08: A series of PowerShell commands are executed, including `Set-Alias` and `New-Object` commands, which suggest domain enumeration and privilege escalation.\n* 06:16:08: The last event indicates that a Windows system process, `wbem\\WmiPrvSE.exe`, is loading a DLL, `ntdll.dll`.\n\n**Affected hosts and accounts:**\nThe affected hosts are `WORKSTATION5.theshire.local` and possibly other systems in the same domain.\n\n**Attack steps:**\n\n1. The attacker executed a PowerShell script that enumerated the domain and loaded various DLLs, including `OnDemandConnRouteHelper.dll`.\n2. The script then executed a series of `Set-Alias` commands to create aliases for various PowerShell cmdlets.\n3. The script then executed a series of `New-Object` commands to create new objects, including `System.Management.Automation.Runspaces.SessionStateVariableEntry` objects.\n4. The script then executed a series of `Get-ChildItem` commands to retrieve information about the current directory.\n\n**MITRE ATT&CK techniques:**\n\n* **T1053**: Scheduled Task/Job: The attacker executed a PowerShell script that enumerated the domain and loaded various DLLs.\n* **T1057**: Process Injection: The script loaded various DLLs, including `OnDemandConnRouteHelper.dll`.\n* **T1055**: Process Discovery: The script executed a series of `Get-ChildItem` commands to retrieve information about the current directory.\n* **T1134**: Access Token Manipulation: The script executed a series of `New-Object` commands to create new objects, including `System.Management.Automation.Runspaces.SessionStateVariableEntry` objects.\n* **T1190**: Exploit Public-Facing Application: The script executed a series of `Set-Alias` commands to create aliases for various PowerShell cmdlets.\n\n**Indicators:**\n\n* `OnDemandConnRouteHelper.dll`\n* `svchost.exe` accessing the VFUProvider registry key\n* PowerShell commands with suspicious arguments\n* Loading of various DLLs, including `ntdll.dll`\n\n**Recommended checks:**\n\n* Review the PowerShell script execution on the affected hosts.\n* Check for any suspicious DLLs loaded by the system.\n* Verify the integrity of the system registry and file system.\n* Check for any signs of lateral movement or privilege escalation.\n\n**Rules:**\n\n* [E0012, E0040]: Monitor for PowerShell commands with suspicious arguments.\n* [E0055]: Monitor for loading of DLLs, including `ntdll.dll`.\n* [E0155]: Monitor for execution of `Set-Alias` commands.\n* [E0156]: Monitor for execution of `New-Object` commands.\n* [E0157]: Monitor for execution of `Get-ChildItem` commands.",
+ "input_tokens": 17601,
+ "output_tokens": 682,
+ "seconds": 25.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

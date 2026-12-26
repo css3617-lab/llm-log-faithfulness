@@ -1,0 +1,38 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-200918145959",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A049",
+   "indicator": "powershell.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A238",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A242",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A247",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A252",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED\n5: SUPPORTED",
+ "input_tokens": 17506,
+ "output_tokens": 25,
+ "seconds": 5.5,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 23:18:44: Initial suspicious activity detected on WORKSTATION5 (E0001-E0003)\n* 23:18:45: Activity spreads to WORKSTATION6 (E0008-E0009)\n* 23:18:47: Activity peaks on WORKSTATION6 (E0010-E0013)\n* 23:18:50: Activity detected on MORDORDC (E0017-E0021)\n* 23:18:52: Activity detected on WORKSTATION5 (E0021-E0049)\n* 23:18:53: Activity detected on WORKSTATION5 (E0050-E0082)\n* 23:19:01: Activity detected on WORKSTATION6 (E0091-E0095)\n* 23:19:13: Activity detected on WORKSTATION6 (E0100-E0105)\n* 23:19:16: Activity detected on MORDORDC (E0108-E0118)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5 (E0001-E0003)\n2. Activity spreads to WORKSTATION6 (E0008-E0009)\n3. Activity peaks on WORKSTATION6 (E0010-E0013)\n4. Activity detected on MORDORDC (E0017-E0021)\n5. Activity detected on WORKSTATION5 (E0021-E0049)\n6. Activity detected on WORKSTATION5 (E0050-E0082)\n7. Activity detected on WORKSTATION6 (E0091-E0095)\n8. Activity detected on WORKSTATION6 (E0100-E0105)\n9. Activity detected on MORDORDC (E0108-E0118)\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0012, E0021)\n* T1053: Scheduled Task/Job (E0021)\n* T1055: Process Injection (E0021)\n* T1053: Scheduled Task/Job (E0021)\n* T1055: Process Injection (E0021)\n* T1053: Scheduled Task/Job (E0021)\n* T1055: Process Injection (E0021)\n* T1053: Scheduled Task/Job (E0021)\n* T1055: Process Injection (E0021)\n* T1053: Scheduled Task/Job (E0021)\n\n**Indicators:**\n\n* Process names: powershell.exe, net.exe, net1.exe, svchost.exe, lsass.exe\n* File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\lsass.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.38.5, fe80::9582:39e0:356b:ef4e\n* Hashes: SHA1, MD5, SHA256, IMPHASH\n\n**Recommended checks:**\n\n* Review the event logs for suspicious activity\n* Investigate the user account pgustavo\n* Check the system for any malware or suspicious files\n* Review the network traffic for any suspicious activity\n\n**Rules:**\n\n* Monitor for suspicious PowerShell activity [E0002, E0003]\n* Monitor for process injection [E0012, E0021]\n* Monitor for scheduled task/job activity [E0021]\n* Monitor for net.exe and net1.exe activity [E0032, E0052]\n* Monitor for svchost.exe activity [E0093, E0094]\n* Monitor for lsass.exe activity [E0100-E0105]",
+ "input_tokens": 14143,
+ "output_tokens": 863,
+ "seconds": 13.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

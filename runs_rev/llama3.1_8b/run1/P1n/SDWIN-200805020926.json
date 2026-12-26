@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 06:09:29: First suspicious event, E0001, indicating a potential malware execution on WORKSTATION5.\n* 06:09:31: Similar event, E0002, on MORDORDC, suggesting a coordinated attack.\n* 06:09:45: E0003 on WORKSTATION5, indicating potential registry access by a malicious process.\n* 06:09:51: E0004 and E0005 on MORDORDC, showing a suspicious login attempt by WEC$.\n* 06:09:52: E0007 and E0008 on MORDORDC, indicating potential network communication with a suspicious IP address.\n* 06:10:00: E0009 on WORKSTATION6, showing a similar pattern of suspicious events.\n* 06:10:03: E0024 on MORDORDC, indicating a suspicious login attempt by pgustavo.\n* 06:10:03: E0025 on WORKSTATION5, showing a suspicious login attempt by pgustavo.\n* 06:10:07: E0057 and E0058 on MORDORDC, indicating suspicious login attempts by MORDORDC$ and WORKSTATION6$.\n* 06:10:07: E0061 on WORKSTATION6, showing a suspicious pipe connection attempt.\n* 06:10:08: E0137 and E0138 on MORDORDC, indicating potential network communication with a suspicious IP address.\n* 06:10:09: E0157 on WORKSTATION6, showing a suspicious network connection attempt.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* WORKSTATION6\n* pgustavo\n* WEC$\n* MORDORDC$\n* WORKSTATION6$\n\n**Attack steps:**\n\n1. Initial execution of a malicious process (E0001, E0002)\n2. Potential registry access (E0003)\n3. Suspicious login attempts (E0004, E0005, E0024, E0025, E0057, E0058)\n4. Network communication with suspicious IP addresses (E0007, E0008, E0137, E0138)\n5. Pipe connection attempts (E0061)\n6. Network connection attempts (E0157)\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (E0001, E0002)\n* T1060: Registry Key/Value Modification (E0003)\n* T1071: Application Protocol: Remote Access (E0007, E0008, E0137, E0138)\n* T1055: Process Injection (E0024, E0025)\n* T1071: Application Protocol: Remote Access (E0157)\n\n**Indicators:**\n\n* Process names: svchost.exe, GruntHTTP.exe\n* File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n* Registry keys: HKU\\S-1-5-21-3669966080-2286457517-972388166-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\n* IP addresses: 172.18.38.6, 172.18.39.5, 172.18.39.6\n* Hashes: SHA1, MD5, SHA256, IMPHASH\n\n**Recommended checks:**\n\n1. Investigate the initial execution of the malicious process (E0001, E0002)\n2. Review the registry access attempts (E0003)\n3. Analyze the suspicious login attempts (E0004, E0005, E0024, E0025, E0057, E0058)\n4. Examine the network communication with suspicious IP addresses (E0007, E0008, E0137, E0138)\n5. Inspect the pipe connection attempts (E0061)\n6. Investigate the network connection attempts (E0157)",
+ "input_tokens": 21114,
+ "output_tokens": 856,
+ "seconds": 17.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

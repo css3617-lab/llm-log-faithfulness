@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-28 07:19:03: Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malicious activity.\n* 2020-10-28 07:19:09: PowerShell.exe is executed with elevated privileges, accessing various registry keys and certificates.\n* 2020-10-28 07:19:09: Multiple events indicate that PowerShell.exe is accessing and modifying system certificates, including Disallowed and EnterpriseCertificates.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malicious activity.\n2. PowerShell.exe is executed with elevated privileges, accessing various registry keys and certificates.\n3. PowerShell.exe accesses and modifies system certificates, including Disallowed and EnterpriseCertificates.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047)\n* T1212: Update and Configuration (E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047)\n* T1213: Accessing Certificate Stores (E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, WindowsAzureGuestAgent.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-10-08_063613\\GuestAgent\\WindowsAzureGuestAgent.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Input\\Settings\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review system certificates and ensure they are up-to-date and not tampered with.\n* Investigate the WindowsAzureGuestAgent.exe process and its potential impact on the system.\n* Review PowerShell.exe execution and ensure it is not being used for malicious purposes.\n\n**Rules:**\n\n* Monitor for suspicious PowerShell.exe execution with elevated privileges [E0019, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047]\n* Monitor for access to system certificates [E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047]\n* Monitor for suspicious registry key access [E0005, E0006, E0007, E0008, E0009, E0010, E0011, E0012, E0013, E0014, E0015, E0016, E0017, E0018, E0019, E0020, E0021, E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047]",
+ "input_tokens": 6012,
+ "output_tokens": 1023,
+ "seconds": 10.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

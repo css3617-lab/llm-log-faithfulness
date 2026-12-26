@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nTimeline:\nThe attack started at 02:38:55 on September 22, 2020, with a logon event (E0001) on WORKSTATION6. The attacker then executed several PowerShell commands (E0008-E0012, E0019, E0021, E0023-E0029) to load and execute the Rubeus.exe malware. The malware was loaded into memory and executed at 02:39:11 (E0013). The attacker then attempted to access and modify various system files and registry keys (E0014-E0022, E0025-E0029). The attack continued with the execution of various system processes, including lsass.exe (E0055-E0058) and SearchProtocolHost.exe (E0097-E0119).\n\nMITRE ATT&CK techniques:\n\n* T1135: Command and Control (C2) (E0008-E0012, E0019, E0021, E0023-E0029)\n* T1055: Process Injection (E0013, E0020, E0022, E0025-E0029)\n* T1052: Input Validation (E0014-E0022)\n* T1053: Scheduled Task/Job (E0023-E0029)\n* T1055: Process Injection (E0024-E0029)\n* T1056: API Hooking (E0025-E0029)\n* T1057: System Service (E0026-E0029)\n* T1058: File and Directory Discovery (E0027-E0029)\n* T1059: System Service (E0028-E0029)\n* T1106: Executable Code Loading (E0029)\n* T1082: System Information Discovery (E0024-E0029)\n* T1083: File and Directory Discovery (E0025-E0029)\n* T1084: Network Service Discovery (E0026-E0029)\n* T1085: System Service Discovery (E0027-E0029)\n\nIndicators:\nProcess names:\n* C:\\users\\sbeavers\\Desktop\\Rubeus.exe\n* C:\\windows\\System32\\svchost.exe\n* C:\\windows\\System32\\SearchProtocolHost.exe\n* C:\\windows\\System32\\SearchFilterHost.exe\n* C:\\windows\\System32\\csrss.exe\n* C:\\windows\\System32\\lsass.exe\n\nFile paths:\n* C:\\users\\sbeavers\\Desktop\\Rubeus.exe\n* C:\\windows\\System32\\svchost.exe\n* C:\\windows\\System32\\SearchProtocolHost.exe\n* C:\\windows\\System32\\SearchFilterHost.exe\n* C:\\windows\\System32\\csrss.exe\n* C:\\windows\\System32\\lsass.exe\n\nRegistry keys:\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n\nIP addresses:\n* None\n\nHashes:\n* 0E0158AA6D98C276E144268EF3C62768B84DEF96 (SHA1)\n* 30FE511DD46BAB0635913CEC84C93BF5 (MD5)\n* 16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC (SHA256)\n* IMPHASH=00000000000000000000000000000000\n\nRecommended checks:\n\n* Verify that all system files and registry keys are up-to-date and secure.\n* Check for any suspicious processes or services running on the system.\n* Verify that all users have the necessary permissions and access controls in place.\n* Review system logs for any suspicious activity or errors.\n\nRules:\n* Block all incoming and outgoing traffic to and from the IP address 172.18.39.6 (E0098).\n* Monitor for any suspicious PowerShell commands or scripts (E0008-E0012, E0019, E0021, E0023-E0029).\n* Monitor for any suspicious process creation or injection (E0013, E0020, E0022, E0025-E0029).\n* Monitor for any suspicious registry key modifications (E0024-E0029).\n* Monitor for any suspicious system service modifications (E0025-E0029).",
+ "input_tokens": 25360,
+ "output_tokens": 898,
+ "seconds": 72.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

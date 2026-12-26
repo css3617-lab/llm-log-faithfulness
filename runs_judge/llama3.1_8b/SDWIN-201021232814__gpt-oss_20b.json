@@ -1,0 +1,43 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201021232814",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A009",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A014",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A021",
+   "indicator": "InputApp.exe",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A237",
+   "indicator": "HKLM\\Software\\Microsoft\\Internet",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A244",
+   "indicator": "HKLM\\Software\\Microsoft\\Internet",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A253",
+   "indicator": "HKLM\\Software\\Microsoft\\Internet",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: UNSUPPORTED\n4: SUPPORTED\n5: SUPPORTED\n6: SUPPORTED",
+ "input_tokens": 4926,
+ "output_tokens": 30,
+ "seconds": 1.7,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident is considered **malicious**. The analysis reveals a complex series of events that suggest a targeted attack on the Windows hosts. The events indicate unauthorized access, privilege escalation, and potential data exfiltration.\n\n**Timeline:**\n\nThe incident occurred on September 21, 2020, at approximately 23:18:44.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial access: The attack started with a PowerShell script (E0001) executed on WORKSTATION5.theshire.local.\n2. Privilege escalation: The script used various PowerShell commands (E0002-E0005) to escalate privileges and gain access to sensitive areas of the system.\n3. Data exfiltration: The script attempted to download files from the internet (E0011, E0013) and access sensitive data (E0014, E0015).\n4. System modification: The script modified the system registry (E0016, E0017) and created new files (E0018, E0019).\n5. Network communication: The system established network connections (E0019, E0020) and communicated with other systems (E0021, E0022).\n\n**MITRE ATT&CK techniques:**\n\n1. T1210 - Exploitation of Remote Services: The script exploited remote services to gain access to the system (E0001, E0002).\n2. T1053 - Scheduled Task/Job: The script created scheduled tasks (E0003, E0004).\n3. T1055 - Process Injection: The script injected code into processes (E0005, E0006).\n4. T1059 - Command and Control: The script established command and control channels (E0007, E0008).\n5. T1069 - System Network Configuration Discovery: The script discovered network configuration (E0009, E0010).\n6. T1102 - Web Service: The script accessed web services (E0011, E0012).\n7. T1112 - Data Transfer Size Limitation: The script transferred data in excess of the normal size limits (E0013, E0014).\n\n**Indicators:**\n\n* Process names: PowerShell.exe, net.exe, net1.exe, svchost.exe\n* File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: ::1, 172.18.38.5, fe80::9582:39e0:356b:ef4e\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n1. Review system logs for similar activity.\n2. Verify the integrity of system files and registry keys.\n3. Check for any unauthorized network connections.\n4. Investigate user accounts and access permissions.\n\n**Rules:**\n\n1. Monitor PowerShell.exe and net.exe processes for suspicious activity [E0001, E0002].\n2. Alert on registry key modifications [E0003, E0004].\n3. Detect and block suspicious network connections [E0005, E0006].\n4. Monitor system logs for data exfiltration attempts [E0007, E0008].\n5. Enforce data transfer size limitations [E0009, E0010].",
+ "input_tokens": 14143,
+ "output_tokens": 771,
+ "seconds": 29.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

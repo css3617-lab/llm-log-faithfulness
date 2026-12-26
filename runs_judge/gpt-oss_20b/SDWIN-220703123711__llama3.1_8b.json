@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-220703123711",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A216",
+   "indicator": "HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000000402D0",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A218",
+   "indicator": "C:\\Windows\\System32\\svchost.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 24493,
+ "output_tokens": 53,
+ "seconds": 5.0,
+ "thinking_chars": 128,
+ "done_reason": "stop"
+}

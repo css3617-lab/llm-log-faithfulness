@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident started at 04:18:47 on July 22, 2020, and continued until 04:19:34.\n\n**Affected hosts and accounts:**\nThe affected hosts were MORDORDC, WORKSTATION5, and WORKSTATION6. The affected accounts were WEC$, pgustavo, and MORDORDC$.\n\n**Attack steps:**\nThe attack can be broken down into several steps:\n\n1. Initial compromise: The attacker used a PowerShell command (Get-Random) to access a URL (admin/get.php, news.php, or login/process.php) on WORKSTATION5.\n2. Lateral movement: The attacker used the Windows Management Instrumentation (WMI) to access the W32Time service on MORDORDC and WORKSTATION6.\n3. Privilege escalation: The attacker used the Windows Management Instrumentation (WMI) to access the W32Time service on MORDORDC and WORKSTATION6, which allowed them to gain administrative privileges.\n4. Execution of malicious code: The attacker used the PowerShell command (Set-ItemProperty) to execute malicious code on WORKSTATION5.\n5. Persistence: The attacker used the Registry to persist the malicious code on WORKSTATION5.\n\n**MITRE ATT&CK techniques:**\n\n* T1071.001: Remote Services (used to access the W32Time service)\n* T1053: Scheduled Task/Job (used to schedule the malicious code to run)\n* T1106: Executable Code Loaded (used to execute the malicious code)\n* T1210: Expand Child Process (used to access the W32Time service)\n* T1212: Rootkit (used to hide the malicious code)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, wmi.exe\n* File paths: C:\\Windows\\System32\\dns.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\powershell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\n* IP addresses: 172.18.38.5, 172.18.38.6\n* Hashes: (not observed)\n\n**Recommended checks:**\n\n* Review the W32Time service logs on MORDORDC and WORKSTATION6 for any suspicious activity.\n* Check the PowerShell event logs on WORKSTATION5 for any suspicious activity.\n* Review the Registry on WORKSTATION5 for any suspicious entries.\n* Check the DNS logs on MORDORDC for any suspicious activity.\n\n**Rules:**\n\n* Monitor the W32Time service logs for any suspicious activity [E0014, E0016].\n* Monitor the PowerShell event logs for any suspicious activity [E0058, E0061].\n* Monitor the Registry for any suspicious entries [E0072].\n* Monitor the DNS logs for any suspicious activity [E0041, E0042].",
+ "input_tokens": 9295,
+ "output_tokens": 618,
+ "seconds": 24.1,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

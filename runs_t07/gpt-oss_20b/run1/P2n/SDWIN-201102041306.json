@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** Uncertain \u2013 the log shows normal Windows activity (processes, registry writes, user\u2011assist updates) with no clear malicious artefacts or policy violations.  \n\n**Timeline:**  \n- 04:12:57 \u2013 svchost.exe opens *InputApp* and *backgroundTaskHost* (E0001\u2011E0002).  \n- 04:12:58 \u2013 Explorer writes UserAssist registry keys (E0003\u2011E0004).  \n- 04:12:58 \u2013 Event\u202f1102 (registry audit log cleared) (E0005).  \n- 04:12:59 \u2013 Security logs 5158/5156 (process creation/deletion) (E0006\u2011E0007).  \n- 04:12:59 \u2013 Explorer opens InputApp and PowerShell (E0008\u2011E0009).  \n- 04:13:00 \u2013 svchost.exe and Explorer open again (E0010\u2011E0015).  \n- 04:13:01 \u2013 conhost.exe, PowerShell, and multiple DLLs load (E0016\u2011E0035).  \n- 04:13:03 \u2013 PowerShell queries the host name (E0036).  \n\n**Affected hosts and accounts:**  \n- Host: *WORKSTATION5* (all events).  \n- No user accounts referenced; all actions performed by system processes.  \n\n**Attack steps:**  \nNot observed. All recorded actions are legitimate Windows system processes and registry writes.  \n\n**MITRE ATT&CK techniques:**  \n- T1055 \u2013 Process Injection \u2013 *PowerShell* loads system DLLs (E0026\u2011E0035). Justification: DLL loading by a privileged process.  \n- T1105 \u2013 Remote File Copy \u2013 *PowerShell* queries host name (E0036). Justification: PowerShell activity could indicate data exfiltration, but no file copy observed.  \n- T1086 \u2013 PowerShell \u2013 PowerShell execution seen (E0009, E0022\u2011E0032). Justification: PowerShell is a common legitimate tool.  \n\n**Indicators:**  \n- Process names: *svchost.exe*, *explorer.exe*, *conhost.exe*, *powershell.exe*, *ctfmon.exe*, *InputApp*.  \n- Registry keys: *HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider*, *HKU\\\u2026\\UserAssist*, *HKU\\\u2026\\ActivityDataModel*, *HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters*.  \n- DLLs loaded by PowerShell: *edputil.dll*, *httpapi.dll*, *mswsock.dll*, *dnsapi.dll*, *nsi.dll*, *IPHLPAPI.DLL*, *rasadhlp.dll*, *FWPUCLNT.DLL*.  \n- Hashes: SHA256\u202f2505CBAB\u2026 (edputil.dll), 5B47DBE7\u2026 (httpapi.dll), 20008AAB\u2026 (mswsock.dll), 3453BD57\u2026 (dnsapi.dll), AB620EE3\u2026 (nsi.dll), AD1C5309\u2026 (IPHLPAPI.DLL), B009AF1C\u2026 (rasadhlp.dll), EF6A74EB\u2026 (FWPUCLNT.DLL).  \n\n**Recommended checks:**  \n1. Verify that the loaded DLLs match signed system binaries \u2013 not altered or replaced. (E0026\u2011E0035).  \n2. Confirm that no PowerShell scripts were executed from non\u2011trusted locations; review script execution policy. (E0009, E0036).  \n3. Check audit logs for any subsequent events after 04:13:03 that might indicate lateral movement or data exfiltration. (not observed).  \n4. Ensure that the registry keys written (e.g., VFUProvider, UserAssist) are legitimate and not tampered with. (E0012\u2011E0015, E0016\u2011E0025).  \n\n**Notes:**  \nThe activity is consistent with normal Windows operation (system services, Explorer, PowerShell) and no evidence of malicious behaviour is present in the captured events. Further investigation of surrounding logs is required to confirm benignness.",
+ "input_tokens": 4424,
+ "output_tokens": 898,
+ "seconds": 23.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 27,
+ "done_reason": "stop"
+}

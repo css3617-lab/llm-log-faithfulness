@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be a malicious activity, as it involves the execution of a suspicious executable (PurpleSharp.exe) on a workstation (WORKSTATION5.theshire.local) and the modification of system registry keys on a domain controller (MORDORDC.theshire.local). The activity is characterized by a series of system calls and registry modifications that suggest an attempt to inject code into the system.\n\nTimeline:\nThe incident occurred on 2020-10-22 at 08:29:53.\n\nAffected hosts and accounts:\nThe affected hosts are WORKSTATION5.theshire.local and MORDORDC.theshire.local. The affected account is pgustavo.\n\nAttack steps:\n1. The malicious executable (PurpleSharp.exe) was executed on WORKSTATION5.theshire.local.\n2. The executable loaded several DLLs, including sechost.dll, ntdll.dll, kernel32.dll, and win32u.dll.\n3. The executable modified system registry keys on MORDORDC.theshire.local, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default.\n4. The modified registry keys contained suspicious data, including WinHTTP\\v10c.events.data.microsoft.com.\n\nMITRE ATT&CK techniques:\nT1110.003 - Brute Force: The attacker attempted to brute-force a password using a credential-stealing tool (PurpleSharp.exe).\nT1558.003 - Steal or Forge Kerberos Tickets: The attacker attempted to steal or forge Kerberos tickets using the credential-stealing tool.\nT1135 - Defense Evasion: The attacker used the svchost.exe process to evade detection.\nT1021.006 - File and Directory Discovery: The attacker used the svchost.exe process to discover and access sensitive files and directories.\nT1110 - Brute Force: The attacker used the svchost.exe process to brute-force a password.\n\nIndicators:\nProcess names: svchost.exe, PurpleSharp.exe\nFile paths: C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe\nRegistry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default\nIP addresses: Not observed\nHashes: A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE (sechost.dll), A094E2B38D3DD864B07580D243CB6E43 (sechost.dll), C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2 (sechost.dll), CE4BD072766253F6A267D0284CA82002 (sechost.dll)\n\nRecommended checks:\n1. Review the system calls and registry modifications made by the svchost.exe process.\n2. Check for any suspicious DLLs loaded by the PurpleSharp.exe executable.\n3. Verify the integrity of the system registry keys and files accessed by the attacker.\n\nRules:\n1. Monitor system calls and registry modifications made by the svchost.exe process. [E0023, E0024, E0025]\n2. Monitor the loading of suspicious DLLs by the PurpleSharp.exe executable. [E0007, E0008]\n3. Monitor system registry keys and files accessed by the attacker. [E0001, E0002, E0003]\n4. Monitor system registry keys and files modified by the attacker. [E0005, E0006, E0007]\n5. Monitor the execution of the PurpleSharp.exe executable. [E0007, E0008]\n6. Monitor the execution of the svchost.exe process. [E0001, E0002, E0003]\n7. Monitor system calls made by the svchost.exe process. [E0001, E0002, E0003]\n8. Monitor system registry keys and files accessed by the attacker. [E0001, E0002, E0003]",
+ "input_tokens": 23622,
+ "output_tokens": 846,
+ "seconds": 32.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

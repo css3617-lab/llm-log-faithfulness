@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:12:57:963 - Multiple events occur on WORKSTATION5, indicating potential malicious activity.\n* 04:13:00:010 - Sysmon events show svchost.exe accessing various registry keys and files.\n* 04:13:01:072 - Explorer.exe accesses registry keys and files, potentially indicating a malicious process.\n* 04:13:01:576 - Sysmon events show conhost.exe and powershell.exe loading various DLLs, which may be indicative of a malware infection.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n\n**Attack steps:**\n\n* The attacker appears to have compromised WORKSTATION5, using svchost.exe and Explorer.exe to access and modify registry keys and files.\n* The attacker may have used a malware infection to load various DLLs, including edputil.dll, httpapi.dll, and dnsapi.dll.\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Exploit Local Vulnerability: The attacker may have exploited a vulnerability in the Windows operating system to gain access to WORKSTATION5.\n* T1212 - Exploit Use of Outdated or Unpatched Software: The attacker may have taken advantage of an outdated or unpatched software vulnerability to gain access to WORKSTATION5.\n* T1213 - Accessing Local Resources: The attacker accessed and modified registry keys and files on WORKSTATION5.\n* T1214 - Accessing Network Resources: The attacker may have accessed network resources, such as DNS and HTTP APIs, using the compromised powershell.exe process.\n\n**Indicators:**\n\n* Process names: svchost.exe, Explorer.exe, powershell.exe, conhost.exe\n* File paths: C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\HRZR_PGYFRFFVBA\n* IP addresses: None\n* Hashes: Various DLL hashes loaded by powershell.exe\n\n**Recommended checks:**\n\n* Review the Windows event logs for any suspicious activity.\n* Check for any outdated or unpatched software on WORKSTATION5.\n* Investigate the compromised powershell.exe process and any DLLs loaded by it.\n* Review the registry keys and files accessed by the attacker.\n* Consider running a full system scan to detect and remove any malware.",
+ "input_tokens": 4303,
+ "output_tokens": 571,
+ "seconds": 7.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

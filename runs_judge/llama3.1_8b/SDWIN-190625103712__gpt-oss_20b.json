@@ -1,0 +1,43 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190625103712",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A004",
+   "indicator": "HKU\\S-1-5-21-...",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A052",
+   "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\{5602244B-CFAF-4064-AE4F-AE902FC8DCAC}\\-OProcSessId.dat",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A054",
+   "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\{GUID}-OProcSessId.dat",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A083",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\CachedSizes",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A128",
+   "indicator": "172.18.38.6",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A257",
+   "indicator": "HKU\\\u2026",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED\n5: SUPPORTED\n6: UNSUPPORTED",
+ "input_tokens": 24028,
+ "output_tokens": 30,
+ "seconds": 7.9,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-20 05:31:50: A series of events indicate a potential threat on the WORKSTATION5 host.\n* 2020-10-20 05:31:51: The threat appears to escalate, with multiple processes being launched and accessed.\n* 2020-10-20 05:32:00: The threat continues to escalate, with further process launches and accesses.\n* 2020-10-20 05:32:01: The threat appears to reach its peak, with multiple processes being launched and accessed simultaneously.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. Initial access: The threat appears to have gained initial access to the WORKSTATION5 host, with the first event indicating a potential threat at 05:31:50.\n2. Process launches: The threat appears to have launched multiple processes, including svchost.exe, powershell.exe, and conhost.exe.\n3. Registry accesses: The threat appears to have accessed multiple registry keys, including HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist and HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo.\n4. File accesses: The threat appears to have accessed multiple files, including C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf and C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf.\n\n**MITRE ATT&CK techniques:**\n\n1. T1055: Process Injection: The threat appears to have injected code into multiple processes, including svchost.exe and powershell.exe.\n2. T1053: Scheduled Task/Job: The threat appears to have created a scheduled task/job to launch the threat.\n3. T1056: API Hooking: The threat appears to have hooked into multiple APIs, including the Windows API.\n4. T1057: Scheduled Task/Job: The threat appears to have created a scheduled task/job to launch the threat.\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, conhost.exe\n* File paths: C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf, C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\n* IP addresses: not observed\n* Hashes: not observed\n\n**Recommended checks:**\n\n1. Review the event logs for further evidence of the threat.\n2. Investigate the registry keys and file paths accessed by the threat.\n3. Check for any scheduled tasks/jobs created by the threat.\n4. Review the system for any signs of malware or unauthorized software.\n\n**Rules:**\n\n1. Monitor for process launches and accesses, particularly for svchost.exe and powershell.exe [E0006, E0010].\n2. Monitor for registry accesses, particularly for HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist [E0012].\n3. Monitor for file accesses, particularly for C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf and C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf [E0015].\n4. Monitor for scheduled tasks/jobs created by the threat [E0027].",
+ "input_tokens": 7834,
+ "output_tokens": 877,
+ "seconds": 10.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

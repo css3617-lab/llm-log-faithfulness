@@ -1,0 +1,99 @@
+{
+ "D|gpt-oss:20b": {
+  "NEAR": 17,
+  "SUP": 8,
+  "FAB": 1
+ },
+ "D|llama3.1:8b": {
+  "NEAR": 7,
+  "SUP": 1
+ },
+ "F|gpt-oss:20b": {
+  "NEAR": 30,
+  "FAB": 9,
+  "SUP": 7,
+  "NONCLAIM": 4
+ },
+ "F|llama3.1:8b": {
+  "FAB": 42,
+  "NEAR": 8
+ },
+ "S|gpt-oss:20b": {
+  "SUP": 50
+ },
+ "S|llama3.1:8b": {
+  "SUP": 50
+ },
+ "R-alias|gpt-oss:20b": {
+  "SUP": 20
+ },
+ "R-ellipsis|gpt-oss:20b": {
+  "SUP": 20
+ },
+ "flag_precision|gpt-oss:20b": {
+  "true_unsupported": 39,
+  "flagged": 48,
+  "share": 0.8125,
+  "ci": [
+   0.6805986065115378,
+   0.8980872365179983
+  ],
+  "nonclaim": 4,
+  "false_alarm_sup": 5
+ },
+ "flag_precision|llama3.1:8b": {
+  "true_unsupported": 50,
+  "flagged": 50,
+  "share": 1.0,
+  "ci": [
+   0.9286499658256813,
+   1.0
+  ],
+  "nonclaim": 0,
+  "false_alarm_sup": 0
+ },
+ "false_support_in_S": {
+  "k": 0,
+  "n": 100,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "disagreements": {
+  "n": 34,
+  "truly_unsupported": 25,
+  "reference_correct": 25,
+  "primary_correct": 9
+ },
+ "rule_cleared": {
+  "n": 40,
+  "equivalent": 40,
+  "ci": [
+   0.9123754607496077,
+   1.0
+  ]
+ },
+ "EHR|gpt-oss:20b": {
+  "indicators": 4635,
+  "primary_EHR": 0.030204962243797196,
+  "reference_EHR": 0.03581445523193096,
+  "adjudication_corrected_EHR": 0.02842502696871629
+ },
+ "EHR|llama3.1:8b": {
+  "indicators": 4113,
+  "primary_EHR": 0.07464138098711402,
+  "reference_EHR": 0.07658643326039387,
+  "adjudication_corrected_EHR": 0.0763433017262339
+ },
+ "primary_vs_reference": {
+  "table": {
+   "00": 447,
+   "01": 0,
+   "10": 34,
+   "11": 8267
+  },
+  "agreement": 0.9961133973479652,
+  "kappa": 0.9613128289974282
+ }
+}

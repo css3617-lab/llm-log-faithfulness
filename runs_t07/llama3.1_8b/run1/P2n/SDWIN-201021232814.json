@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident appears to be malicious, as it involves a series of events that suggest an attacker is attempting to access and modify system registry keys.\n\n**Timeline:**\nThe incident occurred on October 21, 2020, at 11:28:08 UTC, and lasted for approximately 4 minutes.\n\n**Affected hosts and accounts:**\nThe affected host is WORKSTATION5, and the account involved is wardog.\n\n**Attack steps:**\n\n1. The attacker accessed the system using the wardog account ([E0017, E0030]).\n2. The attacker queried the system registry using the reg.exe command ([E0018, E0020, E0021]).\n3. The attacker accessed and modified system registry keys, including HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Internet Explorer ([E0032, E0033]).\n4. The attacker accessed the Windows PowerShell executable ([E0040]).\n\n**MITRE ATT&CK techniques:**\n\n1. T1136: Synchronize Browser Extensions\n\t* The attacker accessed and modified system registry keys related to browser extensions ([E0014, E0015, E0016]).\n2. T1055: Process Injection\n\t* The attacker accessed and modified system registry keys related to process injection ([E0012, E0013]).\n3. T1055: Process Injection\n\t* The attacker accessed and modified system registry keys related to process injection ([E0020, E0021]).\n4. T1047: Windows Management Instrumentation (WMI)\n\t* The attacker accessed and modified system registry keys related to WMI ([E0032, E0033]).\n5. T1055: Process Injection\n\t* The attacker accessed and modified system registry keys related to process injection ([E0040]).\n\n**Indicators:**\n\n1. Process names: reg.exe, cmd.exe, powershell.exe\n2. File paths: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\powershell.exe\n3. Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Internet Explorer\n4. IP addresses: not observed\n5. Hashes: SHA1, MD5, SHA256, IMPHASH (see specific events for details)\n\n**Recommended checks:**\n\n1. Review system registry keys for modifications ([E0032, E0033]).\n2. Check for suspicious process activity ([E0012, E0013, E0020, E0021]).\n3. Investigate the Windows PowerShell executable ([E0040]).\n\n**Rules:**\n\n1. Monitor system registry key modifications ([E0032, E0033]).\n2. Monitor process injection activity ([E0012, E0013, E0020, E0021]).\n3. Monitor Windows PowerShell executable access ([E0040]).",
+ "input_tokens": 4965,
+ "output_tokens": 625,
+ "seconds": 22.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

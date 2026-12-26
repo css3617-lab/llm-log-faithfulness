@@ -1,0 +1,33 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201219070027",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A049",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A053",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A240",
+   "indicator": "Explorer.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A248",
+   "indicator": "dumpcap.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED",
+ "input_tokens": 25645,
+ "output_tokens": 184,
+ "seconds": 6.3,
+ "thinking_chars": 548,
+ "done_reason": "stop"
+}

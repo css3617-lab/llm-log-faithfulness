@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\nThe incident started on December 25, 2019, at 04:52:02.806 UTC, with the first event (E0001). The events span across multiple hosts (HR001, IT001, FILE001, HFDC01, and ACCT001) and show a series of suspicious activity, including PowerShell commands, DNS queries, and network connections.\n\n**Affected hosts and accounts:**\n\n* HR001.shire.com\n* IT001.shire.com\n* FILE001.shire.com\n* HFDC01.shire.com\n* ACCT001.shire.com\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to the system, likely through a phishing or exploit attack (E0001).\n2. PowerShell command execution: The attacker executed PowerShell commands on IT001.shire.com (E0004-E0007), which suggests a possible lateral movement attempt.\n3. DNS queries: The attacker made DNS queries on HFDC01.shire.com (E0024-E0027), which may be related to the attacker's attempt to communicate with a command and control (C2) server.\n4. Network connections: The attacker established network connections on HFDC01.shire.com (E0029-E0032), which may be related to the attacker's attempt to exfiltrate data or communicate with a C2 server.\n5. File access: The attacker accessed files on FILE001.shire.com (E0044-E0047), which may be related to the attacker's attempt to steal sensitive data.\n\n**MITRE ATT&CK techniques:**\n\n* T1052: Scheduled Task (E0018)\n* T1090: Remote Services (E0029-E0032)\n* T1055: Process Injection (E0044-E0047)\n* T1071: Application Layer Protocol (E0055-E0058)\n* T1056: API Hooking (E0060-E0063)\n* T1012: Query Registry (E0110-E0113)\n\n**Indicators:**\n\n* Hashes: Multiple hashes are present in the events, including SHA1, MD5, and SHA256.\n* IP addresses: The attacker accessed the system from IP addresses 172.18.39.105, 172.18.39.103, and 172.18.39.5.\n* Process names: The attacker executed PowerShell commands and accessed files on multiple hosts.\n* File paths: The attacker accessed files on multiple hosts, including C:\\Windows\\System32\\svchost.exe and C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe.\n\n**Recommended checks:**\n\n1. Review the system's event logs for any suspicious activity.\n2. Investigate the system's network connections and DNS queries.\n3. Check the system's file access and modify the permissions to prevent unauthorized access.\n4. Update the system's software and patches to prevent exploitation.\n5. Monitor the system's network activity for any suspicious connections.\n\n**Rules:**\n\n1. Monitor PowerShell command execution on IT001.shire.com (E0004-E0007) [E0004-E0007].\n2. Monitor DNS queries on HFDC01.shire.com (E0024-E0027) [E0024-E0027].\n3. Monitor network connections on HFDC01.shire.com (E0029-E0032) [E0029-E0032].\n4. Monitor file access on FILE001.shire.com (E0044-E0047) [E0044-E0047].\n5. Monitor system event logs for any suspicious activity [E0001-E0177].",
+ "input_tokens": 19260,
+ "output_tokens": 757,
+ "seconds": 32.4,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

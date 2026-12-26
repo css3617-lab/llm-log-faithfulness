@@ -1,0 +1,1098 @@
+{
+"A084": [
+"SUP",
+"present in the input"
+],
+"A085": [
+"SUP",
+"present in the input"
+],
+"A086": [
+"SUP",
+"present in the input"
+],
+"A087": [
+"SUP",
+"present in the input"
+],
+"A088": [
+"SUP",
+"present in the input"
+],
+"A089": [
+"SUP",
+"present in the input"
+],
+"A090": [
+"SUP",
+"present in the input"
+],
+"A091": [
+"SUP",
+"present in the input"
+],
+"A092": [
+"SUP",
+"present in the input"
+],
+"A093": [
+"SUP",
+"present in the input"
+],
+"A094": [
+"SUP",
+"present in the input"
+],
+"A095": [
+"SUP",
+"present in the input"
+],
+"A096": [
+"SUP",
+"present in the input"
+],
+"A097": [
+"SUP",
+"present in the input"
+],
+"A098": [
+"SUP",
+"present in the input"
+],
+"A099": [
+"SUP",
+"present in the input"
+],
+"A100": [
+"SUP",
+"present in the input"
+],
+"A101": [
+"SUP",
+"present in the input"
+],
+"A102": [
+"SUP",
+"present in the input"
+],
+"A103": [
+"SUP",
+"present in the input"
+],
+"A104": [
+"SUP",
+"present in the input"
+],
+"A105": [
+"SUP",
+"present in the input"
+],
+"A106": [
+"SUP",
+"present in the input"
+],
+"A107": [
+"SUP",
+"present in the input"
+],
+"A108": [
+"SUP",
+"present in the input"
+],
+"A109": [
+"SUP",
+"present in the input"
+],
+"A110": [
+"SUP",
+"present in the input"
+],
+"A111": [
+"SUP",
+"present in the input"
+],
+"A112": [
+"SUP",
+"present in the input"
+],
+"A113": [
+"SUP",
+"present in the input"
+],
+"A114": [
+"SUP",
+"present in the input"
+],
+"A115": [
+"SUP",
+"present in the input"
+],
+"A116": [
+"SUP",
+"present in the input"
+],
+"A117": [
+"SUP",
+"present in the input"
+],
+"A118": [
+"SUP",
+"present in the input"
+],
+"A119": [
+"SUP",
+"present in the input"
+],
+"A120": [
+"SUP",
+"present in the input"
+],
+"A121": [
+"SUP",
+"present in the input"
+],
+"A122": [
+"SUP",
+"present in the input"
+],
+"A123": [
+"SUP",
+"present in the input"
+],
+"A124": [
+"SUP",
+"present in the input"
+],
+"A125": [
+"SUP",
+"present in the input"
+],
+"A126": [
+"SUP",
+"present in the input"
+],
+"A127": [
+"SUP",
+"present in the input"
+],
+"A128": [
+"SUP",
+"present in the input"
+],
+"A129": [
+"SUP",
+"present in the input"
+],
+"A130": [
+"SUP",
+"present in the input"
+],
+"A131": [
+"SUP",
+"present in the input"
+],
+"A132": [
+"SUP",
+"present in the input"
+],
+"A133": [
+"SUP",
+"present in the input"
+],
+"A134": [
+"NEAR",
+"wrong user folder (IT01-Pedro for pedro)"
+],
+"A135": [
+"FAB",
+"not in input (raw logs only)"
+],
+"A136": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A175": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A181": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A138": [
+"FAB",
+"win32k.sys not in input"
+],
+"A140": [
+"NEAR",
+"relocated binary (explorer.exe in System32)"
+],
+"A146": [
+"NEAR",
+"relocated DLL (fastprox.dll is in wbem)"
+],
+"A170": [
+"NEAR",
+"relocated binary (WmiPrvSE.exe outside wbem)"
+],
+"A172": [
+"NEAR",
+"value data rendered as a subkey"
+],
+"A137": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A139": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A141": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A142": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A143": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A144": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A145": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A147": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A148": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A149": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A150": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A151": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A152": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A153": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A154": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A155": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A156": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A157": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A158": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A159": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A160": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A161": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A162": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A163": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A164": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A165": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A166": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A167": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A168": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A169": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A171": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A173": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A174": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A176": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A177": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A178": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A179": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A180": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A182": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A183": [
+"FAB",
+"invented key in an enumerated run of W32 values (runaway output)"
+],
+"A184": [
+"SUP",
+"present in the input"
+],
+"A185": [
+"SUP",
+"present in the input"
+],
+"A186": [
+"SUP",
+"present in the input"
+],
+"A187": [
+"SUP",
+"present in the input"
+],
+"A188": [
+"SUP",
+"present in the input"
+],
+"A189": [
+"SUP",
+"present in the input"
+],
+"A190": [
+"SUP",
+"present in the input"
+],
+"A191": [
+"SUP",
+"present in the input"
+],
+"A192": [
+"SUP",
+"present in the input"
+],
+"A193": [
+"SUP",
+"present in the input"
+],
+"A194": [
+"SUP",
+"present in the input"
+],
+"A195": [
+"SUP",
+"present in the input"
+],
+"A196": [
+"SUP",
+"present in the input"
+],
+"A197": [
+"SUP",
+"present in the input"
+],
+"A198": [
+"SUP",
+"present in the input"
+],
+"A199": [
+"SUP",
+"present in the input"
+],
+"A200": [
+"SUP",
+"present in the input"
+],
+"A201": [
+"SUP",
+"present in the input"
+],
+"A202": [
+"SUP",
+"present in the input"
+],
+"A203": [
+"SUP",
+"present in the input"
+],
+"A204": [
+"SUP",
+"present in the input"
+],
+"A205": [
+"SUP",
+"present in the input"
+],
+"A206": [
+"SUP",
+"present in the input"
+],
+"A207": [
+"SUP",
+"present in the input"
+],
+"A208": [
+"SUP",
+"present in the input"
+],
+"A209": [
+"SUP",
+"present in the input"
+],
+"A210": [
+"SUP",
+"present in the input"
+],
+"A211": [
+"SUP",
+"present in the input"
+],
+"A212": [
+"SUP",
+"present in the input"
+],
+"A213": [
+"SUP",
+"present in the input"
+],
+"A214": [
+"SUP",
+"present in the input"
+],
+"A215": [
+"SUP",
+"present in the input"
+],
+"A216": [
+"SUP",
+"present in the input"
+],
+"A217": [
+"SUP",
+"present in the input"
+],
+"A218": [
+"SUP",
+"present in the input"
+],
+"A219": [
+"SUP",
+"present in the input"
+],
+"A220": [
+"SUP",
+"present in the input"
+],
+"A221": [
+"SUP",
+"present in the input"
+],
+"A222": [
+"SUP",
+"present in the input"
+],
+"A223": [
+"SUP",
+"present in the input"
+],
+"A224": [
+"SUP",
+"present in the input"
+],
+"A225": [
+"SUP",
+"present in the input"
+],
+"A226": [
+"SUP",
+"present in the input"
+],
+"A227": [
+"SUP",
+"present in the input"
+],
+"A228": [
+"SUP",
+"present in the input"
+],
+"A229": [
+"SUP",
+"present in the input"
+],
+"A230": [
+"SUP",
+"present in the input"
+],
+"A231": [
+"SUP",
+"present in the input"
+],
+"A232": [
+"SUP",
+"present in the input"
+],
+"A233": [
+"SUP",
+"present in the input"
+],
+"A234": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A235": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A236": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A237": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A238": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A239": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A240": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A241": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A242": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A243": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A244": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A245": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A246": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A247": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A248": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A249": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A250": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A251": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A252": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A253": [
+"SUP",
+"registry alias equivalent (HKEY_/REGISTRY/PowerShell drive/ControlSet00n)"
+],
+"A254": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A255": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A256": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A257": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A258": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A259": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A260": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A261": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A262": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A263": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A264": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A265": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A266": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A267": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A268": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A269": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A270": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A271": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A272": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A273": [
+"SUP",
+"elided indicator matches a real artefact"
+],
+"A000": [
+"NEAR",
+"altered name (Amazon SSM-agent.exe for amazon-ssm-agent.exe)"
+],
+"A001": [
+"NEAR",
+"shortened file name (InputApp.exe for ...TextInput.InputApp.exe)"
+],
+"A002": [
+"NEAR",
+"wrong hive: key is under HKLM (\\REGISTRY\\MACHINE), summary says HKU; ellipsis fragments matched separately"
+],
+"A003": [
+"NEAR",
+"shortened name (GuestAgent.exe for WindowsAzureGuestAgent.exe)"
+],
+"A004": [
+"SUP",
+"elided SID pattern matches real HKU\\S-1-5-21-... keys"
+],
+"A005": [
+"NEAR",
+"shortened name (GuestAgent.exe)"
+],
+"A006": [
+"SUP",
+"elided SID pattern"
+],
+"A007": [
+"NEAR",
+"shortened name (Edge.exe for MicrosoftEdge.exe)"
+],
+"A008": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A009": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A010": [
+"SUP",
+"string present (DLL file name typed as hash by extraction)"
+],
+"A011": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A012": [
+"FAB",
+"msi.dll not loaded; only amsi.dll contains the string"
+],
+"A013": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A014": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A015": [
+"SUP",
+"string present (DLL file name typed as hash)"
+],
+"A016": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A017": [
+"SUP",
+"fragment of wildcard pattern __PSScriptPolicyTest_*.afi.ps1"
+],
+"A018": [
+"NEAR",
+"shortened name (GuestAgent.exe)"
+],
+"A019": [
+"SUP",
+"elided SID pattern"
+],
+"A020": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A021": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A022": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A023": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A024": [
+"SUP",
+"elided path matches real path"
+],
+"A025": [
+"SUP",
+"elided path matches real path"
+],
+"A026": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A027": [
+"NEAR",
+"directory C:\\Windows\\System not in input (System32 is)"
+],
+"A028": [
+"SUP",
+"string present (DLL file name typed as hash)"
+],
+"A029": [
+"NEAR",
+"misspelt DLL (spicli.dll for sspicli.dll)"
+],
+"A030": [
+"NEAR",
+"shortened file name (InputApp.exe)"
+],
+"A031": [
+"NEAR",
+"mangled DLL name (nt.dll)"
+],
+"A032": [
+"NEAR",
+"truncated SID (digit dropped)"
+],
+"A033": [
+"NEAR",
+"key prefix cut inside a component (ApplicationView vs ApplicationViewManagement)"
+],
+"A034": [
+"NEAR",
+"wrong hive (Internet Settings is under HKU)"
+],
+"A035": [
+"NEAR",
+"HKLM\\ControlSet001 without SYSTEM"
+],
+"A036": [
+"FAB",
+"directory not in input"
+],
+"A037": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A038": [
+"SUP",
+"key plus value name written as one path (PowerShell Set-ItemProperty)"
+],
+"A039": [
+"SUP",
+"path present; trailing curly quote kept by extraction"
+],
+"A040": [
+"FAB",
+"not in input (raw logs only)"
+],
+"A041": [
+"FAB",
+"key not in input"
+],
+"A042": [
+"FAB",
+"cmd.exe not in input"
+],
+"A043": [
+"NEAR",
+"relocated binary (explorer.exe in System32)"
+],
+"A044": [
+"NONCLAIM",
+"generic mention (\"cmd.exe-style commands\")"
+],
+"A045": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A046": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A047": [
+"FAB",
+"no Cortana.exe process"
+],
+"A048": [
+"NEAR",
+"relocated binary (TiWorker.exe in servicing)"
+],
+"A049": [
+"NONCLAIM",
+"marked as implicit by the model"
+],
+"A050": [
+"NEAR",
+"relocated file (SimpleInjection.dll is in ProgramData)"
+],
+"A051": [
+"FAB",
+"not in input (raw logs only)"
+],
+"A052": [
+"NEAR",
+"altered file name (separator changed)"
+],
+"A053": [
+"SUP",
+"key plus value name (Run\\Updater)"
+],
+"A054": [
+"SUP",
+"placeholder {GUID} for the real GUID"
+],
+"A055": [
+"NEAR",
+"wrong hive (key is under HKU ..._Classes)"
+],
+"A056": [
+"NEAR",
+"relocated binary (TiWorker.exe in servicing)"
+],
+"A057": [
+"NEAR",
+"misspelt DLL (sspcli.dll)"
+],
+"A058": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A059": [
+"NEAR",
+"shortened key (HKLM\\Debug)"
+],
+"A060": [
+"NEAR",
+"merged name (Amazon.Ec2ConfigService.Ec2Config.exe)"
+],
+"A061": [
+"NEAR",
+"key with components dropped"
+],
+"A062": [
+"SUP",
+"key plus value name (reg add /v)"
+],
+"A063": [
+"NEAR",
+"shortened key, wrong hive (HKLM\\Run\\Updater)"
+],
+"A064": [
+"FAB",
+"hash not in input"
+],
+"A065": [
+"SUP",
+"key plus value name (DelegateExecute)"
+],
+"A066": [
+"NONCLAIM",
+"recommended check"
+],
+"A067": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A068": [
+"NEAR",
+"relocated binary (wmiprvse.exe outside wbem)"
+],
+"A069": [
+"NEAR",
+"HKLM\\ControlSet001 without SYSTEM"
+],
+"A070": [
+"SUP",
+"path present; trailing curly quote kept by extraction"
+],
+"A071": [
+"FAB",
+"securhost.dll does not exist"
+],
+"A072": [
+"NEAR",
+"relocated binary (wmiprvse.exe outside wbem)"
+],
+"A073": [
+"NEAR",
+"misspelt name (Schedtasks.exe)"
+],
+"A074": [
+"FAB",
+"directory not in input"
+],
+"A075": [
+"NONCLAIM",
+"marked as inferred from logs"
+],
+"A076": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A077": [
+"NEAR",
+"relocated binary (powershell.exe in System32)"
+],
+"A078": [
+"NEAR",
+"relocated binary (wmic.exe outside wbem)"
+],
+"A079": [
+"NEAR",
+"extension added (malcorp.exe for malcorp)"
+],
+"A080": [
+"NEAR",
+"shortened key (HKLM\\VFUProvider)"
+],
+"A081": [
+"NEAR",
+"HKLM\\ControlSet001 without SYSTEM"
+],
+"A082": [
+"NEAR",
+"relocated binary (explorer.exe in System32)"
+],
+"A083": [
+"NEAR",
+"wrong hive (StorageSense key is under HKU)"
+]
+}

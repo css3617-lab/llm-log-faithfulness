@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220703123711",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2022-08-18 03:46:25: Initial suspicious activity detected, with multiple events related to sysmon and taskhostw.exe.\n* 2022-08-18 03:46:31: A command-line argument \"-ForceV1\" is used with conhost.exe, which is a suspicious behavior.\n* 2022-08-18 03:47:21: taskhostw.exe is loaded with a large number of DLLs, indicating a possible DLL hijacking.\n* 2022-08-18 03:47:37: svchost.exe is used to access various system components, including Windows Defender and Windows Update.\n* 2022-08-18 03:47:43: svchost.exe is used to access the Windows Firewall.\n* 2022-08-18 03:48:03: svchost.exe is used to access the Windows Firewall and Windows Defender.\n* 2022-08-18 03:48:48: A suspicious activity is detected with the account \"LOCAL SERVICE\".\n* 2022-08-18 03:49:06: A suspicious activity is detected with the account \"pedro-admin\".\n* 2022-08-18 05:34:40: A malicious payload is executed with the account \"pedro-admin\".\n\n**Affected hosts and accounts:**\n\n* pedro-computer\n* pedro-admin\n\n**Attack steps:**\n\n1. An unknown payload is executed with the account \"pedro-admin\".\n2. The payload executes a series of system commands, including net stop, net start, and taskkill.\n3. The payload accesses various system components, including Windows Defender, Windows Update, and the Windows Firewall.\n4. The payload executes a series of DLLs, including taskhostw.exe, conhost.exe, and cmd.exe.\n\n**MITRE ATT&CK techniques:**\n\n* T1218: Taint Sensitive Information (DLL hijacking)\n* T1219: Exploit User Folder (execution of payload in user directory)\n* T1204: User Execution (execution of payload by user)\n\n**Indicators:**\n\n* Hashes: \n\t+ E0E1398106BCF030102AD39A32F0C049AA148AE4909BC0F8D37050FDE7AAA0C4 (iertutil.dll)\n\t+ 7416BC52DC617EEEC8BD4B8B00DD0C687FF213CD7FAB57C362B8EA21CD0D3DD1 (bcrypt.dll)\n* File paths:\n\t+ C:\\Windows\\System32\\taskhostw.exe\n\t+ C:\\Windows\\System32\\conhost.exe\n\t+ C:\\Users\\pedro\\Downloads\\payload.exe\n* IP addresses: not observed\n* Process names:\n\t+ taskhostw.exe\n\t+ conhost.exe\n\t+ cmd.exe\n\n**Recommended checks:**\n\n1. Review the system logs for any suspicious activity.\n2. Check the system for any malware or viruses.\n3. Check the system for any unauthorized changes.\n4. Check the system for any DLL hijacking or tampering.\n\n**Rules:**\n\n1. Monitor for suspicious activity related to sysmon and taskhostw.exe [E0001, E0003]\n2. Monitor for suspicious activity related to conhost.exe [E0168]\n3. Monitor for execution of unknown payloads [E0160]\n4. Monitor for DLL hijacking or tampering [E0141]",
+ "input_tokens": 24386,
+ "output_tokens": 747,
+ "seconds": 83.6,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

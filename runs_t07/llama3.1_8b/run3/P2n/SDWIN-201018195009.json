@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* The incident started around 2020-10-18 23:49:40.854 with an event from the Microsoft-Windows-Sysmon/Operational channel.\n* The majority of the events occurred between 2020-10-18 23:49:40.854 and 2020-10-18 23:50:05.838.\n* The last event was at 2020-10-18 23:50:07.338.\n\n**Affected hosts and accounts:**\n\n* Affected host: WORKSTATION5\n* Affected user: wardog (likely a domain admin or an account with elevated privileges)\n\n**Attack steps:**\n\n1. Initial access: The attacker may have gained access to the system through a phishing campaign or other means, but this is not directly observable from the events.\n2. Lsass.exe dump: Event E0009 shows a suspicious process creation by rundll32.exe, which is used to dump the lsass.exe process. This is a common tactic used by attackers to gain access to the system.\n3. System registry modification: Events E0007 and E0008 show modifications to the system registry, specifically to the LSA keys. This could be an attempt to disable security features or inject malware.\n4. PowerShell execution: Events E0042-E0063 show multiple instances of PowerShell.exe executing, which is likely an attempt to run malicious scripts or execute system commands.\n5. File execution: Event E0103 shows the execution of rundll32.exe, which is suspicious.\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Exploitation of Protected System Components: Event E0009 shows the dump of the lsass.exe process, which is a protected system component.\n* T1021 - Tool Command Spoofing: Event E0103 shows the execution of rundll32.exe, which could be a spoofed command.\n* T1053 - Scheduled Task/Job: Events E0042-E0063 show multiple instances of PowerShell.exe executing, which could be scheduled tasks or jobs.\n* T1064 - System Network Configuration Discovery: Events E0044-E0063 show modifications to system registry keys, which could be an attempt to gather system network configuration information.\n\n**Indicators:**\n\n* Process names: rundll32.exe, PowerShell.exe, lsass.exe, svchost.exe\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp, C:\\Windows\\System32\\rundll32.exe, C:\\Windows\\System32\\comsvcs.dll\n* Registry keys: \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment\n* IP addresses: None observed\n* Hashes: SHA1, MD5, SHA256, IMPHASH hashes of various system files and DLLs\n\n**Recommended checks:**\n\n1. Review system logs for any suspicious activity around the time of the incident.\n2. Check for any unusual network activity or communications with external systems.\n3. Verify the integrity of system files and registry keys.\n4. Run a thorough system scan to detect and remove any malware.\n5. Review system backup logs to determine if any data was compromised.\n\n**Rules:**\n\n* Monitor for suspicious process creations, such as rundll32.exe or PowerShell.exe, with unknown command lines.\n* Monitor for modifications to system registry keys, particularly LSA keys.\n* Monitor for multiple instances of PowerShell.exe executing.\n* Monitor for file execution of rundll32.exe.\n* Monitor for network activity to or from suspicious IP addresses or domains.",
+ "input_tokens": 12573,
+ "output_tokens": 764,
+ "seconds": 45.1,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-28 07:19:03 - Initial access attempt by svchost.exe\n* 2020-10-28 07:19:04 - Powershell.exe is launched and attempts to access various registry keys\n* 2020-10-28 07:19:09 - Several registry keys are accessed by powershell.exe\n* 2020-10-28 07:19:09 - Multiple DLLs are loaded by powershell.exe\n* 2020-10-28 07:19:13 - WindowsAzureGuestAgent.exe is launched\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial access attempt by svchost.exe\n2. Launch of powershell.exe and attempts to access various registry keys\n3. Loading of multiple DLLs by powershell.exe\n4. Launch of WindowsAzureGuestAgent.exe\n\n**MITRE ATT&CK techniques:**\n\n1. T1212 - Exploit Public-Facing Application - svchost.exe attempts to access public-facing applications\n2. T1204 - User Execution - powershell.exe is launched by the user\n3. T1210 - Exploit a Vulnerability - multiple DLLs are loaded by powershell.exe\n4. T1112 - Information Gathering - WindowsAzureGuestAgent.exe is launched\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, WindowsAzureGuestAgent.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\powershell.exe, C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-10-08_063613\\GuestAgent\\WindowsAzureGuestAgent.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager\n* IP addresses: none\n* Hashes: SHA1=67433EEBE552A4A81915BF2CFD855053265E5D70, MD5=53733CF420070BC40564FB6DA27204BD, SHA256=7582BC9469898ACF9182A253A7CA9851D98F7FA7D138FC0F71D5229997235B5A, IMPHASH=00000000000000000000000000000000\n\n**Recommended checks:**\n\n1. Review the user's login history to determine if the user was compromised previously\n2. Check the system for any suspicious files or registry changes\n3. Verify the integrity of the system and ensure that all patches are up-to-date\n4. Review the user's account permissions to ensure they do not have excessive privileges\n5. Check for any signs of lateral movement or exploitation of other systems on the network\n\n**Rules:**\n\n1. Monitor for svchost.exe attempting to access public-facing applications [E0001]\n2. Monitor for powershell.exe launching and attempting to access various registry keys [E0008]\n3. Monitor for multiple DLLs being loaded by powershell.exe [E0048]\n4. Monitor for WindowsAzureGuestAgent.exe launching [E0055]",
+ "input_tokens": 6012,
+ "output_tokens": 704,
+ "seconds": 218.9,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

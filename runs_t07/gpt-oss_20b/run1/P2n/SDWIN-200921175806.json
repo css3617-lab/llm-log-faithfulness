@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious  \nThe activity shows a clear creation of a scheduled task that runs PowerShell with a Base64\u2011encoded payload, a classic \u201cMordorElevated\u201d persistence technique.  \n\n**Timeline**  \n- 21:58:10 \u2013 Defender background process (MsMpEng.exe) loads task scheduler DLL.  \n- 21:58:17 \u2013 System registry changes to task cache.  \n- 21:58:18 \u2013 PowerShell launches `schtasks.exe` to create a task named *MordorElevated* with `RunAs=System` and `OnLogon` trigger.  \n- 21:58:18 \u2013 The task command is `powershell.exe -NonI -W hidden -c \"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKLM:\\Software\\Microsoft\\Network debug).debug)))\"`.  \n- 21:58:18 \u2013 PowerShell writes a registry value `HKLM\\Software\\Microsoft\\Network\\debug` with a Base64 string that contains the malicious payload.  \n- 21:58:18 \u2013 The task is written to `C:\\Windows\\Tasks\\MordorElevated`.  \n- 21:58:19 \u2013 Security event 4698 shows the task was created by user *pgustavo*.  \n- 21:58:42 \u2013 Windows Defender processes (MpCmdRun.exe) perform normal signature\u2011update jobs, unrelated to the malicious activity.  \n\n**Affected hosts and accounts**  \n- Host: `WORKSTATION5.theshire.local` (Windows 10/Server).  \n- Account: `THESHIRE\\pgustavo` (local user, used to create the task).  \n\n**Attack steps**  \n1. PowerShell executed via `schtasks.exe` to create a persistent task.  \n2. Task runs as SYSTEM on logon.  \n3. Task executes a PowerShell command that reads a registry value (`HKLM\\Software\\Microsoft\\Network\\debug`) containing a Base64 string.  \n4. The string is decoded and executed with `Invoke\u2011Expression`, providing the attacker\u2019s code with SYSTEM privileges.  \n\n**MITRE ATT&CK techniques**  \n- T1053.005 \u2013 Scheduled Task/Job: Create persistent task to run PowerShell. [E0006, E0053]  \n- T1059.001 \u2013 PowerShell: Use PowerShell to execute commands. [E0004, E0007, E0017]  \n- T1074.001 \u2013 Data Staged: Store Base64 payload in registry. [E0010]  \n- T1055 \u2013 Process Injection: PowerShell loads many DLLs (e.g., taskschd.dll). [E0011, E0012]  \n\n**Indicators**  \n- Process: `schtasks.exe` executed by `powershell.exe` [E0006]  \n- Registry: `HKLM\\Software\\Microsoft\\Network\\debug` (Base64 payload) [E0010]  \n- Task: `C:\\Windows\\Tasks\\MordorElevated` [E0019]  \n- User: `THESHIRE\\pgustavo` [E0053, E0054]  \n- Hashes: `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4` (schtasks.exe) [E0016]  \n- PowerShell command line: `powershell.exe -NonI -W hidden -c \"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKLM:\\Software\\Microsoft\\Network debug).debug)))\"` [E0006]  \n\n**Recommended checks**  \n- Verify scheduled tasks on `WORKSTATION5` for *MordorElevated* and remove it. [E0019]  \n- Inspect registry key `HKLM\\Software\\Microsoft\\Network\\debug` for suspicious Base64 data. [E0010]  \n- Scan the system for PowerShell scripts or encoded commands. [E0004, E0017]  \n- Check for other scheduled tasks created by local users or SYSTEM. [not observed]  \n- Review event logs for any additional task creation or PowerShell execution after 21:58:18. [not observed]  \n- Ensure Windows Defender\u2019s scheduled update jobs are legitimate and not hijacked. [not observed]  \n\nThese facts are derived solely from the provided events.",
+ "input_tokens": 25156,
+ "output_tokens": 967,
+ "seconds": 28.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 46,
+ "done_reason": "stop"
+}

@@ -68,3 +68,34 @@ python3 -I pipeline/figures_cmes.py figures_cmes results_cmes/ablation.csv
 - `results_cmes/logit.json`: logistic regressions of fabrication incidence and runaway output (scenario-clustered SEs)
 - `results_cmes/paired_tests*.csv`: exact McNemar and paired-bootstrap comparisons, Holm-adjusted
 - `results_cmes/seed_agreement.csv`: Jaccard and Fleiss kappa over the three P2 seeds
+
+## Revised CMES analyses (validation, neutral prompts, sampling, LLM judge)
+
+New model runs (Ollama 0.40.26; `gpt-oss:20b` MXFP4, digest f38aa0c53da5; `llama3.1:8b` Q4_K_M, digest 46e0c10c039e; see `tools/env_info.txt`):
+
+| Path | What it holds |
+| --- | --- |
+| `runs_rev/<model>/run1/P1n…P3n/` | P1–P3 with a neutral technique field (no example identifier), temperature 0 |
+| `runs_t07/<model>/run1…3/P2n/` | P2 (neutral) sampled at temperature 0.7, seeds 1–3 |
+| `runs_judge/<judge model>/` | LLM-judge verdicts: each model judges the other model's sampled indicators |
+| `bench/judge_items.json` | Indicators given to the LLM judges |
+
+The original prompts with the example identifier (`runs/…/P1–P3`) are called P1e–P3e in the revised manuscript.
+
+```
+python3 -I pipeline/revision_ind.py --runs runs,runs_rev,runs_t07 --raw <OTRF raw logs> --out results_rev
+python3 -I pipeline/revision_sample.py          # stratified adjudication sample (already drawn; re-running redraws it)
+python3 -I pipeline/revision_validation.py
+python3 -I pipeline/revision_judge.py
+python3 -I pipeline/revision_baselines.py
+python3 -I pipeline/revision_analysis.py --main neutral
+python3 -I pipeline/revision_analysis.py --main orig
+python3 pipeline/figures_rev.py figures_rev results_rev/neutral_sensitivity.csv
+```
+
+- `results_rev/indicators.csv`: every extracted indicator with its support under the full operator, with each rule removed, under the independent reference checker (token boundaries within one event line), and in the raw logs
+- `results_rev/summaries.csv`: one row per summary (2,304) with indicator, technique, citation, verdict, length and runaway fields
+- `results_rev/adjudication.csv`: the 274 adjudicated indicators with label (supported, near miss, fabricated, non-claim), reason and evidence line. The adjudication was carried out with the assistance of an LLM (Claude, Anthropic) using the criteria in Appendix B of the manuscript; a second, independent rating is welcome
+- `results_rev/validation.json`, `results_rev/judge_eval.json`: accuracy of the audit, the reference checker and the LLM judges against the adjudication
+- `results_rev/neutral_*.csv|json`: condition tables, technique mapping, sensitivity to normalisation, notation, regressions and paired tests for P0 and the neutral P1–P3; `orig_*` the same for the prompts with the example
+- `results_rev/anchoring_raw.json`, `results_rev/agreement.json`, `results_rev/baselines.csv`: template-example experiment, run-to-run agreement, Sigma baselines with and without the two fired rules that cite OTRF

@@ -1,0 +1,5 @@
+system,n,tech_precision,tech_recall,tech_f1,tech_hit_rate,tech_pred_per_scenario,tech_f1_ci,sub_precision,sub_recall,sub_f1,sub_hit_rate,sub_pred_per_scenario,sub_f1_ci
+"Sigma, all fired rules",96,0.1065,0.7071,0.1852,0.7188,6.8438,"[0.159, 0.216]",0.0775,0.61,0.1375,0.6146,8.1979,"[0.114, 0.164]"
+"Sigma, all fired rules, excluding rules citing OTRF",96,0.1055,0.697,0.1833,0.7083,6.8125,"[0.157, 0.214]",0.0766,0.6,0.1359,0.6042,8.1562,"[0.113, 0.162]"
+"Sigma, medium+ without threat-hunting",96,0.1855,0.6465,0.2883,0.6562,3.5938,"[0.247, 0.337]",0.1224,0.54,0.1996,0.5417,4.5938,"[0.162, 0.243]"
+"Sigma, medium+ without threat-hunting, excluding rules citing OTRF",96,0.1842,0.6364,0.2857,0.6458,3.5625,"[0.244, 0.334]",0.1213,0.53,0.1974,0.5312,4.5521,"[0.160, 0.241]"

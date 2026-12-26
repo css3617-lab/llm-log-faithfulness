@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201021001911",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A057",
+   "indicator": "HKU\\S-1-5-21-394091559",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED",
+ "input_tokens": 26396,
+ "output_tokens": 320,
+ "seconds": 7.4,
+ "thinking_chars": 1082,
+ "done_reason": "stop"
+}

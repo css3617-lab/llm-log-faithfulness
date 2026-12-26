@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-201009183000",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A244",
+   "indicator": "C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A245",
+   "indicator": "backgroundTaskHost.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 23263,
+ "output_tokens": 62,
+ "seconds": 4.8,
+ "thinking_chars": 156,
+ "done_reason": "stop"
+}

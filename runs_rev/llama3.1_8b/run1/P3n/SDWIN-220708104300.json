@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220708104300",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:39:08: Multiple events occur, indicating a series of processes are being loaded by the system.\n* 01:39:09: The system is interacting with various registry keys and files, suggesting a malicious actor is attempting to manipulate system settings.\n* 01:39:10: The system is creating and modifying files, further indicating malicious activity.\n\n**Affected hosts and accounts:**\n\n* Hostname: Pedro01\n* User: PEDRO01\\IT01-Pedro\n* User: NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n\n1. The system is loading multiple processes, including `usocoreworker.exe`, `svchost.exe`, and `MusNotification.exe`.\n2. These processes are interacting with various registry keys and files, suggesting a malicious actor is attempting to manipulate system settings.\n3. The system is creating and modifying files, further indicating malicious activity.\n\n**MITRE ATT&CK techniques:**\n\n* T1021.003: Remote Services: Distributed Component Object Model (DCOM)\n* T1036: Masquerading\n* T1053.005: Scheduled Task/Job: Scheduled Task\n* T1055: Process Injection\n* T1059.001: Command and Scripting Interpreter: PowerShell\n* T1069.001: Permission Groups Discovery: Local Groups\n* T1069.002: Permission Groups Discovery: Domain Groups\n* T1070.004: Indicator Removal: File Deletion\n* T1087.001: Account Discovery: Local Account\n* T1087.002: Account Discovery: Domain Account\n* T1112: Modify Registry\n* T1197: BITS Jobs\n* T1202: Indirect Command Execution\n* T1204.002: User Execution: Malicious File\n* T1482: Domain Trust Discovery\n* T1490: Inhibit System Recovery\n* T1531: Account Access Removal\n\n**Indicators:**\n\n* Process names: `usocoreworker.exe`, `svchost.exe`, `MusNotification.exe`\n* File paths: `C:\\ProgramData\\USOPrivate\\UpdateStore\\updatestore51b519d5-b6f5-4333-8df6-e74d7c9aead4.xml~RF139e59a.TMP`\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\PolicyHash`\n* IP addresses: None\n* Hashes: Various hashes are present in the events, but they do not appear to be related to a specific malicious actor.\n\n**Recommended checks:**\n\n1. Review the system's event logs for any suspicious activity.\n2. Investigate the processes and files being loaded by the system.\n3. Check the system's registry keys for any modifications.\n4. Verify the system's account and permission settings.\n\n**Rules:**\n\n1. Monitor for suspicious process loading events [E0001, E0002, E0003].\n2. Monitor for registry key modifications [E0008, E0009, E0010].\n3. Monitor for file creation and modification events [E0111, E0112, E0113].\n4. Monitor for account and permission changes [E0142, E0143, E0144].",
+ "input_tokens": 26423,
+ "output_tokens": 691,
+ "seconds": 16.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

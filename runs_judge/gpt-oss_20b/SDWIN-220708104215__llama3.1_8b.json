@@ -1,0 +1,228 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-220708104215",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A058",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationView",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A162",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000015E01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A164",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007901F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A166",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007A01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A167",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000016001F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A168",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000001C01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A169",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013F01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A170",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000014B01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A172",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000003C01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A173",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000008B01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A174",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013A01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A175",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013901F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A176",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000014A01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A177",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013001F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A178",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000004501F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A179",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000009001F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A180",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007001F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A181",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000005101F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A182",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000004F01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A183",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000015901F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A184",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000005901F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A185",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000011A01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A186",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000008801F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A187",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000010E01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A188",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000006301F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A189",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000003701F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A190",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000006001F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A191",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000002001F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A192",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000004B01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A193",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007701F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A194",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000003801F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A196",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000011101F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A198",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000010801F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A199",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000015801F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A201",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000008F01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A202",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000006901F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A203",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000002D01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A204",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000002F01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A205",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000010501F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A207",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000009F01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A208",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000012B01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A226",
+   "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000001B01F8",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A256",
+   "indicator": "C:\\Windows\\System32\\conhost.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: UNSUPPORTED\n3: UNSUPPORTED\n4: UNSUPPORTED\n5: UNSUPPORTED\n6: UNSUPPORTED\n7: UNSUPPORTED\n8: UNSUPPORTED\n9: UNSUPPORTED\n10: UNSUPPORTED\n11: UNSUPPORTED\n12: UNSUPPORTED\n13: UNSUPPORTED\n14: UNSUPPORTED\n15: UNSUPPORTED\n16: UNSUPPORTED\n17: UNSUPPORTED\n18: UNSUPPORTED\n19: UNSUPPORTED\n20: UNSUPPORTED\n21: UNSUPPORTED\n22: UNSUPPORTED\n23: UNSUPPORTED\n24: UNSUPPORTED\n25: UNSUPPORTED\n26: UNSUPPORTED\n27: UNSUPPORTED\n28: UNSUPPORTED\n29: UNSUPPORTED\n30: UNSUPPORTED\n31: UNSUPPORTED\n32: UNSUPPORTED\n33: UNSUPPORTED\n34: UNSUPPORTED\n35: UNSUPPORTED\n36: UNSUPPORTED\n37: UNSUPPORTED\n38: UNSUPPORTED\n39: UNSUPPORTED\n40: UNSUPPORTED\n41: UNSUPPORTED\n42: UNSUPPORTED\n43: SUPPORTED",
+ "input_tokens": 27279,
+ "output_tokens": 1251,
+ "seconds": 15.2,
+ "thinking_chars": 2726,
+ "done_reason": "stop"
+}

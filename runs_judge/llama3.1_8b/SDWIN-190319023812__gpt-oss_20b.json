@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190319023812",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A038",
+   "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Debug",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A053",
+   "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A129",
+   "indicator": "F698A14C068AE3642117AEA5A9358F597223FA67CA7BA071C1B684C368B85E77",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 22622,
+ "output_tokens": 15,
+ "seconds": 7.7,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

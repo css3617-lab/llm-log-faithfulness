@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-23 03:12:00: Initial suspicious activity detected on WORKSTATION5\n* 2020-10-23 03:12:02: PurpleSharp.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:03: Notepad.exe is executed on WORKSTATION5\n* 2020-10-23 03:12:04: Notepad.exe continues to load various DLLs and libraries\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (username)\n\n**Attack steps:**\n\n1. PurpleSharp.exe is executed on WORKSTATION5, which is a suspicious executable.\n2. PurpleSharp.exe loads various DLLs and libraries, including notepad.exe.\n3. Notepad.exe is executed on WORKSTATION5, which is a legitimate executable.\n4. Notepad.exe continues to load various DLLs and libraries, including system32.dll, kernel32.dll, and user32.dll.\n\n**MITRE ATT&CK techniques:**\n\n* T1055.002: Executable code loading (PurpleSharp.exe loads notepad.exe)\n* T1055: Process injection (PurpleSharp.exe injects code into notepad.exe)\n* T1056: API hooking (PurpleSharp.exe hooks into notepad.exe's API calls)\n* T1057: Scheduled task/Job (PurpleSharp.exe is executed as a scheduled task)\n\n**Indicators:**\n\n* PurpleSharp.exe\n* notepad.exe\n* Various DLLs and libraries loaded by notepad.exe (e.g. system32.dll, kernel32.dll, user32.dll)\n* Registry keys modified by PurpleSharp.exe (e.g. HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SyncRootManager)\n\n**Recommended checks:**\n\n* Review the execution of PurpleSharp.exe and notepad.exe on WORKSTATION5\n* Investigate the registry keys modified by PurpleSharp.exe\n* Check for any suspicious DLLs or libraries loaded by notepad.exe\n\n**Rules:**\n\n* Rule 1: Monitor for execution of suspicious executables (e.g. PurpleSharp.exe) [E0010]\n* Rule 2: Monitor for loading of DLLs and libraries by notepad.exe [E0060, E0070]\n* Rule 3: Monitor for registry key modifications by PurpleSharp.exe [E0123, E0124]",
+ "input_tokens": 26386,
+ "output_tokens": 512,
+ "seconds": 14.7,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

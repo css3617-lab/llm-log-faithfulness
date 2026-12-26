@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190319024742",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A074",
+   "indicator": "C:\\Windows\\Tasks",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A236",
+   "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\debug",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 14764,
+ "output_tokens": 10,
+ "seconds": 4.5,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

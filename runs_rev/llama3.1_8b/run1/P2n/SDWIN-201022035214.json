@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 03:52:01: The incident started with a Windows event ID 1102, indicating a security event.\n* 2020-10-22 03:52:03: The Windows event ID 104 indicates a system event.\n* 2020-10-22 03:52:04: The Windows event ID 9 indicates a system event.\n* 2020-10-22 03:52:05: The Windows event ID 7 indicates a system event.\n* 2020-10-22 03:52:06: The Windows event ID 4688 indicates a security event.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. The attacker used a Windows event ID 1102 to initiate the attack.\n2. The attacker used a Windows event ID 104 to create a system event.\n3. The attacker used a Windows event ID 9 to create a system event.\n4. The attacker used a Windows event ID 7 to create a system event.\n5. The attacker used a Windows event ID 4688 to create a security event.\n\n**MITRE ATT&CK techniques:**\n\n* T1218.005: Taint Sweetspot (Windows event ID 1102)\n* T1047: Windows Remote Management (Windows event ID 104)\n* T1049: System Network Configuration Discovery (Windows event ID 9)\n* T1053: Scheduled Task/Job (Windows event ID 7)\n* T1055: Process Injection (Windows event ID 4688)\n\n**Indicators:**\n\n* Process names: mshta.exe, powershell.exe, svchost.exe\n* File paths: C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n1. Review the Windows event logs for any suspicious activity.\n2. Check the system for any malware or suspicious files.\n3. Verify the integrity of the system and its components.\n4. Review the system's network configuration and settings.\n5. Check for any scheduled tasks or jobs that may be running.\n\n**Rules:**\n\n1. Monitor Windows event ID 1102 for any suspicious activity. [E0001]\n2. Monitor Windows event ID 104 for any suspicious activity. [E0002]\n3. Monitor Windows event ID 9 for any suspicious activity. [E0008]\n4. Monitor Windows event ID 7 for any suspicious activity. [E0009]\n5. Monitor Windows event ID 4688 for any suspicious activity. [E0064]",
+ "input_tokens": 25782,
+ "output_tokens": 631,
+ "seconds": 15.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

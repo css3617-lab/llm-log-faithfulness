@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2023-07-19 09:02:17: PowerShell is invoked on DC01.pandalab.com, indicating potential malicious activity.\n* 2023-07-19 09:02:18: Sysmon events indicate that svchost.exe and explorer.exe are being used to access and modify system files and registry keys.\n* 2023-07-19 09:02:19: RuntimeBroker.exe is loaded, which is a known malicious process.\n* 2023-07-19 09:02:23: cmd.exe is launched, and various system files and registry keys are accessed and modified.\n* 2023-07-19 09:02:24: conhost.exe is launched, and various system files and registry keys are accessed and modified.\n* 2023-07-19 09:02:37: ntdsutil.exe is launched, and various system files and registry keys are accessed and modified.\n\n**Affected hosts and accounts:**\n\n* DC01.pandalab.com\n* Administrator account\n\n**Attack steps:**\n\n1. PowerShell is invoked on DC01.pandalab.com, indicating potential malicious activity.\n2. Sysmon events indicate that svchost.exe and explorer.exe are being used to access and modify system files and registry keys.\n3. RuntimeBroker.exe is loaded, which is a known malicious process.\n4. cmd.exe is launched, and various system files and registry keys are accessed and modified.\n5. conhost.exe is launched, and various system files and registry keys are accessed and modified.\n6. ntdsutil.exe is launched, and various system files and registry keys are accessed and modified.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (RuntimeBroker.exe is loaded)\n* T1053: Scheduled Task/Job (cmd.exe and conhost.exe are launched)\n* T1055: Process Injection (ntdsutil.exe is launched)\n* T1056: API Hooking ( various system files and registry keys are accessed and modified)\n\n**Indicators:**\n\n* Process names: RuntimeBroker.exe, cmd.exe, conhost.exe, ntdsutil.exe\n* File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Windows\\System32\\cmd.exe, C:\\Windows\\System32\\conhost.exe, C:\\Windows\\System32\\ntdsutil.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate, HKLM\\SOFTWARE\\Microsoft\\WindowsSelfHost\\FIDs\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review PowerShell logs for suspicious activity.\n* Investigate Sysmon events for svchost.exe and explorer.exe.\n* Check for RuntimeBroker.exe and ntdsutil.exe on the system.\n* Review registry keys for suspicious modifications.\n* Check for any scheduled tasks or jobs that may be related to the attack.",
+ "input_tokens": 25211,
+ "output_tokens": 614,
+ "seconds": 16.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

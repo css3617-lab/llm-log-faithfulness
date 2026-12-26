@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022013121",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: Malicious\n\nThe investigation suggests a malicious activity on the WORKSTATION5 system. The attacker appears to be executing PowerShell scripts to download and execute malicious code. The suspicious activity includes:\n\n* PowerShell.exe loading various DLLs (e.g., nsi.dll, dhcpcsvc6.dll) which are not typically loaded by PowerShell.exe.\n* PowerShell.exe making network connections to various IP addresses (e.g., 168.63.129.16, 140.82.114.3, 151.101.208.133).\n* PowerShell.exe executing commands to download and execute malicious code from GitHub and other sources.\n* The attacker also appears to be using the rundll32.exe to execute malicious code.\n\nThe indicators of compromise (IOCs) include:\n\n* Hashes of the suspicious files:\n\t+ 9414EC114C3389E0A7BC2FD986E00946E1A2A299 (SHA1)\n\t+ 3929147A2A34B0902152C7D0F241B02A (MD5)\n\t+ AD1C5309AA873F6A284EABE382812868E20C3D3D64197F3E6EF9D015EA060CAA (SHA256)\n\t+ 6EC28633CC4ECB9F457795DD7E00B34B (IMPHASH)\n* IP addresses:\n\t+ 168.63.129.16\n\t+ 140.82.114.3\n\t+ 151.101.208.133\n* Registry keys and values:\n\t+ HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\n\t+ HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:00000000001A0636\n* Files and directories:\n\t+ C:\\ProgramData\\calc.cpl\n\nRecommended checks:\n\n* Review the PowerShell script logs to identify the scripts executed by the attacker.\n* Investigate the network connections made by PowerShell.exe to identify any suspicious activity.\n* Review the registry keys and values to identify any suspicious modifications.\n* Check for any new or suspicious files and directories on the system.\n\nRules:\n\n* Block any PowerShell scripts that attempt to download or execute code from external sources.\n* Block any network connections made by PowerShell.exe to suspicious IP addresses.\n* Monitor the registry keys and values for any suspicious modifications.\n* Monitor the system for any new or suspicious files and directories.",
+ "input_tokens": 26221,
+ "output_tokens": 573,
+ "seconds": 75.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

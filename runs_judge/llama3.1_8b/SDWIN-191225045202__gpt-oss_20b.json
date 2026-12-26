@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-191225045202",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A000",
+   "indicator": "SSM-agent.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A060",
+   "indicator": "Amazon.Ec2ConfigService.Ec2Config.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A107",
+   "indicator": "172.18.39.106",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: UNSUPPORTED",
+ "input_tokens": 19202,
+ "output_tokens": 15,
+ "seconds": 5.9,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

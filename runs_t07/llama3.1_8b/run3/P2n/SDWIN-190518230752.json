@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518230752",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-22 07:36:12: First malicious activity detected on WORKSTATION5 (events E0001-E0004)\n* 2020-09-22 07:36:17: PowerShell is launched on WORKSTATION5 (events E0024-E0033)\n* 2020-09-22 07:36:43: PowerShell is launched on WORKSTATION6 (events E0034-E0037)\n* 2020-09-22 07:36:44: Whoami.exe is launched on WORKSTATION5 (events E0040-E0059)\n* 2020-09-22 07:36:44: Sysmon logs show suspicious activity on WORKSTATION5 (events E0060-E0075)\n* 2020-09-22 07:36:44: Sysmon logs show suspicious activity on WORKSTATION6 (events E0127-E0139)\n* 2020-09-22 07:36:44: PowerShell is launched on WORKSTATION5 (events E0140-E0146)\n* 2020-09-22 07:36:45: Conhost.exe is launched on WORKSTATION6 (events E0127-E0159)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (THESHIRE\\pgustavo)\n* WORKSTATION6 (NT AUTHORITY\\SYSTEM)\n\n**Attack steps:**\n\n1. Initial access: unknown\n2. Privilege escalation: unknown\n3. Command and control: PowerShell is launched on WORKSTATION5 and WORKSTATION6\n4. Data exfiltration: unknown\n\n**MITRE ATT&CK techniques:**\n\n* T1056: Input Validation (events E0024-E0033)\n* T1081: Command and Control (events E0024-E0033)\n* T1085: Data from Local System (events E0040-E0059)\n* T1089: File and Directory Discovery (events E0060-E0075)\n* T1140: Deception Techniques (events E0127-E0139)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, Conhost.exe, Whoami.exe, WmiPrvSE.exe\n* File paths: C:\\windows\\system32\\svchost.exe, C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Plain\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}\n* IP addresses: 172.18.39.5, 172.18.39.255\n* Hashes: 7DE7C7E87CFA639E8C4DF269E38FB69A391D6790, A30A81AB6EB472CC79CF9E8C5B47ECA85998801A\n\n**Recommended checks:**\n\n* Review PowerShell logs for suspicious activity\n* Review Sysmon logs for suspicious activity\n* Check for any unknown processes running on WORKSTATION5 and WORKSTATION6\n* Check for any suspicious registry keys on WORKSTATION5 and WORKSTATION6\n\n**Rules:**\n\n* Rule 1: Monitor PowerShell logs for suspicious activity [E0024-E0033]\n* Rule 2: Monitor Sysmon logs for suspicious activity [E0060-E0075]\n* Rule 3: Monitor for unknown processes running on WORKSTATION5 and WORKSTATION6 [E0040-E0059]\n* Rule 4: Monitor for suspicious registry keys on WORKSTATION5 and WORKSTATION6 [E0082-E0085]",
+ "input_tokens": 25380,
+ "output_tokens": 800,
+ "seconds": 28.8,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

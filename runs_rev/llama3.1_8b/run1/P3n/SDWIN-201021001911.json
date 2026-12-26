@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-21 04:19:03: The Windows host, WORKSTATION5, starts executing a series of system calls, including creating a new process and loading various DLLs.\n* 2020-10-21 04:19:04: The process, netsh.exe, starts loading a large number of DLLs, including kernel-mode DLLs.\n* 2020-10-21 04:19:07: The process, svchost.exe, starts loading a large number of DLLs, including kernel-mode DLLs.\n* 2020-10-21 04:19:08: The process, rdpclip.exe, is executed.\n* 2020-10-21 04:19:09: The process, netsh.exe, is executed again.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n\n**Attack steps:**\n\n1. The attacker creates a new process, netsh.exe, which starts loading a large number of DLLs, including kernel-mode DLLs.\n2. The process, svchost.exe, is also executed, which starts loading a large number of DLLs, including kernel-mode DLLs.\n3. The process, rdpclip.exe, is executed.\n4. The process, netsh.exe, is executed again.\n\n**MITRE ATT&CK techniques:**\n\n* T1686.003: Disable or Modify System Firewall: Windows Host Firewall. Adversaries may disable or modify the Windows host firewall to bypass controls limiting network usage.\n* T1055: Process Injection: Adversaries may inject malicious code into a legitimate process to evade detection.\n\n**Indicators:**\n\n* Process names: netsh.exe, svchost.exe, rdpclip.exe\n* File paths: C:\\Windows\\System32\\netsh.exe, C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\rdpclip.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n* Check the Windows host firewall configuration to ensure it is enabled and configured correctly.\n* Check the system for any suspicious processes or DLLs.\n* Check the registry for any suspicious keys or values.\n\n**Rules:**\n\n* Rule 1: Monitor for the creation of new processes with the name netsh.exe or svchost.exe. [E0001, E0002]\n* Rule 2: Monitor for the loading of kernel-mode DLLs by the process netsh.exe or svchost.exe. [E0020, E0021]\n* Rule 3: Monitor for the execution of the process rdpclip.exe. [E0157]\n* Rule 4: Monitor for the execution of the process netsh.exe again. [E0161]",
+ "input_tokens": 26356,
+ "output_tokens": 611,
+ "seconds": 14.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

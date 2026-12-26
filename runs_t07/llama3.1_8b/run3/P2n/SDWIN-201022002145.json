@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-22 12:21:33: Initial access attempt by a malicious actor using a PowerShell script to download a malicious executable from a GitHub repository (E0001)\n* 2020-10-22 12:21:36: The malicious executable (C:\\ProgramData\\T1218.001.chm) is executed, and it begins to load various system files (E0018-E0029)\n* 2020-10-22 12:21:36: The malicious executable attempts to establish a connection to a remote IP address (140.82.112.4) (E0041)\n* 2020-10-22 12:21:38: The malicious executable executes the calc.exe and conhost.exe commands (E0150 and E0158)\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. Initial access attempt by a malicious actor using a PowerShell script (E0001)\n2. Execution of the malicious executable (C:\\ProgramData\\T1218.001.chm) (E0018-E0029)\n3. Loading of various system files by the malicious executable (E0018-E0029)\n4. Establishment of a connection to a remote IP address (E0041)\n5. Execution of the calc.exe and conhost.exe commands (E0150 and E0158)\n\n**MITRE ATT&CK techniques:**\n\n* T1218: Dynamic Link Libraries (DLLs)\n* T1219: Executable Code\n* T1204: User Execution\n* T1001: Remote Services\n* T1106: Execution of Additional Tool\n\n**Indicators:**\n\n* Process name: C:\\ProgramData\\T1218.001.chm\n* File path: C:\\ProgramData\\T1218.001.chm\n* IP address: 140.82.112.4\n* Hashes: Various system files loaded by the malicious executable\n\n**Recommended checks:**\n\n* Review system logs for suspicious activity\n* Check for any unauthorized PowerShell scripts or executables\n* Verify the integrity of system files\n* Review network connections for any suspicious activity\n\n**Rules:**\n\n* Rule 1: Monitor for PowerShell scripts being executed (E0001) [E0001]\n* Rule 2: Monitor for the execution of malicious executables (E0018-E0029) [E0018-E0029]\n* Rule 3: Monitor for suspicious network connections (E0041) [E0041]\n* Rule 4: Monitor for the execution of calc.exe and conhost.exe commands (E0150 and E0158) [E0150 and E0158]\n\nNote: The above analysis is based on the provided event logs and may not be a comprehensive or definitive analysis of the attack. Additional investigation and analysis may be necessary to fully understand the attack and its implications.",
+ "input_tokens": 26290,
+ "output_tokens": 622,
+ "seconds": 25.1,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

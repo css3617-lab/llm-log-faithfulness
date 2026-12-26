@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be a malicious activity, as it involves a series of events that suggest a potential malware infection or exploitation of a vulnerability.\n\nTimeline:\nThe incident started at 18:32:17 on August 7, 2020, with the first event (E0001) indicating a DNS query from the host MORDORDC.theshire.local. The subsequent events suggest a series of malicious activities, including the execution of PowerShell scripts and the loading of various DLLs.\n\nAffected hosts and accounts:\nThe affected hosts are WORKSTATION5.theshire.local and MORDORDC.theshire.local. The affected account is pgustavo.\n\nAttack steps:\n1. The attacker executed a PowerShell script (E0012) that invoked the \"Compare-Object\" cmdlet with a malicious payload.\n2. The script then invoked the \"Remove-Variable\" cmdlet (E0013) to remove the \"packet\" variable.\n3. The script then invoked the \"Get-Random\" cmdlet (E0014) with a malicious payload.\n4. The script then invoked the \"New-Object\" cmdlet (E0015 and E0016) to create a new object with a malicious payload.\n5. The script then invoked the \"Set-StrictMode\" cmdlet (E0018) to set the strict mode to 2.0.\n6. The script then executed a series of commands (E0025-E0049) that loaded various DLLs and executed functions.\n7. The script then executed a series of commands (E0050-E0051) that accessed the Windows Service Trace Manager (WST) and the Windows Event Log.\n\nMITRE ATT&CK techniques:\n1. T1059.001: PowerShell is used for scripting and execution. (E0012-E0049)\n2. T1059.002: PowerShell is used for execution of malicious payloads. (E0012-E0049)\n3. T1059.003: PowerShell is used for loading of malicious DLLs. (E0025-E0049)\n4. T1071.001: Remote Services: Remote execution of PowerShell scripts. (E0050-E0051)\n5. T1060: File and Directory Discovery: Accessing the Windows Event Log and WST. (E0050-E0051)\n\nIndicators:\n1. Process names: PowerShell, notepad.exe\n2. File paths: C:\\Windows\\System32\\dns.exe, C:\\Windows\\System32\\wbem\\wmiprvse.exe, C:\\Windows\\System32\\svchost.exe\n3. Registry keys: HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM, HKLM\\SOFTWARE\\Microsoft\\Tracing\\notepad_RASAPI32\n4. IP addresses: 172.18.38.5, 172.18.39.5\n5. Hashes: Various hashes of the loaded DLLs\n\nRecommended checks:\n1. Review the PowerShell scripts executed on the affected hosts.\n2. Review the loaded DLLs and their hashes.\n3. Review the registry keys accessed by the malicious scripts.\n4. Review the Windows Event Log and WST for any suspicious activities.\n5. Run a full system scan to detect any malware.\n\nRules:\n1. Monitor for suspicious PowerShell scripts and execution. [E0012, E0040]\n2. Monitor for loading of malicious DLLs. [E0025-E0049]\n3. Monitor for remote execution of PowerShell scripts. [E0050-E0051]\n4. Monitor for access to Windows Event Log and WST. [E0050-E0051]\n5. Monitor for suspicious registry key access. [E0077, E0120]",
+ "input_tokens": 23698,
+ "output_tokens": 766,
+ "seconds": 44.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

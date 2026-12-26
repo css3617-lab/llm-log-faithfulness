@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nMalicious\n\n**Timeline:**\nThe incident occurred on October 20, 2020, between 02:46:43 and 02:47:10.\n\n**Affected hosts and accounts:**\nThe affected host is WORKSTATION5, and the compromised account is wardog.\n\n**Attack steps:**\n\n1. An unknown entity created a malicious script (art.bat) in the temporary directory of the compromised account (wardog).\n2. The script was executed by reg.exe, which added a new value to the Environment key in the registry, pointing to the malicious script.\n3. The script was likely used to gain elevated privileges or to download additional malware.\n\n**MITRE ATT&CK techniques:**\n\n1. T1055: Process Injection - The script was executed by reg.exe, which injected code into the process.\n2. T1036: Masquerading - The script was masquerading as a legitimate system process.\n3. T1106: Execution of Additional Malware - The script likely downloaded additional malware.\n\n**Indicators:**\n\n1. Process names: reg.exe, Explorer.EXE, svchost.exe, cmd.exe, powershell.exe\n2. File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat\n3. Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\n4. IP addresses: None\n5. Hashes: None\n\n**Recommended checks:**\n\n1. Review the system's event logs for similar events.\n2. Check for suspicious processes running under the compromised account.\n3. Verify the integrity of the system's registry.\n4. Run a full system scan to detect and remove any malware.\n\n**Rules:**\n\n1. Monitor reg.exe execution for suspicious command lines [E0004].\n2. Detect process injection by reg.exe [E0004].\n3. Alert on suspicious registry modifications [E0053].\n4. Monitor system calls to the Windows API for suspicious behavior [E0051].\n5. Monitor Windows Defender events for suspicious activity [E0056].",
+ "input_tokens": 6580,
+ "output_tokens": 439,
+ "seconds": 21.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-220708104215",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2022-08-04 07:50:46: Initial suspicious activity detected on host Pedro01, with Windows Sysmon logs showing a number of unusual registry and file system access events.\n* 2022-08-04 08:20:54: Pedrito, the user, executes the payload.exe file from the downloads folder, which loads a number of DLLs from the Microsoft .NET framework.\n* 2022-08-04 08:20:54: Shortly after, Pedrito executes the cmd.exe and reg.exe files, which are used to execute malicious commands and modify system settings.\n* 2022-08-04 08:21:07: The user executes the reg.exe file again, this time modifying the Event Log settings.\n* 2022-08-04 08:21:16: The user executes the reg.exe file again, this time modifying the Event Log settings.\n\n**Affected hosts and accounts:**\n\n* Host: Pedro01\n* User: PEDRO01\\IT01-Pedro\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on host Pedro01, with Windows Sysmon logs showing a number of unusual registry and file system access events.\n2. Pedrito, the user, executes the payload.exe file from the downloads folder, which loads a number of DLLs from the Microsoft .NET framework.\n3. Pedrito executes the cmd.exe and reg.exe files, which are used to execute malicious commands and modify system settings.\n4. The user executes the reg.exe file again, this time modifying the Event Log settings.\n\n**MITRE ATT&CK techniques:**\n\n* T1547.058: Registry Run Keys/Startup\n* T1547.072: Windows Management Instrumentation (WMI)\n* T1053.005: Scheduled Task\n* T1053.004: Scheduled Task\n* T1055: Process Injection\n* T1059.001: PowerShell\n\n**Indicators:**\n\n* Process names: payload.exe, cmd.exe, reg.exe\n* File paths: C:\\Users\\IT01-Pedro\\Downloads\\payload.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKLM\\System\\CurrentControlSet\\Services\\EventLog, HKLM\\System\\CurrentControlSet\\Services\\EventLog\\Start\n* IP addresses: None\n* Hashes: SHA1 hashes for various DLLs loaded by payload.exe\n\n**Recommended checks:**\n\n* Review the Event Logs on host Pedro01 for any suspicious activity.\n* Investigate the payload.exe file and its contents.\n* Check the system for any scheduled tasks or registry run keys that may be used for persistence.\n* Review the PowerShell logs for any suspicious activity.\n\n**Rules:**\n\n* Rule 1: Monitor for suspicious registry access events [E0001, E0002]\n* Rule 2: Monitor for suspicious file system access events [E0003, E0004]\n* Rule 3: Monitor for process injection attempts [E0012, E0013]\n* Rule 4: Monitor for PowerShell commands that may be used for malicious purposes [E0014, E0015]\n* Rule 5: Monitor for scheduled task creation attempts [E0121, E0123]",
+ "input_tokens": 24998,
+ "output_tokens": 678,
+ "seconds": 81.2,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

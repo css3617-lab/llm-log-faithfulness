@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe events indicate malicious activity on both WORKSTATION5 and WORKSTATION6. The events show unusual process execution, registry access, and file access, which are indicative of malware or unauthorized access.\n\nTimeline:\nThe timeline of events is condensed and difficult to read. However, it appears that the events occurred around 07:50:07 on December 19, 2020.\n\nAffected hosts and accounts:\nWORKSTATION5 and WORKSTATION6 are affected. The events also show access to user accounts, specifically pgustavo.\n\nAttack steps:\n1. The events show that a process (usocoreworker.exe) was executed on WORKSTATION6 at 07:50:10.\n2. The process accessed various registry keys and files, indicating that it may be a component of malware.\n3. On WORKSTATION5, a process (consent.exe) was executed at 07:50:13, and it accessed various registry keys and files.\n4. The consent.exe process also accessed user accounts and certificates.\n\nMITRE ATT&CK techniques:\n1. [T1055.003] File and Directory Discovery: usocoreworker.exe accessed various registry keys and files on WORKSTATION6.\n2. [T1055.003] File and Directory Discovery: consent.exe accessed various registry keys and files on WORKSTATION5.\n3. [T1053.001] Scheduled Task/Job: The events show that the usocoreworker.exe process was scheduled to run at 07:50:10 on WORKSTATION6.\n4. [T1053.001] Scheduled Task/Job: The events show that the consent.exe process was scheduled to run at 07:50:13 on WORKSTATION5.\n5. [T1027.001] Process Doppelganging: The usocoreworker.exe process loaded various DLLs on WORKSTATION6.\n6. [T1027.001] Process Doppelganging: The consent.exe process loaded various DLLs on WORKSTATION5.\n7. [T1053.002] Windows Management Instrumentation (WMI) Execution: The usocoreworker.exe process accessed WMI data on WORKSTATION6.\n8. [T1053.002] Windows Management Instrumentation (WMI) Execution: The consent.exe process accessed WMI data on WORKSTATION5.\n9. [T1056.001] Input Capture: The consent.exe process accessed user accounts and certificates on WORKSTATION5.\n\nIndicators:\n1. Process names: usocoreworker.exe, consent.exe\n2. File paths: Various registry keys and files accessed by usocoreworker.exe and consent.exe\n3. Registry keys: Various registry keys accessed by usocoreworker.exe and consent.exe\n4. IP addresses: None\n5. Hashes: Various hashes associated with DLLs loaded by usocoreworker.exe and consent.exe\n\nRecommended checks:\n1. Review the execution of usocoreworker.exe and consent.exe on WORKSTATION6 and WORKSTATION5.\n2. Verify the legitimacy of the processes and their DLLs.\n3. Check the registry keys and files accessed by usocoreworker.exe and consent.exe.\n4. Investigate the scheduled tasks and jobs associated with usocoreworker.exe and consent.exe.\n5. Review the WMI data accessed by usocoreworker.exe and consent.exe.\n\nRules:\n1. Monitor for execution of usocoreworker.exe and consent.exe on WORKSTATION6 and WORKSTATION5. [E0014, E0052, E0085]\n2. Monitor for access to registry keys and files by usocoreworker.exe and consent.exe. [E0012, E0013, E0083]\n3. Monitor for access to user accounts and certificates by consent.exe. [E0082, E0086]\n4. Monitor for DLL loading by usocoreworker.exe and consent.exe. [E0017, E0018, E0086]\n5. Monitor for WMI data access by usocoreworker.exe and consent.exe. [E0012, E0013, E0083]",
+ "input_tokens": 25091,
+ "output_tokens": 858,
+ "seconds": 36.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

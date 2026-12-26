@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 04:18:47 - Initial event log entry on MORDORDC.mordor.local (E0001)\n* 04:18:48 - PowerShell execution on WORKSTATION5.mordor.local (E0002, E0003)\n* 04:18:49 - System calls to dns.exe on MORDORDC.mordor.local (E0006, E0007)\n* 04:18:51 - System calls to svchost.exe on MORDORDC.mordor.local (E0023, E0024)\n* 04:19:00 - PowerShell execution on WORKSTATION5.mordor.local (E0058)\n* 04:19:01 - System calls to svchost.exe on WORKSTATION5.mordor.local (E0053, E0054)\n* 04:19:05 - PowerShell execution on WORKSTATION5.mordor.local (E0058, E0061, E0062)\n* 04:19:10 - System calls to svchost.exe on MORDORDC.mordor.local (E0075)\n* 04:19:25 - System calls to svchost.exe on MORDORDC.mordor.local (E0077, E0078)\n\n**Affected hosts and accounts:**\n\n* MORDORDC.mordor.local (NT AUTHORITY\\SYSTEM)\n* WORKSTATION5.mordor.local (MORDOR\\pgustavo)\n* WORKSTATION6.mordor.local (NT AUTHORITY\\NETWORK SERVICE)\n\n**Attack steps:**\n\n1. Initial execution of PowerShell on WORKSTATION5.mordor.local (E0002, E0003)\n2. System calls to dns.exe on MORDORDC.mordor.local (E0006, E0007)\n3. System calls to svchost.exe on MORDORDC.mordor.local (E0023, E0024)\n4. PowerShell execution on WORKSTATION5.mordor.local (E0058)\n5. System calls to svchost.exe on WORKSTATION5.mordor.local (E0053, E0054)\n6. PowerShell execution on WORKSTATION5.mordor.local (E0058, E0061, E0062)\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Child Job (E0003, E0004)\n* T1105: Remote File Copy (E0006, E0007)\n* T1037: Windows Service Execution (E0023, E0024)\n* T1056: Input Capture (E0058)\n* T1055: Process Injection (E0053, E0054)\n* T1105: Remote File Copy (E0075)\n\n**Indicators:**\n\n* Process names: powershell.exe, svchost.exe, dns.exe\n* File paths: C:\\Windows\\System32\\dns.exe, C:\\Windows\\System32\\svchost.exe\n* Registry keys: HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses: 172.18.38.5, 172.18.38.6\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review PowerShell execution on WORKSTATION5.mordor.local\n* Investigate system calls to dns.exe on MORDORDC.mordor.local\n* Analyze system calls to svchost.exe on MORDORDC.mordor.local and WORKSTATION5.mordor.local\n* Check for suspicious file and registry modifications\n\n**Rules:**\n\n* Monitor PowerShell execution on WORKSTATION5.mordor.local [E0002, E0003]\n* Detect system calls to dns.exe on MORDORDC.mordor.local [E0006, E0007]\n* Track system calls to svchost.exe on MORDORDC.mordor.local and WORKSTATION5.mordor.local [E0023, E0024, E0053, E0054]",
+ "input_tokens": 9295,
+ "output_tokens": 881,
+ "seconds": 221.8,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

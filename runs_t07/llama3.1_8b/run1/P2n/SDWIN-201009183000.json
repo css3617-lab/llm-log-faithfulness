@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: **malicious**\n\nTimeline:\n\n* 2020-10-09 22:30:01.973 - multiple events occur within a 1-second window, suggesting a coordinated attack.\n* 2020-10-09 22:30:02.003 - a series of registry key modifications occur, targeting the Microsoft Edge browser.\n\nAffected hosts and accounts:\n\n* WORKSTATION5.theshire.local and WORKSTATION6.theshire.local\n* The affected user account is wardog.\n\nAttack steps:\n\n1. Initial compromise: The attack begins with a series of registry key modifications targeting the Microsoft Edge browser.\n2. Malicious DLL loading: The attackers load malicious DLLs into the Microsoft Edge browser process.\n3. Data exfiltration: The attackers modify registry keys to enable data exfiltration.\n4. Persistence: The attackers modify registry keys to ensure persistence.\n\nMITRE ATT&CK techniques:\n\n* T1190: Exploit Local Vulnerability (not observed)\n* T1212: Exploitation of Protected System Components (not observed)\n* T1213: Accessing and Exfiltrating Data ( registry key modifications)\n* T1215: Data Tampering ( registry key modifications)\n* T1216: Data Encrypted (not observed)\n* T1217: Data Encrypted (not observed)\n* T1218: Data Encrypted (not observed)\n* T1219: Data Encrypted (not observed)\n* T1220: Data Encrypted (not observed)\n\nIndicators:\n\n* Process names: wlrmdr.exe, MicrosoftEdge.exe\n* File paths: C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe, C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy\\AC\\BackgroundTransferApi\\89d4f012-c778-4d57-9492-5ebb0f6e6c3c.up_meta_secure\n* Registry keys: HKU\\S-1-5-21-1966984447-233561266-573182232-500_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.microsoftedge_8wekyb3d8bbwe\\MicrosoftEdge\\ExtensionsStore\\datastore\\Config\\AutoFormFill_5ED10D46BD7E47DEB1F3685D2C0FCE08\n* IP addresses: not observed\n* Hashes: not observed\n\nRecommended checks:\n\n* Review the registry key modifications for WORKSTATION5.theshire.local and WORKSTATION6.theshire.local.\n* Investigate the Microsoft Edge browser process on WORKSTATION5.theshire.local and WORKSTATION6.theshire.local.\n* Review the system logs for any suspicious activity.\n\nRules:\n\n* Monitor for registry key modifications targeting the Microsoft Edge browser [E0014, E0015, E0016].\n* Monitor for malicious DLL loading into the Microsoft Edge browser process [E0012, E0019].\n* Monitor for data exfiltration attempts [E0093, E0098].",
+ "input_tokens": 23109,
+ "output_tokens": 655,
+ "seconds": 49.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-04 07:06:21: Initial suspicious activity on WORKSTATION5\n* 2020-09-04 07:06:22: Multiple suspicious activities on MORDORDC\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* Multiple users (NT AUTHORITY\\SYSTEM, MORDORDC$, etc.)\n\n**Attack steps:**\n\n1. Initial suspicious activity on WORKSTATION5:\n\t* PowerShell commands were executed (E0001-E0005) to set up a PowerShell session and execute a command (E0005).\n2. Malicious activity on MORDORDC:\n\t* WMI (Windows Management Instrumentation) was used to enumerate and modify registry keys (E0067-E0079).\n\t* PowerShell commands were executed (E0107-E0158) to import modules, execute scripts, and perform various tasks.\n\n**MITRE ATT&CK techniques:**\n\n* T1210 - Exploitation of Remote Services (E0065)\n* T1552 - Unsecured Credentials (E0088)\n* T1082 - System Information Discovery (E0067-E0079)\n* T1053 - Scheduled Task/Job (E0107-E0158)\n* T1106 - Executing a Binary (E0065)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, WmiPrvSE.exe\n* File paths: C:\\Program Files\\WindowsPowerShell\\Modules\\xActiveDirectory\\DscResources\\MSFT_xADDomain\\MSFT_xADDomain.psm1, C:\\Program Files\\WindowsPowerShell\\Modules\\xNetworking\\DscResources\\MSFT_xDNSServerAddress\\MSFT_xDNSServerAddress.psm1\n* Registry keys: HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Debug, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates\n* IP addresses: Not observed\n* Hashes: Not observed\n\n**Recommended checks:**\n\n* Review PowerShell execution history on WORKSTATION5 and MORDORDC.\n* Investigate WMI activity on MORDORDC.\n* Check for suspicious registry key modifications.\n* Review system information and configuration on MORDORDC.\n\n**Rules:**\n\n* Monitor PowerShell execution on WORKSTATION5 and MORDORDC [E0001-E0005, E0107-E0158].\n* Monitor WMI activity on MORDORDC [E0067-E0079].\n* Monitor registry key modifications [E0088].\n* Monitor system information and configuration on MORDORDC [E0065].",
+ "input_tokens": 22642,
+ "output_tokens": 567,
+ "seconds": 34.1,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

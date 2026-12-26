@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806030120",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "Verdict: \nThe incident appears to be malicious, as it involves the execution of PowerShell scripts that attempt to install and configure Windows features, as well as modify system settings. The scripts also attempt to access and modify sensitive system certificates and trusted people certificates.\n\nTimeline:\nThe incident occurred on 2020-08-06 at 07:01:21.407, with multiple events occurring in rapid succession.\n\nAffected hosts and accounts:\nThe affected hosts are MORDORDC and WORKSTATION5, both of which are part of the theeshire.local domain. The affected accounts are sbeavers and MORDORDC$.\n\nAttack steps:\n1. The incident begins with a series of PowerShell scripts being executed, which attempt to install and configure Windows features.\n2. The scripts also attempt to access and modify sensitive system certificates and trusted people certificates.\n3. The scripts modify system settings, including the Windows PowerShell configuration.\n4. The scripts also attempt to access and modify system files, including the DSCStatusHistory.mof file.\n\nMITRE ATT&CK techniques:\n1. T1055: Command and Control (C2) - The PowerShell scripts are used to execute malicious commands and retrieve data.\n2. T1056: Input Validation - The scripts attempt to validate user input to ensure it is valid.\n3. T1057: Data Staged - The scripts stage data in the C:\\Windows\\Temp directory.\n4. T1058: Privilege Escalation - The scripts attempt to escalate privileges by modifying system settings and accessing sensitive system certificates.\n5. T1069: System Discovery - The scripts attempt to discover system settings and configuration.\n\nIndicators:\n1. Process names: PowerShell.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe\n2. File paths: C:\\Windows\\Temp, C:\\Windows\\System32\\wbem\n3. Registry keys: HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA, HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\n4. IP addresses: None\n5. Hashes: None\n\nRecommended checks:\n1. Verify the integrity of the system and ensure that no malicious scripts are running.\n2. Review the system configuration and ensure that sensitive system certificates and trusted people certificates are not being accessed or modified.\n3. Run a full system scan to detect and remove any malware.\n4. Implement security measures to prevent similar incidents in the future, such as configuring PowerShell to run in a restricted mode.\n\nRules:\n1. Monitor for PowerShell.exe and C:\\windows\\system32\\wbem\\wmiprvse.exe processes running on the system. [E0001, E0022]\n2. Monitor for file creation in the C:\\Windows\\Temp directory. [E0022]\n3. Monitor for registry key modifications in HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA and HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT. [E0085, E0086]\n4. Monitor for system configuration changes, including modifications to system settings and sensitive system certificates. [E0085, E0086]",
+ "input_tokens": 22637,
+ "output_tokens": 627,
+ "seconds": 61.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

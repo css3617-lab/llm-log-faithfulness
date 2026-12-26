@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict: Malicious**\n\nThe observed activity on WORKSTATION5 appears to be malicious, as it involves the execution of an unknown executable (Outflank-Dumpert.exe) and various system calls that suggest an attempt to exploit the system.\n\n**Timeline:**\n\nThe malicious activity started on 2020-10-19 at 02:56:05.985, with the execution of Outflank-Dumpert.exe. The subsequent events suggest that the malware attempted to interact with various system components, including lsass.exe, cmd.exe, and svchost.exe.\n\n**Affected hosts and accounts:**\n\n* HOST: WORKSTATION5\n* ACCOUNT: wardog\n\n**Attack steps:**\n\n1. Execution of Outflank-Dumpert.exe (E0011)\n2. Interactions with system components, including lsass.exe, cmd.exe, and svchost.exe (E0014-E0043)\n3. Attempt to dump system information (E0055)\n4. Attempt to create a prefetch file (E0059)\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploitation of Protected System Components (E0014-E0043)\n* T1055: Process Injection (E0041-E0042)\n* T1053: Scheduled Task/Job (not observed)\n* T1055: Process Injection (E0054)\n* T1208: File and Directory Discovery (E0059)\n\n**Indicators:**\n\n* Process names:\n\t+ Outflank-Dumpert.exe\n\t+ lsass.exe\n\t+ cmd.exe\n\t+ svchost.exe\n* File paths:\n\t+ C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe\n\t+ C:\\Windows\\System32\\lsass.exe\n\t+ C:\\Windows\\System32\\cmd.exe\n\t+ C:\\Windows\\System32\\svchost.exe\n* Registry keys:\n\t+ \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa\n* IP addresses:\n\t+ Not observed\n* Hashes:\n\t+ Outflank-Dumpert.exe (SHA1: 98B13ABB701577AC88E360D702BB89160B50E378)\n\n**Recommended checks:**\n\n* Verify the integrity of the system components, including lsass.exe and cmd.exe\n* Review the system logs for any further suspicious activity\n* Run a full system scan to detect and remove any malware\n* Update the system and its components to the latest versions\n\n**Rules:**\n\n* Alert on execution of unknown executables [E0011]\n* Alert on interactions with system components [E0014-E0043]\n* Alert on attempt to dump system information [E0055]\n* Alert on attempt to create a prefetch file [E0059]",
+ "input_tokens": 7801,
+ "output_tokens": 579,
+ "seconds": 19.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

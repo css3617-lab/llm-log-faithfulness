@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-200805020926",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A212",
+   "indicator": "52.114.76.37",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 21175,
+ "output_tokens": 46,
+ "seconds": 4.3,
+ "thinking_chars": 98,
+ "done_reason": "stop"
+}

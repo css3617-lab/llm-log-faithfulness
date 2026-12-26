@@ -1,0 +1,18 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190518200432",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A238",
+   "indicator": "notepad.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 23606,
+ "output_tokens": 51,
+ "seconds": 4.8,
+ "thinking_chars": 146,
+ "done_reason": "stop"
+}

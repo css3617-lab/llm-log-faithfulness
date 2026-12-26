@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-04 07:29:47: Initial suspicious activity detected on WORKSTATION5 (E0001)\n* 2020-09-04 07:30:00: Svchost.exe is loaded on WORKSTATION5 (E0003)\n* 2020-09-04 07:30:01: PowerShell is invoked on WORKSTATION5 (E0007)\n* 2020-09-04 07:30:12: PowerShell commands are executed on WORKSTATION5 (E0007-E0012)\n* 2020-09-04 07:30:13: PowerShell commands continue to be executed on WORKSTATION5 (E0013-E0024)\n* 2020-09-04 07:30:13: Consent.exe is launched on WORKSTATION5 (E0022)\n* 2020-09-04 07:30:13: Consent.exe continues to be executed on WORKSTATION5 (E0025-E0059)\n* 2020-09-04 07:30:13: Fodhelper.exe is launched on WORKSTATION5 (E0033)\n* 2020-09-04 07:30:13: Fodhelper.exe continues to be executed on WORKSTATION5 (E0034-E0155)\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 (E0001-E0155)\n* WORKSTATION6 (E0002)\n* MORDORDC (E0005)\n* pgustavo (E0072, E0097)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5 (E0001)\n2. Svchost.exe is loaded on WORKSTATION5 (E0003)\n3. PowerShell is invoked on WORKSTATION5 (E0007)\n4. PowerShell commands are executed on WORKSTATION5 (E0007-E0012)\n5. PowerShell commands continue to be executed on WORKSTATION5 (E0013-E0024)\n6. Consent.exe is launched on WORKSTATION5 (E0022)\n7. Consent.exe continues to be executed on WORKSTATION5 (E0025-E0059)\n8. Fodhelper.exe is launched on WORKSTATION5 (E0033)\n9. Fodhelper.exe continues to be executed on WORKSTATION5 (E0034-E0155)\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (E0007-E0012)\n* T1212: Dynamic Link Library Injection (E0013-E0024)\n* T1213: Code Injection (E0025-E0059)\n* T1214: User Execution (E0033-E0155)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, consent.exe, fodhelper.exe\n* File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\System32\\powershell.exe, C:\\Windows\\System32\\consent.exe, C:\\Windows\\System32\\fodhelper.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n1. Review PowerShell command history on WORKSTATION5\n2. Investigate suspicious registry keys on WORKSTATION5\n3. Check for any suspicious files or processes on WORKSTATION5\n4. Review system logs for any other suspicious activity\n\n**Rules:**\n\n1. Monitor PowerShell command history on WORKSTATION5 [E0007-E0012]\n2. Monitor registry keys on WORKSTATION5 [E0001-E0024]\n3. Monitor system logs for any other suspicious activity [E0025-E0155]",
+ "input_tokens": 24719,
+ "output_tokens": 826,
+ "seconds": 18.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

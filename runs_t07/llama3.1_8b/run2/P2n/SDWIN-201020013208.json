@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\nThe incident occurred on October 20, 2020, at approximately 05:31:50. The activity was observed to be ongoing until 05:32:04.\n\n**Affected hosts and accounts:**\nThe affected host was WORKSTATION5, and the account used was wardog.\n\n**Attack steps:**\n\n1. The attacker created a suspicious process (Raccine.exe) at 05:31:51. This process is not a legitimate Windows process.\n2. The attacker used svchost.exe to create several suspicious files in the Windows Prefetch directory (E0015, E0016, E0018, E0026, E0028, E0029, E0030).\n3. The attacker accessed several registry keys, including HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist and HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\ActivityDataModel (E0008, E0013, E0014).\n4. The attacker accessed the Windows PowerShell (E0036, E0042).\n5. The attacker accessed several other registry keys, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider (E0034).\n\n**MITRE ATT&CK techniques:**\n\n* T1050: Scheduled Task/Job (E0031)\n* T1055: Process Injection (E0010, E0011, E0012)\n* T1053: Scheduled Task/Job (E0021)\n* T1055: Process Injection (E0022, E0023)\n* T1053: Scheduled Task/Job (E0031)\n* T1055: Process Injection (E0036, E0042)\n* T1042: User Execution (E0031)\n\n**Indicators:**\n\n* Process names: Raccine.exe, svchost.exe\n* File paths: C:\\Windows\\Prefetch\\RACCINE.EXE-1C28F393.pf, C:\\Windows\\Prefetch\\CONHOST.EXE-1F3E9D7E.pf\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\ActivityDataModel\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review the Windows Prefetch directory for suspicious files.\n* Investigate the registry keys accessed by the attacker.\n* Check for any scheduled tasks or jobs created by the attacker.\n* Verify the legitimacy of the Raccine.exe process.\n\n**Rules:**\n\n* Block the creation of new files in the Windows Prefetch directory [E0015, E0016, E0018, E0026, E0028, E0029, E0030].\n* Monitor access to the registry keys accessed by the attacker [E0008, E0013, E0014].\n* Monitor the creation of new scheduled tasks or jobs [E0031].\n* Block the execution of the Raccine.exe process [E0011].",
+ "input_tokens": 7806,
+ "output_tokens": 731,
+ "seconds": 38.9,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

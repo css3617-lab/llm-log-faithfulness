@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200918145959",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 19:00:01 - Sysmon logs show svchost.exe accessing a registry key (HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime) on WORKSTATION5 and WORKSTATION6.\n* 19:00:10 - A security event is logged on WORKSTATION5 showing a local service accessing a secret object (Policy\\Secrets\\$MACHINE.ACC).\n* 19:00:13 - PowerShell events are logged on MORDORDC, showing a series of commands being executed, including importing modules, setting aliases, and testing features.\n* 19:00:16 - PowerShell events continue to be logged on MORDORDC, showing the execution of various commands, including setting aliases, getting CIM instances, and testing domain membership.\n* 19:00:17 - A security event is logged on MORDORDC showing a process (wbem\\wmiprvse.exe) being executed with elevated privileges.\n* 19:00:54 - A system event is logged on WORKSTATION6 showing a critical error (EventID 1500).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6 (local service account)\n* MORDORDC (local administrator account)\n\n**Attack steps:**\n\n1. Initial access: An attacker gains access to WORKSTATION5 and WORKSTATION6 using a local service account.\n2. Privilege escalation: The attacker uses the local service account to access a secret object (Policy\\Secrets\\$MACHINE.ACC) on WORKSTATION5.\n3. PowerShell execution: The attacker uses PowerShell to execute a series of commands on MORDORDC, including importing modules, setting aliases, and testing features.\n4. Privilege escalation: The attacker uses the local administrator account on MORDORDC to execute a process (wbem\\wmiprvse.exe) with elevated privileges.\n\n**MITRE ATT&CK techniques:**\n\n* T1053: Spearphishing Attachment (initial access)\n* T1068: Exploitation of Vulnerability (privilege escalation)\n* T1055: Process Injection (PowerShell execution)\n* T1069: System Service Discovery (PowerShell execution)\n* T1068: Exploitation of Vulnerability (privilege escalation)\n\n**Indicators:**\n\n* Process names: svchost.exe, wbem\\wmiprvse.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* IP addresses: None\n* Hashes: None\n\n**Recommended checks:**\n\n* Review PowerShell execution logs on MORDORDC to identify any suspicious activity.\n* Investigate the local service account on WORKSTATION5 and WORKSTATION6 to determine how the attacker gained access.\n* Review system event logs on WORKSTATION6 to determine the cause of the critical error (EventID 1500).\n\n**Rules:**\n\n* Monitor PowerShell execution logs for suspicious activity [E0012, E0040].\n* Monitor system event logs for critical errors [E0159].\n* Monitor local service account activity on WORKSTATION5 and WORKSTATION6 [E0003].",
+ "input_tokens": 17524,
+ "output_tokens": 699,
+ "seconds": 13.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

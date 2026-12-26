@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518202151",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 14:32:29: First event indicating a potential security incident on WORKSTATION5.\n* 14:32:31: DNS traffic from MORDORDC to 172.18.38.5, which is a suspicious activity.\n* 14:32:38: Another event on WORKSTATION6, which is likely related to the same incident.\n* 14:32:39: PowerShell commands are executed on WORKSTATION5, which is a red flag.\n* 14:32:41: System calls are made to MemCompression, which is a suspicious activity.\n* 14:32:45: Multiple events on WORKSTATION5 indicate a potential malware infection.\n* 14:32:46: PowerShell commands are executed on WORKSTATION5, which is a red flag.\n* 14:32:47: Multiple events on WORKSTATION5 and MORDORDC indicate a potential malware infection.\n* 14:32:48: PowerShell commands are executed on WORKSTATION5, which is a red flag.\n* 14:32:49: Multiple events on WORKSTATION5 indicate a potential malware infection.\n* 14:33:01: A suspicious event on WORKSTATION5 indicates a potential malware infection.\n* 14:33:22: DNS traffic from MORDORDC to 172.18.38.5, which is a suspicious activity.\n* 14:33:24: Multiple events on MORDORDC indicate a potential malware infection.\n* 14:33:28: Multiple events on WORKSTATION5 indicate a potential malware infection.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* MORDORDC\n* pgustavo (user account)\n\n**Attack steps:**\n\n1. Initial compromise: The attacker likely exploited a vulnerability in the system to gain access to WORKSTATION5.\n2. PowerShell commands: The attacker executed PowerShell commands on WORKSTATION5 to gain elevated privileges.\n3. System calls: The attacker made system calls to MemCompression, which is a suspicious activity.\n4. Malware infection: The attacker likely infected WORKSTATION5 with malware, which is indicated by multiple events on the system.\n5. DNS traffic: The attacker sent DNS traffic from MORDORDC to 172.18.38.5, which is a suspicious activity.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection (multiple events on WORKSTATION5)\n* T1053: Scheduled Task/Job (multiple events on WORKSTATION5)\n* T1056: Input Capture (multiple events on WORKSTATION5)\n* T1057: Data Staged (multiple events on WORKSTATION5)\n* T1058: Privilege Escalation (multiple events on WORKSTATION5)\n* T1041: Network Device Monitoring (multiple events on MORDORDC)\n* T1042: User Execution (multiple events on WORKSTATION5)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, audiodg.exe\n* File paths: C:\\windows\\system32\\svchost.exe, C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\n* IP addresses: 172.18.38.5\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n1. Review the system logs for any suspicious activity.\n2. Run a full system scan to detect and remove malware.\n3. Update the system and applications to the latest versions.\n4. Review the network traffic for any suspicious activity.\n5. Check the system for any unauthorized changes.",
+ "input_tokens": 23437,
+ "output_tokens": 790,
+ "seconds": 17.4,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

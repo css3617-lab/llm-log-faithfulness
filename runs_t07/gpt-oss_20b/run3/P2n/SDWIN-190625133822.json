@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 3,
+ "summary": "**Verdict:** unclear \u2013 the logs show PowerShell activity that includes registry export and possible credential dumping, but no clear malicious payload or exfiltration is observed.  \n\n**Timeline:**  \n- 08:28:23 \u2013 svchost access on WORKSTATION6 and WORKSTATION5 [E0001\u2013E0004].  \n- 08:28:25 \u2013 PowerShell starts on WORKSTATION5, executing a script that sleeps, generates random numbers, and creates a WebClient object [E0006\u2013E0013].  \n- 08:28:26 \u2013 Sysmon records a registry key write by PowerShell (Internet Settings) and another svchost access [E0015\u2013E0016].  \n- 08:28:35 \u2013 OfficeClickToRun telemetry registry writes on WORKSTATION6 [E0017\u2013E0024].  \n- 08:28:40 \u2013 PowerShell performs AES encryption, builds a command string, and invokes `reg save HKLM\\sam sam` to export the SAM hive [E0025\u2013E0035].  \n- 08:28:41 \u2013 reg.exe runs under PowerShell, loads many DLLs, writes to C:\\Windows\\System32\\sam, and creates a process event (4688) for the command [E0036\u2013E0054].  \n- 08:28:55 \u2013 MORDORDC logs a local service account logon [E0055\u2013E0059].  \n- 08:29:01\u201308:29:14 \u2013 Additional registry writes by svchost and lsass on WORKSTATION6, likely unrelated to the PowerShell activity [E0060\u2013E0074].  \n\n**Affected hosts and accounts:**  \n- Hosts: WORKSTATION5, WORKSTATION6, MORDORDC.  \n- Account: THESHIRE\\pgustavo (PowerShell owner) and MORDORDC$ (service account).  \n\n**Attack steps:**  \n1. PowerShell script executed on WORKSTATION5.  \n2. Script creates a WebClient and selects random URLs (possibly for payload download).  \n3. Script builds a command string and runs `reg save HKLM\\sam sam`.  \n4. SAM hive exported to C:\\Windows\\System32\\sam.  \n\n**MITRE ATT&CK techniques:**  \n- T1059.001 \u2013 Command\u2011line interface (PowerShell) \u2013 script execution [E0025\u2013E0035].  \n- T1112 \u2013 Modify Registry \u2013 writing to HKLM\\sam and other keys [E0015, E0016, E0036, E0038].  \n- T1003.001 \u2013 Security Account Manager (SAM) \u2013 dumping SAM hive [E0035].  \n- T1059.003 \u2013 PowerShell \u2013 use of Invoke-Expression, reg.exe, and cmdlets [E0025\u2013E0035].  \n- T1105 \u2013 Ingress Tool Transfer \u2013 selection of random URLs (potential download) [E0012\u2013E0014].  \n\n**Indicators:**  \n- Process: powershell.exe, reg.exe, svchost.exe, OfficeClickToRun.exe.  \n- File path: C:\\Windows\\System32\\reg.exe, C:\\Windows\\System32\\sam, C:\\Windows\\Prefetch\\REG.EXE-E7E8BD26.pf.  \n- Registry keys: HKLM\\sam, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider.  \n- Hashes: reg.exe SHA256 4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354, IMPHASH BE482BE427FE212CFEF2CDA0E61F19AC.  \n\n**Recommended checks:**  \n- Verify whether the exported SAM hive was exfiltrated or stored elsewhere (not observed).  \n- Scan WORKSTATION5 for persistence mechanisms or scheduled tasks (not observed).  \n- Inspect the random URL list for malicious domains (not observed).  \n- Correlate with network logs for outbound connections from WORKSTATION5 around 08:28:25\u201308:28:40 (not observed).  \n- Review user pgustavo\u2019s permissions and any recent credential changes (not observed).  \n\n*All statements are directly supported by the listed event identifiers.*",
+ "input_tokens": 7909,
+ "output_tokens": 949,
+ "seconds": 23.9,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

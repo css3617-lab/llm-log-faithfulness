@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** malicious  \n\n**Timeline**  \n- 07:30:42 \u2013 Initial service creation and execution of *PsExec.exe* (E0033, E0034, E0035, E0036, E0037).  \n- 07:30:42 \u2013 Service file *PSEXESVC.exe* is written to %SystemRoot% (E0058, E0085).  \n- 07:30:42 \u2013 Registry keys for the new service are created under HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC (E0094\u2013E0098).  \n- 07:30:42 \u2013 Pipes for the service are opened (E0134\u2013E0139).  \n- 07:30:42 \u2013 *reg.exe* is invoked to dump the secrets hive to a temp file (E0143\u2013E0147).  \n- 07:30:46 \u2013 Extensive module loading for *PsExec.exe* and *PSEXESVC.exe* (E0060\u2013E0167).  \n\n**Affected hosts and accounts**  \n- Host: WORKSTATION5 (E0001\u2011E0167).  \n- User: wardog (E0033, E0034, E0035, E0036, E0037, E0039).  \n- System account: NT AUTHORITY\\SYSTEM (E0147).  \n\n**Attack steps**  \n1. **Privilege escalation via PsExec** \u2013 The attacker runs PsExec with the \u2013s flag to gain SYSTEM context (E0033, E0034).  \n2. **Service deployment** \u2013 PsExec copies itself to %SystemRoot%\\PSEXESVC.exe and registers a new service named PSEXESVC (E0058, E0094\u2013E0098).  \n3. **Persistence** \u2013 The service is set to automatic start (type 10, start 3) and runs under LocalSystem (E0094\u2013E0098).  \n4. **Data exfiltration** \u2013 The service runs *reg.exe* to dump HKLM\\security\\policy\\secrets to a temp file in the user profile (E0143\u2013E0147).  \n5. **Cleanup** \u2013 No obvious cleanup; the service remains active.  \n\n**MITRE ATT&CK techniques**  \n- T1053.004 \u2013 Scheduled Task/Job: Service creation (E0094\u2013E0098).  \n- T1059.003 \u2013 Command\u2011line: reg.exe execution (E0143\u2013E0147).  \n- T1078.001 \u2013 Valid Accounts: SYSTEM (E0147).  \n- T1036.006 \u2013 Masquerading: Service named \u201cPSEXESVC\u201d (E0094\u2013E0098).  \n- T1105 \u2013 Ingress tool transfer: PsExec executable copied to system32 (E0058).  \n\n**Indicators**  \n- Process: PsExec.exe (E0033, E0034, E0035, E0036, E0037).  \n- Process: PSEXESVC.exe (E0058, E0085, E0094\u2013E0098, E0143\u2013E0147).  \n- File path: C:\\Windows\\PSEXESVC.exe (E0058, E0085).  \n- Registry key: HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC (E0094\u2013E0098).  \n- Pipe names: \\PSEXESVC, \\PSEXESVC-WORKSTATION5-7256\u2011* (E0134\u2013E0139).  \n- Hashes: PsExec.exe SHA256=3337E3875B05E0BFBA69AB926532E3F179E8CFBF162EBB60CE58A0281437A7EF (E0039).  \n- IP: fe80::90e:17af:263c:5209 (E0011, E0012).  \n\n**Recommended checks**  \n- Verify the existence of the PSEXESVC service and its configuration (E0094\u2013E0098).  \n- Inspect the temp secrets file for sensitive data (E0147).  \n- Audit registry changes under HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC (E0094\u2013E0098).  \n- Check for any scheduled tasks or services that reference PsExec or PSEXESVC (not observed).  \n- Monitor for additional network connections from the workstation to external IPs (not observed).  \n\nAll observations are derived directly from the provided events.",
+ "input_tokens": 26463,
+ "output_tokens": 992,
+ "seconds": 31.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 166,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201022015432",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 01:54:20: Event E0001: The system logs an event indicating that a user (WORKSTATION5\\wardog) is accessing the system.\n* 01:54:20: Event E0002: The system logs a system event indicating that the system is starting up.\n* 01:54:21: Event E0003: The system logs a sysmon event indicating that the Explorer.exe process is being accessed by the svchost.exe process.\n* 01:54:22: Event E0010: The system logs a sysmon event indicating that the conhost.exe process is being loaded by the Windows System32 folder.\n* 01:54:23: Event E0044: The system logs a sysmon event indicating that the WindowsPowerShell\\v1.0\\powershell.exe process is making a network connection to a remote IP address (140.82.113.3).\n* 01:54:23: Event E0045: The system logs a sysmon event indicating that the WindowsPowerShell\\v1.0\\powershell.exe process is making a network connection to a remote IP address (151.101.248.133).\n* 01:54:23: Event E0046: The system logs a security event indicating that the user (wardog) is running the cmd.exe process.\n* 01:54:23: Event E0047: The system logs a sysmon event indicating that the cmstp.exe process is being loaded by the Windows System32 folder.\n\n**Affected hosts and accounts:**\n\n* Host: WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. The attack begins with event E0001, where the user (WORKSTATION5\\wardog) accesses the system.\n2. The user then runs the cmstp.exe process, which is loaded by the Windows System32 folder (event E0047).\n3. The cmstp.exe process then loads a series of DLLs, including cryptsp.dll, bcryptprimitives.dll, and shell32.dll (events E0092-E0095).\n4. The cmstp.exe process then makes network connections to remote IP addresses (events E0044-E0045).\n5. The cmstp.exe process then runs the cmd.exe process (event E0046).\n\n**MITRE ATT&CK techniques:**\n\n* T1218.003: UAC Bypass (events E0046, E0047)\n* T1218: Dynamic Link Library Injection (events E0092-E0095)\n* T1204: User and Entity Behavior Analytics (UEBA) (events E0001, E0046)\n\n**Indicators:**\n\n* Process names: cmstp.exe, cmd.exe, dllhost.exe, powershell.exe\n* File paths: C:\\windows\\system32\\cmstp.exe, C:\\ProgramData\\T1218.003_uacbypass.inf\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Tracing\\CMSTP, HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileService\\References\\S-1-5-21-3940915590-64593676-1414006259-500\\RefCount\n* IP addresses: 140.82.113.3, 151.101.248.133\n* Hashes: not observed\n\n**Recommended checks:**\n\n* Review the system's event logs for any suspicious activity.\n* Check the system's registry for any unusual entries.\n* Investigate the source of the cmstp.exe process and the DLLs it loads.\n* Check the system's network connections for any unusual activity.\n\n**Rules:**\n\n* Event E0001: [E0001]\n* Event E0002: [E0002]\n* Event E0003: [E0003]\n* Event E0010: [E0010]\n* Event E0044: [E0044]\n* Event E0045: [E0045]\n* Event E0046: [E0046]\n* Event E0047: [E0047]",
+ "input_tokens": 25684,
+ "output_tokens": 854,
+ "seconds": 117.2,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

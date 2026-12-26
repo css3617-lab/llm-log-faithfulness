@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:56:05: Multiple events related to Sysmon logon events (E0013-E0024) occur.\n* 02:56:06: Sysmon logon events continue to occur (E0015-E0022).\n* 02:56:07: Sysmon logon events (E0021-E0024) continue to occur.\n* 02:56:11: Sysmon logon events (E0025-E0032) continue to occur.\n* 02:56:14: Multiple events related to Outflank-Dumpert.exe (E0033-E0063) occur.\n\n**Affected hosts and accounts:**\n\n* Hostname: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n\n1. Initial access: The attacker used a malicious executable (Outflank-Dumpert.exe) to gain access to the system.\n2. Privilege escalation: The attacker used multiple Sysmon logon events to escalate privileges and gain access to sensitive areas of the system.\n3. Lateral movement: The attacker used the malicious executable to move laterally within the system.\n\n**MITRE ATT&CK techniques:**\n\n1. Initial Access: T1135 (Defense Evasion) - The attacker used a malicious executable to gain access to the system.\n2. Privilege Escalation: T1055 (Process Injection) - The attacker used multiple Sysmon logon events to inject malicious code into processes.\n3. Lateral Movement: T1071 (Indicator Manipulation) - The attacker used the malicious executable to manipulate system indicators.\n\n**Indicators:**\n\n* Process names: Outflank-Dumpert.exe, lsass.exe, cmd.exe, conhost.exe\n* File paths: C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe, C:\\Windows\\System32\\lsass.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\n* IP addresses: Not observed\n* Hashes: SHA1, MD5, SHA256, IMPHASH (various)\n\n**Recommended checks:**\n\n1. Review Sysmon logs for similar events.\n2. Investigate the source of the malicious executable.\n3. Check for any other indicators of compromise (IOCs) related to the attacker's activity.\n\n**Rules:**\n\n1. Monitor for Sysmon logon events with multiple instances (E0013-E0024) [E0013, E0014, E0015, E0016, E0017, E0018, E0019, E0020, E0021, E0022].\n2. Monitor for Sysmon logon events with high privilege access (E0021-E0024) [E0021, E0022, E0023, E0024].\n3. Monitor for execution of Outflank-Dumpert.exe (E0033-E0063) [E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054, E0055, E0056, E0057, E0058, E0059, E0060, E0061, E0062, E0063].",
+ "input_tokens": 7801,
+ "output_tokens": 762,
+ "seconds": 19.5,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

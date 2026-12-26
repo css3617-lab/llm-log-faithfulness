@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-20 16:16:10: Initial suspicious activity detected on WORKSTATION6.theshire.local, with RuntimeBroker.exe and svchost.exe processes being launched.\n* 2020-09-20 16:16:24: OfficeC2RClient.exe is launched, and multiple DLLs are loaded, including crypt32.dll, wintrust.dll, and bcrypt.dll.\n* 2020-09-20 16:16:39: OfficeC2RClient.exe continues to load additional DLLs, including crypt32.dll, wintrust.dll, and bcrypt.dll.\n* 2020-09-20 16:16:43: A login attempt is made on MORDORDC.theshire.local, with the username MORDORDC$.\n* 2020-09-20 16:16:45: OfficeC2RClient.exe creates a log file in the Windows Temp directory.\n* 2020-09-20 16:16:50: OfficeC2RClient.exe continues to load additional DLLs, including winhttp.dll and mswsock.dll.\n* 2020-09-20 16:16:54: OfficeC2RClient.exe is terminated.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local (login attempt)\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION6.theshire.local, with RuntimeBroker.exe and svchost.exe processes being launched.\n2. OfficeC2RClient.exe is launched, and multiple DLLs are loaded, including crypt32.dll, wintrust.dll, and bcrypt.dll.\n3. OfficeC2RClient.exe continues to load additional DLLs, including crypt32.dll, wintrust.dll, and bcrypt.dll.\n4. A login attempt is made on MORDORDC.theshire.local, with the username MORDORDC$.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (loading of DLLs)\n* T1212: Dynamic Link Library Injection (loading of DLLs)\n* T1213: Code Injection (loading of DLLs)\n* T1214: User and Entity Behavior Analytics (UEBA) (login attempt on MORDORDC.theshire.local)\n\n**Indicators:**\n\n* Process names: RuntimeBroker.exe, svchost.exe, OfficeC2RClient.exe\n* File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\ServiceInstances\n* IP addresses: 172.18.38.5 (login attempt on MORDORDC.theshire.local)\n* Hashes: SHA1 hashes of loaded DLLs\n\n**Recommended checks:**\n\n* Review the login attempt on MORDORDC.theshire.local to determine the source of the login attempt.\n* Investigate the loaded DLLs and their hashes to determine if they are legitimate or malicious.\n* Review the system configuration to determine if any changes were made to the system during the attack.\n* Run a full system scan to detect any malware or other malicious activity.",
+ "input_tokens": 23504,
+ "output_tokens": 687,
+ "seconds": 16.0,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

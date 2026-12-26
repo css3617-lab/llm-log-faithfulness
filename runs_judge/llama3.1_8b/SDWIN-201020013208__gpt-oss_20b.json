@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-201020013208",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A008",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A013",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A273",
+   "indicator": "HKLM\\\u2026\\Terminal",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: UNSUPPORTED",
+ "input_tokens": 7737,
+ "output_tokens": 15,
+ "seconds": 2.1,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

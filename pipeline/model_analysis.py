@@ -23,7 +23,7 @@ def make_norm(hyphens=True, aliases=True):
         if aliases:
             for rx, rep in M.ALIASES:
                 s = rx.sub(lambda _m, rep=rep: rep, s)
-        return s.replace("\\\\", "\\").rstrip(".:)`'\"*\\")
+        return s.replace("\\\\", "\\").rstrip(".:)`'\"*\\\u201c\u201d\u2018\u2019")
     return f
 
 

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-28 07:19:03: Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malware activity.\n* 2020-10-28 07:19:09: PowerShell.exe is launched, and multiple events indicate that it is accessing and modifying system certificates, registry keys, and other sensitive areas.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* User: wardog\n\n**Attack steps:**\n\n1. Initial suspicious activity detected on WORKSTATION5, with multiple events indicating potential malware activity.\n2. PowerShell.exe is launched, and multiple events indicate that it is accessing and modifying system certificates, registry keys, and other sensitive areas.\n3. The attacker appears to be attempting to disable security features and gain elevated privileges.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047)\n* T1212: Update and Maintain Software (E0048)\n* T1213: Create or Modify System Process (E0052)\n\n**Indicators:**\n\n* Process names: PowerShell.exe, WindowsAzureGuestAgent.exe\n* File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\WindowsAzure\\GuestAgent_2.7.41491.993_2020-10-08_063613\\GuestAgent\\WindowsAzureGuestAgent.exe\n* Registry keys: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\{1NP14R77-02R7-4R5Q-O744-2RO1NR5198O7}\\JvaqbjfCbjreFuryy\\i1.0\\cbjrefuryy.rkr\n* IP addresses: None\n* Hashes: SHA1, MD5, SHA256, IMPHASH (various)\n\n**Recommended checks:**\n\n* Review system logs for further evidence of malicious activity.\n* Investigate the WindowsAzureGuestAgent.exe process and its potential impact on the system.\n* Verify that system certificates and registry keys have not been tampered with.\n* Review PowerShell.exe logs for any suspicious activity.\n* Consider running a full system scan to detect and remove any potential malware.",
+ "input_tokens": 5960,
+ "output_tokens": 632,
+ "seconds": 7.9,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

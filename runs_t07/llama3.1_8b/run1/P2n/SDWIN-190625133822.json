@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict: Malicious**\n\nThe analysis suggests that a malicious activity is underway on the WORKSTATION5 and WORKSTATION6 hosts. The events indicate a series of PowerShell commands being executed, which are likely used for lateral movement and data exfiltration.\n\n**Timeline:**\n\nThe malicious activity started on 2020-09-22 08:28:23 and continued until 2020-09-22 08:29:20.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local (multiple events)\n* WORKSTATION6.theshire.local (multiple events)\n* MORDORDC.theshire.local (multiple events)\n* pgustavo (multiple events)\n\n**Attack steps:**\n\n1. PowerShell commands were executed on WORKSTATION5 and WORKSTATION6 hosts, indicating a possible lateral movement.\n2. The PowerShell commands were used to execute various system commands, including `reg save HKLM\\sam sam` and `reg.exe` operations.\n3. The `reg.exe` operations were used to access and modify system files, including the SAM (Security Accounts Manager) file.\n4. The `svchost.exe` process was used to access and modify system files, including the Event Log.\n5. The `lsass.exe` process was used to access and modify system files, including the W32Time service.\n\n**MITRE ATT&CK techniques:**\n\n* T1055: Process Injection ( PowerShell commands executed on WORKSTATION5 and WORKSTATION6 hosts)\n* T1053: Scheduled Task/Job ( PowerShell commands executed at a scheduled time)\n* T1016: Network Service Discovery ( `svchost.exe` process used to access and modify system files)\n* T1037: Web Session Management ( `lsass.exe` process used to access and modify system files)\n* T1003: System Service Discovery ( `svchost.exe` process used to access and modify system files)\n* T1056: Input Capture ( PowerShell commands executed on WORKSTATION5 and WORKSTATION6 hosts)\n\n**Indicators:**\n\n* Process names:\n\t+ powershell.exe\n\t+ reg.exe\n\t+ svchost.exe\n\t+ lsass.exe\n* File paths:\n\t+ C:\\windows\\System32\\svchost.exe\n\t+ C:\\windows\\System32\\reg.exe\n\t+ C:\\windows\\System32\\lsass.exe\n* Registry keys:\n\t+ HKLM\\SAM\n\t+ HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n* IP addresses:\n\t+ None\n* Hashes:\n\t+ None\n\n**Recommended checks:**\n\n1. Review the system logs for any suspicious activity.\n2. Check for any unauthorized modifications to system files.\n3. Verify the integrity of the SAM file.\n4. Check for any suspicious network activity.\n5. Review the system configuration for any changes.\n\n**Rules:**\n\n1. Monitor for PowerShell commands executed on WORKSTATION5 and WORKSTATION6 hosts [E0006, E0007, E0008, E0009].\n2. Monitor for `reg.exe` operations on WORKSTATION5 and WORKSTATION6 hosts [E0035, E0036, E0037, E0038].\n3. Monitor for `svchost.exe` process accessing and modifying system files [E0051, E0055, E0065, E0067].\n4. Monitor for `lsass.exe` process accessing and modifying system files [E0069, E0070, E0071, E0072].\n5. Monitor for any suspicious network activity [E0056, E0057, E0058, E0059].",
+ "input_tokens": 7821,
+ "output_tokens": 764,
+ "seconds": 213.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

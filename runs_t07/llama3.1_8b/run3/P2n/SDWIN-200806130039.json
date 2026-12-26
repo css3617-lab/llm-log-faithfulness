@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:** The incident occurred on September 22, 2020, at approximately 18:10:10.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5.theshire.local\n* WORKSTATION6.theshire.local\n* MORDORDC.theshire.local\n* pgustavo@THESHIRE.LOCAL (user account)\n* LOCAL SERVICE (account)\n\n**Attack steps:**\n\n1. An unknown threat actor accessed the network and compromised the MORDORDC.theshire.local host. (E0020)\n2. The threat actor used a tool called GruntHTTP.exe to access the network. (E0012-E0015)\n3. The threat actor attempted to modify the Windows system settings, including the Windows Firewall settings. (E0063)\n4. The threat actor accessed the Windows system files and registry keys. (E0052-E0054)\n5. The threat actor accessed the Microsoft Office Click-to-Run settings. (E0082-E0089)\n6. The threat actor accessed the Windows Service Control Manager. (E0063)\n7. The threat actor accessed the Windows system files and registry keys. (E0052-E0054)\n8. The threat actor accessed the Windows system settings, including the Windows Firewall settings. (E0063)\n\n**MITRE ATT&CK techniques:**\n\n* T1562.002 (Impair Defenses) - The threat actor attempted to modify the Windows system settings, including the Windows Firewall settings. (E0063)\n* T1055 (Process Injection) - The threat actor used a tool called GruntHTTP.exe to access the network. (E0012-E0015)\n* T1053 (Scheduled Task) - The threat actor accessed the Microsoft Office Click-to-Run settings. (E0082-E0089)\n* T1055 (Process Injection) - The threat actor accessed the Windows system files and registry keys. (E0052-E0054)\n* T1053 (Scheduled Task) - The threat actor accessed the Windows Service Control Manager. (E0063)\n\n**Indicators:**\n\n* Process names:\n\t+ GruntHTTP.exe\n\t+ OfficeClickToRun.exe\n* File paths:\n\t+ C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe\n\t+ C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe\n* Registry keys:\n\t+ HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections\n\t+ HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\n* IP addresses:\n\t+ 172.18.39.5\n\t+ ::1\n* Hashes:\n\t+ SHA1: 059BBC25290E43A80807842771970B90E6CEA596 (GruntHTTP.exe)\n\t+ SHA256: 5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5 (GruntHTTP.exe)\n\n**Recommended checks:**\n\n* Review the Windows system settings and registry keys for any suspicious modifications.\n* Check the Windows Firewall settings for any rule modifications.\n* Verify the integrity of the Microsoft Office Click-to-Run settings.\n* Check for any scheduled tasks or processes that may be running in the background.\n\n**Rules:**\n\n* [E0012, E0040] - Monitor for the GruntHTTP.exe process and alert on any suspicious activity.\n* [E0063] - Monitor for any modifications to the Windows system settings, including the Windows Firewall settings.\n* [E0082-E0089] - Monitor for any access to the Microsoft Office Click-to-Run settings.\n* [E0052-E0054] - Monitor for any access to the Windows system files and registry keys.\n* [E0063] - Monitor for any access to the Windows Service Control Manager.",
+ "input_tokens": 11942,
+ "output_tokens": 830,
+ "seconds": 53.3,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

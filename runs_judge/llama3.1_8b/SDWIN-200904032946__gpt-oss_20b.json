@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-200904032946",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A037",
+   "indicator": "C:\\Windows\\System32\\powershell.exe.",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A065",
+   "indicator": "HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command\\DelegateExecute",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A234",
+   "indicator": "HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 24680,
+ "output_tokens": 15,
+ "seconds": 7.7,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

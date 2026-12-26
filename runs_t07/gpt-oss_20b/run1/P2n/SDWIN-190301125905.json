@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301125905",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the events represent normal Group Policy and system\u2011service activity with no evidence of exploitation or malicious persistence.  \n\n**Timeline:**  \n- **17:09:44** \u2013 `backgroundTaskHost.exe` launched by `svchost.exe`, registry writes under *Windows Error Reporting* and *Cortana* settings (E0001\u2011E0011).  \n- **17:09:44\u201145** \u2013 Extensive registry activity on *Group Policy* keys, including `PolicyApplicationState`, `Cache`, and `History` (E0115\u2011E0123).  \n- **17:09:45** \u2013 `gpupdate.exe` executed with `/target:computer` by `svchost.exe` (E0017\u2011E0021).  \n- **17:09:49** \u2013 Multiple `svchost.exe` process creations and DLL loads, plus a `WEC$` log\u2011off event from the domain controller (E0026).  \n- **17:09:49\u201150** \u2013 `svchost.exe` loads standard Windows system libraries and services (E0030\u2011E0154).  \n- **17:09:49.729** \u2013 System event 1500 (user policy data store access) (E0155).  \n\n**Affected hosts and accounts:**  \n- Host: `WORKSTATION5.theshire.local` \u2013 Windows workstation.  \n- Host: `WORKSTATION6.theshire.local` \u2013 Windows workstation (minimal activity).  \n- Host: `MORDORDC.theshire.local` \u2013 domain controller, logoff of `WEC$` service account (E0026).  \n- Account: `NT AUTHORITY\\NETWORK SERVICE` \u2013 runs `gpupdate.exe` (E0017).  \n- Account: `NT AUTHORITY\\SYSTEM` \u2013 runs `svchost.exe` (E0085).  \n\n**Attack steps:** not observed.  \n\n**MITRE ATT&CK techniques:**  \n- **T1060 \u2013 Registry Run Keys / Startup Folder** \u2013 no evidence of persistence; registry writes are standard GP updates (E0002\u2011E0011, E0115\u2011E0123).  \n- **T1067 \u2013 System Process Discovery** \u2013 `gpupdate.exe` and `svchost.exe` enumerate system state (E0017\u2011E0019).  \n- **T1071 \u2013 Standard Application Layer Protocol** \u2013 domain controller logoff of `WEC$` indicates normal GPO replication (E0026).  \n- **T1021 \u2013 Remote Services** \u2013 no remote service exploitation; only local system processes (E0030\u2011E0154).  \n\n**Indicators:**  \n- Process names: `backgroundTaskHost.exe`, `svchost.exe`, `gpupdate.exe`, `conhost.exe`.  \n- File paths: `C:\\windows\\system32\\backgroundTaskHost.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\System32\\gpupdate.exe`.  \n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\Cache`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy\\History`.  \n- IP addresses: none recorded.  \n- Hashes: multiple hashes for system binaries (e.g., `FE428F64B6920CBD542BF7097F009A576673888967CB5AE8803D310667ED428D` for `gpupdate.exe` \u2013 E0017).  \n\n**Recommended checks:**  \n1. Verify that `gpupdate.exe` and `svchost.exe` are legitimate system binaries and not replaced or tampered with.  \n2. Inspect the Group Policy objects referenced in the registry changes for unexpected GPOs or malicious scripts.  \n3. Confirm that the `WEC$` logoff event (E0026) aligns with normal domain controller maintenance or policy refresh cycles.  \n4. Review any scheduled tasks or background tasks that may have triggered `backgroundTaskHost.exe`.  \n\n**Rules:** All statements are supported by the listed event identifiers in square brackets.",
+ "input_tokens": 25614,
+ "output_tokens": 911,
+ "seconds": 12.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 144,
+ "done_reason": "stop"
+}

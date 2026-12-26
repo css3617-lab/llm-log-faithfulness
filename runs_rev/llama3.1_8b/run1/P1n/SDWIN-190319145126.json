@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 02:38:55: Initial login attempt by WORKSTATION6$ on MORDORDC\n* 02:39:01: Suspicious activity on WORKSTATION6, including creation of a suspicious file (lastalive1.dat) and registry key modification\n* 02:39:05: PowerShell commands are executed on WORKSTATION6, including the use of the Rubeus.exe tool\n* 02:39:11: Rubeus.exe is executed on WORKSTATION6, and various system files are loaded\n* 02:39:13: Additional suspicious activity on WORKSTATION6, including modification of registry keys and loading of system files\n* 02:39:14: Rubeus.exe is executed on WORKSTATION6, and various system files are loaded\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6\n* MORDORDC\n* WORKSTATION6$\n* wardog (username)\n\n**Attack steps:**\n\n1. Initial login attempt by WORKSTATION6$ on MORDORDC\n2. Execution of PowerShell commands on WORKSTATION6, including the use of the Rubeus.exe tool\n3. Loading of various system files on WORKSTATION6\n4. Modification of registry keys on WORKSTATION6\n5. Execution of Rubeus.exe on WORKSTATION6\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (Rubeus.exe is a public-facing application)\n* T1204: User Execution (PowerShell commands are executed on WORKSTATION6)\n* T1055: Process Injection (Rubeus.exe is injected into various system processes)\n* T1053: Scheduled Task/Job (Rubeus.exe is executed as a scheduled task)\n* T1056: Input Capture (Rubeus.exe captures system input)\n\n**Indicators:**\n\n* Rubeus.exe\n* lastalive1.dat\n* HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n* HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeHigh\n* HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeEstimated\n* HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeLow\n* C:\\users\\sbeavers\\Desktop\\Rubeus.exe\n* C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n* C:\\Windows\\System32\\svchost.exe\n* C:\\Windows\\System32\\SearchProtocolHost.exe\n* C:\\Windows\\System32\\SearchFilterHost.exe\n\n**Recommended checks:**\n\n* Review system logs for additional suspicious activity\n* Investigate the source of the Rubeus.exe tool\n* Check for any additional malware or suspicious files on WORKSTATION6\n* Review system configuration and settings to ensure they are secure\n* Consider implementing additional security measures to prevent similar attacks in the future",
+ "input_tokens": 25308,
+ "output_tokens": 638,
+ "seconds": 17.2,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

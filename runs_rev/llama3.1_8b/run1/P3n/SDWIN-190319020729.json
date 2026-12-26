@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190319020729",
+ "prompt": "P3n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-21 23:26:07: Initial suspicious activity on WORKSTATION5\n* 2020-09-21 23:26:21: PowerShell commands executed on WORKSTATION5\n* 2020-09-21 23:26:50: Suspicious login activity on MORDORDC\n* 2020-09-21 23:26:58: OfficeClickToRun.exe executed on WORKSTATION6\n* 2020-09-21 23:27:00: WmiPrvSE.exe executed on WORKSTATION6\n* 2020-09-21 23:27:02: Network traffic on WORKSTATION6\n* 2020-09-21 23:27:03: Security events on MORDORDC\n* 2020-09-21 23:27:04: Security events on WORKSTATION6\n* 2020-09-21 23:27:07: Services.exe and sppsvc.exe executed on WORKSTATION6\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n* pgustavo (user account)\n* WORKSTATION6$ (computer account)\n\n**Attack steps:**\n\n1. Initial suspicious activity on WORKSTATION5 (E0001-E0004)\n2. PowerShell commands executed on WORKSTATION5 (E0011-E0016)\n3. Suspicious login activity on MORDORDC (E0074-E0077)\n4. OfficeClickToRun.exe executed on WORKSTATION6 (E0078-E0084)\n5. WmiPrvSE.exe executed on WORKSTATION6 (E0085-E0099)\n6. Network traffic on WORKSTATION6 (E0128-E0133)\n7. Security events on MORDORDC (E0136-E0139)\n8. Security events on WORKSTATION6 (E0140-E0148)\n9. Services.exe and sppsvc.exe executed on WORKSTATION6 (E0159-E0167)\n\n**MITRE ATT&CK techniques:**\n\n* T1007: System Service Discovery (E0001-E0004)\n* T1018: Remote System Discovery (E0128-E0133)\n* T1021.002: Remote Services: SMB/Windows Admin Shares (E0074-E0077)\n* T1033: System Owner/User Discovery (E0140-E0148)\n* T1049: System Network Connections Discovery (E0128-E0133)\n* T1069.001: Permission Groups Discovery: Local Groups (E0136-E0139)\n* T1069.002: Permission Groups Discovery: Domain Groups (E0136-E0139)\n* T1087.001: Account Discovery: Local Account (E0140-E0148)\n* T1087.002: Account Discovery: Domain Account (E0140-E0148)\n* T1135: Network Share Discovery (E0074-E0077)\n* T1201: Password Policy Discovery (E0140-E0148)\n* T1531: Account Access Removal (E0140-E0148)\n\n**Indicators:**\n\n* Process names: svchost.exe, powershell.exe, net.exe, net1.exe, OfficeClickToRun.exe, WmiPrvSE.exe, sppsvc.exe\n* File paths: C:\\windows\\System32\\svchost.exe, C:\\windows\\System32\\powershell.exe, C:\\windows\\System32\\net.exe, C:\\windows\\System32\\net1.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe, C:\\windows\\System32\\wbem\\WmiPrvSE.exe, C:\\windows\\System32\\sppsvc.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\n* IP addresses: 172.18.39.5, 172.18.39.6, 172.18.38.5\n* Hashes: SHA1, MD5, SHA256\n\n**Recommended checks:**\n\n* Review PowerShell command history on WORKSTATION5\n* Investigate suspicious login activity on MORDORDC\n* Check OfficeClickToRun.exe execution on WORKSTATION6\n* Monitor network traffic on WORKSTATION6\n* Review security events on MORDORDC and WORKSTATION6\n* Verify account access and permissions on WORKSTATION6\n\n**Rules:**\n\n* Monitor PowerShell command history on WORKSTATION5 [E0011, E0012]\n* Detect suspicious login activity on MORDORDC [E0074, E0075]\n* Monitor OfficeClickToRun.exe execution on WORKSTATION6 [E0078, E0084]\n* Detect network traffic on WORKSTATION6 [E0128, E0133]\n* Review security events on MORDORDC and WORKSTATION6 [E0136, E0148]",
+ "input_tokens": 25664,
+ "output_tokens": 1079,
+ "seconds": 19.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

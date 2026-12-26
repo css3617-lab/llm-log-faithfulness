@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201021232814",
+ "prompt": "P2n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the logs show a legitimate user (wardog) executing a registry query on a local machine. No evidence of malicious payload or persistence mechanisms is observed.  \n\n**Timeline:**  \n- 11:28:08 \u2013 Security log cleared (E0001) and system shutdown event (E0002). [E0001, E0002]  \n- 11:28:09 \u2013 svchost.exe writes to EventLog data file (E0003).  \n- 11:28:10 \u2013 Explorer.exe performs registry writes to FeatureUsage, UserAssist, and ActivityDataModel keys (E0004\u2013E0016).  \n- 11:28:10 \u2013 Multiple process\u2011creation events: conhost, cmd.exe, InputApp, PowerShell, svchost (E0010\u2013E0015).  \n- 11:28:11 \u2013 User \u201cwardog\u201d runs `reg query \"HKLM\\Software\\Microsoft\\Internet Explorer\" /v svcVersion` from cmd.exe (E0017, E0018).  \n- 11:28:11 \u2013 reg.exe loads standard system DLLs and logs creation/access events (E0019\u2013E0039).  \n- 11:28:12 \u2013 PowerShell is accessed by Explorer.exe (E0040\u2013E0042).  \n\n**Affected hosts and accounts:**  \n- Host: WORKSTATION5.  \n- Account: WORKSTATION5\\wardog.  \n\n**Attack steps:**  \nNot observed. The activity consists of a user querying a registry key for the IE service version.  \n\n**MITRE ATT&CK techniques:**  \n- T1082 \u2013 System Information Discovery \u2013 reading IE service version via registry query. [E0017, E0018]  \n- T1059.003 \u2013 Windows Command Shell \u2013 execution of reg.exe from cmd.exe. [E0018, E0019]  \n- T1064 \u2013 Scripting \u2013 PowerShell was accessed but not executed. [E0040\u2013E0042]  \n\n**Indicators:**  \n- Process: `reg.exe` (C:\\Windows\\System32\\reg.exe) \u2013 SHA256: 4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354. [E0019]  \n- Process: `cmd.exe` (C:\\Windows\\System32\\cmd.exe). [E0018]  \n- Registry key accessed: `HKLM\\Software\\Microsoft\\Internet Explorer` \u2013 svcVersion. [E0017]  \n- User: `WORKSTATION5\\wardog`. [E0017, E0033]  \n\n**Recommended checks:**  \n- Verify that the `reg.exe` hash matches the known good Windows hash; no malicious variants detected. [E0019]  \n- Confirm that the `wardog` account has not been granted elevated privileges beyond its normal scope. [E0033]  \n- Monitor for repeated registry queries or modifications to the `Internet Explorer` key that could indicate tampering. [E0034]  \n- Ensure that the PowerShell process was not invoked with a script or command line; only access was logged. [E0040\u2013E0042]  \n- Review the UserAssist and FeatureUsage registry writes for anomalous patterns, though they are typical for legitimate Explorer activity. [E0004\u2013E0016]",
+ "input_tokens": 5041,
+ "output_tokens": 738,
+ "seconds": 19.3,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 72,
+ "done_reason": "stop"
+}

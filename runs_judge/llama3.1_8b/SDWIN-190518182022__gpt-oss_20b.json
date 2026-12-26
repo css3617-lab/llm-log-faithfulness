@@ -1,0 +1,23 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-190518182022",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A012",
+   "indicator": "msi.dll",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A106",
+   "indicator": "wscript.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED",
+ "input_tokens": 24916,
+ "output_tokens": 10,
+ "seconds": 8.4,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 2,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-09-20 16:16:10: Initial event E0001 indicates RuntimeBroker.exe running on WORKSTATION6.\n* 2020-09-20 16:16:24: E0010 indicates svchost.exe accessing Windows Error Reporting registry keys.\n* 2020-09-20 16:16:39: E0020 shows OfficeC2RClient.exe running, loaded by svchost.exe.\n* 2020-09-20 16:16:43: E0113 shows a login event on MORDORDC.\n* 2020-09-20 16:16:43: E0114-E0116 show file access events on MORDORDC.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION6 ( multiple events)\n* MORDORDC (E0113-E0116)\n\n**Attack steps:**\n\n1. An attacker accessed WORKSTATION6 at 16:16:10 (E0001).\n2. The attacker ran svchost.exe, which accessed Windows Error Reporting registry keys (E0010).\n3. OfficeC2RClient.exe was run by svchost.exe (E0020).\n4. The attacker logged in to MORDORDC at 16:16:43 (E0113).\n5. The attacker accessed files on MORDORDC (E0114-E0116).\n\n**MITRE ATT&CK techniques:**\n\n1. T1027: **Windows Management Instrumentation (WMI)**: E0010 shows svchost.exe accessing Windows Error Reporting registry keys.\n2. T1042: **Windows Remote Management (WinRM)**: E0020 shows OfficeC2RClient.exe running, loaded by svchost.exe.\n3. T1055: **Process Injection**: E0020 shows OfficeC2RClient.exe running, loaded by svchost.exe.\n4. T1550: **Use of Alternate Authentication Material**: E0113 shows a login event on MORDORDC.\n\n**Indicators:**\n\n* Image: RuntimeBroker.exe\n* Image: svchost.exe\n* Image: OfficeC2RClient.exe\n* TargetObject: Windows Error Reporting registry keys\n* TargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\n* TargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\1476\n* ...\n* TargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officec2rclient.exe\\ULSMonitor\\ULSTagIds0\n* TargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officec2rclient.exe\\ULSMonitor\\ULSCategoriesSeverities\n* ...\n\n**Recommended checks:**\n\n1. Verify the legitimacy of RuntimeBroker.exe, svchost.exe, and OfficeC2RClient.exe on WORKSTATION6 and MORDORDC.\n2. Investigate the Windows Error Reporting registry keys accessed by svchost.exe.\n3. Check the login events on MORDORDC and verify the legitimacy of the login.\n4. Review the file access events on MORDORDC and verify the legitimacy of the access.\n\n**Rules:**\n\n1. Rule: \"svchost.exe accessing Windows Error Reporting registry keys\" [E0010]\n2. Rule: \"OfficeC2RClient.exe running, loaded by svchost.exe\" [E0020]\n3. Rule: \"Login event on MORDORDC\" [E0113]\n4. Rule: \"File access events on MORDORDC\" [E0114-E0116]",
+ "input_tokens": 23556,
+ "output_tokens": 792,
+ "seconds": 36.3,
+ "provider": "ollama",
+ "seed": 2,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

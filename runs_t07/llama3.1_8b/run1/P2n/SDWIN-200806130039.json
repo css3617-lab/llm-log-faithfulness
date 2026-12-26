@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident is classified as malicious.\n\n**Timeline:**\nThe incident started at 18:10:10.004 on September 22, 2020, and continued until 18:11:09.445 on the same day.\n\n**Affected hosts and accounts:**\nThe affected hosts are WORKSTATION5, WORKSTATION6, and MORDORDC. The affected accounts are pgustavo and LOCAL SERVICE.\n\n**Attack steps:**\n\n1. Initial access: The attacker gained access to the hosts using the pgustavo account.\n2. Privilege escalation: The attacker used the GruntHTTP.exe process to escalate privileges and gain access to sensitive areas of the system.\n3. System modification: The attacker modified the system by creating and updating registry keys and modifying the zone map settings.\n4. Data exfiltration: The attacker exfiltrated data from the system using the GruntHTTP.exe process.\n\n**MITRE ATT&CK techniques:**\n\n1. T1053.005: Scheduled Task/Job (GruntHTTP.exe was scheduled to run at startup)\n2. T1060: Proxy (The attacker used a proxy to communicate with the command and control server)\n3. T1071: File and Directory Discovery (The attacker discovered and accessed sensitive files and directories)\n4. T1071.001: File and Directory Discovery (The attacker discovered and accessed the Windows System32 directory)\n5. T1105: Remote File Copy (The attacker copied files from the system to the command and control server)\n6. T1113: Binary Padding (The attacker padded binary data to evade detection)\n7. T1129: Automated Collection (The attacker used automated tools to collect data from the system)\n\n**Indicators:**\n\n1. Process names: GruntHTTP.exe, svchost.exe, lsass.exe\n2. File paths: C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe\n3. Registry keys: HKLM\\System\\CurrentControlSet\\Control\\Lsa, HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap\n4. IP addresses: ::ffff:172.18.39.5, ::1\n5. Hashes: SHA1=059BBC25290E43A80807842771970B90E6CEA596, SHA256=5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5\n\n**Recommended checks:**\n\n1. Review the system's scheduled tasks and jobs to ensure that only authorized tasks are running.\n2. Monitor the system's network traffic to detect any suspicious activity.\n3. Review the system's registry keys and file system to ensure that no unauthorized changes have been made.\n4. Implement a threat hunting program to identify and respond to potential threats.\n5. Update the system's software and firmware to the latest version.\n\n**Rules:**\n\n1. Monitor for GruntHTTP.exe process creation and termination [E0012, E0040]\n2. Monitor for svchost.exe process creation and termination [E0061, E0095]\n3. Monitor for lsass.exe process creation and termination [E0075]\n4. Monitor for registry key changes related to LSA [E0022]\n5. Monitor for network traffic related to the command and control server [E0047, E0069]",
+ "input_tokens": 11942,
+ "output_tokens": 755,
+ "seconds": 45.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

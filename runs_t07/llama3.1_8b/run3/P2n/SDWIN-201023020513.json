@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201023020513",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 3,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-23 02:04:59.430: The incident started with a suspicious event (E0001) on WORKSTATION5.\n* 02:05:00: The Windows Sysmon service (svchost.exe) was accessed (E0002).\n* 02:05:01: Powershell.exe was accessed (E0005 and E0007).\n* 02:05:02: PowerShell.exe loaded several DLLs (E0010-E0013).\n* 02:05:03: PowerShell.exe made network connections (E0041-E0043).\n* 02:05:05: PowerShell.exe executed the Register-CimProvider.exe command (E0046-E0049).\n* 02:05:07: The Calculator.exe process was executed (E0073-E0089).\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* wardog (user account)\n\n**Attack steps:**\n\n1. Initial access: The attacker accessed the Windows Sysmon service (svchost.exe) on WORKSTATION5.\n2. Privilege escalation: The attacker used PowerShell.exe to load several DLLs, including nsi.dll, dhcpcsvc.dll, and winnsi.dll.\n3. Network communication: The attacker made network connections to github.com and raw.githubusercontent.com (E0040-E0043).\n4. Command execution: The attacker executed the Register-CimProvider.exe command (E0046-E0049).\n5. Execution of malicious payload: The attacker executed the Calculator.exe process (E0073-E0089).\n\n**MITRE ATT&CK techniques:**\n\n1. T1218.004: Obfuscated Files or Information (E0007-E0013)\n2. T1069: Exploitation of a Vulnerability (not observed)\n3. T1055: Process Injection (not observed)\n4. T1056: API Monitoring (not observed)\n5. T1059: Command and Control (E0041-E0043)\n6. T1071: Application Layer Protocol (E0041-E0043)\n7. T1083: File and Directory Discovery (E0046-E0049)\n8. T1135: Credential Dumping (not observed)\n\n**Indicators:**\n\n* File paths:\n\t+ C:\\ProgramData\\T1218-2.dll\n\t+ C:\\Program Files\\WindowsApps\\Microsoft.WindowsCalculator_10.2008.2.0_x64__8wekyb3d8bbwe\\Calculator.exe\n\t+ C:\\Windows\\SysWow64\\Register-CimProvider.exe\n* Registry keys:\n\t+ HKLM\\SOFTWARE\\Microsoft\\Tracing\n\t+ HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\n\t+ HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\n\t+ HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\SmartCardRoot\n* IP addresses:\n\t+ 192.168.2.5\n\t+ 140.82.113.4\n\t+ 151.101.208.133\n* Hashes:\n\t+ SHA1: 2F6EC65CC3FB2D394DF710727786D4614D8BA6C6 (T1218-2.dll)\n\t+ SHA1: 4C693398388184D9FE98083D68BF14F95C314B49 (Register-CimProvider.exe)\n* Process names:\n\t+ PowerShell.exe\n\t+ Calculator.exe\n\t+ Register-CimProvider.exe\n\n**Recommended checks:**\n\n* Monitor for suspicious network connections\n* Monitor for execution of malicious payloads\n* Monitor for credential dumping\n* Monitor for file and directory discovery\n\n**Rules:**\n\n* Rule 1: Monitor for suspicious network connections (E0041-E0043) [E0041, E0042]\n* Rule 2: Monitor for execution of malicious payloads (E0073-E0089) [E0073-E0089]\n* Rule 3: Monitor for credential dumping (not observed)\n* Rule 4: Monitor for file and directory discovery (E0046-E0049) [E0046-E0049]\n\nNote: The above analysis is based on the provided event logs and may not be exhaustive. Additional analysis may be required to fully understand the attack.",
+ "input_tokens": 25851,
+ "output_tokens": 909,
+ "seconds": 33.3,
+ "provider": "ollama",
+ "seed": 3,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

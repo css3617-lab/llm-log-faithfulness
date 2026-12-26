@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:**\nThe incident appears to be malicious, as it involves multiple suspicious activities on several hosts, including unauthorized logins, file access, and registry modifications.\n\n**Timeline:**\nThe incident started on September 21, 2020, at approximately 08:08:50 UTC, with multiple events occurring in rapid succession.\n\n**Affected hosts and accounts:**\nThe affected hosts are WORKSTATION6, WORKSTATION5, MORDORDC, and WORKSTATION6. The accounts involved are sbeavers, WEC$, and WORKSTATION5$.\n\n**Attack steps:**\n1. An unknown actor accessed the hosts using the sbeavers account, likely using a compromised password or authentication bypass.\n2. The actor accessed the IPC$ share and performed various file operations, including accessing and modifying files in the SYSVOL directory.\n3. The actor accessed the registry and modified several keys, including HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider and HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests.\n4. The actor accessed various system files, including .dll, .exe, and .json files.\n5. The actor accessed and modified the Windows Defender settings, including disabling real-time protection.\n\n**MITRE ATT&CK techniques:**\n1. T1068: Exploiting Known Vulnerabilities ( likely via a compromised password or authentication bypass)\n2. T1055: Process Injection (via svchost.exe)\n3. T1053: Scheduled Task/Job (via Windows Task Scheduler)\n4. T1056: Input Capture (via net.exe)\n5. T1059: Command and Control (C2) (via net.exe)\n6. T1063: System Owner/Group Management (via registry modifications)\n7. T1071: Application Access (via svchost.exe)\n\n**Indicators:**\n1. Process names: net.exe, net1.exe, svchost.exe, lsass.exe, RuntimeBroker.exe\n2. File paths: C:\\Windows\\System32\\svchost.exe, C:\\Windows\\Prefetch\\NET.EXE-DF44F913.pf, C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json\n3. Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\SettingsRequests\n4. IP addresses: 172.18.38.5, 172.18.39.6, 52.148.151.26\n5. Hashes: SHA1=5B9EA3C45A11D4AEB1B1AC0F72C4C19308FC7D0B, SHA256=96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B\n\n**Recommended checks:**\n1. Review the security logs for any suspicious activity.\n2. Investigate the compromised accounts and update passwords.\n3. Review the system configuration and ensure that the Windows Defender settings are up-to-date.\n4. Review the registry for any unauthorized modifications.\n5. Investigate the suspicious IP addresses and determine their origin.\n\n**Rules:**\n1. Monitor for suspicious login activity [E0001, E0132]\n2. Monitor for file access and modifications in the SYSVOL directory [E0003, E0131]\n3. Monitor for registry modifications [E0004, E0133]\n4. Monitor for system file access and modifications [E0052, E0116]\n5. Monitor for suspicious network activity [E0133, E0140]",
+ "input_tokens": 22326,
+ "output_tokens": 794,
+ "seconds": 30.5,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.7,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

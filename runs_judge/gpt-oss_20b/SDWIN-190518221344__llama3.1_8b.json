@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-190518221344",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A221",
+   "indicator": "RuntimeBroker.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A254",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent\\ClientState\\WOSC\\LastRefreshAttempted",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: UNSUPPORTED",
+ "input_tokens": 23253,
+ "output_tokens": 197,
+ "seconds": 5.8,
+ "thinking_chars": 664,
+ "done_reason": "stop"
+}

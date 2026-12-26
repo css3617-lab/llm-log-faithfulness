@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P3n",
+ "model": "gpt-oss:20b",
+ "run": 1,
+ "summary": "**Verdict:** unclear \u2013 the logs show a user\u2011initiated registry edit that adds a logon script, but no evidence of malicious execution or persistence beyond the temporary file.  \n\n**Timeline:**  \n- **02:46:43** \u2013 Explorer writes UserAssist entries (E007\u2011E009).  \n- **02:46:44** \u2013 Explorer spawns conhost, cmd, and PowerShell with various access rights (E010\u2011E018).  \n- **02:46:45** \u2013 `cmd.exe` executes `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` (E020).  \n- **02:46:47** \u2013 Additional UserAssist entries (E022).  \n- **02:46:54** \u2013 `rdpclip.exe` and `reg.exe` run; `reg.exe` adds a registry value `UserInitMprLogonScript` pointing to `art.bat` (E026\u2011E035).  \n- **02:47:08** \u2013 `reg.exe` creates the registry key and value (E038\u2011E054).  \n- **02:47:10** \u2013 PowerShell is spawned by Explorer (E057\u2011E058).  \n\n**Affected hosts and accounts:**  \n- Host: **WORKSTATION5**  \n- User: **wardog** (local account)  \n\n**Attack steps:**  \n1. **Registry modification** \u2013 `reg.exe` adds `HKCU\\Environment\\UserInitMprLogonScript` with value `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` (E038\u2011E054).  \n2. **Script execution** \u2013 `cmd.exe` runs `art.bat` immediately (E020).  \n3. **Potential persistence** \u2013 The registry key would trigger execution of `art.bat` on subsequent logons, but no evidence of repeated execution is present.  \n\n**MITRE ATT&CK techniques:**  \n- **T1547.001** \u2013 *Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder* \u2013 adding a value to `HKCU\\Environment` to run a script at logon (E038\u2011E054).  \n- **T1037.001** \u2013 *Boot or Logon Initialization Scripts: Logon Script* \u2013 the script `art.bat` is intended to run at logon (E020).  \n\n**Indicators:**  \n- **Process names:** `reg.exe`, `cmd.exe`, `powershell.exe`, `explorer.exe`, `conhost.exe`, `rdpclip.exe` (E004\u2011E058).  \n- **File path:** `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` (E020).  \n- **Registry key/value:** `HKCU\\Environment\\UserInitMprLogonScript = C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` (E038\u2011E054).  \n- **Hashes:** `reg.exe` SHA256 `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` (E038).  \n\n**Recommended checks:**  \n- Verify the contents of `art.bat` for malicious code (not observed).  \n- Monitor the registry key for persistence attempts or modifications by other users (not observed).  \n- Check for scheduled tasks or other autostart mechanisms referencing `art.bat` (not observed).  \n- Review user activity logs for additional suspicious actions by `wardog` (not observed).  \n\n*All statements are directly supported by the listed event identifiers.*",
+ "input_tokens": 6769,
+ "output_tokens": 780,
+ "seconds": 7.1,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 23,
+ "done_reason": "stop"
+}

@@ -1,0 +1,1646 @@
+[
+ {
+  "key": "A000",
+  "id": "SDWIN-191225045202",
+  "source_model": "gpt-oss:20b",
+  "indicator": "SSM-agent.exe"
+ },
+ {
+  "key": "A001",
+  "id": "SDWIN-201028191914",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A002",
+  "id": "SDWIN-190518200432",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-…\\Software\\Microsoft\\Windows\\CurrentVersion\\WSMAN"
+ },
+ {
+  "key": "A003",
+  "id": "SDWIN-190518210652",
+  "source_model": "gpt-oss:20b",
+  "indicator": "GuestAgent.exe"
+ },
+ {
+  "key": "A004",
+  "id": "SDWIN-190625103712",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-..."
+ },
+ {
+  "key": "A005",
+  "id": "SDWIN-191027223020",
+  "source_model": "gpt-oss:20b",
+  "indicator": "GuestAgent.exe"
+ },
+ {
+  "key": "A006",
+  "id": "SDWIN-200806015757",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-..."
+ },
+ {
+  "key": "A007",
+  "id": "SDWIN-201009183000",
+  "source_model": "gpt-oss:20b",
+  "indicator": "Edge.exe"
+ },
+ {
+  "key": "A008",
+  "id": "SDWIN-201020013208",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A009",
+  "id": "SDWIN-201021232814",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A010",
+  "id": "SDWIN-201029202324",
+  "source_model": "gpt-oss:20b",
+  "indicator": "6c9254b82dc34bf3bcc88fa65afa41d3"
+ },
+ {
+  "key": "A011",
+  "id": "SDWIN-201102041306",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A012",
+  "id": "SDWIN-190518182022",
+  "source_model": "gpt-oss:20b",
+  "indicator": "msi.dll"
+ },
+ {
+  "key": "A013",
+  "id": "SDWIN-201020013208",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A014",
+  "id": "SDWIN-201021232814",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A015",
+  "id": "SDWIN-201029202324",
+  "source_model": "gpt-oss:20b",
+  "indicator": "6c9254b82dc34bf3bcc88fa65afa41d3"
+ },
+ {
+  "key": "A016",
+  "id": "SDWIN-201102041306",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A017",
+  "id": "SDWIN-220803205800",
+  "source_model": "gpt-oss:20b",
+  "indicator": "afi.ps1"
+ },
+ {
+  "key": "A018",
+  "id": "SDWIN-190518210652",
+  "source_model": "gpt-oss:20b",
+  "indicator": "GuestAgent.exe"
+ },
+ {
+  "key": "A019",
+  "id": "SDWIN-190518213907",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-..."
+ },
+ {
+  "key": "A020",
+  "id": "SDWIN-200609225055",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A021",
+  "id": "SDWIN-201021232814",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A022",
+  "id": "SDWIN-201022022144",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A023",
+  "id": "SDWIN-201102041306",
+  "source_model": "gpt-oss:20b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A024",
+  "id": "SDWIN-220630130349",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\pedro-admin\\AppData\\Local\\Microsoft_Corporation\\PowerShell_ISE.exe_StrongName_..."
+ },
+ {
+  "key": "A025",
+  "id": "SDWIN-220803205800",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Packages\\Microsoft.OneConnect_8wekyb3d8bbwe\\LocalState\\DiagOutputDir\\OneConnect.DiscoveryNotificationTask08_03_16_56_06_2057.txt~RF132d..."
+ },
+ {
+  "key": "A026",
+  "id": "SDWIN-201219070027",
+  "source_model": "llama3.1:8b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A027",
+  "id": "SDWIN-190518211052",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System"
+ },
+ {
+  "key": "A028",
+  "id": "SDWIN-201029202324",
+  "source_model": "llama3.1:8b",
+  "indicator": "6c9254b82dc34bf3bcc88fa65afa41d3"
+ },
+ {
+  "key": "A029",
+  "id": "SDWIN-201102163918",
+  "source_model": "llama3.1:8b",
+  "indicator": "spicli.dll"
+ },
+ {
+  "key": "A030",
+  "id": "SDWIN-201219070027",
+  "source_model": "llama3.1:8b",
+  "indicator": "InputApp.exe"
+ },
+ {
+  "key": "A031",
+  "id": "SDWIN-201019232515",
+  "source_model": "llama3.1:8b",
+  "indicator": "nt.dll"
+ },
+ {
+  "key": "A032",
+  "id": "SDWIN-201021001911",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-394091559"
+ },
+ {
+  "key": "A033",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationView"
+ },
+ {
+  "key": "A034",
+  "id": "SDWIN-201022013121",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet"
+ },
+ {
+  "key": "A035",
+  "id": "SDWIN-200922042230",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\ControlSet001\\Control\\Lsa\\JD"
+ },
+ {
+  "key": "A036",
+  "id": "SDWIN-220708104300",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Temp"
+ },
+ {
+  "key": "A037",
+  "id": "SDWIN-200904032946",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe."
+ },
+ {
+  "key": "A038",
+  "id": "SDWIN-190319023812",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Debug"
+ },
+ {
+  "key": "A039",
+  "id": "SDWIN-201022013121",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\SysWOW64\\shell32.dll”"
+ },
+ {
+  "key": "A040",
+  "id": "SDWIN-190518211456",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Trust"
+ },
+ {
+  "key": "A041",
+  "id": "SDWIN-220708104300",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WaaS\\WaaSMedic"
+ },
+ {
+  "key": "A042",
+  "id": "SDWIN-200724174200",
+  "source_model": "gpt-oss:20b",
+  "indicator": "cmd.exe"
+ },
+ {
+  "key": "A043",
+  "id": "SDWIN-201022022144",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\Explorer.exe."
+ },
+ {
+  "key": "A044",
+  "id": "SDWIN-200922042230",
+  "source_model": "gpt-oss:20b",
+  "indicator": "cmd.exe"
+ },
+ {
+  "key": "A045",
+  "id": "SDWIN-190518201207",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A046",
+  "id": "SDWIN-200807103913",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\powershell.exe"
+ },
+ {
+  "key": "A047",
+  "id": "SDWIN-201009183000",
+  "source_model": "gpt-oss:20b",
+  "indicator": "Cortana.exe"
+ },
+ {
+  "key": "A048",
+  "id": "SDWIN-200806115603",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\servicing\\TiWorker.exe"
+ },
+ {
+  "key": "A049",
+  "id": "SDWIN-200918145959",
+  "source_model": "gpt-oss:20b",
+  "indicator": "powershell.exe"
+ },
+ {
+  "key": "A050",
+  "id": "SDWIN-201012183248",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\SimpleInjection.dll"
+ },
+ {
+  "key": "A051",
+  "id": "SDWIN-201009183000",
+  "source_model": "gpt-oss:20b",
+  "indicator": "secur32.dll"
+ },
+ {
+  "key": "A052",
+  "id": "SDWIN-190625103712",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\{5602244B-CFAF-4064-AE4F-AE902FC8DCAC}\\-OProcSessId.dat"
+ },
+ {
+  "key": "A053",
+  "id": "SDWIN-190319023812",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+ },
+ {
+  "key": "A054",
+  "id": "SDWIN-190625103712",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\{GUID}-OProcSessId.dat"
+ },
+ {
+  "key": "A055",
+  "id": "SDWIN-220803205800",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\..."
+ },
+ {
+  "key": "A056",
+  "id": "SDWIN-200806115603",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\servicing\\TiWorker.exe"
+ },
+ {
+  "key": "A057",
+  "id": "SDWIN-190319131123",
+  "source_model": "gpt-oss:20b",
+  "indicator": "sspcli.dll"
+ },
+ {
+  "key": "A058",
+  "id": "SDWIN-230720004300",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A059",
+  "id": "SDWIN-200722001847",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\Debug"
+ },
+ {
+  "key": "A060",
+  "id": "SDWIN-191225045202",
+  "source_model": "gpt-oss:20b",
+  "indicator": "Amazon.Ec2ConfigService.Ec2Config.exe"
+ },
+ {
+  "key": "A061",
+  "id": "SDWIN-200806035621",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Diagnostics\\DiagTrack\\SettingsRequests\\TELEMETRY.ASM-WINDOWSSQ"
+ },
+ {
+  "key": "A062",
+  "id": "SDWIN-201019224718",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKCU\\Environment\\UserInitMprLogonScript"
+ },
+ {
+  "key": "A063",
+  "id": "SDWIN-200722001847",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\Run\\Updater"
+ },
+ {
+  "key": "A064",
+  "id": "SDWIN-201029001615",
+  "source_model": "gpt-oss:20b",
+  "indicator": "90C1898FEDB6D554571E429639F6EB6BD8DD37AD"
+ },
+ {
+  "key": "A065",
+  "id": "SDWIN-200904032946",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command\\DelegateExecute"
+ },
+ {
+  "key": "A066",
+  "id": "SDWIN-201219075059",
+  "source_model": "gpt-oss:20b",
+  "indicator": "wuauclt.exe"
+ },
+ {
+  "key": "A067",
+  "id": "SDWIN-210314014019",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A068",
+  "id": "SDWIN-190518230752",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\wmiprvse.exe"
+ },
+ {
+  "key": "A069",
+  "id": "SDWIN-200922042230",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\ControlSet001\\Control\\Lsa\\Skew1"
+ },
+ {
+  "key": "A070",
+  "id": "SDWIN-201026235835",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\System32\\SnippingTool.exe”"
+ },
+ {
+  "key": "A071",
+  "id": "SDWIN-201018225619",
+  "source_model": "gpt-oss:20b",
+  "indicator": "securhost.dll"
+ },
+ {
+  "key": "A072",
+  "id": "SDWIN-200921230246",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\wmiprvse.exe"
+ },
+ {
+  "key": "A073",
+  "id": "SDWIN-200921175806",
+  "source_model": "gpt-oss:20b",
+  "indicator": "Schedtasks.exe"
+ },
+ {
+  "key": "A074",
+  "id": "SDWIN-190319024742",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\Tasks"
+ },
+ {
+  "key": "A075",
+  "id": "SDWIN-200806030120",
+  "source_model": "gpt-oss:20b",
+  "indicator": "powershell.exe"
+ },
+ {
+  "key": "A076",
+  "id": "SDWIN-190319020729",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A077",
+  "id": "SDWIN-200807103913",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\powershell.exe"
+ },
+ {
+  "key": "A078",
+  "id": "SDWIN-201017061100",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\wmic.exe"
+ },
+ {
+  "key": "A079",
+  "id": "SDWIN-201022015432",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\ProgramData\\Microsoft\\Network\\Connections\\Cm\\malcorp.exe"
+ },
+ {
+  "key": "A080",
+  "id": "SDWIN-201023020513",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\VFUProvider"
+ },
+ {
+  "key": "A081",
+  "id": "SDWIN-201102163918",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A082",
+  "id": "SDWIN-190518201207",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\explorer.exe."
+ },
+ {
+  "key": "A083",
+  "id": "SDWIN-190625103712",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\CachedSizes"
+ },
+ {
+  "key": "A084",
+  "id": "SDWIN-190518200432",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_"
+ },
+ {
+  "key": "A085",
+  "id": "SDWIN-201019002900",
+  "source_model": "gpt-oss:20b",
+  "indicator": "sechost.dll"
+ },
+ {
+  "key": "A086",
+  "id": "SDWIN-200806035621",
+  "source_model": "gpt-oss:20b",
+  "indicator": "NetworkWatcherAgent.exe"
+ },
+ {
+  "key": "A087",
+  "id": "SDWIN-201102163918",
+  "source_model": "gpt-oss:20b",
+  "indicator": "ntdll.dll"
+ },
+ {
+  "key": "A088",
+  "id": "SDWIN-220803205800",
+  "source_model": "gpt-oss:20b",
+  "indicator": "96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7"
+ },
+ {
+  "key": "A089",
+  "id": "SDWIN-190518230752",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\sppsvc.exe"
+ },
+ {
+  "key": "A090",
+  "id": "SDWIN-200806115603",
+  "source_model": "gpt-oss:20b",
+  "indicator": "dns.exe"
+ },
+ {
+  "key": "A091",
+  "id": "SDWIN-201022042947",
+  "source_model": "gpt-oss:20b",
+  "indicator": "gdi32.dll"
+ },
+ {
+  "key": "A092",
+  "id": "SDWIN-190518224039",
+  "source_model": "gpt-oss:20b",
+  "indicator": "svchost.exe"
+ },
+ {
+  "key": "A093",
+  "id": "SDWIN-201023020513",
+  "source_model": "gpt-oss:20b",
+  "indicator": "powershell.exe"
+ },
+ {
+  "key": "A094",
+  "id": "SDWIN-210427020247",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet"
+ },
+ {
+  "key": "A095",
+  "id": "SDWIN-201022002145",
+  "source_model": "gpt-oss:20b",
+  "indicator": "IPHLPAPI.DLL"
+ },
+ {
+  "key": "A096",
+  "id": "SDWIN-201026235835",
+  "source_model": "gpt-oss:20b",
+  "indicator": "conhost.exe"
+ },
+ {
+  "key": "A097",
+  "id": "SDWIN-201022035214",
+  "source_model": "gpt-oss:20b",
+  "indicator": "Explorer.exe"
+ },
+ {
+  "key": "A098",
+  "id": "SDWIN-190518210652",
+  "source_model": "gpt-oss:20b",
+  "indicator": "RuntimeBroker.exe"
+ },
+ {
+  "key": "A099",
+  "id": "SDWIN-201012183248",
+  "source_model": "gpt-oss:20b",
+  "indicator": "cmd.exe"
+ },
+ {
+  "key": "A100",
+  "id": "SDWIN-220708104300",
+  "source_model": "gpt-oss:20b",
+  "indicator": "DeviceCensus.exe"
+ },
+ {
+  "key": "A101",
+  "id": "SDWIN-190403133337",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\SystemApps\\InputApp_cw5n1h2txyewy\\WindowsInternal.ComposableShell.Experiences.TextInput.InputApp.exe"
+ },
+ {
+  "key": "A102",
+  "id": "SDWIN-201019033054",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\PSEXESVC"
+ },
+ {
+  "key": "A103",
+  "id": "SDWIN-201219070027",
+  "source_model": "gpt-oss:20b",
+  "indicator": "dumpcap.exe"
+ },
+ {
+  "key": "A104",
+  "id": "SDWIN-201102163918",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\cmd.exe"
+ },
+ {
+  "key": "A105",
+  "id": "SDWIN-191027055035",
+  "source_model": "gpt-oss:20b",
+  "indicator": "TSTheme.exe"
+ },
+ {
+  "key": "A106",
+  "id": "SDWIN-190518182022",
+  "source_model": "gpt-oss:20b",
+  "indicator": "wscript.exe"
+ },
+ {
+  "key": "A107",
+  "id": "SDWIN-191225045202",
+  "source_model": "gpt-oss:20b",
+  "indicator": "172.18.39.106"
+ },
+ {
+  "key": "A108",
+  "id": "SDWIN-201026235835",
+  "source_model": "gpt-oss:20b",
+  "indicator": "lsass.exe"
+ },
+ {
+  "key": "A109",
+  "id": "SDWIN-201022035214",
+  "source_model": "gpt-oss:20b",
+  "indicator": "twinapi.appcore.dll"
+ },
+ {
+  "key": "A110",
+  "id": "SDWIN-200916232559",
+  "source_model": "gpt-oss:20b",
+  "indicator": "svchost.exe"
+ },
+ {
+  "key": "A111",
+  "id": "SDWIN-190518221344",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent\\ClientState"
+ },
+ {
+  "key": "A112",
+  "id": "SDWIN-190518221344",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_"
+ },
+ {
+  "key": "A113",
+  "id": "SDWIN-200806115603",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\taskhostw.exe"
+ },
+ {
+  "key": "A114",
+  "id": "SDWIN-200921001437",
+  "source_model": "gpt-oss:20b",
+  "indicator": "svchost.exe"
+ },
+ {
+  "key": "A115",
+  "id": "SDWIN-190518200432",
+  "source_model": "gpt-oss:20b",
+  "indicator": "172.18.39.5"
+ },
+ {
+  "key": "A116",
+  "id": "SDWIN-190518230752",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\windows\\system32\\sppsvc.exe"
+ },
+ {
+  "key": "A117",
+  "id": "SDWIN-200806035621",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json.new"
+ },
+ {
+  "key": "A118",
+  "id": "SDWIN-201022002145",
+  "source_model": "gpt-oss:20b",
+  "indicator": "edputil.dll"
+ },
+ {
+  "key": "A119",
+  "id": "SDWIN-201028191914",
+  "source_model": "gpt-oss:20b",
+  "indicator": "conhost.exe"
+ },
+ {
+  "key": "A120",
+  "id": "SDWIN-190518202151",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C71884B579C24A7A88479E5FEA921EB973994D3DEE7C605C5E25DAE964050B85"
+ },
+ {
+  "key": "A121",
+  "id": "SDWIN-190518202151",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime"
+ },
+ {
+  "key": "A122",
+  "id": "SDWIN-201023031210",
+  "source_model": "gpt-oss:20b",
+  "indicator": "userenv.dll"
+ },
+ {
+  "key": "A123",
+  "id": "SDWIN-201009183000",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\wlrmdr.exe"
+ },
+ {
+  "key": "A124",
+  "id": "SDWIN-201022035214",
+  "source_model": "gpt-oss:20b",
+  "indicator": "bcrypt.dll"
+ },
+ {
+  "key": "A125",
+  "id": "SDWIN-220708104300",
+  "source_model": "gpt-oss:20b",
+  "indicator": "SHCore.dll"
+ },
+ {
+  "key": "A126",
+  "id": "SDWIN-201219075059",
+  "source_model": "gpt-oss:20b",
+  "indicator": "consent.exe"
+ },
+ {
+  "key": "A127",
+  "id": "SDWIN-190518201207",
+  "source_model": "gpt-oss:20b",
+  "indicator": "96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B"
+ },
+ {
+  "key": "A128",
+  "id": "SDWIN-190625103712",
+  "source_model": "gpt-oss:20b",
+  "indicator": "172.18.38.6"
+ },
+ {
+  "key": "A129",
+  "id": "SDWIN-190319023812",
+  "source_model": "gpt-oss:20b",
+  "indicator": "F698A14C068AE3642117AEA5A9358F597223FA67CA7BA071C1B684C368B85E77"
+ },
+ {
+  "key": "A130",
+  "id": "SDWIN-200806030120",
+  "source_model": "gpt-oss:20b",
+  "indicator": "Dscpspluginwkr.dll"
+ },
+ {
+  "key": "A131",
+  "id": "SDWIN-190518184306",
+  "source_model": "gpt-oss:20b",
+  "indicator": "SecurityHealthService.exe"
+ },
+ {
+  "key": "A132",
+  "id": "SDWIN-201022022144",
+  "source_model": "gpt-oss:20b",
+  "indicator": "backgroundTaskHost.exe"
+ },
+ {
+  "key": "A133",
+  "id": "SDWIN-220703123711",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Users\\pedro\\Downloads\\"
+ },
+ {
+  "key": "A134",
+  "id": "SDWIN-220803205800",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Temp\\__PSScriptPolicyTest_gvsn2qol.afi.ps1"
+ },
+ {
+  "key": "A135",
+  "id": "SDWIN-201029202324",
+  "source_model": "llama3.1:8b",
+  "indicator": "System.Xml.dll"
+ },
+ {
+  "key": "A136",
+  "id": "SDWIN-190518211456",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A137",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000015E01F8"
+ },
+ {
+  "key": "A138",
+  "id": "SDWIN-201023031210",
+  "source_model": "llama3.1:8b",
+  "indicator": "win32k.sys"
+ },
+ {
+  "key": "A139",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007901F8"
+ },
+ {
+  "key": "A140",
+  "id": "SDWIN-201022022144",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\Explorer.exe"
+ },
+ {
+  "key": "A141",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007A01F8"
+ },
+ {
+  "key": "A142",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000016001F8"
+ },
+ {
+  "key": "A143",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000001C01F8"
+ },
+ {
+  "key": "A144",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013F01F8"
+ },
+ {
+  "key": "A145",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000014B01F8"
+ },
+ {
+  "key": "A146",
+  "id": "SDWIN-190518211052",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\fastprox.dll."
+ },
+ {
+  "key": "A147",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000003C01F8"
+ },
+ {
+  "key": "A148",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000008B01F8"
+ },
+ {
+  "key": "A149",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013A01F8"
+ },
+ {
+  "key": "A150",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013901F8"
+ },
+ {
+  "key": "A151",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000014A01F8"
+ },
+ {
+  "key": "A152",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000013001F8"
+ },
+ {
+  "key": "A153",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000004501F8"
+ },
+ {
+  "key": "A154",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000009001F8"
+ },
+ {
+  "key": "A155",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007001F8"
+ },
+ {
+  "key": "A156",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000005101F8"
+ },
+ {
+  "key": "A157",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000004F01F8"
+ },
+ {
+  "key": "A158",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000015901F8"
+ },
+ {
+  "key": "A159",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000005901F8"
+ },
+ {
+  "key": "A160",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000011A01F8"
+ },
+ {
+  "key": "A161",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000008801F8"
+ },
+ {
+  "key": "A162",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000010E01F8"
+ },
+ {
+  "key": "A163",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000006301F8"
+ },
+ {
+  "key": "A164",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000003701F8"
+ },
+ {
+  "key": "A165",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000006001F8"
+ },
+ {
+  "key": "A166",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000002001F8"
+ },
+ {
+  "key": "A167",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000004B01F8"
+ },
+ {
+  "key": "A168",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000007701F8"
+ },
+ {
+  "key": "A169",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000003801F8"
+ },
+ {
+  "key": "A170",
+  "id": "SDWIN-200609225055",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\windows\\system32\\WmiPrvSE.exe"
+ },
+ {
+  "key": "A171",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000011101F8"
+ },
+ {
+  "key": "A172",
+  "id": "SDWIN-191027223020",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\Common\\ClientTelemetry\\RulesMetadata\\officeclicktorun.exe\\ULSMonitor\\ULSCategoriesSeverities\\941"
+ },
+ {
+  "key": "A173",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000010801F8"
+ },
+ {
+  "key": "A174",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000015801F8"
+ },
+ {
+  "key": "A175",
+  "id": "SDWIN-191225045202",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A176",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000008F01F8"
+ },
+ {
+  "key": "A177",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000006901F8"
+ },
+ {
+  "key": "A178",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000002D01F8"
+ },
+ {
+  "key": "A179",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000002F01F8"
+ },
+ {
+  "key": "A180",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000010501F8"
+ },
+ {
+  "key": "A181",
+  "id": "SDWIN-200904032946",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\powershell.exe"
+ },
+ {
+  "key": "A182",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000009F01F8"
+ },
+ {
+  "key": "A183",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-968647429-258479840-2507984072-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000012B01F8"
+ },
+ {
+  "key": "A184",
+  "id": "SDWIN-200609225055",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\C:\\windows\\system32\\kernelbase.dll"
+ },
+ {
+  "key": "A185",
+  "id": "SDWIN-190518184306",
+  "source_model": "llama3.1:8b",
+  "indicator": "cfgmgr32.dll"
+ },
+ {
+  "key": "A186",
+  "id": "SDWIN-200807103913",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters"
+ },
+ {
+  "key": "A187",
+  "id": "SDWIN-200805020926",
+  "source_model": "llama3.1:8b",
+  "indicator": "52.114.76.37"
+ },
+ {
+  "key": "A188",
+  "id": "SDWIN-190301174830",
+  "source_model": "llama3.1:8b",
+  "indicator": "WmiPrvSE.exe"
+ },
+ {
+  "key": "A189",
+  "id": "SDWIN-200724174200",
+  "source_model": "llama3.1:8b",
+  "indicator": "nlaapi.dll"
+ },
+ {
+  "key": "A190",
+  "id": "SDWIN-201102163918",
+  "source_model": "llama3.1:8b",
+  "indicator": "wmiutils.dll"
+ },
+ {
+  "key": "A191",
+  "id": "SDWIN-220703123711",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000000402D0"
+ },
+ {
+  "key": "A192",
+  "id": "SDWIN-201022013121",
+  "source_model": "llama3.1:8b",
+  "indicator": "151.101.208.133"
+ },
+ {
+  "key": "A193",
+  "id": "SDWIN-220630130349",
+  "source_model": "llama3.1:8b",
+  "indicator": "Collection-Start.ps1"
+ },
+ {
+  "key": "A194",
+  "id": "SDWIN-201022013121",
+  "source_model": "llama3.1:8b",
+  "indicator": "advapi32.dll"
+ },
+ {
+  "key": "A195",
+  "id": "SDWIN-200806115603",
+  "source_model": "llama3.1:8b",
+  "indicator": "taskhostw.exe"
+ },
+ {
+  "key": "A196",
+  "id": "SDWIN-190518221344",
+  "source_model": "llama3.1:8b",
+  "indicator": "RuntimeBroker.exe"
+ },
+ {
+  "key": "A197",
+  "id": "SDWIN-201009173318",
+  "source_model": "llama3.1:8b",
+  "indicator": "CB0FED80A33581425BBEA334D9185F63C5EE315F"
+ },
+ {
+  "key": "A198",
+  "id": "SDWIN-201019224718",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment"
+ },
+ {
+  "key": "A199",
+  "id": "SDWIN-200806130039",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\ADs\\Providers\\LDAP\\CN=Aggregate"
+ },
+ {
+  "key": "A200",
+  "id": "SDWIN-190518221344",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\windows\\system32\\notepad.exe"
+ },
+ {
+  "key": "A201",
+  "id": "SDWIN-190518182022",
+  "source_model": "llama3.1:8b",
+  "indicator": "A41B65A11638C58B99039B5099D4229E33761541"
+ },
+ {
+  "key": "A202",
+  "id": "SDWIN-201023020513",
+  "source_model": "llama3.1:8b",
+  "indicator": "Explorer.exe"
+ },
+ {
+  "key": "A203",
+  "id": "SDWIN-190518211052",
+  "source_model": "llama3.1:8b",
+  "indicator": "win32u.dll"
+ },
+ {
+  "key": "A204",
+  "id": "SDWIN-201022013121",
+  "source_model": "llama3.1:8b",
+  "indicator": "svchost.exe"
+ },
+ {
+  "key": "A205",
+  "id": "SDWIN-201021001911",
+  "source_model": "llama3.1:8b",
+  "indicator": "msvcrt.dll"
+ },
+ {
+  "key": "A206",
+  "id": "SDWIN-200805034820",
+  "source_model": "llama3.1:8b",
+  "indicator": "937FAB1F3A34287C44B11C3CB18A964FF6C84983"
+ },
+ {
+  "key": "A207",
+  "id": "SDWIN-201026235835",
+  "source_model": "llama3.1:8b",
+  "indicator": "cmd.exe"
+ },
+ {
+  "key": "A208",
+  "id": "SDWIN-230718151900",
+  "source_model": "llama3.1:8b",
+  "indicator": "RuntimeBroker.exe"
+ },
+ {
+  "key": "A209",
+  "id": "SDWIN-190319020147",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\windows\\System32\\net.exe"
+ },
+ {
+  "key": "A210",
+  "id": "SDWIN-201023031210",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\bcryptprimitives.dll"
+ },
+ {
+  "key": "A211",
+  "id": "SDWIN-210314014019",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\mfc42u.dll"
+ },
+ {
+  "key": "A212",
+  "id": "SDWIN-201022035214",
+  "source_model": "llama3.1:8b",
+  "indicator": "ResourcePolicyClient.dll"
+ },
+ {
+  "key": "A213",
+  "id": "SDWIN-230718151900",
+  "source_model": "llama3.1:8b",
+  "indicator": "RuntimeBroker.exe"
+ },
+ {
+  "key": "A214",
+  "id": "SDWIN-201102163918",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:000000000075064A"
+ },
+ {
+  "key": "A215",
+  "id": "SDWIN-201219070027",
+  "source_model": "llama3.1:8b",
+  "indicator": "Explorer.exe"
+ },
+ {
+  "key": "A216",
+  "id": "SDWIN-200914080546",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet"
+ },
+ {
+  "key": "A217",
+  "id": "SDWIN-201012183248",
+  "source_model": "llama3.1:8b",
+  "indicator": "NetworkWatcherAgent.exe"
+ },
+ {
+  "key": "A218",
+  "id": "SDWIN-200921230246",
+  "source_model": "llama3.1:8b",
+  "indicator": "ole32.dll"
+ },
+ {
+  "key": "A219",
+  "id": "SDWIN-201009183000",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe"
+ },
+ {
+  "key": "A220",
+  "id": "SDWIN-201009183000",
+  "source_model": "llama3.1:8b",
+  "indicator": "wlrmdr.exe"
+ },
+ {
+  "key": "A221",
+  "id": "SDWIN-200724174200",
+  "source_model": "llama3.1:8b",
+  "indicator": "winrnr.dll"
+ },
+ {
+  "key": "A222",
+  "id": "SDWIN-190319024742",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+ },
+ {
+  "key": "A223",
+  "id": "SDWIN-200806130039",
+  "source_model": "llama3.1:8b",
+  "indicator": "B5EA8C9F6543FEA523960FFC0CBCFF1F"
+ },
+ {
+  "key": "A224",
+  "id": "SDWIN-200724174200",
+  "source_model": "llama3.1:8b",
+  "indicator": "WMINet_Utils.dll"
+ },
+ {
+  "key": "A225",
+  "id": "SDWIN-220630130349",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe"
+ },
+ {
+  "key": "A226",
+  "id": "SDWIN-200724174200",
+  "source_model": "llama3.1:8b",
+  "indicator": "rpcrt4.dll"
+ },
+ {
+  "key": "A227",
+  "id": "SDWIN-190319131123",
+  "source_model": "llama3.1:8b",
+  "indicator": "sppsvc.exe"
+ },
+ {
+  "key": "A228",
+  "id": "SDWIN-190301125905",
+  "source_model": "llama3.1:8b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group"
+ },
+ {
+  "key": "A229",
+  "id": "SDWIN-201019232515",
+  "source_model": "llama3.1:8b",
+  "indicator": "bcryptprimitives.dll"
+ },
+ {
+  "key": "A230",
+  "id": "SDWIN-201017061100",
+  "source_model": "llama3.1:8b",
+  "indicator": "shlwapi.dll"
+ },
+ {
+  "key": "A231",
+  "id": "SDWIN-220708104215",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\conhost.exe"
+ },
+ {
+  "key": "A232",
+  "id": "SDWIN-201017061100",
+  "source_model": "llama3.1:8b",
+  "indicator": "C:\\Windows\\System32\\wbem\\WMIC.exe"
+ },
+ {
+  "key": "A233",
+  "id": "SDWIN-201022035214",
+  "source_model": "llama3.1:8b",
+  "indicator": "calc.exe"
+ },
+ {
+  "key": "A234",
+  "id": "SDWIN-200904032946",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command"
+ },
+ {
+  "key": "A235",
+  "id": "SDWIN-190518201207",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A236",
+  "id": "SDWIN-190319024742",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\debug"
+ },
+ {
+  "key": "A237",
+  "id": "SDWIN-201021232814",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\Software\\Microsoft\\Internet"
+ },
+ {
+  "key": "A238",
+  "id": "SDWIN-200918145959",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates"
+ },
+ {
+  "key": "A239",
+  "id": "SDWIN-201018195009",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A240",
+  "id": "SDWIN-200921001437",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa."
+ },
+ {
+  "key": "A241",
+  "id": "SDWIN-201029202324",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A242",
+  "id": "SDWIN-200918145959",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN"
+ },
+ {
+  "key": "A243",
+  "id": "SDWIN-190301174830",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A244",
+  "id": "SDWIN-201021232814",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\Software\\Microsoft\\Internet"
+ },
+ {
+  "key": "A245",
+  "id": "SDWIN-201018195009",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Session"
+ },
+ {
+  "key": "A246",
+  "id": "SDWIN-201023023651",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A247",
+  "id": "SDWIN-200918145959",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates"
+ },
+ {
+  "key": "A248",
+  "id": "SDWIN-220803205800",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt"
+ },
+ {
+  "key": "A249",
+  "id": "SDWIN-210427020247",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A250",
+  "id": "SDWIN-210427020247",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\.NETFramework"
+ },
+ {
+  "key": "A251",
+  "id": "SDWIN-190319020147",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa"
+ },
+ {
+  "key": "A252",
+  "id": "SDWIN-200918145959",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN"
+ },
+ {
+  "key": "A253",
+  "id": "SDWIN-201021232814",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\Software\\Microsoft\\Internet"
+ },
+ {
+  "key": "A254",
+  "id": "SDWIN-190518235535",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\ntds_capi_…"
+ },
+ {
+  "key": "A255",
+  "id": "SDWIN-220803205800",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\...ApplicationViewManagement"
+ },
+ {
+  "key": "A256",
+  "id": "SDWIN-190518184306",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\…\\Notifications\\Data"
+ },
+ {
+  "key": "A257",
+  "id": "SDWIN-190625103712",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\…"
+ },
+ {
+  "key": "A258",
+  "id": "SDWIN-230718151900",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\…\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage"
+ },
+ {
+  "key": "A259",
+  "id": "SDWIN-190518184306",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\…\\SoftwareProtectionPlatform\\ServiceSessionId"
+ },
+ {
+  "key": "A260",
+  "id": "SDWIN-190625133822",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-…\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet"
+ },
+ {
+  "key": "A261",
+  "id": "SDWIN-191027055035",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\…\\Remote"
+ },
+ {
+  "key": "A262",
+  "id": "SDWIN-191027223020",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\…"
+ },
+ {
+  "key": "A263",
+  "id": "SDWIN-201022002145",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\...\\Explorer\\FeatureUsage"
+ },
+ {
+  "key": "A264",
+  "id": "SDWIN-201023020513",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\…\\FeatureUsage\\AppSwitched"
+ },
+ {
+  "key": "A265",
+  "id": "SDWIN-201022022144",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-…\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet"
+ },
+ {
+  "key": "A266",
+  "id": "SDWIN-230718151900",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\…"
+ },
+ {
+  "key": "A267",
+  "id": "SDWIN-201022022144",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\…"
+ },
+ {
+  "key": "A268",
+  "id": "SDWIN-191027055035",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-…\\Remote"
+ },
+ {
+  "key": "A269",
+  "id": "SDWIN-190518200432",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\…\\WinTrust"
+ },
+ {
+  "key": "A270",
+  "id": "SDWIN-201026235835",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{…}."
+ },
+ {
+  "key": "A271",
+  "id": "SDWIN-230720004300",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKU\\…\\Explorer\\UserAssist"
+ },
+ {
+  "key": "A272",
+  "id": "SDWIN-200917174542",
+  "source_model": "gpt-oss:20b",
+  "indicator": "C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\tw-f40-648-15d…"
+ },
+ {
+  "key": "A273",
+  "id": "SDWIN-201020013208",
+  "source_model": "gpt-oss:20b",
+  "indicator": "HKLM\\…\\Terminal"
+ }
+]

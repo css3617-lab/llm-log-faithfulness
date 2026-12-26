@@ -1,0 +1,28 @@
+{
+ "judge": "llama3.1:8b",
+ "id": "SDWIN-210427020247",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A094",
+   "indicator": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A249",
+   "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A250",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\.NETFramework",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 17433,
+ "output_tokens": 15,
+ "seconds": 5.5,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

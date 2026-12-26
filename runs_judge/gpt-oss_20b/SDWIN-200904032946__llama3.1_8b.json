@@ -1,0 +1,23 @@
+{
+ "judge": "gpt-oss:20b",
+ "id": "SDWIN-200904032946",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A206",
+   "indicator": "C:\\Windows\\System32\\powershell.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A211",
+   "indicator": "C:\\Windows\\System32\\consent.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 24800,
+ "output_tokens": 71,
+ "seconds": 5.1,
+ "thinking_chars": 194,
+ "done_reason": "stop"
+}

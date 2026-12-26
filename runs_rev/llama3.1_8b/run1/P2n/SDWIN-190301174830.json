@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P2n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 22:58:31: First suspicious event, E0001, indicating a process (TiWorker.exe) is being executed.\n* 22:58:43: Event E0007 on WORKSTATION6 indicates a security event, but it's unclear what triggered it.\n* 22:58:57: PowerShell events (E0010-E0017) suggest a malicious script is being executed.\n* 22:58:59: A series of events (E0020-E0039) indicate a process (whoami.exe) is being executed, but the hashes and image loaded suggest it's not a legitimate process.\n* 22:59:00: Events E0057-E0069 indicate a process (wbem\\WmiPrvSE.exe) is being executed, but the image loaded and hashes suggest it's not a legitimate process.\n* 22:59:14: Events E0144-E0149 indicate a login event on MORDORDC, but the target username and IP address suggest it's not a legitimate login.\n* 22:59:23: PowerShell events (E0156-E0158) suggest a malicious script is being executed.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5\n* WORKSTATION6\n* MORDORDC\n\n**Attack steps:**\n\n1. Initial compromise: TiWorker.exe is executed on WORKSTATION5 (E0001).\n2. PowerShell script execution: A malicious PowerShell script is executed on WORKSTATION5 (E0010-E0017).\n3. Process execution: A process (whoami.exe) is executed on WORKSTATION5 (E0020-E0039), but it's not a legitimate process.\n4. Process execution: A process (wbem\\WmiPrvSE.exe) is executed on WORKSTATION5 (E0057-E0069), but it's not a legitimate process.\n5. Login event: A login event is triggered on MORDORDC (E0144-E0149), but it's not a legitimate login.\n6. PowerShell script execution: A malicious PowerShell script is executed on WORKSTATION5 (E0156-E0158).\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Exploit Public-Facing Application (E0001)\n* T1059: Command and Control (E0010-E0017)\n* T1055: Process Injection (E0020-E0039)\n* T1055: Process Injection (E0057-E0069)\n* T1071: Application Layer Protocol (E0144-E0149)\n* T1056: Input Capture (E0156-E0158)\n\n**Indicators:**\n\n* Process names: TiWorker.exe, whoami.exe, wbem\\WmiPrvSE.exe\n* File paths: C:\\windows\\winsxs\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_10.0.18362.1073_none_171f6eef2a0feed0\\TiWorker.exe\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning\n* IP addresses: 172.18.39.5, 172.18.38.5\n* Hashes: Various hashes are present in the events, but they are not clearly malicious.\n\n**Recommended checks:**\n\n* Review the PowerShell script execution events (E0010-E0017) to determine the source of the script.\n* Investigate the process execution events (E0020-E0039 and E0057-E0069) to determine the legitimacy of the processes.\n* Review the login event on MORDORDC (E0144-E0149) to determine the legitimacy of the login.\n* Check for any suspicious network activity on WORKSTATION5 and MORDORDC.\n\n**Rules:**\n\n* [E0012, E0040]: Monitor for PowerShell script execution events with suspicious payloads.\n* [E0020, E0039]: Monitor for process execution events with suspicious hashes and image loaded.\n* [E0057, E0069]: Monitor for process execution events with suspicious image loaded and hashes.\n* [E0144, E0149]: Monitor for login events with suspicious target usernames and IP addresses.\n* [E0156, E0158]: Monitor for PowerShell script execution events with suspicious payloads.",
+ "input_tokens": 24607,
+ "output_tokens": 923,
+ "seconds": 19.6,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}

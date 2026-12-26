@@ -1,0 +1,18 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P1n",
+ "model": "llama3.1:8b",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n\n* 2020-10-09 22:30:01: Multiple events occur on WORKSTATION5 and WORKSTATION6, indicating a coordinated attack.\n* 2020-10-09 22:30:02: The attack continues with multiple events on WORKSTATION5, indicating a sustained effort to compromise the system.\n\n**Affected hosts and accounts:**\n\n* WORKSTATION5 and WORKSTATION6 are affected by the attack.\n* The user \"wardog\" is mentioned in one of the events, indicating that their account may be compromised.\n\n**Attack steps:**\n\n1. The attack begins with multiple events on WORKSTATION5 and WORKSTATION6, indicating a coordinated effort to compromise the systems.\n2. The attackers load various DLLs, including OneCoreCommonProxyStub.dll, vaultcli.dll, rsaenh.dll, and profext.dll, which are likely used for malicious purposes.\n3. The attackers modify registry keys, including HKU\\S-1-5-21-1966984447-233561266-573182232-500\\SOFTWARE\\Microsoft\\Speech_OneCore\\Isolated\\ohDO1Sgy3MzgdEgEb4WYfDS4eikKwN2EBJ1Cyr7HTF0, which suggests that the attackers are attempting to manipulate the system's speech recognition capabilities.\n4. The attackers also modify other registry keys, including HKU\\S-1-5-21-1966984447-233561266-573182232-500_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.microsoftedge_8wekyb3d8bbwe\\MicrosoftEdge\\ExtensionsStore\\datastore\\usage\\dscm_author\\AutoFormFill_5ED10D46BD7E47DEB1F3685D2C0FCE08, which suggests that the attackers are attempting to manipulate the system's browser extensions.\n\n**MITRE ATT&CK techniques:**\n\n* T1210: Expand Trust (loading DLLs from unknown sources)\n* T1212: New Service (creating new services to facilitate malicious activity)\n* T1213: New User Account (creating new user accounts to facilitate malicious activity)\n* T1214: New Process (creating new processes to facilitate malicious activity)\n* T1215: New DLL (loading new DLLs to facilitate malicious activity)\n* T1216: Create or Modify System Process (modifying registry keys to facilitate malicious activity)\n\n**Indicators:**\n\n* Process names: wlrmdr.exe, SearchUI.exe, MicrosoftEdge.exe\n* File paths: C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe, C:\\Windows\\System32\\OneCoreCommonProxyStub.dll, C:\\Windows\\System32\\vaultcli.dll\n* Registry keys: HKU\\S-1-5-21-1966984447-233561266-573182232-500\\SOFTWARE\\Microsoft\\Speech_OneCore\\Isolated\\ohDO1Sgy3MzgdEgEb4WYfDS4eikKwN2EBJ1Cyr7HTF0, HKU\\S-1-5-21-1966984447-233561266-573182232-500_Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppContainer\\Storage\\microsoft.microsoftedge_8wekyb3d8bbwe\\MicrosoftEdge\\ExtensionsStore\\datastore\\usage\\dscm_author\\AutoFormFill_5ED10D46BD7E47DEB1F3685D2C0FCE08\n* IP addresses: None\n* Hashes: Various DLL hashes are present in the events.\n\n**Recommended checks:**\n\n1. Review the system's event logs to identify any other suspicious activity.\n2. Investigate the registry keys modified by the attackers to determine the extent of the compromise.\n3. Review the system's browser extensions to determine if any have been compromised.\n4. Run a full system scan to identify any malware or other malicious software.\n5. Consider implementing additional security measures, such as intrusion detection and prevention systems, to prevent similar attacks in the future.",
+ "input_tokens": 23057,
+ "output_tokens": 892,
+ "seconds": 17.8,
+ "provider": "ollama",
+ "seed": 1,
+ "temperature": 0.0,
+ "max_output_tokens": 16384,
+ "num_ctx": 49152,
+ "context_full": false,
+ "thinking_chars": 0,
+ "done_reason": "stop"
+}
