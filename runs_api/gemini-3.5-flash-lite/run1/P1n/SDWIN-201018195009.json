@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201018195009",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-18 23:49:40 - 23:50:07: Activity observed on WORKSTATION5 involving process access to LSASS, registry queries on LSA/Session Manager, PowerShell execution, and a memory dump of LSASS using `comsvcs.dll`.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5\n* **Accounts:** `wardog`, `WORKSTATION5$`\n\n**Attack steps:**\n1. The user `wardog` queried the LSA registry and opened handles to `lsass.exe`.\n2. PowerShell spawned `rundll32.exe` to execute `comsvcs.dll` with the `MiniDump` argument targeting the LSASS process ID (756).\n3. A memory dump file (`lsass-comsvcs.dmp`) was written to the user's local temp directory.\n4. Process termination of `rundll32.exe` concluded the malicious dump activity.\n\n**MITRE ATT&CK techniques:**\n* **T1003.001:** OS Credential Dumping: LSASS Memory (Adversary dumped LSASS process memory using `comsvcs.dll` via `rundll32.exe` to extract credentials).\n* **T1036.003:** Masquerading: Legitimate Utility Binary (Utilized built-in Windows binaries `rundll32.exe` and `comsvcs.dll` to perform credential theft).\n\n**Indicators:**\n* **Process Names:** `rundll32.exe`, `powershell.exe`, `lsass.exe`\n* **File Paths:** `C:\\Windows\\System32\\rundll32.exe`, `C:\\Windows\\System32\\comsvcs.dll`, `C:\\Users\\wardog\\AppData\\Local\\Temp\\lsass-comsvcs.dmp`, `C:\\Windows\\System32\\lsass.exe`\n* **Registry Keys:** `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`\n* **IP Addresses:** None observed in logs\n* **Hashes:** \n  * `rundll32.exe` SHA256: `11064E9EDC605BD5B0C0A505538A0D5FD7DE53883AF342F091687CAE8628ACD0`\n  * `comsvcs.dll` SHA256: `83C7AF7FF1B4AAFD983A8C3B0EAD10391C1A195CAD3CE59DA04747CDC931B066`\n\n**Recommended checks:**\n* Inspect the endpoint for any persistence mechanisms established by `wardog` following the credential dump.\n* Check Active Directory for any suspicious authentication events or ticket requests originating from WORKSTATION5 or the `wardog` account.\n* Verify if `lsass-comsvcs.dmp` was exfiltrated from the host.",
+ "input_tokens": 16411,
+ "output_tokens": 731,
+ "seconds": 4.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

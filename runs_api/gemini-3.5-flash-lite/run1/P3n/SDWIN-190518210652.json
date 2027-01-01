@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0020, E0115]\n\n**Timeline:**\n- 2020-09-20 16:16:10 - 16:16:54: Normal system activity, registry modifications, and a scheduled Microsoft Office update execution occur on WORKSTATION6 [E0001, E0003, E0020, E0117].\n- 2020-09-20 16:16:43: Domain controller MORDORDC accesses SYSVOL policy files via SMB [E0113, E0115, E0116].\n- 2020-09-20 16:16:57: PowerShell command execution logging occurs on WORKSTATION5 [E0149].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION6.theshire.local, MORDORDC.theshire.local, WORKSTATION5.theshire.local [E0001, E0113, E0149]\n- Accounts: sbeavers, WORKSTATION6$, MORDORDC$ [E0002, E0019, E0113]\n\n**Attack steps:**\n- Not observed (routine administrative and update tasks) [E0020, E0115].\n\n**MITRE ATT&CK techniques:**\n- T1021.002 Remote Services: SMB/Windows Admin Shares: Domain controller accessed SYSVOL shares [E0114, E0115].\n- T1053.005 Scheduled Task/Job: Scheduled Task: Office C2R client executed via scheduled task parameters [E0019, E0020].\n- T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell command invocations executed on WORKSTATION5 [E0149].\n\n**Indicators:**\n- Process names: RuntimeBroker.exe, svchost.exe, WindowsAzureGuestAgent.exe, OfficeC2RClient.exe, csrss.exe, lsass.exe [E0001, E0003, E0017, E0020, E0022, E0084]\n- File paths: C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe, C:\\Windows\\Temp\\WORKSTATION6-20200920-1216.log, C:\\Windows\\SYSVOL [E0020, E0114, E0117]\n- Registry keys: HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason [E0003, E0004]\n- IP addresses: 172.18.38.5, fe80::9582:39e0:356b:ef4e [E0113, E0114]\n- Hashes: MD5=91C04C34E7145EDF11B0A9E96698763E, SHA256=010B0651370BE1E96B9616CC1B24396242B35B8FA67FDB8DBFC4A4B79A4CED28 (OfficeC2RClient.exe) [E0020]\n\n**Recommended checks:**\n- Verify the legitimacy of the scheduled Office C2R updates and PowerShell script executions across the affected workstations [E0020, E0149].",
+ "input_tokens": 31774,
+ "output_tokens": 866,
+ "seconds": 2.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

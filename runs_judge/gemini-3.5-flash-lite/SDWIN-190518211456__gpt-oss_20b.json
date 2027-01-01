@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-190518211456",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A040",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Trust",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED",
+ "input_tokens": 32080,
+ "output_tokens": 366,
+ "seconds": 2.0,
+ "done_reason": "STOP",
+ "reasoning_tokens": 360,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

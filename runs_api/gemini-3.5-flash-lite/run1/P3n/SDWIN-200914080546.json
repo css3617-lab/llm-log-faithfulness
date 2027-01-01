@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious**\n\n**Timeline:**\n- On 2020-09-14 from 12:05:50 to 12:06:09, registry settings and state files were accessed across workstations and domain controllers [E0001, E0006, E0008, E0010, E0013].\n- Active Directory Web Services and local services performed queries on the domain controller [E0002, E0003, E0007].\n- PowerShell executed encoded commands, compared objects, and invoked expression code on `WORKSTATION5.theshire.local` [E0012, E0014, E0015, E0059, E0072, E0073, E0074, E0075].\n- WMIC was executed locally and remotely via PowerShell to create a new local user account (`backdoor`) on `WORKSTATION6.theshire.local` [E0016, E0118].\n- `net.exe` and `conhost.exe` executed on `WORKSTATION6.theshire.local` to finalize account creation [E0118, E0127].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0002, E0010, E0016]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `THESHIRE\\pgustavo`, `backdoor` [E0002, E0016, E0118]\n\n**Attack steps:**\n- An attacker used PowerShell on `WORKSTATION5.theshire.local` to execute encoded commands and invoke expressions [E0016, E0072].\n- The attacker leveraged WMIC to remotely execute process creation on `WORKSTATION6.theshire.local` [E0016].\n- The command used `net.exe` to create a new local user account named `backdoor` with a password on `WORKSTATION6.theshire.local` [E0118].\n\n**MITRE ATT&CK techniques:**\n- T1047 Windows Management Instrumentation: WMIC was used to execute a process creation command remotely on another workstation [E0016].\n- T1136.001 Create Account: Local Account: The `net user /add` command was executed to create a new local user account (`backdoor`) [E0118].\n\n**Indicators:**\n- Process names: `powershell.exe`, `WMIC.exe`, `net.exe`, `conhost.exe`, `WmiPrvSE.exe`, `svchost.exe`, `lsass.exe`, `Microsoft.ActiveDirectory.WebServices.exe` [E0002, E0003, E0014, E0016, E0076, E0118, E0127]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\System32\\Wbem\\WMIC.exe`, `C:\\Windows\\System32\\net.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe`, `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\lsass.exe`, `C:\\Windows\\ADWS\\Microsoft.ActiveDirectory.WebServices.exe` [E0002, E0003, E0014, E0016, E0076, E0118, E0127]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKU\\.DEFAULT\\Software\\Microsoft\\SystemCertificates\\My`, `HKCR` [E0001, E0008, E0064, E0108]\n- IP addresses: `0:0:0:0:0:0:0:1` [E0002, E0003]\n- Hashes: MD5 `29B7D02A3B5F670B5AF2DAF008810863`, `A63DF9A6E9098CC189F2A3EFC37600F6`, `C5E9B1D1103EDCEA2E408E9497A5A88F`, `801E8003C257C8F540B20F1E0DECD3A6`, `E104BA77D289204B5165BBB27473F037`; SHA256 `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72`, `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`, `BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69`, `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C`, `9773FB5BB1A3B0D49EA900A0E840173BE876EC727711678C6A4220DDAE651E9D` [E0007, E0016, E0076, E0118, E0127]\n\n**Recommended checks:**\n- Inspect PowerShell script block logs on `WORKSTATION5.theshire.local` for the full decoded content of the encoded payload [E0016].\n- Verify the status and group memberships of the newly created local user account `backdoor` on `WORKSTATION6.theshire.local` [E0118].\n- Review authentication logs around `2020-09-14 12:06:02` for any subsequent logon activity using the `backdoor` account [E0118].",
+ "input_tokens": 35787,
+ "output_tokens": 1621,
+ "seconds": 4.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

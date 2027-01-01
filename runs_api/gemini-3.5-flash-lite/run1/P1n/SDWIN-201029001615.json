@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-29 12:16:07: Security log cleared (Event ID 1102).\n* 2020-10-29 12:16:09: `netsh.exe` executed via PowerShell to add inbound firewall rules allowing Python through TCP and UDP ports.\n* 2020-10-29 12:16:10: Python executed as an HTTP server (`-m http.server 8000`), followed by network connections, DNS queries, and prefetch file creation.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** Clears the Windows Security event log to hide malicious activity.\n2. **Persistence / Defense Evasion:** Modifies the Windows Firewall configuration using `netsh.exe` to allow inbound connections for Python.\n3. **Command and Control / Ingress Tool Transfer:** Executes Python to start a built-in HTTP server (`http.server`), enabling file sharing or potential command and control communication.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs (Cleared security logs via audit log clearing).\n* **T1562.004:** Impair Defenses: Disable or Modify Firewall (Added firewall rules via `netsh` to permit Python traffic).\n* **T1072:** Software Deployment / T1105 (Ingress Tool Transfer): Utilized Python HTTP server capability to host or serve content.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `netsh.exe`, `python.exe`, `svchost.exe`\n* **File paths:** `C:\\Users\\wardog\\AppData\\Local\\Programs\\Python\\Python39\\python.exe`, `C:\\Windows\\System32\\netsh.exe`, `C:\\Windows\\Prefetch\\PYTHON.EXE-F52F66E0.pf`\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\`\n* **IP addresses:** None directly observed in events (local bindings/loopback via `0.0.0.0` IPv6 queries)\n* **Hashes:** \n  * `netsh.exe`: SHA256 `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`\n  * `python.exe`: SHA256 `9042DAA88B2D3879A51BFABC2D90D4A56DA05EBF184B6492A22A46FDC1C936A4`\n\n**Recommended checks:**\n* Inspect network traffic originating from `WORKSTATION5` around port `8000` to determine if external hosts accessed the Python HTTP server.\n* Review authentication and process execution history for user `wardog` for further unauthorized script execution.\n* Verify Windows Event Log auditing configuration to ensure log forwarding is active since local security logs were cleared.",
+ "input_tokens": 34664,
+ "output_tokens": 772,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

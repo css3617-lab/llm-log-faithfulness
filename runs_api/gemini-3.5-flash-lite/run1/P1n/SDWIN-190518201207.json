@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nmalicious\n\n### Timeline:\n- **08:08:50 - 08:08:52**: Domain controller `MORDORDC` logs accesses to the `SYSVOL` share and group policy files (`gpt.ini`) by its own computer account.\n- **08:09:16**: User `sbeavers` on `WORKSTATION6` executes an obfuscated PowerShell command using `Invoke-Expression` and `net.exe` to query the \"Domain Admins\" group (`net group \"Domain Admins\" /domain`).\n- **08:09:17**: `WORKSTATION6` establishes a network connection to the domain controller (`MORDORDC`) over SMB (port 445), and `sbeavers` performs an authenticated session leading to SAMR/LSA enumeration queries.\n- **08:09:33**: `WORKSTATION5` accesses LSA secret objects (`$MACHINE.ACC`).\n\n### Affected hosts and accounts:\n- **Hosts**: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts**: `sbeavers`, `MORDORDC$`, `WORKSTATION5$`, `WORKSTATION6$`\n\n### Attack steps:\n1. **Discovery**: The attacker uses obfuscated PowerShell to execute built-in administration utilities (`net.exe` / `net1.exe`) to query domain group membership (`Domain Admins`).\n2. **Credential / Domain Enumeration**: The workstation interacts with the domain controller via IPC$ and SAMR interfaces to enumerate domain accounts and policies.\n3. **Internal Reconnaissance**: Access to local security policy secrets and registry hives related to LSA (`\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`) is observed.\n\n### MITRE ATT&CK techniques:\n- **T1087.002**: Account Discovery: Domain Account; evidenced by `net group \"Domain Admins\" /domain` execution.\n- **T1003.001**: OS Credential Dumping: LSASS Memory; observed via suspicious handle creation and process access targeting `lsass.exe`.\n- **T1046**: Network Service Discovery; internal port and service scanning behavior against the domain controller.\n\n### Indicators:\n- **Process names**: `powershell.exe`, `net.exe`, `net1.exe`, `MoveExcel4.exe`\n- **File paths**: `C:\\Users\\pgustavo\\Desktop\\MoveExcel4.exe`, `C:\\Windows\\Prefetch\\NET.EXE-DF44F913.pf`\n- **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Lsa`, `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa`\n- **IP addresses**: `172.18.38.5`, `172.18.39.5`, `172.18.39.6`, `52.148.151.26`\n- **Hashes**: SHA256: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (`net.exe`)\n\n### Recommended checks:\n- Investigate user `sbeavers` for unauthorized access or compromised credentials.\n- Inspect `C:\\Users\\pgustavo\\Desktop\\MoveExcel4.exe` for malicious functionality or secondary payloads.\n- Review PowerShell script block logs (Event ID 4104) around `2020-09-21 08:09:16` to decode the full obfuscated payload.\n- Check for concurrent lateral movement or persistence establishment from `WORKSTATION6`.",
+ "input_tokens": 28745,
+ "output_tokens": 878,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201009173318",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2021-10-09 21:33:34 - 21:33:36:** Background activity including certificate cache updates and DNS queries on `WORKSTATION5`, `WORKSTATION6`, and `MORDORDC`.\n* **2021-10-09 21:33:48:** The process `GruntHTTP.exe` creates a test file (`C:\\ProgramData\\test.dll`) on `WORKSTATION5`.\n* **2021-10-09 21:34:28 - 21:34:30:** Lateral movement activity observed where `WORKSTATION5` (user `pgustavo`) accesses administrative shares (`IPC$`, `C$`) and transfers files (`wbemcomn.dll`) to `WORKSTATION6`.\n* **2021-10-09 21:34:59:** `GruntHTTP.exe` spawns `cmd.exe` to execute `wmic` querying OS information on `WORKSTATION6`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n**Attack steps:**\n1. **Execution:** The Covenant C2 implant (`GruntHTTP.exe`) executes from the user desktop on `WORKSTATION5`.\n2. **Discovery:** The implant utilizes `cmd.exe` to launch `wmic.exe` and gather operating system details from a remote host (`WORKSTATION6`).\n3. **Lateral Movement:** The threat actor accesses administrative shares (`IPC$`, `C$`) over SMB (Port 445) from `WORKSTATION5` to `WORKSTATION6` to drop and manipulate files (`wbemcomn.dll`).\n\n**MITRE ATT&CK techniques:**\n* **T1059.003:** Command and Scripting Interpreter: Windows Command Shell \u2014 `GruntHTTP.exe` spawned `cmd.exe` to run system commands.\n* **T1047:** Windows Management Instrumentation \u2014 `wmic.exe` was used to query remote OS information.\n* **T1021.002:** Remote Services: SMB/Windows Admin Shares \u2014 The actor connected to `IPC$` and `C$` shares across workstations.\n* **T1570:** Lateral Tool Transfer \u2014 Files (`wbemcomn.dll`) were transferred between hosts over administrative shares.\n\n**Indicators:**\n* **Process Names:** `GruntHTTP.exe`, `cmd.exe`, `wmic.exe`, `conhost.exe`, `dns.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\test.dll`, `C:\\Windows\\System32\\wbem\\wbemcomn.dll`, `C:\\Windows\\System32\\wbem\\WMIC.exe`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n* **IP Addresses:** `172.18.39.5` (`WORKSTATION5`), `172.18.39.6` (`WORKSTATION6`), `172.18.38.5` (`MORDORDC`)\n* **Hashes (GruntHTTP.exe):** SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5` and `WORKSTATION6` from the network immediately.\n* Inspect user `pgustavo`'s account for unauthorized access, credential dumping, or lateral movement to other domain assets.\n* Search for instances of `GruntHTTP.exe` across all endpoints using its file hash.\n* Review authentication logs around 21:34 UTC for pass-the-hash or Kerberoasting activity originating from `WORKSTATION5`.",
+ "input_tokens": 31217,
+ "output_tokens": 971,
+ "seconds": 20.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

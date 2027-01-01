@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0003, E0035, E0065]\n\n**Timeline:** \n- Events occurred between 2020-09-04 07:06:21 and 2020-09-04 07:06:22 [E0001, E0158].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, MORDORDC.theshire.local [E0001, E0006].\n- Accounts: NT AUTHORITY\\SYSTEM, MORDORDC$ [E0053, E0088].\n\n**Attack steps:**\n- PowerShell executed commands and modified registry properties on WORKSTATION5.theshire.local to set a debug path and a persistence run key named \"Updater\" [E0002, E0003, E0035].\n- WmiPrvSE.exe executed on MORDORDC.theshire.local, loading multiple system and .NET DLLs [E0006, E0017].\n- WmiPrvSE.exe accessed LSASS memory with a granted access mask of 0x1478 on MORDORDC.theshire.local [E0065].\n- WmiPrvSE.exe queried multiple registry certificate stores and paths on MORDORDC.theshire.local [E0067, E0088].\n- PowerShell modules and Desired State Configuration (DSC) scripts were loaded and executed on MORDORDC.theshire.local [E0109, E0133].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: Adversaries may abuse PowerShell commands and scripts for execution [E0001, E0109].\n- T1547.001: Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key [E0003, E0035].\n- T1003.001: Adversaries may attempt to access credential material stored in the process memory of LSASS [E0065].\n- T1012: Adversaries may interact with the Windows Registry to gather information about the system and configuration [E0067, E0088].\n\n**Indicators:**\n- Process names: `powershell.exe`, `WmiPrvSE.exe`, `lsass.exe` [E0006, E0033, E0065].\n- File paths: `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_3aoha3ye.0nk.ps1`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_dtulavjx.3b5.psm1`, `C:\\Program Files\\WindowsPowerShell\\Modules\\xActiveDirectory\\DscResources\\MSFT_xADDomain\\MSFT_xADDomain.psm1` [E0006, E0033, E0042, E0043, E0153].\n- Registry keys: `HKCU:Software\\Microsoft\\Windows\\CurrentVersion`, `HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Run\\`, `HKU\\S-1-5-21-3125456671-949036322-3048627137-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Debug`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates`, `\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN` [E0002, E0003, E0033, E0067, E0088].\n- IP addresses: not observed [not observed].\n- Hashes: MD5 `A10ABCBA1C906A1462BC1A8BDFC2D104`, SHA256 `F698A14C068AE3642117AEA5A9358F597223FA67CA7BA071C1B684C368B85E77`, SHA1 `20868DE58630DD80E008B103F27F82B30FA201F9` [E0006].\n\n**Recommended checks:**\n- not observed [not observed].",
+ "input_tokens": 30829,
+ "output_tokens": 2247,
+ "seconds": 4.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1157,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200805034820",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n[E0014, E0017]\n\n### Timeline:\n- 2020-08-05 07:48:29: `GruntHTTP.exe` creates anonymous named pipes and spawns `cmd.exe` on `WORKSTATION5` [E0014, E0015, E0017].\n- 2020-08-05 07:48:29 - 07:48:30: `cmd.exe` executes `sc.exe` to query the `IKEEXT` service on `MORDORDC` via remote command line [E0017, E0066, E0089].\n- 2020-08-05 07:48:32 - 07:48:33: Network connection and DNS resolution occur targeting `MORDORDC` over port 135 [E0097, E0100].\n- 2020-08-05 07:48:51: `pgustavo` successfully authenticates to `MORDORDC` via network logon and accesses the `IPC$` share and `svcctl` named pipe [E0120, E0122, E0123].\n\n### Affected hosts and accounts:\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0009, E0013]\n- Accounts: `THESHIRE\\pgustavo`, `WORKSTATION5$`, `MORDORDC$`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE` [E0013, E0017, E0098, E0117, E0132, E0149]\n\n### Attack steps:\n- Execution and process creation via a suspicious binary (`GruntHTTP.exe`) spawning `cmd.exe` [E0017].\n- Service discovery and enumeration using `sc.exe` to query the `IKEEXT` service on a remote domain controller (`MORDORDC`) [E0017, E0066].\n- Remote administration protocol usage via SMB/RPC (`IPC$` and `svcctl`) to interact with the domain controller [E0122, E0123].\n- Kerberos ticket requests and network logon activity for user `pgustavo` against the domain controller [E0117, E0120].\n\n### MITRE ATT&CK techniques:\n- T1007 System Service Discovery: `sc.exe` was used to query the `IKEEXT` service on a remote system [E0017].\n- T1531 Account Access Removal: not observed (suggested rule candidate not reflected in actions disabling accounts) [not observed].\n\n### Indicators:\n- Process names: `GruntHTTP.exe`, `cmd.exe`, `conhost.exe`, `sc.exe`, `svchost.exe`, `lsass.exe`, `dns.exe` [E0013, E0017, E0026, E0066]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\sc.exe` [E0017, E0066]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0011, E0012]\n- IP addresses: `172.18.38.5`, `172.18.39.5` [E0013, E0100]\n- Hashes: \n  - `GruntHTTP.exe`: MD5=`D7AB69FAD18D4A643D84A271DFC0DBDF`, SHA1=`8DCA9749CD48D286950E7A9FA1088C937CBCCAD4`, SHA256=`FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` [E0017]\n  - `cmd.exe`: MD5=`D7AB69FAD18D4A643D84A271DFC0DBDF`, SHA1=`8DCA9749CD48D286950E7A9FA1088C937CBCCAD4`, SHA256=`FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` [E0017]\n  - `conhost.exe`: MD5=`C5E9B1D1103EDCEA2E408E9497A5A88F`, SHA1=`11996F32DD85863A8C3BFF6D520F788A9211C8F7`, SHA256=`BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69` [E0026]\n  - `sc.exe`: MD5=`E46C638010C25479F66BACBE8596CA76`, SHA1=`937FAB1F3A34287C44B11C3CB18A964FF6C84983`, SHA256=`39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A` [E0066]\n\n### Recommended checks:\n- Inspect `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` for potential C2 framework activity (Havoc/Covenant artifact).\n- Review authentication logs for user `pgustavo` to identify any unauthorized lateral movement or privilege escalation.\n- Check endpoint network connections originating from `WORKSTATION5` for external Command and Control (C2) communication.",
+ "input_tokens": 31609,
+ "output_tokens": 1592,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

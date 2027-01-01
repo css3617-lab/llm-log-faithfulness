@@ -1,0 +1,35 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-220708104300",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A036",
+   "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Temp",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A041",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WaaS\\WaaSMedic",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A100",
+   "indicator": "DeviceCensus.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A125",
+   "indicator": "SHCore.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED",
+ "input_tokens": 34185,
+ "output_tokens": 21,
+ "seconds": 2.1,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

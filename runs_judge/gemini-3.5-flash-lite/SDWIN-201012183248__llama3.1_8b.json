@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201012183248",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A217",
+   "indicator": "NetworkWatcherAgent.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 31137,
+ "output_tokens": 4,
+ "seconds": 1.6,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

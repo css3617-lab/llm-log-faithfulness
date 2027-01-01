@@ -1,0 +1,30 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201102041306",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A011",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A016",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A023",
+   "indicator": "InputApp.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 5571,
+ "output_tokens": 14,
+ "seconds": 1.0,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

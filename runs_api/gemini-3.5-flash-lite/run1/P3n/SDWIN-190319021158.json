@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious [E0006, E0011, E0076, E0077]\n\nTimeline:\n- 2020-09-21 23:35:34: Explorer.EXE modified notification data registry key on WORKSTATION5 [E0001].\n- 2020-09-21 23:35:37 - 23:35:38: PowerShell executed an encoded command on WORKSTATION5 performing crypto and object initialization, followed by executing `net user /domain` via `net.exe` and `net1.exe` [E0002, E0003, E0006, E0011, E0032].\n- 2020-09-21 23:35:38: WORKSTATION5 queried LSA registry controls and established a network connection to domain controller MORDORDC [E0067, E0080].\n- 2020-09-21 23:35:38 - 23:35:39: User `pgustavo` authenticated to MORDORDC via Kerberos (TGT/TGS requests) and SMB, accessing `IPC$` and querying SAMR and domain SAM objects [E0069, E0071, E0073, E0075, E0076, E0077].\n- 2020-09-21 23:35:50: User `pgustavo` session logged out from MORDORDC [E0083].\n- 2020-09-21 23:36:01 - 23:36:10: Background system activity and Azure Network Watcher agent activities occurred on WORKSTATION5 and WORKSTATION6 [E0085, E0100, E0179].\n\nAffected hosts and accounts:\n- Hosts: WORKSTATION5.theshire.local, MORDORDC.theshire.local, WORKSTATION6.theshire.local [E0001, E0069, E0085]\n- Accounts: THESHIRE\\pgustavo, WORKSTATION5$, MORDORDC$ [E0011, E0070, E0082]\n\nAttack steps:\n- Discovery: PowerShell invoked domain user enumeration using `net user /domain` [E0006, E0011].\n- Discovery / Credential Access: The user account interacted with Active Directory domain objects and SAMR via IPC$ to query domain groups and accounts on the domain controller [E0076, E0077].\n- Lateral Movement / Network Connection: WORKSTATION5 initiated SMB and Kerberos traffic to the domain controller MORDORDC [E0080, E0081].\n\nMITRE ATT&CK techniques:\n- T1087.002: Enumeration of domain users was performed via `net user /domain` [E0006, E0011].\n- T1069.002: Domain group and object information was queried from the domain controller [E0077].\n- T1021.002: SMB IPC$ share access was used during interaction with the domain controller [E0075, E0076].\n- T1018: Remote system connections and Kerberos ticket requests targeted the domain controller [E0069, E0080].\n\nIndicators:\n- Process names: powershell.exe, net.exe, net1.exe, lsass.exe, svchost.exe, NetworkWatcherAgent.exe [E0008, E0011, E0032, E0056, E0061, E0100]\n- File paths: C:\\windows\\system32\\net.exe, C:\\windows\\system32\\net1.exe, C:\\Windows\\Prefetch\\NET1.EXE-849DA590.pf [E0011, E0032, E0061]\n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475, HKLM\\System\\CurrentControlSet\\Control\\NetTrace\\Session\\CaptureEnabled [E0001, E0101]\n- IP addresses: 172.18.39.5, 172.18.38.5, ::1 [E0073, E0080, E0084]\n- Hashes: SHA1=5B9EA3C45A11D4AEB1B1AC0F72C4C19308FC7D0B (net.exe), SHA1=F926F9421606D1AAADAF798DB2B3A0BD3009A2C3 (net1.exe) [E0011, E0032]\n\nRecommended checks:\n- Review PowerShell script block logs (Event ID 4104) for the full decoded payload executed by `pgustavo`.\n- Investigate other systems where user `pgustavo` authenticated around the same timestamp.\n- Verify whether domain user enumeration and SAMR queries were authorized administrative actions.",
+ "input_tokens": 30947,
+ "output_tokens": 1264,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

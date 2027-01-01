@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0076, E0094]\n\n**Timeline:**\n* 2023-07-19 05:32:49 - 05:32:50: PowerShell operations, script invocation (`Collection-Start.ps1`), and Explorer activity on `DC01.pandalab.com` [E0002, E0003, E0004, E0005].\n* 2023-07-19 05:32:51 - 05:33:00: Registry modifications by `Explorer.EXE` and creation of `launcher.exe` on the Administrator desktop [E0006, E0009, E0020].\n* 2023-07-19 05:33:01: SmartScreen execution, followed by `launcher.exe` execution, obfuscated PowerShell execution with AMSI bypass arguments, and `conhost.exe` spawn [E0022, E0076, E0085, E0105].\n\n**Affected hosts and accounts:**\n* Hostname: `DC01.pandalab.com` [E0001]\n* Accounts: `PANDALAB\\Administrator`, `DC01$`, `NT AUTHORITY\\SYSTEM` [E0005, E0021, E0082]\n\n**Attack steps:**\n* An administrator session on `DC01.pandalab.com` executed local scripts and PowerShell commands [E0002, E0003].\n* The file `launcher.exe` was dropped onto the Administrator Desktop via `Explorer.EXE` [E0020, E0076].\n* `launcher.exe` was executed, which subsequently spawned an encoded PowerShell process with AMSI bypass parameters [E0076, E0085, E0094].\n* A console host process (`conhost.exe`) was launched by the PowerShell execution [E0105].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell was used to execute encoded commands with AMSI bypass functionality [E0085, E0094].\n* T1204.002: A malicious executable (`launcher.exe`) was executed from the desktop by a user [E0076].\n* T1562.001: An encoded PowerShell script attempted to patch AmsiInitFailed to impair defenses [E0085, E0094].\n\n**Indicators:**\n* Process names: `explorer.exe`, `smartscreen.exe`, `launcher.exe`, `svchost.exe`, `powershell.exe`, `conhost.exe`, `services.exe`, `csrss.exe` [E0005, E0022, E0076, E0082, E0094, E0105]\n* File paths: `C:\\Users\\Administrator\\Desktop\\launcher.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` [E0020, E0094]\n* Registry keys: `HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\Microsoft.Windows.Explorer`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-477444970-2264162048-1418806404-500\\\\Device\\HarddiskVolume2\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` [E0005, E0093]\n* IP addresses: not observed\n* Hashes: \n  * `launcher.exe`: MD5=`4491E56ABD4171BA0A3DA55740FAE28D`, SHA1=`CF089C6C2C954ECEB622150E83167D15C05E1A93`, SHA256=`5F87065D21D607C0464287824156447BD0E475485824F40856E3EEE777D07E2F` [E0076]\n  * `smartscreen.exe`: MD5=`49C7B3D13254AA2333251AF90B3F5274`, SHA1=`83137B3E94FD512E3AE68013E853B234BAECC702`, SHA256=`019507275D0317C6093114C69FE0EE8BF5FA4D78141653C9BADB7FD2A7FCF8AA` [E0022]\n  * `powershell.exe`: MD5=`2E0CCB27064856E3D55017FA2D33A7B9`, SHA1=`5B1A36A8B206FE9DAECE7E2CD702CDD4E10BB895`, SHA256=`1C84C8632C5269F24876ED9F49FA810B49F77E1E92E8918FC164C34B020F9A94` [E0094]\n\n**Recommended checks:**\n* Inspect the full content of the script `Collection-Start.ps1` and the decoded payload of the PowerShell command executed in [E0003, E0085].\n* Isolate `DC01.pandalab.com` to prevent potential domain compromise given the execution on a Domain Controller [E0001].\n* Search other endpoints for occurrences of `launcher.exe` and its associated hashes [E0076].",
+ "input_tokens": 34079,
+ "output_tokens": 1494,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

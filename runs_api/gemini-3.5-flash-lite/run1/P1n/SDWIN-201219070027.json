@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Unclear (Benign administrative or troubleshooting activity, though involving packet capture and script execution)\n\n**Timeline:**\n- **2020-12-19 06:59:37 \u2013 06:59:55:** Initial PowerShell DLL loads and VFUProvider registry updates on `WORKSTATION5` and `WORKSTATION6`.\n- **2020-12-19 07:00:02 \u2013 07:00:13:** Wireshark and `dumpcap.exe` executed by user `pgustavo` on `WORKSTATION5`, creating `.pcapng` capture files and interacting with LSASS/Npcap.\n- **2020-12-19 07:00:18:** Microsoft Monitoring Agent executes `MonitorKnowledgeDiscovery.vbs` via `cscript.exe` as `NT AUTHORITY\\SYSTEM`.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts:** `pgustavo`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Discovery / Information Gathering:** Execution of Wireshark/`dumpcap.exe` to capture network traffic on `WORKSTATION5`.\n2. **Credential Access / OS Credential Dumping indicators:** Potential process access to `lsass.exe` and `npcap` service interaction during packet capture.\n3. **System Script Execution:** Monitoring Agent triggers `MonitorKnowledgeDiscovery.vbs` via `cscript.exe`.\n\n**MITRE ATT&CK techniques:**\n- **T1059.005:** Visual Basic (Execution of `MonitorKnowledgeDiscovery.vbs` via `cscript.exe`).\n- **T1040:** Network Sniffing (Use of Wireshark and `dumpcap.exe` to capture network traffic).\n- **T1003.001:** OS Credential Dumping: LSASS Memory (Access requests observed targeting `lsass.exe`).\n\n**Indicators:**\n- **Process Names:** `powershell.exe`, `dumpcap.exe`, `Wireshark.exe`, `cscript.exe`, `conhost.exe`\n- **File Paths:** `C:\\Program Files\\Wireshark\\dumpcap.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\wireshark_Ethernet15IGV0.pcapng`, `C:\\windows\\system32\\MonitorKnowledgeDiscovery.vbs`\n- **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings`\n- **Hashes:** \n  - dumpcap.exe SHA256: `9AC59FE919408C450A57C6E8C1C2930D9E229255B2E7E7E0D3BC33453497A7D9`\n  - cscript.exe SHA256: `4F059AC07F90E95BDAF0D7F0D1C54DDCDC0651A1E0D8AA5F03D11D6B0521177F`\n\n**Recommended checks:**\n- Verify if user `pgustavo` is authorized to run network capture tools like Wireshark on `WORKSTATION5`.\n- Inspect the contents of the generated `.pcapng` file for unauthorized data exfiltration or credential harvesting.\n- Review Microsoft Monitoring Agent logs to confirm if `MonitorKnowledgeDiscovery.vbs` is part of an authorized systems management baseline (e.g., SCOM).",
+ "input_tokens": 34562,
+ "output_tokens": 854,
+ "seconds": 4.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

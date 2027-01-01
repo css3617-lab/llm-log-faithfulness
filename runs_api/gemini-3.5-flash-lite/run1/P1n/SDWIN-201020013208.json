@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201020013208",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-20 05:31:50 - 05:31:51:** Event logs are cleared (Event ID 1102) and the Windows Event Log service is restarted/cleared (System Event ID 104). Activity includes execution of PowerShell, the anti-ransomware utility Raccine, and process access/registry modifications by `Explorer.EXE`.\n* **2020-10-20 05:32:00 - 05:32:06:** PowerShell activity ramps up, loading credential theft and system utility DLLs (`credui.dll`, `WinSCard.dll`, `netutils.dll`), querying terminal services, and interacting with `lsass.exe`.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** `wardog` (SID ending in `-500`, indicating the built-in Administrator account)\n\n**Attack steps:**\n1. **Defense Evasion:** The attacker clears the Windows Security Event Log and system event logs to cover their tracks.\n2. **Execution:** PowerShell is spawned and interacts with system processes.\n3. **Credential Access:** PowerShell loads credential-related DLLs and accesses `lsass.exe` memory, indicating an attempt to dump credentials.\n4. **Discovery:** The script queries terminal services configuration and network utilities.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs \u2014 Evidenced by Security Event ID 1102 and System Event ID 104.\n* **T1059.001:** Command and Scripting Interpreter: PowerShell \u2014 Evidenced by execution of `powershell.exe` and associated module loads.\n* **T1003.001:** OS Credential Dumping: LSASS Memory \u2014 Evidenced by PowerShell accessing `lsass.exe` and loading credential DLLs like `credui.dll`.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `Raccine.exe`, `svchost.exe`, `lsass.exe`, `ctfmon.exe`\n* **File Paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\Raccine.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`\n* **Registry Keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\...`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n* **Hashes:** \n  * `3E063CAD5D44EC81819710380A3B4540` (MD5 for Bing DOMStore XML)\n  * `B7995EC4FFFBA4A5733CB60BB666E625` (`credui.dll`)\n\n**Recommended checks:**\n* Inspect PowerShell script block logging (Event ID 4104) around 05:31\u201305:32 to recover the executed malicious script content.\n* Investigate the interactive logon session for user `wardog` to determine the initial access vector.\n* Check for lateral movement or subsequent persistence mechanisms established from `WORKSTATION5`.",
+ "input_tokens": 10102,
+ "output_tokens": 796,
+ "seconds": 3.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

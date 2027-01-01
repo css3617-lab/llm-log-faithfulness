@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **03:28:44 \u2013 03:28:46:** Scheduled task creation (`SvcRestartTask`) initiated via `svchost.exe` on `WORKSTATION6`, alongside process access indicative of reconnaissance/credential harvesting paths.\n- **03:29:02 \u2013 03:29:10:** PowerShell activity on `WORKSTATION5` executing `Compare-Object`, byte array allocation, and dropping a malicious DLL (`wlbsctrl.dll`) into `C:\\Windows\\System32\\`.\n- **03:29:23 \u2013 03:29:25:** Network connection from `WORKSTATION5` to external IP `13.107.4.50`, and initial domain controller interaction (`MORDORDC`) accessing `SYSVOL`.\n- **03:29:54 \u2013 03:30:05:** Lateral movement from `WORKSTATION6` to `MORDORDC` over SMB (port 445), followed by directory service and object access events (`4662`).\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`, `SYSTEM`\n\n**Attack steps:**\n1. **Execution:** PowerShell is used to construct and drop a malicious payload (`wlbsctrl.dll`) onto `WORKSTATION5`.\n2. **Persistence/Defense Evasion:** Scheduled tasks are modified/created (`SvcRestartTask`), and system binaries or paths may be leveraged for DLL hijacking or execution.\n3. **Lateral Movement:** `WORKSTATION6` authenticates to the domain controller (`MORDORDC`) over SMB/IPC$, demonstrating internal reconnaissance or propagation.\n4. **Credential Access / Discovery:** Directory service queries (`4662`) and access to sensitive registry/system files occur on the domain controller and workstations.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell was used to execute commands, manipulate byte arrays, and drop files.\n- **T1543.003:** Windows service creation or scheduled task manipulation (`SvcRestartTask`) observed for persistence.\n- **T1574.001:** Dropping `wlbsctrl.dll` into `System32` suggests potential DLL hijacking.\n- **T1021.002:** Lateral movement via SMB/IPC$ shares between workstations and the domain controller.\n- **T1087.002:** Domain account discovery via directory service queries (`4662`).\n\n**Indicators:**\n- **Process Names:** `powershell.exe`, `svchost.exe`, `sppsvc.exe`, `sdxhelper.exe`\n- **File Paths:** `C:\\Windows\\System32\\wlbsctrl.dll`, `C:\\Windows\\System32\\sppsvc.exe`\n- **IP Addresses:** `13.107.4.50`, `172.18.38.5`, `172.18.39.5`, `172.18.39.6`\n- **Hashes (wlbsctrl.dll equivalent/PowerShell artifacts):** Refer to event logs for specific SHA256/MD5 hashes of dropped modules and loaded DLLs (e.g., `F0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E`).\n\n**Recommended checks:**\n- Isolate `WORKSTATION5` and `WORKSTATION6` immediately to prevent further lateral movement.\n- Inspect the contents and digital signature of `C:\\Windows\\System32\\wlbsctrl.dll`.\n- Review PowerShell script block logs (Event ID 4104) around 03:29:08 for the full de-obfuscated script content used by user `pgustavo`.\n- Audit Active Directory for recent modifications, new service principal names (SPNs), or unfamiliar domain accounts created during the incident window.",
+ "input_tokens": 30667,
+ "output_tokens": 985,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

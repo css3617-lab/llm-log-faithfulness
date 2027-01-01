@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0006, E0011, E0077]\n\n**Timeline:**\n* The activity occurred between 2020-09-21 23:35:34 and 23:36:10 [E0001, E0183].\n* PowerShell execution and domain enumeration via `net.exe` and `net1.exe` occurred at 23:35:37 [E0002, E0011, E0032].\n* Kerberos ticket requests and domain controller interactions took place until 23:35:41 [E0069, E0081].\n* Azure Network Watcher agent and system registry/service updates completed by 23:36:10 [E0100, E0183].\n\n**Affected hosts and accounts:**\n* Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0069, E0085].\n* Accounts: THESHIRE\\pgustavo (pgustavo@THESHIRE.LOCAL), WORKSTATION5$, MORDORDC$ [E0011, E0069, E0070, E0082].\n\n**Attack steps:**\n* PowerShell executed obfuscated commands and utilized cryptographic service providers [E0002, E0003, E0011].\n* The user invoked `net user /domain` through PowerShell, spawning `net.exe` and `net1.exe` to perform domain enumeration [E0006, E0011, E0032].\n* Kerberos service tickets were requested from the domain controller `MORDORDC.theshire.local` [E0069, E0071].\n* A network logon was established to the domain controller, accessing the IPC$ share and the `samr` named pipe [E0073, E0075, E0076].\n* The SAM domain properties were queried on the domain controller [E0077].\n\n**MITRE ATT&CK techniques:**\n* T1059.001 - Command and Scripting Interpreter: PowerShell: Executed obfuscated PowerShell commands and scripts [E0002, E0011].\n* T1087.002 - Account Discovery: Domain Account: Enumerated domain users using `net user /domain` [E0006, E0011].\n* T1003.002 - OS Credential Dumping: Security Account Manager: Queried SAM domain on the domain controller [E0077].\n\n**Indicators:**\n* Process names: powershell.exe, net.exe, net1.exe, lsass.exe, OfficeClickToRun.exe, NetworkWatcherAgent.exe [E0008, E0011, E0032, E0056, E0093, E0100].\n* File paths: C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe, C:\\Windows\\System32\\net.exe, C:\\windows\\system32\\net1.exe, C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeClickToRun.exe, C:\\Packages\\Plugins\\Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows\\1.4.1654.1\\NetworkWatcherAgent\\NetworkWatcherAgent.exe [E0008, E0011, E0032, E0093, E0100].\n* Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475, HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider [E0001, E0056, E0087].\n* IP addresses: 172.18.39.5, 172.18.38.5, fe80::9582:39e0:356b:ef4e [E0069, E0080, E0082].\n* Hashes: SHA256 `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (net.exe), SHA256 `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01` (net1.exe) [E0011, E0032].\n\n**Recommended checks:**\n* Inspect PowerShell script block logging for the full decoded payload executed by `pgustavo` [E0002, E0011].\n* Review network traffic between `WORKSTATION5` and domain controller `MORDORDC` for lateral movement or credential access [E0080].\n* Verify the legitimacy of user `pgustavo` performing domain user enumeration and SAM queries [E0011, E0077].",
+ "input_tokens": 30533,
+ "output_tokens": 3667,
+ "seconds": 8.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2397,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

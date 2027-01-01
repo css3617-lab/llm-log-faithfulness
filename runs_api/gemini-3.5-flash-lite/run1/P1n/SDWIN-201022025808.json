@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-22 02:57:56: Security log cleared (EventID 1102).\n* 2020-10-22 02:57:57: `cmd.exe` execution tracked via Explorer feature usage.\n* 2020-10-22 02:57:59: `cmd.exe` spawns `mshta.exe` executing obfuscated VBScript (`mshta vbscript:Execute(...)`).\n* 2020-10-22 02:58:00: `mshta.exe` spawns `powershell.exe` to query the `sysmon` service status, followed by `conhost.exe` execution.\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5\n* Account: WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** The Security event log is cleared to hinder investigation.\n2. **Execution:** `cmd.exe` launches `mshta.exe` using a VBScript payload to bypass standard execution restrictions.\n3. **Discovery/Defense Evasion Verification:** `mshta.exe` spawns PowerShell (`powershell.exe -noexit -command Get-Service sysmon`) to check if the Sysmon monitoring service is running.\n\n**MITRE ATT&CK techniques:**\n* T1070.001 (Indicator Removal on Host: Clear Windows Event Logs): Evidenced by EventID 1102 showing the security log was cleared.\n* T1218.005 (Signed Binary Proxy Execution: Mshta): Evidenced by `mshta.exe` executing inline VBScript payloads.\n* T1059.001 (Command and Scripting Interpreter: PowerShell): Evidenced by PowerShell execution querying service states.\n* T1562.001 (Impair Defenses: Disable or Modify Tools): Evidenced by querying the status of the `sysmon` security service.\n\n**Indicators:**\n* **Process Names:** `cmd.exe`, `mshta.exe`, `powershell.exe`, `conhost.exe`\n* **File Paths:** `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\conhost.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n* **IP Addresses:** None observed in logs.\n* **Hashes:** \n  * `mshta.exe`: `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197` (SHA256)\n  * `powershell.exe`: `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53` (SHA256)\n\n**Recommended checks:**\n* Inspect endpoint telemetry for further execution originating from user `wardog` around 02:57 UTC.\n* Check if Sysmon or other security agents were successfully disabled or stopped following the `Get-Service sysmon` query.\n* Review network connections around the time of execution for potential command and control (C2) callbacks.",
+ "input_tokens": 36004,
+ "output_tokens": 855,
+ "seconds": 98.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

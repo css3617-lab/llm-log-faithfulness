@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n* **2020-09-02 01:43:45**: Explorer creates a registry activity data model key on WORKSTATION5.\n* **2020-09-02 01:43:50**: User `pgustavo` executes `MoveWMI.exe` from the Desktop on `WORKSTATION5`, targeting `WORKSTATION6` via WMI.\n* **2020-09-02 01:43:50 - 01:43:51**: WMI service spawns `WmiPrvSE.exe` and handles remote requests on `WORKSTATION6`.\n* **2020-09-02 01:43:52**: Network connections established between hosts; Kerberos ticket requests observed via domain controller `MORDORDC`.\n* **2020-09-02 01:44:10**: WMI event consumer consumer/scrcons execution (`scrcons.exe`) observed on `WORKSTATION6`.\n\n### Affected hosts and accounts\n* **Hosts**: `WORKSTATION5.theshire.local` (172.18.39.5), `WORKSTATION6.theshire.local` (172.18.39.6), `MORDORDC.theshire.local` (172.18.38.5)\n* **Accounts**: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION6$`\n\n### Attack steps\n1. **Execution**: The user `pgustavo` executes a custom utility (`MoveWMI.exe`) via PowerShell/command line on `WORKSTATION5`.\n2. **Lateral Movement**: `MoveWMI.exe` utilizes Windows Management Instrumentation (WMI) to connect to a remote host (`WORKSTATION6`, IP `172.18.39.6`).\n3. **Internal Reconnaissance / Interaction**: WMI spawns processes (`WmiPrvSE.exe`, `scrcons.exe`) on the target host to execute remote commands or manage WMI event subscriptions.\n4. **Authentication**: The systems interact with the Domain Controller (`MORDORDC`) for Kerberos ticket generation (`TGS-REQ`).\n\n### MITRE ATT&CK techniques\n* **T1047**: `MoveWMI.exe` leverages Windows Management Instrumentation to execute operations remotely.\n* **T1078**: Valid domain and local machine accounts (`pgustavo`, `WORKSTATION6$`) are used to authenticate and move laterally.\n* **T1543.003**: Execution of `scrcons.exe` indicates potential WMI event consumer activity for persistence or command execution.\n\n### Indicators\n* **Process names**: `MoveWMI.exe`, `WmiPrvSE.exe`, `scrcons.exe`, `powershell.exe`\n* **File paths**: `C:\\Users\\pgustavo\\Desktop\\MoveWMI.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\wbem\\scrcons.exe`\n* **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKCR`\n* **IP addresses**: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`\n* **Hashes**: \n  * `MoveWMI.exe`: MD5=`9F31011FA85C64A635305EE0E270610B`, SHA256=`794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288`\n\n### Recommended checks\n* Inspect `WORKSTATION5` for the origin and dropper mechanism of `MoveWMI.exe`.\n* Review WMI permanent event subscriptions (`root\\subscription`) on `WORKSTATION6` to check for persistence mechanisms.\n* Audit authentication logs around `2020-09-02 01:43:50` for account `pgustavo` to identify potential credential compromise or unauthorized access to other network shares.",
+ "input_tokens": 35120,
+ "output_tokens": 1011,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

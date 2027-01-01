@@ -1,0 +1,25 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201021001911",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A032",
+   "indicator": "HKU\\S-1-5-21-394091559",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A205",
+   "indicator": "msvcrt.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1. SUPPORTED\n2. SUPPORTED",
+ "input_tokens": 35762,
+ "output_tokens": 9,
+ "seconds": 2.5,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0016, E0072, E0118]\n\n**Timeline:**\n- At 2020-09-14 12:05:50, registry modifications are observed on `WORKSTATION6.theshire.local` [E0001].\n- At 12:05:56, network activity via ADWS and LSASS is observed on `MORDORDC.theshire.local`, alongside registry and process activity on `WORKSTATION6.theshire.local` [E0002, E0003, E0004, E0005].\n- At 12:06:00 to 12:06:01, file creation occurs on `WORKSTATION6.theshire.local` and `perfos.dll` is loaded on `MORDORDC.theshire.local` [E0006, E0007].\n- At 12:06:02, PowerShell commands, registry provider updates, WMIC execution, process creations, and network connection/DLL loads occur across `WORKSTATION5.theshire.local` and `WORKSTATION6.theshire.local` [E0010 through E0153].\n- At 12:06:09, a System event occurs on `WORKSTATION5.theshire.local` [E0154].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0002, E0010, E0016]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `THESHIRE\\pgustavo`, `NT AUTHORITY\\NETWORK SERVICE` [E0002, E0016, E0076]\n\n**Attack steps:**\n- PowerShell is utilized to invoke obfuscated scripts and execute commands [E0012, E0016, E0072].\n- `WMIC.exe` is executed via PowerShell to create a new user account (`backdoor`) remotely on another workstation (`WORKSTATION6`) [E0016, E0072].\n- `net.exe` is executed via WmiPrvSE on the remote workstation to add the local backdoor user account with a password [E0118].\n\n**MITRE ATT&CK techniques:**\n- T1078: Valid Accounts is used as operations involve named domain/local accounts like `THESHIRE\\pgustavo` [E0016].\n- T1047: Windows Management Instrumentation is observed via the execution of `WMIC.exe` and `WmiPrvSE.exe` to spawn processes [E0016, E0076].\n- T1136.001: Local Account creation is used when creating a new user via `net user /add` [E0016, E0118].\n- T1059.001: PowerShell is used for command and script execution [E0014, E0072].\n\n**Indicators:**\n- Process names: `svchost.exe`, `Microsoft.ActiveDirectory.WebServices.exe`, `lsass.exe`, `powershell.exe`, `WMIC.exe`, `conhost.exe`, `WmiPrvSE.exe`, `net.exe` [E0001, E0002, E0003, E0014, E0016, E0022, E0076, E0118]\n- File paths: `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\ADWS\\Microsoft.ActiveDirectory.WebServices.exe`, `C:\\Windows\\System32\\lsass.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Windows\\System32\\perfos.dll`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\System32\\Wbem\\WMIC.exe`, `C:\\windows\\system32\\conhost.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\net.exe` [E0001, E0002, E0003, E0006, E0007, E0014, E0016, E0022, E0076, E0118]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKU\\.DEFAULT\\Software\\Microsoft\\SystemCertificates\\My`, `HKCR` [E0001, E0008, E0009, E0064, E0108]\n- IP addresses: `0:0:0:0:0:0:0:1` [E0002, E0003]\n- Hashes: SHA1/MD5/SHA256/IMPHASH values provided for binaries and DLLs such as `perfos.dll`, `WMIC.exe`, `WmiPrvSE.exe`, `net.exe`, `conhost.exe` [E0007, E0016, E0019, E0076, E0118]\n\n**Recommended checks:**\n- Audit domain and local user creation logs for the `backdoor` account.\n- Inspect PowerShell script block logs for the decoded contents of the obfuscated command [E0016].\n- Review network connections originating from `WORKSTATION5` and `WORKSTATION6` for lateral movement.\n\n**Rules:** not observed",
+ "input_tokens": 35174,
+ "output_tokens": 1383,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

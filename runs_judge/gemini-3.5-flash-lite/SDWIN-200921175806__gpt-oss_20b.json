@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200921175806",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A073",
+   "indicator": "Schedtasks.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1. SUPPORTED",
+ "input_tokens": 33342,
+ "output_tokens": 4,
+ "seconds": 2.1,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

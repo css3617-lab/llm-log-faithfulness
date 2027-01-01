@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-09-22 02:38:55 - 02:39:05: Background service activity and registry modifications occur on WORKSTATION5 and WORKSTATION6.\n* 2020-09-22 02:39:11: PowerShell executes encoded commands and invokes `Rubeus.exe` from user `sbeavers` desktop.\n* 2020-09-22 02:39:13 - 02:39:14: `Rubeus.exe` executes a Pass-the-Ticket attack (`asktgt` with RC4 hash) for user `pgustavo`, interacting with LSASS and requesting a TGT from the domain controller (`MORDORDC`).\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local\n* **Accounts:** THESHIRE\\wardog, WORKSTATION6$, pgustavo\n\n**Attack steps:**\n1. Execution of an obfuscated/encoded PowerShell command on `WORKSTATION6`.\n2. Loading and execution of the `Rubeus` tool (`Rubeus.exe`) from a user desktop.\n3. Accessing LSASS memory to read credentials or manipulate Kerberos tickets.\n4. Requesting a Kerberos ticket-granting ticket (TGT) using explicit RC4 key material via the Pass-the-Ticket technique for user `pgustavo`.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell was used to execute encoded commands and launch adversary tooling.\n* **T1550.002:** Pass-the-Ticket was executed via Rubeus using the `/ptt` and `asktgt` parameters.\n* **T1003.001:** LSASS memory access observed via OpenProcess requests (`0x1000`, `0x1478`) from Rubeus.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `Rubeus.exe`, `SearchProtocolHost.exe`\n* **File Paths:** `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\Prefetch\\RUBEUS.EXE-E94514FC.pf`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\`\n* **IP Addresses:** `::ffff:172.18.39.6`\n* **Hashes:** \n  * MD5: `30FE511DD46BAB0635913CEC84C93BF5` (`Rubeus.exe`)\n  * SHA256: `16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC` (`Rubeus.exe`)\n\n**Recommended checks:**\n* Investigate the account `THESHIRE\\wardog` and determine how `Rubeus.exe` was placed on the desktop.\n* Review Active Directory authentication logs for abnormal ticket requests or usage originating from user `pgustavo`.\n* Isolate `WORKSTATION6.theshire.local` for forensic analysis and memory dump review.",
+ "input_tokens": 34581,
+ "output_tokens": 814,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

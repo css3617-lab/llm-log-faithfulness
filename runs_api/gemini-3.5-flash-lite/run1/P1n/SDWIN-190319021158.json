@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319021158",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-09-21 23:35:34 - 23:35:41: PowerShell execution begins on `WORKSTATION5.theshire.local` by user `pgustavo`, utilizing AES decryption routines and invoking obfuscated command strings.\n* 2020-09-21 23:35:37: `net.exe` and `net1.exe` are spawned via PowerShell to enumerate domain users (`net user /domain`).\n* 2020-09-21 23:35:38 - 23:35:39: Authentication and Active Directory queries occur against Domain Controller `MORDORDC.theshire.local` via SMB (`IPC$`, `samr`) and Kerberos.\n* 2020-09-21 23:36:01 - 23:36:10: Background noise and legitimate Azure Network Watcher agent activity occur.\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* Accounts: `pgustavo`, `WORKSTATION5$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution & Obfuscation:** PowerShell is executed with encoded commands (`-enc`) and parameters designed to suppress console output and bypass restrictions.\n2. **Discovery:** The attacker uses built-in administrative utilities (`net.exe` and `net1.exe`) to perform domain-wide user discovery.\n3. **Credential Access / Active Directory Enumeration:** The workstation interacts with the Domain Controller (`MORDORDC`) over SMB and RPC (`SAMR`), querying domain objects and requesting Kerberos tickets (`krbtgt`, service tickets).\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell used to execute obfuscated commands and initiate reconnaissance.\n* T1087.002: Domain user discovery executed via `net user /domain`.\n* T1003: Credential harvesting interactions observed via LSA/SAM queries and Kerberos ticket requests.\n* T1078: Valid domain accounts (`pgustavo`) leveraged for internal discovery.\n\n**Indicators:**\n* Process names: `powershell.exe`, `net.exe`, `net1.exe`, `lsass.exe`, `conhost.exe`\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* IP addresses: `172.18.39.5` (Workstation5), `172.18.38.5` (Domain Controller)\n* Hashes (net.exe): MD5: `A63DF9A6E9098CC189F2A3EFC37600F6`, SHA256: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`\n\n**Recommended checks:**\n* Decode and analyze the Base64 PowerShell payload invoked by user `pgustavo`.\n* Review account activity for `pgustavo` for unauthorized lateral movement or privilege escalation.\n* Inspect domain controller logs for unusual LDAP queries, DCSync activity, or mass Kerberos ticket requests (AS-REQ/TGS-REQ anomalies).",
+ "input_tokens": 30476,
+ "output_tokens": 879,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

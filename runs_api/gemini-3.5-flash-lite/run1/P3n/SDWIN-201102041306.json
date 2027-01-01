@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201102041306",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-11-02 04:12:57: System and input app activity occurs on WORKSTATION5 [E0001, E0002].\n* 2020-11-02 04:12:58: Explorer interacts with UserAssist keys referencing PowerShell/command line activity (`cbjrefuryy.rkr`) [E0003, E0004].\n* 2020-11-02 04:12:58: Audit log is cleared (Event ID 1102) [E0005].\n* 2020-11-02 04:12:59 - 04:13:00: Network filtering and local service access occur, alongside registry modifications under `VFUProvider` [E0006, E0007, E0012, E0013].\n* 2020-11-02 04:13:01: PowerShell is accessed and launched via Explorer, loading networking DLLs (`httpapi.dll`, `mswsock.dll`, `dnsapi.dll`, `nsi.dll`, `IPHLPAPI.DLL`, `rasadhlp.dll`, `FWPUCLNT.DLL`) and querying TCP/IP parameters [E0009, E0018, E0022, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034].\n* 2020-11-02 04:13:03: PowerShell performs a DNS query for the local hostname [E0036].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Account: S-1-5-21-3940915590-64593676-1414006259-500 (Administrator) [E0003]\n\n**Attack steps:**\n* Execution of suspicious encoded/obfuscated content referenced in UserAssist [E0003, E0004].\n* Clearing of audit logs to hinder investigation [E0005].\n* Persistence or configuration modification via registry keys under `VFUProvider` [E0012, E0013].\n* Launching PowerShell from Explorer and loading network-related libraries [E0009, E0027, E0028, E0029, E0030, E0031, E0033, E0034].\n* Querying local network parameters and performing DNS resolution of the host [E0032, E0036].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs [E0005 clears audit logs].\n* T1059.001: PowerShell [E0009 executes PowerShell.exe].\n* T1112: Modify Registry [E0012 modifies VFUProvider registry path].\n\n**Indicators:**\n* Process names: `powershell.exe`, `Explorer.EXE`, `svchost.exe`, `conhost.exe`, `ctfmon.exe`, `backgroundTaskHost.exe`, `InputApp.exe` [E0001, E0002, E0003, E0009, E0012, E0015, E0026]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\Explorer.EXE` [E0003, E0009]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0003, E0012, E0032]\n* IP addresses: not observed [not observed]\n* Hashes: SHA1/MD5/SHA256 for `edputil.dll`, `httpapi.dll`, `mswsock.dll`, `dnsapi.dll`, `nsi.dll`, `IPHLPAPI.DLL`, `rasadhlp.dll`, `FWPUCLNT.DLL` [E0026, E0027, E0028, E0029, E0030, E0031, E0033, E0034]\n\n**Recommended checks:**\n* Inspect PowerShell script block logging (Event ID 4104) around 2020-11-02 04:13:01 to determine what commands were executed.\n* Review full registry modifications around `VFUProvider` for persistence mechanisms [E0012].\n* Check for additional log clearing or tampering attempts across the domain.",
+ "input_tokens": 5678,
+ "output_tokens": 1238,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

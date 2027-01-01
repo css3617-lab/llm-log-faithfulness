@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nmalicious [E0011, E0055]\n\n### Timeline\n- **2020-10-19 02:56:05 - 02:56:11**: User activity and process execution seeding via Explorer.exe and command shell spawning on WORKSTATION5 [E0013, E0021, E0026]\n- **2020-10-19 02:56:14**: Execution of `Outflank-Dumpert.exe` from the Desktop, loading of debugging libraries, open process requests against `lsass.exe` with full access rights (`0x1fffff`), and creation of the memory dump file `C:\\Windows\\Temp\\dumpert.dmp` [E0035, E0043, E0046, E0054, E0055]\n- **2020-10-19 02:56:17**: Post-dump PowerShell and explorer interactions [E0062]\n\n### Affected hosts and accounts\n- **Hosts**: WORKSTATION5 [E0001]\n- **Accounts**: `WORKSTATION5\\wardog` (or `wardog`) [E0003, E0043]\n\n### Attack steps\n- The user account `wardog` executed the credential dumping tool `Outflank-Dumpert.exe` from the Desktop [E0011, E0043].\n- The tool loaded debugging DLLs (`dbghelp.dll`, `dbgcore.dll`) [E0046, E0053].\n- The tool obtained high-privilege access handles (`0x1fffff`) to the Local Security Authority Subsystem Service (`lsass.exe`) [E0054].\n- A memory dump was written to `C:\\Windows\\Temp\\dumpert.dmp` [E0055].\n- Security event logs were cleared or auditing was modified [E0012].\n\n### MITRE ATT&CK techniques\n- **T1003.001**: OS Credential Dumping: LSASS Memory \u2014 `Outflank-Dumpert.exe` accessed `lsass.exe` process memory with full access rights to dump credentials [E0005, E0006, E0054].\n- **T1588.002**: Obtain Capabilities: Tool \u2014 The adversary used the pre-downloaded tool `Outflank-Dumpert.exe` from the user's desktop [E0043].\n- **T1003**: OS Credential Dumping \u2014 General credential dumping activity targeting system components and registry hives such as LSA secrets [E0009, E0010].\n\n### Indicators\n- **Process names**: `Outflank-Dumpert.exe`, `lsass.exe`, `cmd.exe`, `powershell.exe`, `conhost.exe` [E0011, E0021, E0022, E0024, E0043]\n- **File paths**: `C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe`, `C:\\Windows\\Temp\\dumpert.dmp`, `C:\\windows\\system32\\lsass.exe` [E0005, E0043, E0055]\n- **Registry keys**: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits` [E0009, E0017]\n- **IP addresses**: not observed\n- **Hashes**: \n  - MD5: `C78D58386504CAF3437EED37FBFF77B5` (Outflank-Dumpert.exe) [E0035]\n  - SHA1: `98B13ABB701577AC88E360D702BB89160B50E378` (Outflank-Dumpert.exe) [E0035]\n  - SHA256: `D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0` (Outflank-Dumpert.exe) [E0035]\n  - IMPHASH: `E57401FBDADCD4571FF385AB82BD5D6D` (Outflank-Dumpert.exe) [E0035]\n\n### Recommended checks\n- Inspect host WORKSTATION5 for any exfiltration attempts or additional suspicious binaries on the Desktop or in `C:\\Windows\\Temp`.\n- Review Active Directory for any unauthorized authentication activity or privilege escalation following the LSASS dump time window [E0054].\n- Investigate event log clearing indicators (`EventID=1102`) to determine the full scope of defense evasion [E0012].",
+ "input_tokens": 10281,
+ "output_tokens": 1188,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

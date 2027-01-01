@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806130039",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-09-22 18:10:23**: The C2/payload binary `GruntHTTP.exe` executes on `WORKSTATION5`, loading various DLLs, accessing LSASS, and modifying Internet Settings registry keys.\n- **2020-09-22 18:10:23 - 18:10:24**: `pgustavo` authenticates to the domain controller (`MORDORDC`) via Kerberos, establishing a network logon session.\n- **2020-09-22 18:10:24**: `GruntHTTP.exe` queries Active Directory schema, caches schema info locally, and communicates over LDAP (port 389) and Kerberos (port 88) with the domain controller.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts**: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `LOCAL SERVICE`\n\n### Attack steps:\n1. **Execution**: The process `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` (a known Covenant C2 implant) is executed on `WORKSTATION5`.\n2. **Credential/Process Access**: The sample interacts with `lsass.exe` via OpenProcess (EventID 10 with specific access rights).\n3. **Discovery**: The implant performs LDAP queries against the domain controller (`MORDORDC`) to gather Active Directory schema and domain information, caching results locally in `SchCache`.\n4. **Command and Control / Lateral Movement**: Establishes network connections over LDAP (389) and Kerberos (88) to the domain controller.\n\n### MITRE ATT&CK techniques:\n- **T1059**: Command and Scripting Interpreter (Implied through tool execution)\n- **T1003.001**: OS Credential Dumping: LSASS Memory (Interactions with `lsass.exe` via OpenProcess)\n- **T1087.002**: Account Discovery: Domain Account (LDAP queries to domain controller)\n- **T1069.002**: Permission Groups Discovery: Domain Groups (Enumeration of AD objects)\n- **T1071.001**: Application Layer Protocol: Web Protocols (C2 communications via GruntHTTP)\n\n### Indicators:\n- **Process Names**: `GruntHTTP.exe`\n- **File Paths**: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\SchCache\\theshire.local.sch`\n- **Registry Keys**: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings`\n- **IP Addresses**: `172.18.39.5` (WORKSTATION5), `172.18.38.5` (MORDORDC)\n- **Hashes**: \n  - MD5: `B5EA8C9F6543FEA523960FFC0CBCFF1F` (GruntHTTP.exe)\n  - SHA256: `5F87C9001D1DDAA91BD04E69D9046ACBCDCE40F4CF19343A89B220845B3FC9C5` (GruntHTTP.exe)\n\n### Recommended checks:\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n- Investigate user account `pgustavo` for unauthorized access or compromise, and force a password reset.\n- Hunt for the presence of `GruntHTTP.exe` or associated IOCs across all other workstations in the environment.\n- Review Active Directory logs for abnormal LDAP queries or ticket requests originating from `WORKSTATION5`.",
+ "input_tokens": 15451,
+ "output_tokens": 947,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

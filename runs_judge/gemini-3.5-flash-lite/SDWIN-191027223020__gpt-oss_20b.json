@@ -1,0 +1,25 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-191027223020",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A005",
+   "indicator": "GuestAgent.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A262",
+   "indicator": "HKU\\.DEFAULT\\Software\\Microsoft\\Office\\16.0\\\u2026",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 32063,
+ "output_tokens": 9,
+ "seconds": 1.3,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

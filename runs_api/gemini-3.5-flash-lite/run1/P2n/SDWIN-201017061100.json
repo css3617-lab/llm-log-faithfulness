@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201017061100",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- On 2020-10-18 at 06:17:00, svchost.exe interacted with registry keys associated with VFUProvider [E0022, E0023].\n- Explorer.EXE spawned cmd.exe at 06:17:02 [E0024].\n- Cmd.exe loaded sechost.dll and executed WMIC.exe with a remote XSL script URL at 06:17:03 [E0025, E0026].\n- WMIC.exe loaded various system DLLs and anti-malware components (MpOAV.dll) [E0027, E0031, E0080], established an outbound HTTPS connection to GitHub [E0081], and queried registry and certificate paths [E0155, E0158, E0161].\n- Concurrently, wmiprvse.exe spawned and performed process access activities [E0088, E0128].\n- Calc.exe terminated at 06:17:06 [E0176].\n\n**Affected hosts and accounts:**\n- Hostnames: WORKSTATION5 [E0001, E0022]\n- Accounts: WORKSTATION5$, wardog, SYSTEM, NT AUTHORITY\\NETWORK SERVICE [E0001, E0003, E0026, E0088]\n\n**Attack steps:**\n- Execution via WMIC utilizing a remote stylesheet script from GitHub [E0020, E0026].\n- Network connection established to download or query external resources during script execution [E0081, E0126].\n- Accessing process memory and objects by various utilities [E0013, E0014, E0024].\n\n**MITRE ATT&CK techniques:**\n- T1220: WMIC execution leveraging a remote XSL script [E0020, E0026]\n\n**Indicators:**\n- Process names: RuntimeBroker.exe, svchost.exe, Calculator.exe, calc.exe, wmiprvse.exe, WMIC.exe, cmd.exe, Explorer.EXE, powershell.exe, lsass.exe, vssvc.exe, LogonUI.exe, ctfmon.exe, sihost.exe, rdpclip.exe, SearchIndexer.exe, dashost.exe, spoolsv.exe, SearchProtocolHost.exe, WUDFHost.exe, unsecapp.exe, smartscreen.exe, SecurityHealthHost.exe, ApplicationFrameHost.exe, InputApp.exe, SecurityHealthSystray.exe [E0001, E0002, E0007, E0008, E0013, E0016, E0020, E0024, E0026, E0128, E0129, E0132, E0133, E0134, E0135, E0136, E0137, E0138, E0140, E0142, E0143, E0144, E0145, E0146, E0147, E0148, E0149]\n- File paths: C:\\Windows\\System32\\RuntimeBroker.exe, C:\\windows\\system32\\svchost.exe, C:\\Windows\\System32\\calc.exe, C:\\Windows\\System32\\wbem\\wmiprvse.exe, C:\\Windows\\System32\\wbem\\WMIC.exe, C:\\windows\\system32\\cmd.exe, C:\\windows\\Explorer.EXE [E0001, E0002, E0008, E0016, E0020, E0024, E0026]\n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap, HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL [E0023, E0155, E0172]\n- IP addresses: 192.168.2.5, 151.101.248.133 [E0081]\n- Hashes: SHA1: A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE, CEEA1CA1D843C0CE456E347AFB58286CA60AF848, 2006BDF15EAED226CE4FDB5337F7C121C311A0AE; MD5: A094E2B38D3DD864B07580D243CB6E43, 29B7D02A3B5F670B5AF2DAF008810863, 3051E3AB25FBF0401FCA1A4CF63B2507 [E0025, E0026, E0028]\n\n**Recommended checks:**\n- Inspect network traffic for connections to IP address 151.101.248.133 [E0081].\n- Review endpoint activity on WORKSTATION5 around 2020-10-18 06:17:03 for further execution of wmic.exe [E0026].\n- Check for any unauthorized modifications to registry paths under VFUProvider or Internet Settings [E0023, E0155].\n\n**Rules:** not observed",
+ "input_tokens": 34457,
+ "output_tokens": 1423,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

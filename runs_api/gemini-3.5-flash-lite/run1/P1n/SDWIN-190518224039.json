@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-22 06:16:01 - 06:16:03:** Registry modifications and DLL loading events recorded on WORKSTATION6 and WORKSTATION5.\n* **2020-09-22 06:16:05:** Outbound network connection established from WORKSTATION5 to an external IP on port 443.\n* **2020-09-22 06:16:06 - 06:16:37:** Extensive PowerShell activity logging execution of reconnaissance commands and mapping of PowerView function aliases.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local\n* **Accounts:** NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. System startup/activity on workstations involving standard service binaries and registry updates.\n2. An outbound HTTPS connection is established from `svchost.exe` to an external IP address.\n3. Execution of an advanced PowerShell script (PowerView) on WORKSTATION5, which defines numerous aliases for Active Directory enumeration.\n4. Active Directory reconnaissance, including querying domain users, computers (discovering `MORDORDC.theshire.local`), trusts, and group policies.\n5. Process and LSASS interaction activities observed via Sysmon instrumentation.\n\n**MITRE ATT&CK techniques:**\n* **T1087.002:** Account Discovery: Domain Account: PowerShell commands utilize PowerView aliases to query domain user accounts.\n* **T1069.002:** Permission Groups Discovery: Domain Groups: Enumeration of domain groups and local admin access via PowerShell.\n* **T1482:** Domain Trust Discovery: Mapping domain and forest trusts using `Get-NetDomainTrust` and related aliases.\n* **T1018:** Remote System Discovery: Enumerating domain computers, DNS zones, and network infrastructure.\n* **T1033:** System Owner/User Discovery: Querying logged-on users, RDP connections, and sessions.\n\n**Indicators:**\n* **Process names:** `svchost.exe`, `WmiPrvSE.exe`, `lsass.exe`, `csrss.exe`\n* **File paths:** `C:\\windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n* **IP addresses:** Source: `172.18.39.5`, Destination: `52.114.32.24`\n* **Hashes:** SHA1 `CB0FED80A33581425BBEA334D9185F63C5EE315F` (OnDemandConnRouteHelper.dll), SHA1 `51B8646308EE0B68AD1F7F1291B85395434DE49A` (WmiPrvSE.exe)\n\n**Recommended checks:**\n* Inspect PowerShell script block logs (Event ID 4104) on WORKSTATION5 to retrieve the full dropped script.\n* Audit domain controller logs for unusual authentication or LDAP queries originating from WORKSTATION5.\n* Review outbound network traffic associated with IP `52.114.32.24` for potential data exfiltration.",
+ "input_tokens": 20988,
+ "output_tokens": 2114,
+ "seconds": 5.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1279,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0001, E0015, E0085]\n\n**Timeline:**\n* 2020-12-19 07:50:07: Background service activity and PowerShell process initialization occur on workstations [E0001, E0002, E0003].\n* 2020-12-19 07:50:10: PowerShell profile creation, DLL loading, and termination occur alongside normal Windows Update Orchestrator worker execution (`usocoreworker.exe`) on WORKSTATION6 [E0005, E0007, E0008, E0015].\n* 2020-12-19 07:50:12 - 07:50:13: Explorer updates jump lists and `consent.exe` executes for legitimate application elevation handling on WORKSTATION5 [E0078, E0082, E0085].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0002]\n* Accounts: `THESHIRE\\pgustavo`, `WORKSTATION6$`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM` [E0005, E0014, E0015, E0082, E0085]\n\n**Attack steps:**\n* Not observed (activity aligns with normal operating system maintenance, Windows Update tasks, and user session initialization) [E0015, E0085].\n\n**MITRE ATT&CK techniques:**\n* T1204.002: User Execution: The user interacted with shell features and applications that spawned PowerShell and Windows components [E0078, E0082].\n\n**Indicators:**\n* Process names: `svchost.exe`, `powershell.exe`, `conhost.exe`, `csrss.exe`, `Explorer.EXE`, `usocoreworker.exe`, `consent.exe`, `MsMpEng.exe` [E0001, E0002, E0003, E0004, E0011, E0015, E0085, E0145]\n* File paths: `C:\\Windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\conhost.exe`, `C:\\Windows\\System32\\csrss.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-Interactive`, `C:\\windows\\Explorer.EXE`, `C:\\Windows\\System32\\usocoreworker.exe`, `C:\\ProgramData\\USOShared\\Logs\\System\\UsoCoreWorker.*.etl`, `C:\\Windows\\System32\\consent.exe`, `C:\\ProgramData\\Microsoft\\Windows Defender\\platform\\4.18.2011.6-0\\MsMpEng.exe` [E0001, E0002, E0003, E0004, E0005, E0011, E0015, E0044, E0085, E0145]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `HKU\\...\\Environment`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\...`, `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\ShowJumpView`, `HKU\\...\\Software\\Microsoft\\SystemCertificates\\...` [E0009, E0012, E0055, E0078, E0136]\n* IP addresses: Not observed\n* Hashes: SHA1/MD5/SHA256/IMPHASH values provided for `powershell.exe` profile, loaded DLLs, `usocoreworker.exe`, `.etl` logs, and `consent.exe` [E0005, E0007, E0015, E0018, E0044, E0085]\n\n**Recommended checks:**\n* Verify if scheduled PowerShell interactive startup profiles correspond to authorized administrative scripts [E0005].\n* Confirm `usocoreworker.exe` executions align with scheduled Windows Update windows [E0015].\n\n**Rules:**\n* Not observed",
+ "input_tokens": 34122,
+ "output_tokens": 1070,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

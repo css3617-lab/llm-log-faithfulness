@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806022635",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-08-06 06:26:41 \u2013 06:26:47:** Initial domain controller activity, group policy enumeration, and suspicious named pipe access (`\\lsass`) on the DC (`MORDORDC`).\n- **2020-08-06 06:26:50 \u2013 06:26:51:** Execution of a C2 implant (`GruntHTTP.exe`) creating anonymous named pipes and network connections from `WORKSTATION5`.\n- **2020-08-06 06:27:09:** DFSR activity and secondary access to `\\lsass` via `DFSRs.exe` on the domain controller.\n- **2020-08-06 06:27:21:** Scheduled task execution and service worker spawning (`taskhostw.exe`, `TrustedInstaller.exe`, `TiWorker.exe`) on `WORKSTATION5`.\n\n**Affected hosts and accounts:**\n- **Hosts:** `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts:** `WORKSTATION6$`, `MORDORDC$`, `pgustavo`, `sbeavers`, `LOCAL SERVICE`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Execution:** The execution of a known C2 payload (`GruntHTTP.exe`) from a user desktop on `WORKSTATION5`.\n2. **Discovery & Credential Access:** Interaction with named pipes (`\\lsass`) from system and service binaries (`svchost.exe`, `DFSRs.exe`), indicative of process injection or credential dumping attempts.\n3. **Lateral Movement / Internal Reconnaissance:** Network connections across local subnets on ports like 135 and 389 from compromised workstations and domain controllers.\n4. **Persistence:** Manipulation of group policies and scheduled task structures.\n\n**MITRE ATT&CK techniques:**\n- **T1059:** Command and Scripting Interpreter (Execution of binaries via user context).\n- **T1003.001:** OS Credential Dumping: LSASS Memory (Accessing the `\\lsass` named pipe).\n- **T1021:** Remote Services (Network connections across workstations on RPC/LDAP ports).\n- **T1053.005:** Scheduled Task/Job: Scheduled Task (Task host execution matching scheduled task paths).\n\n**Indicators:**\n- **Process Names:** `GruntHTTP.exe`, `DFSRs.exe`, `taskhostw.exe`, `RuntimeBroker.exe`\n- **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\System32\\svchost.exe`\n- **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy`\n- **IP Addresses:** `172.18.38.5`, `172.18.39.5`, `172.18.39.6`, `13.107.4.50`\n- **Hashes (GruntHTTP.exe / related):** SHA256 `0BEC3128B241FA533DC5A9D3F62AA41323D205DEFC30DCDE228C5ECC2D1E50A9` (taskhostw), `BFD0137D9615A3C2B02FF8E1B5B33221A8F7DEEC573AC27CDCDAE68DEA72CD95` (FWPUCLNT.DLL)\n\n**Recommended checks:**\n- Isolate `WORKSTATION5` and `MORDORDC` immediately to prevent further lateral movement.\n- Inspect endpoints for the presence of `GruntHTTP.exe` and collect all associated artifacts for forensic analysis.\n- Review Active Directory authentication logs for unauthorized privilege escalation or ticket requests originating from `pgustavo` or machine accounts.\n- Check LSASS access auditing and EDR telemetry for potential credential dumping tools (e.g., Mimikatz).",
+ "input_tokens": 31956,
+ "output_tokens": 978,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

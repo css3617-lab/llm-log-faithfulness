@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- 2020-10-22 02:21:34: Security event log cleared (Event ID 1102).\n- 2020-10-22 02:21:36: `cmd.exe` execution observed via Explorer.\n- 2020-10-22 02:21:37: `mshta.exe` executed via `cmd.exe`, retrieving a remote script (`mshta.sct`) from GitHub.\n- 2020-10-22 02:21:38: Script caching and execution via `mshta.exe`.\n- 2020-10-22 02:21:38: `calc.exe` spawned as a child process of `mshta.exe`.\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5\n- Account: WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** The audit log was cleared (`EventID=1102`).\n2. **Execution:** The attacker used `cmd.exe` to launch `mshta.exe`, passing a malicious JavaScript payload leveraging `GetObject` to fetch and execute a remote `.sct` script file from GitHub (Atomic Red Team simulation).\n3. **Command and Control / Ingress Tool Transfer:** `mshta.exe` connected to the internet/cached a remote script (`mshta[1].sct`).\n4. **Post-Exploitation / Action on Objectives:** `mshta.exe` spawned `calc.exe` as a proof-of-concept payload execution.\n\n**MITRE ATT&CK techniques:**\n- T1070.001: Indicator Removal on Host: Clear Windows Event Logs (evidenced by security log cleared event 1102).\n- T1218.005: Signed Binary Proxy Execution: Mshta (evidenced by execution of `mshta.exe` with a remote script payload).\n- T1204.002: User Execution: Malicious File (evidenced by execution via command interpreter/script wrapper).\n\n**Indicators:**\n- Process names: `cmd.exe`, `mshta.exe`, `calc.exe`, `RuntimeBroker.exe`\n- File paths: `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\calc.exe`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\JCR0HU4M\\mshta[1].sct`\n- URLs / Domains: `https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1218.005/src/mshta.sct`\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap`\n- Hashes (mshta.exe): MD5=`7C5C45D9F45694521548E99BA5D4E535`, SHA256=`229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197`\n- Hashes (calc.exe): MD5=`F88CC05134C555D4E1CD1DEF78162A9A`, SHA256=`A103A57D50B32469C5811E2808F021ADF9D9220093B540B8A9C83B5C821D370E`\n\n**Recommended checks:**\n- Isolate WORKSTATION5 to prevent potential lateral movement.\n- Review proxy and DNS logs for outbound connections to `raw.githubusercontent.com` or other external IPs from `WORKSTATION5`.\n- Check for other instances of `mshta.exe` executing remote scripts or unusual parent-child process chains across the environment.\n- Investigate user `wardog` for credential compromise or unauthorized access.",
+ "input_tokens": 36049,
+ "output_tokens": 994,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

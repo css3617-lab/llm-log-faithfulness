@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0022]\n\n**Timeline:**\n- 2020-09-04 07:29:47 - 07:30:01: Routine activity and heartbeat logging occur on hosts WORKSTATION5, WORKSTATION6, and MORDORDC [E0001, E0002, E0003, E0004, E0005, E0006].\n- 2020-09-04 07:30:12: PowerShell command execution begins on WORKSTATION5 [E0007, E0008, E0009, E0010, E0011].\n- 2020-09-04 07:30:13 - 07:30:15: PowerShell modifies registry keys for file association/UAC bypass, writes encoded payloads, spawns `fodhelper.exe`, and interacts with system processes (`svchost.exe`, `consent.exe`, `lsass.exe`) [E0015, E0017, E0018, E0021, E0022, E0030, E0033, E0035, E0039, E0125].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0005]\n- Accounts: `pgustavo`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$` [E0035, E0039, E0072, E0078]\n\n**Attack steps:**\n- PowerShell executes object comparison and random selection operations [E0007, E0008, E0009, E0010, E0011].\n- PowerShell creates and sets registry values under `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command` and `HKCU:Software\\Microsoft\\Windows` to store an encoded command payload [E0015, E0017, E0021, E0022, E0029, E0030].\n- PowerShell launches `fodhelper.exe` to trigger UAC bypass execution [E0033, E0121].\n- System processes such as `svchost.exe` and `consent.exe` interact via process access operations and load various system libraries and certificate stores [E0035, E0039, E0040, E0088, E0125].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell commands and scripts are executed [E0007, E0008, E0022].\n- T1548.002: Abuse of `fodhelper.exe` via registry manipulation for UAC bypass [E0022, E0033].\n- T1112: Registry keys are created and modified under `ms-settings` and software hives [E0017, E0022].\n- T1055: Process access and manipulation occur between `svchost.exe`, `consent.exe`, and `lsass.exe` [E0036, E0040, E0125].\n- T1033: Not observed\n- T1053.005: Not observed\n- T1087.001: Not observed\n- T1202: Not observed\n- T1531: Not observed\n- T1546.001: Not observed\n- T1685: Not observed\n\n**Indicators:**\n- Process names: `powershell.exe`, `fodhelper.exe`, `svchost.exe`, `consent.exe`, `lsass.exe`, `RuntimeBroker.exe` [E0001, E0012, E0033, E0035, E0039, E0125]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\fodhelper.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\windows\\system32\\consent.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Windows\\Prefetch\\CONSENT.EXE-531BD9EA.pf` [E0002, E0012, E0033, E0035, E0039, E0127]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`, `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command`, `HKCU:Software\\Microsoft\\Windows` [E0001, E0015, E0017, E0022]\n- IP addresses: Not observed\n- Hashes: `CB0E1F0F8B8282AC007148BBF246473471745298` (SHA1), `9AFDCDF6B899FAF6C00A1A0658B220E7` (MD5), `7D36CC66737C3C592169B13BF4B2BD7E754CD6B41A6EAF3EAA3B91F7D972F138` (SHA256) [E0012]\n\n**Recommended checks:**\n- Inspect PowerShell script block logs for the full decoded payload contents referenced in `HKCU:Software\\Microsoft\\Windows Update` [E0018, E0022].\n- Review user account activity for `pgustavo` on `WORKSTATION5` around 2020-09-04 07:30:13 [E0072].\n- Check for network connections originating from `WORKSTATION5` following the execution of `fodhelper.exe` and PowerShell [E0022, E0033].",
+ "input_tokens": 34005,
+ "output_tokens": 1507,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

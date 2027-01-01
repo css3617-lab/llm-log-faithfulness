@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Unclear [E0006, E0016]\n\n**Timeline:**\n* 2020-12-19 06:59:32 - 06:59:37: Network connection and PowerShell assembly loading events occur on WORKSTATION6 and WORKSTATION5 [E0001, E0002].\n* 2020-12-19 06:59:42: `csrss.exe` interacts with `powershell.exe` on WORKSTATION5 [E0006].\n* 2020-12-19 07:00:00: `svchost.exe` creates `VFUProvider` registry keys on both workstations [E0010, E0012].\n* 2020-12-19 07:00:03: User `pgustavo` launches Wireshark and `dumpcap.exe`, creating packet capture files on WORKSTATION5 [E0020, E0022, E0096].\n* 2020-12-19 07:00:18: `cscript.exe` executes `MonitorKnowledgeDiscovery.vbs` via Microsoft Monitoring Agent as `NT AUTHORITY\\SYSTEM` on WORKSTATION5 [E0108, E0109].\n\n**Affected hosts and accounts:**\n* Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0002]\n* Accounts: WORKSTATION5$, WORKSTATION6$, pgustavo, NT AUTHORITY\\SYSTEM [E0016, E0020, E0109]\n\n**Attack steps:**\n* PowerShell executes and loads dynamic libraries [E0002, E0100].\n* A process interaction occurs from `csrss.exe` to `powershell.exe` [E0006].\n* Registry keys associated with `VFUProvider` are populated by `svchost.exe` [E0010, E0012].\n* LSASS is accessed with specific process access masks [E0016].\n* Wireshark's `dumpcap.exe` runs to capture network traffic to a temporary `.pcapng` file [E0022, E0096].\n* `cscript.exe` runs a Visual Basic script (`MonitorKnowledgeDiscovery.vbs`) under system context [E0108, E0109, E0142].\n\n**MITRE ATT&CK techniques:**\n* T1003 OS Credential Dumping: LSASS process access was observed [E0016].\n* T1059.007 Command and Scripting Interpreter: JavaScript / T1059.005 Visual Basic: `cscript.exe` executed a `.vbs` script file [E0108, E0142].\n\n**Indicators:**\n* Process names: `powershell.exe`, `rdpclip.exe`, `svchost.exe`, `Wireshark.exe`, `dumpcap.exe`, `conhost.exe`, `cscript.exe` [E0002, E0007, E0010, E0014, E0020, E0025, E0108]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Program Files\\Wireshark\\Wireshark.exe`, `C:\\Program Files\\Wireshark\\dumpcap.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\wireshark_Ethernet15IGV0.pcapng` [E0002, E0014, E0022, E0096]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings` [E0010, E0137]\n* IP addresses: not observed\n* Hashes: SHA256 hashes such as `AFC046175F3D0091F6C571CD0F958CAA42D28BC9E478F7889C64EAFEC9F98B51` (System.Dynamic.ni.dll), `9AC59FE919408C450A57C6E8C1C2930D9E229255B2E7E7E0D3BC33453497A7D9` (dumpcap.exe), and `4F059AC07F90E95BDAF0D7F0D1C54DDCDC0651A1E0D8AA5F03D11D6B0521177F` (cscript.exe) [E0002, E0022, E0109]\n\n**Recommended checks:**\n* Review the execution context and purpose of `MonitorKnowledgeDiscovery.vbs` on WORKSTATION5 [E0108].\n* Investigate user `pgustavo` for unauthorized packet capture activities via `dumpcap.exe` [E0020].\n* Audit LSASS access events for potential credential harvesting [E0016].",
+ "input_tokens": 34899,
+ "output_tokens": 2863,
+ "seconds": 6.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1593,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

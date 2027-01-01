@@ -1,0 +1,25 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200609225055",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A170",
+   "indicator": "C:\\windows\\system32\\WmiPrvSE.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A184",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\C:\\windows\\system32\\kernelbase.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED",
+ "input_tokens": 34105,
+ "output_tokens": 9,
+ "seconds": 1.2,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0002, E0013]\n\n**Timeline:**\n- 2020-10-21 04:19:03: Explorer.exe launches cmd.exe [E0017, E0019].\n- 2020-10-21 04:19:04: User `wardog` executes `netsh.exe` via `cmd.exe` to add a firewall rule named \"atomic testing\" allowing inbound TCP traffic on port 450 [E0002, E0027]. Firewall policy registry keys and rules are modified [E0106, E0107, E0108].\n- 2020-10-21 04:19:07: Service host process runs group policy client `gpsvc` as SYSTEM [E0010, E0121].\n- 2020-10-21 04:19:09: User `wardog` executes `netsh.exe` via `cmd.exe` to delete the previously created firewall rule \"atomic testing\" [E0013, E0161]. Firewall rules registry path is updated [E0162, E0163].\n\n**Affected hosts and accounts:**\n- Hostnames: WORKSTATION5 [E0001]\n- Accounts: WORKSTATION5\\wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM [E0002, E0006, E0121]\n\n**Attack steps:**\n- A command shell is spawned from Explorer [E0017, E0019].\n- The user modifies the Windows host firewall configuration by adding an inbound allow rule for TCP port 450 using `netsh` [E0002, E0107].\n- LSA and environment registry keys are accessed [E0003, E0004, E0008, E0009].\n- Group policy client service executes [E0010].\n- The user cleans up by deleting the added firewall rule via `netsh` [E0013, E0161].\n\n**MITRE ATT&CK techniques:**\n- T1562.004 Disable or Modify System Firewall: `netsh` was used to add and subsequently delete an inbound firewall rule permitting traffic on port 450 [E0002, E0013].\n\n**Indicators:**\n- Process names: `cmd.exe`, `netsh.exe`, `svchost.exe`, `conhost.exe`, `csrss.exe`, `services.exe`, `lsass.exe`, `rdpclip.exe`, `powershell.exe`, `Explorer.EXE` [E0002, E0010, E0018, E0021, E0022, E0110, E0111, E0151, E0157, E0164]\n- File paths: `C:\\windows\\system32\\netsh.exe`, `C:\\windows\\system32\\cmd.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\Prefetch\\NETSH.EXE-F1B6DA12.pf`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-17D3B89F.pf` [E0002, E0010, E0109, E0165]\n- Registry keys: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy` [E0003, E0008, E0016, E0106, E0142]\n- IP addresses: not observed\n- Hashes: SHA1/MD5/SHA256 hashes present for loaded modules (`sechost.dll`, `netsh.exe`, `ntdll.dll`, `kernel32.dll`, `KernelBase.dll`, `svchost.exe`, etc.) [E0020, E0023, E0024, E0025, E0026, E0112]\n\n**Recommended checks:**\n- Review network traffic on TCP port 450 for WORKSTATION5 around 2020-10-21 04:19 [E0002, E0013].\n- Investigate user `wardog` activity and session context for unauthorized administrative actions [E0002].",
+ "input_tokens": 35890,
+ "output_tokens": 1186,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

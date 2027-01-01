@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-23 03:12:00: Security audit log was cleared [E0001].\n* 2020-10-23 03:12:02: `cmd.exe` execution is initialized via `Explorer.EXE` [E0002, E0003, E0004].\n* 2020-10-23 03:12:03: Access to Sysmon driver parameters key is queried [E0005, E0006, E0007].\n* 2020-10-23 03:12:04: `PurpleSharp.exe` is executed, creates files, spawns `notepad.exe`, injects into `notepad.exe`, and terminates [E0010, E0011, E0055, E0059, E0082, E0109].\n* 2020-10-23 03:12:04: `ping.exe` is executed from the host [E00159].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Accounts: `WORKSTATION5$`, `wardog` [E0010, E0011]\n\n**Attack steps:**\n* An audit log clear event occurs on the workstation [E0001].\n* A command prompt (`cmd.exe`) is launched via Windows Explorer [E0002, E0003, E0004].\n* Access permissions to the Sysmon driver parameters are checked [E0005, E0006, E0007].\n* The `PurpleSharp.exe` tool is executed with argument `/t T1055.002` [E0010, E0011].\n* `PurpleSharp.exe` performs process injection into `notepad.exe` [E0082].\n* `PurpleSharp.exe` creates files (`0001.dat`, `PurpleSharp.exe.log`, and prefetch data) [E0055, E0106, E0124].\n* A ping command (`ping.exe`) is executed [E0159].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs: Log clearing event ID 1102 was recorded [E0001].\n* T1055.002: Process Injection: Portable Executable Injection was performed via `PurpleSharp.exe` targeting `notepad.exe` [E0010, E0011, E0082].\n* T1204.002: User Execution: `PurpleSharp.exe` was executed from the desktop by a user [E0011].\n\n**Indicators:**\n* Process names: `cmd.exe`, `PurpleSharp.exe`, `notepad.exe`, `ping.exe`, `Explorer.EXE`, `svchost.exe`, `csrss.exe`, `conhost.exe`, `lsass.exe` [E0003, E0004, E0008, E0011, E0013, E0019, E0059, E0152, E0159]\n* File paths: `C:\\windows\\system32\\cmd.exe`, `C:\\Users\\wardog\\Desktop\\PurpleSharp.exe`, `C:\\Windows\\System32\\notepad.exe`, `C:\\Users\\wardog\\Desktop\\0001.dat`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\CLR_v4.0\\UsageLogs\\PurpleSharp.exe.log`, `C:\\Windows\\Prefetch\\PURPLESHAR-DD40A371.pf`, `C:\\Windows\\System32\\ping.exe` [E0004, E0011, E0055, E0059, E0106, E0124, E0159]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Services\\SysmonDrv\\Parameters`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0002, E0005, E0057]\n* IP addresses: not observed\n* Hashes: \n  * `PurpleSharp.exe`: SHA1=`38733789E468C23C5172D18BD24EE0A84176CF9D`, MD5=`1DDCFC208163EDFA63347D54B67AC30C`, SHA256=`A58C5A337E855070A95AE012A2FE14ECC724C239F54AE597D822F373C57E5228` [E0011]\n  * `notepad.exe`: SHA1=`C401CD335BA6A3BDAF8799FDC09CDC0721F06015`, MD5=`06E6C0482562459ADB462CA9008262F8`, SHA256=`E5D90BEEB6F13F4613C3153DABBD1466F4A062B7252D931F37210907A7F914F7` [E0059]\n\n**Recommended checks:**\n* Inspect endpoint `WORKSTATION5` for further execution of adversary emulation tools like PurpleSharp [E0011].\n* Review account `wardog` activity for unauthorized privilege escalation or persistence mechanisms [E0010].\n* Investigate the clearing of security logs around the timestamp `2020-10-23 03:12:00` [E0001].",
+ "input_tokens": 36150,
+ "output_tokens": 1517,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

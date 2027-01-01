@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518211456",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-20 21:08:38 \u2013 21:09:03: Svchost processes initialize network connections, registry checks, and file creation across `WORKSTATION5` and `WORKSTATION6` [E0001, E0002, E0003, E0004, E0005, E0007, E0008, E0009, E0010, E0048, E0052].\n- 2020-09-20 21:09:08: PowerShell command execution activity is logged on `WORKSTATION5` utilizing `Compare-Object` [E0053].\n- 2020-09-20 21:09:09: PowerShell initializes AES cryptography objects and variable cleanup on `WORKSTATION5` [E0128, E0130].\n- 2020-09-20 21:09:09 \u2013 21:09:11: WinRM (`wsmprovhost.exe`) launches on `WORKSTATION6` under user `pgustavo`, accessing LSASS pipes, reading local environment/registry keys, enumerating local administrators, and creating temporary PowerShell script policy test files [E0071, E0081, E0086, E0087, E0091, E0116, E0175].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0007, E0151]\n- Accounts: `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM`, `THESHIRE\\pgustavo`, `WORKSTATION6$` [E0005, E0081, E0096, E0152]\n\n**Attack steps:**\n- Remote execution and session initialization via WinRM (`wsmprovhost.exe`) spawned from DCOM/svchost on `WORKSTATION6` [E0081].\n- Account and local group discovery / enumeration (`Administrators`) via WinRM [E0087].\n- Process access and named pipe interaction with LSASS by `wsmprovhost.exe` and `powershell.exe` [E0116, E0173].\n- PowerShell script execution involving cryptographic functions (`AesCryptoServiceProvider`) and object comparison [E0053, E0128].\n- Kerberos ticket requests targeting domain services across hosts [E0151, E0152].\n\n**MITRE ATT&CK techniques:**\n- T1021.006: WinRM (`wsmprovhost.exe`) was used to execute commands remotely on `WORKSTATION6` [E0081].\n- T1059.001: PowerShell execution was observed performing script blocks and invoking cmdlets like `Compare-Object` and `New-Object` [E0053, E0128].\n- T1033: System owner/user or environment discovery was performed via registry and environment key accesses [E0091].\n- T1087.001: Local account or group enumeration was observed targeting the Administrators group [E0087].\n- T1021.003: DCOM process launching was indicated by parent command lines involving `DcomLaunch` [E0081].\n- T1202: Not observed\n- T1531: Not observed\n- T1685: Not observed\n- T1190: Not observed\n\n**Indicators:**\n- Process names: `svchost.exe`, `WindowsAzureGuestAgent.exe`, `RuntimeBroker.exe`, `wsmprovhost.exe`, `powershell.exe`, `lsass.exe`, `csrss.exe` [E0001, E0006, E0007, E0081, E0084, E0134]\n- File paths: `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_fsvjrveu.d2j.ps1` [E0001, E0008, E0175]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate\\DisallowedCertLastSyncTime`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0003, E0056]\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `13.107.4.50` [E0005, E0048, E0152]\n- Hashes: SHA256 `48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8`, SHA256 `A94F121A0C575F62F9D4E6CC643CCA9FA0B4D9E628C3E4CD980D8B3B40DD37F4` [E0001, E0081]\n\n**Recommended checks:**\n- Review full PowerShell script block logs (Event ID 4104) for `THESHIRE\\pgustavo` on `WORKSTATION5` and `WORKSTATION6`.\n- Inspect network connections originating from `WORKSTATION6` to determine the source of the WinRM session.\n- Verify whether the activity by user `pgustavo` aligns with authorized administrative actions or indicates credential misuse.",
+ "input_tokens": 32539,
+ "output_tokens": 1439,
+ "seconds": 4.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

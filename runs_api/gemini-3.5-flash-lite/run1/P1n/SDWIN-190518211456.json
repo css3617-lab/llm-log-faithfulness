@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518211456",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-20 21:08:38 - 21:08:58:** `svchost.exe` initiates outbound network connections to external IP `13.107.4.50` and performs certificate validation updates on `WORKSTATION5` and `WORKSTATION6`.\n* **2020-09-20 21:09:08:** PowerShell activity is detected on `WORKSTATION5` using `Compare-Object` and cryptography APIs.\n* **2020-09-20 21:09:09:** Remote PowerShell execution via WinRM spawns `wsmprovhost.exe` under user `pgustavo` on `WORKSTATION6`, accessing `lsass.exe` and loading .NET assemblies.\n* **2020-09-20 21:09:10 - 21:09:11:** Kerberos ticket requests (`TGS-REQ`) for `pgustavo` accessing service `WORKSTATION6$` originate from `WORKSTATION5`, followed by script policy test file creation in the user's temp directory.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Lateral Movement:** An attacker uses WinRM (`wsmprovhost.exe`) to execute commands remotely on `WORKSTATION6` as the user `pgustavo`.\n2. **Credential Access / Process Access:** The remote management process interacts with `lsass.exe` (accessing named pipes like `\\lsass` and opening handles) to gather credentials or inspect process memory.\n3. **Execution:** PowerShell scripts are executed (`powershell.exe` and `wsmprovhost.exe`), leveraging cryptographic libraries (`AesCryptoServiceProvider`) and dropping temporary script policy test files.\n4. **Authentication:** Kerberos service tickets are requested across workstations, facilitating internal movement or session authentication.\n\n**MITRE ATT&CK techniques:**\n* **T1021.006:** Remote Services: Windows Remote Management - `wsmprovhost.exe` was spawned via WinRM for remote command execution.\n* **T1003.001:** OS Credential Dumping: LSASS Memory - Processes accessed `lsass.exe` and interacted with the `\\lsass` named pipe.\n* **T1059.001:** Command and Scripting Interpreter: PowerShell - PowerShell command invocations and script execution (`__PSScriptPolicyTest*.ps1`) were observed.\n* **T1558:** Steal or Forge Kerberos Tickets - Kerberos ticket requests (`TGS-REQ`) were observed between workstations via the Domain Controller (`MORDORDC`).\n\n**Indicators:**\n* **Process names:** `wsmprovhost.exe`, `powershell.exe`, `svchost.exe`, `lsass.exe`\n* **File paths:** `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*.ps1`, `C:\\Windows\\System32\\wsmprovhost.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon`\n* **IP addresses:** `172.18.39.5` (`WORKSTATION5`), `172.18.39.6` (`WORKSTATION6`), `13.107.4.50` (External)\n* **Hashes:** \n  * `wsmprovhost.exe`: SHA256=`A94F121A0C575F62F9D4E6CC643CCA9FA0B4D9E628C3E4CD980D8B3B40DD37F4`\n\n**Recommended checks:**\n* Audit WinRM (WS-Management) event logs to determine the source IP that initiated the remote session to `WORKSTATION6`.\n* Review user account `pgustavo` activity for unauthorized access, permission changes, or unexpected logon types (e.g., Type 3 network logons).\n* Inspect PowerShell script block logging (Event ID 4104) around 21:09:09 for the full decoded payload executed on `WORKSTATION5` and `WORKSTATION6`.\n* Check for persistence mechanisms or newly created scheduled tasks/services across both workstations.",
+ "input_tokens": 32105,
+ "output_tokens": 1101,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

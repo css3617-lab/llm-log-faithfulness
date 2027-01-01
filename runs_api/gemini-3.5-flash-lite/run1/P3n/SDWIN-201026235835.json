@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201026235835",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious\n\nTimeline:\n- 2020-10-27 08:28:54: Security event log was cleared [E0001].\n- 2020-10-27 08:28:55: Explorer launched command prompt and other applications [E0003, E0007].\n- 2020-10-27 08:28:57: `ProcessHerpaderping.exe` was executed via command line, creating `wardog.exe` and spawning it alongside `conhost.exe` [E0016, E0017, E0025, E0030, E0035, E0042].\n- 2020-10-27 08:28:57 - 08:28:58: `wardog.exe` accessed LSA registry keys, loaded credential-related DLLs (`samlib.dll`), and accessed `lsass.exe` [E0033, E0034, E0128, E0141, E0142].\n- 2020-10-27 08:29:00: Service host activity observed [E0163, E0164, E0165].\n\nAffected hosts and accounts:\n- Hostname: WORKSTATION5 [E0001]\n- Account Name: wardog [E0016]\n\nAttack steps:\n- An adversary cleared the Windows security event log [E0001].\n- The user `wardog` executed `ProcessHerpaderping.exe` from the desktop with arguments targeting `mimikatz.exe`, `wardog.exe`, and `SnippingTool.exe` [E0016, E0017].\n- The process herpaderping utility wrote and executed a payload named `wardog.exe` [E0025, E0035].\n- The spawned payload loaded multiple system and credential DLLs (`samlib.dll`, `vaultcli.dll`) and accessed the Local Security Authority (LSA) registry keys and `lsass.exe` process memory [E0033, E0034, E0128, E0141, E0142, E0143].\n\nMITRE ATT&CK techniques:\n- T1003.001 OS Credential Dumping: LSASS Memory. `wardog.exe` opened handle access to `lsass.exe` [E0141, E0142].\n- T1003.002 OS Credential Dumping: Security Account Manager. `wardog.exe` loaded `samlib.dll` to interact with account databases [E0128].\n- T1003.004 OS Credential Dumping: LSA Secrets. Processes accessed registry keys under `Control\\Lsa` [E0033, E0034].\n- T1003.005 OS Credential Dumping: Cached Domain Credentials. Not observed.\n- T1003.006 OS Credential Dumping: DCSync. Not observed.\n- T1202 Indirect Command Execution. `ProcessHerpaderping.exe` was used to execute code via another process context [E0017, E0035].\n- T1587.001 Develop Capabilities: Malware. Not observed.\n\nIndicators:\n- Process names: `cmd.exe`, `powershell.exe`, `ProcessHerpaderping.exe`, `wardog.exe`, `conhost.exe`, `lsass.exe`, `SnippingTool.exe`, `mimikatz.exe` [E0003, E0007, E0016, E0017, E0035, E0042, E0141]\n- File paths: `C:\\Users\\wardog\\Desktop\\ProcessHerpaderping.exe`, `C:\\Users\\wardog\\Desktop\\wardog.exe`, `C:\\windows\\System32\\SnippingTool.exe` [E0016, E0017, E0035]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\...`, `HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\...` [E0003, E0029, E0033]\n- IP addresses: not observed\n- Hashes: \n  - `ProcessHerpaderping.exe`: MD5=`B4AB50110A295107AD882BDB2863ECE8`, SHA256=`4EB7D1E1BAB6C69FE5E0F2566E720021715381B182B9D50A5D591008C37F69F7` [E0017]\n  - `wardog.exe`: MD5=`D57CA86AC22DC057456ACC7FDE4E492F`, SHA256=`6635E48AD3F02FE5CAC9669F974D27EC2FA77B1F6B519F09616630B6531A6CA8` [E0035]\n  - `conhost.exe`: MD5=`C5E9B1D1103EDCEA2E408E9497A5A88F`, SHA256=`BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69` [E0042]\n\nRecommended checks:\n- Inspect memory and disk artifacts for `wardog.exe` and `ProcessHerpaderping.exe` [E0017, E0035].\n- Investigate prior and subsequent process executions on `WORKSTATION5` for credential dumping tools [E0001].\n- Check for signs of lateral movement or unauthorized access originating from account `wardog` [E0016].",
+ "input_tokens": 35699,
+ "output_tokens": 1534,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

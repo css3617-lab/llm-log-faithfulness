@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200917174542",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0002-E0185]\n\n**Timeline:**\n- 2020-09-17 21:45:42: A network logon occurs on `MORDORDC.theshire.local` for account `MORDORDC$` [E0001].\n- 2020-09-17 21:45:42 - 21:45:43: `svchost.exe` loads DLLs related to mobile/SMS routing and modifies registry keys under `HKLM\\System\\CurrentControlSet\\Services\\SmsRouter\\` on `WORKSTATION6.theshire.local` [E0002-E0037].\n- 2020-09-17 21:45:42 - 21:45:43: `ProvTool.exe` executes on `WORKSTATION6.theshire.local`, creating diagnostic and provisioning logs, registry updates, and temporary files associated with Windows provisioning [E0038-E0185].\n\n**Affected hosts and accounts:**\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0002]\n- Accounts: `MORDORDC$`, `LOCAL SERVICE`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION6$` [E0001, E0051, E0052, E0071]\n\n**Attack steps:**\n- Not observed [E0001-E0185]. The activity reflects normal Windows service startup (`SmsRouter`) and provisioning execution (`ProvTool.exe`).\n\n**MITRE ATT&CK techniques:**\n- Not observed: No malicious ATT&CK techniques or sub-techniques were observed in the provided events; the triggered rules appear to be false positives or routine system behaviors [E0001-E0185].\n\n**Indicators:**\n- Process names: `svchost.exe`, `ProvTool.exe`, `dfsrs.exe`, `lsass.exe` [E0002, E0038, E0069, E0070]\n- File paths: `C:\\Windows\\System32\\svchost.exe`, `C:\\windows\\system32\\ProvTool.exe`, `C:\\ProgramData\\Microsoft\\DiagnosticLogCSP\\Collectors\\DiagnosticLogCSP_Collector_DeviceProvisioning.etl`, `C:\\ProgramData\\Microsoft\\Provisioning\\Microsoft-Desktop-Provisioning-Sequence.dat` [E0002, E0038, E0052, E0054]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\SmsRouter\\State`, `HKLM\\SOFTWARE\\Microsoft\\DiagnosticLogCSP\\EtwLog\\Registered\\Collectors\\DeviceProvisioning\\` [E0006, E0038]\n- IP addresses: `fe80::9582:39e0:356b:ef4e` [E0001]\n- Hashes: SHA1 `E26E39E887870FA8045D71C24F140925F04B5B3E`, `C6F86D6EF6992ED33C02E2E4181960DFBF78F2F2`, `B1B9CC1627C2FC6326032292A10D652E60C727CB`, `D3573C0092A72E81DFD229F185F75A86A5F09E18`, `A7DA4DD582F5730A803CBBB7DB17B1F6F0E8F659`, `B6ACC38B3FD30247247032FD74F723E81CEAF7DF`, `AC410C9429897F34FA5FF5BB6E81721398660430`, `B509F210ABF4AD010758BD461CBB18062171E8A1`, `9DE9A9DA2684073AC22A4C87E0B3A70526D8A14E`, `DB1A7E895C628B748FC747C17C0E2CC3C4CB5E8C`, `0A1D7F58BB08C5C18B6D4FB73E460B461020702F`, `C7BA959197D19EC7C8F7707B0D8BBE77E80A9DBE`, `9074DF3335B785BB00B43AE76ACC66B799118FAE`, `2EB4B872612BFEF3697F7CD2948044A16B98B51B`, `D95C9EF2D0C334663C31B7E96F8664EF7485F976`, `69B7795A0318BAE2A5573DF894AFE3A3D616968D`, `47B5EBF22809A9E98E5C91EC5DCDA8F13C613C61`, `C92FFD23101DDACC1CC6627339D1CB0C1AE4B96D`, `CEEBA50981BC7263CF96DF1CA66FFB3F10C0B274`, `B3260FDCB0269868427A83F808B1D449208A6C0A`, `119724CC09BB52731D86A6B9F94003ED88E0E3FE`, `07461BA687A60CE9784782336BFCE15DE12CA2E6`, `9DAFED474277ADE3C819C5F7E8591456D9EC8056`, `0E931ED820C96CCAD23D4AFCB0ACD97C99155D11`, `0ACD65787A372A5F72BAD34D5BE38EAE0EB7DDB2`, `9E71C7231C6DAB9864AF90E8A10FA419577E835F`, `BC666F6AC9985FD99FA974398A63EFDF68E5F766`, `3E9DAC736DB4E8B9833B439549F50054926B08CF` [E0002, E0003, E0004, E0005, E0036, E0037, E0052, E0057, E0058, E0059, E0060, E0061, E0062, E0063, E0064, E0065, E0066, E0067, E0068, E0072, E0073, E0074, E0075, E0076, E0077, E0078, E0079, E0081]\n\n**Recommended checks:**\n- Not observed [E0001-E0185].",
+ "input_tokens": 29817,
+ "output_tokens": 1970,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

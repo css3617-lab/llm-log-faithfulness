@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious [E0019, E0041, E0042]\n\n### Timeline:\n- 2020-08-05 06:09:29 to 06:10:02: Routine system and update-related activities occur on workstations and the domain controller [E0001, E0003, E0010]. WEC$ authenticates to the domain controller [E0004].\n- 2020-08-05 06:10:03: The binary `GruntHTTP.exe` loads various system DLLs on WORKSTATION5 [E0019-E0030, E0032, E0034, E0036-E0038, E0040], and user `pgustavo` authenticates to `MORDORDC.theshire.local` [E0028].\n- 2020-08-05 06:10:04: `GruntHTTP.exe` opens handles to `lsass.exe` on WORKSTATION5 [E0041, E0042].\n- 2020-08-05 06:10:05: Network connections and DNS queries are initiated from WORKSTATION5 to the domain controller [E0048-E0052].\n- 2020-08-05 06:10:07 to 06:10:09: Additional workstation authentications, named pipe connections (`\\lsass`), and telemetry/diagnostic registry writes occur [E0057, E0061, E0062].\n\n### Affected hosts and accounts:\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0004, E0009]\n- Accounts: `pgustavo`, `WEC$`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$` [E0004, E0024, E0028, E0058, E0183]\n\n### Attack steps:\n- Execution and loading of suspicious tooling (`GruntHTTP.exe`) from a user desktop directory on `WORKSTATION5` [E0019].\n- Accessing the Local Security Authority Subsystem Service (`lsass.exe`) by `GruntHTTP.exe` to harvest credentials [E0041, E0042].\n- Network reconnaissance and communication with the domain controller from the compromised workstation [E0050, E0051, E0052].\n- Interaction with `lsass` named pipes across workstations (`WORKSTATION5` and `WORKSTATION6`) [E0061, E0172].\n\n### MITRE ATT&CK techniques:\n- T1003.001 OS Credential Dumping: LSASS Memory: `GruntHTTP.exe` requested access handles (`0x1000`, `0x1478`) to `lsass.exe` [E0041, E0042].\n- T1078 Valid Accounts: Service and user accounts such as `pgustavo` and machine accounts performed network logons and accessed shares [E0004, E0028, E0058].\n\n### Indicators:\n- Process names: `GruntHTTP.exe`, `lsass.exe`, `svchost.exe`, `usocoreworker.exe`, `dns.exe` [E0001, E0010, E0019, E0041, E0050]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-4AE18004.pf`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat` [E0001, E0002, E0019]\n- Registry keys: `HKU\\S-1-5-21-...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0003, E0010, E0044]\n- IP addresses: `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`, `64.4.48.201`, `52.114.76.37` [E0004, E0007, E0008, E0024, E0058, E0157]\n- Hashes: MD5 `D52CE4DBB7605E76EE088CC7EB19D147`, SHA256 `86609D073F7F769DAF0C3B3E8EC32503D727932896C9C62925FD7979ECC42366` for `GruntHTTP.exe` [E0019]\n\n### Recommended checks:\n- Investigate the provenance and execution arguments of `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` on all workstations [E0019].\n- Review Active Directory logs for any unauthorized replication requests or privilege escalation involving user `pgustavo` [E0028].\n- Check network traffic destinations (such as external IPs contacted by DNS or HTTP) for C2 activity [E0008, E0051].",
+ "input_tokens": 26458,
+ "output_tokens": 1371,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

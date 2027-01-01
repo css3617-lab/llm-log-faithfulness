@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0029, E0035]\n\n**Timeline:**\n* 2020-09-22 08:28:23 - 08:28:26: Background network activity and PowerShell script execution begin on WORKSTATION5 involving `System.Net.WebClient` and obfuscated command structures [E0001, E0006, E0010].\n* 2020-09-22 08:28:40 - 08:28:42: PowerShell executes credential dumping via `reg.exe save HKLM\\sam sam` on WORKSTATION5, successfully writing the SAM hive file [E0029, E0035, E0048, E0052].\n* 2020-09-22 08:28:55: System account logon activity occurs on MORDORDC [E0056, E0057].\n* 2020-09-22 08:29:01 - 08:29:20: Routine service state and time synchronization updates occur across endpoints [E0061, E0066, E0068].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0004, E0013]\n* Accounts: `THESHIRE\\pgustavo`, `MORDORDC$` [E0035, E0056]\n\n**Attack steps:**\n* An interactive PowerShell session on `WORKSTATION5.theshire.local` loads .NET components (`System.Net.WebClient`, `AesCryptoServiceProvider`) and executes encoded commands [E0010, E0026, E0035].\n* The PowerShell process spawns `reg.exe` to save a copy of the Security Account Manager (SAM) registry hive to disk (`sam`) [E0029, E0035, E0048].\n\n**MITRE ATT&CK techniques:**\n* T1003.002: Security Account Manager: `reg.exe` was used to save the `HKLM\\sam` registry hive to a file [E0029, E0035, E0048].\n* T1059.001: PowerShell: Obfuscated PowerShell commands and script blocks were executed to invoke web requests and utilities [E0006, E0010, E0035].\n\n**Indicators:**\n* Process names: `powershell.exe`, `reg.exe`, `svchost.exe`, `OfficeClickToRun.exe`, `lsass.exe`, `conhost.exe` [E0001, E0015, E0017, E0035, E0042, E0068]\n* File paths: `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\reg.exe`, `sam` [E0015, E0035, E0048]\n* Registry keys: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\sam` [E0015, E0029]\n* IP addresses: `::1` [E0057]\n* Hashes: SHA1: `EB3B03616EEE42F16D0703F64DE23E7E34FE8524`, MD5: `601BDDF7691C5AF626A5719F1D7E35F1`, SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` (for `reg.exe`) [E0035]; additional DLL and system binary hashes observed in Sysmon Event ID 7 [E0038, E0040, E0041, E0043, E0044, E0045, E0046, E0047, E0049].\n\n**Recommended checks:**\n* Inspect network traffic from `WORKSTATION5.theshire.local` for connections associated with `System.Net.WebClient` activity [E0010].\n* Review full PowerShell script block logs on `WORKSTATION5.theshire.local` around the incident window for further encoded payloads [E0006].\n* Check for unauthorized access or exfiltration of the created `sam` file on `WORKSTATION5.theshire.local` [E0048].",
+ "input_tokens": 9936,
+ "output_tokens": 1207,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

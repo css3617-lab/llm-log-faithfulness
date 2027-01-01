@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200807103913",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-08-07 14:39:14:** Activity observed on `MORDORDC` involving DFSR configuration modifications and an LSASS pipe access by `dfsrs.exe`.\n- **2020-08-07 14:39:32 - 14:40:08:** PowerShell execution starts on `WORKSTATION5` under user `pgustavo`, followed by process discovery (`whoami.exe`), WMI queries, memory manipulation, and the output of Mimikatz banner strings (`mimikatz 2.2.0`).\n- **2020-08-07 14:41:15 - 14:41:40:** Lateral movement indicators and SMB/IPC connections originating from workstation accounts to the domain controller (`MORDORDC`).\n\n**Affected hosts and accounts:**\n- **Hosts:** `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- **Accounts:** `pgustavo`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `WORKSTATION6$`\n\n**Attack steps:**\n1. **Reconnaissance:** The user `pgustavo` executed `whoami.exe /user` and WMI queries (`Win32_Processor`) via PowerShell to gather system and user information.\n2. **Credential Dumping:** PowerShell injected or interacted with `lsass.exe` and referenced Mimikatz components to dump credentials.\n3. **Lateral Movement:** Workstation accounts established SMB/IPC connections (`\\\\*\\IPC$`) to the domain controller (`MORDORDC`).\n\n**MITRE ATT&CK techniques:**\n- **T1033:** System Owner/User Discovery - `whoami.exe` was executed to identify the current user context.\n- **T1047:** Windows Management Instrumentation - PowerShell utilized WMI (`Get-WmiObject`) to query system information.\n- **T1003.001:** OS Credential Dumping: LSASS Memory - Interaction with `lsass.exe` and Mimikatz execution strings observed in PowerShell logs.\n- **T1021.002:** Remote Services: SMB/Share Connections - Network connections over port 445 and IPC$ administrative shares between workstations and the domain controller.\n\n**Indicators:**\n- **Process Names:** `powershell.exe`, `whoami.exe`, `dfsrs.exe`, `WmiPrvSE.exe`\n- **File Paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\whoami.exe`, `C:\\Windows\\Prefetch\\WHOAMI.EXE-B8288E39.pf`\n- **Registry Keys:** `HKLM\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`, `HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n- **IP Addresses:** `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`\n- **Hashes (whoami.exe):** SHA256: `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD`\n\n**Recommended checks:**\n- Inspect full PowerShell script block logs (Event ID 4104) around 14:39 to retrieve the de-obfuscated payload.\n- Review Active Directory authentication logs for signs of pass-the-hash or ticket-granting ticket abuse originating from `WORKSTATION5`.\n- Isolate `WORKSTATION5.theshire.local` from the network for live memory and disk forensics.\n- Check for unauthorized account creation or permission changes on `MORDORDC`.",
+ "input_tokens": 30772,
+ "output_tokens": 917,
+ "seconds": 4.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

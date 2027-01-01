@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0063]\n\n### Timeline\n- 2020-10-22 03:52:01: Audit log cleared and event log service cleared [E0001, E0002].\n- 2020-10-22 03:52:03 - 03:52:05: PowerShell activity and registry modifications observed [E0005, E0028].\n- 2020-10-22 03:52:05: Malicious HTA file written to the Startup folder via PowerShell [E0063].\n- 2020-10-22 03:52:05 - 03:52:06: `mshta.exe` executed using the startup HTA file, subsequently spawning `cmd.exe` to run `calc.exe` [E0066, E0154].\n\n### Affected hosts and accounts\n- Affected hosts: WORKSTATION5 [E0001]\n- Affected accounts: WORKSTATION5\\wardog, WORKSTATION5$ [E0038, E0066]\n\n### Attack steps\n- An adversary cleared audit and system event logs [E0001, E0002].\n- PowerShell created a malicious HTA payload inside the user Startup directory for persistence [E0063].\n- `mshta.exe` executed the HTA payload from the Startup directory upon startup/user execution [E0066].\n- `mshta.exe` spawned `cmd.exe` to execute calculator (`calc.exe`) [E0154].\n\n### MITRE ATT&CK techniques\n- T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell was used to execute commands and write files [E0005, E0063].\n- T1204.002 User Execution: Malicious File: The user executed a malicious HTA file located in the startup directory [E0066].\n- T1218.005 System Binary Proxy Execution: Mshta: `mshta.exe` was used to execute a malicious HTA script [E0066].\n- T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder: A payload was placed in the Startup folder for persistence [E0063].\n\n### Indicators\n- Process names: `powershell.exe`, `mshta.exe`, `cmd.exe`, `calc.exe`, `SecurityHealthService.exe` [E0010, E0066, E0154]\n- File paths: `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\mshta.exe`, `C:\\Windows\\System32\\cmd.exe` [E0010, E0063, E0066, E0154]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\Tracing` [E0005, E0028]\n- IP addresses: not observed\n- Hashes: SHA1: `99A0A1B05E60A5F1FC8A068F953F0510E0230EFA`, MD5: `7C5C45D9F45694521548E99BA5D4E535`, SHA256: `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197` (for `mshta.exe`) [E0066]\n\n### Recommended checks\n- Inspect the contents of `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\` for additional unauthorized files [E0063].\n- Review security log settings to determine why audit logs were cleared [E0001].\n- Investigate other systems for similar PowerShell scripts creating startup persistence [E0063].",
+ "input_tokens": 35499,
+ "output_tokens": 1074,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

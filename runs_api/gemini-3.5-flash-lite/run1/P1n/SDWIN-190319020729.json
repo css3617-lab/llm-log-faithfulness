@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319020729",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2021-09-21 23:26:07 - 23:26:10:** `WORKSTATION5` establishes outbound HTTPS connections to Microsoft telemetry endpoints (`52.114.158.53`).\n* **2021-09-21 23:26:21:** Obfuscated PowerShell execution occurs on `WORKSTATION5` under user `THESHIRE\\pgustavo`, spawning `net.exe` and `net1.exe` to perform local discovery (`net user`).\n* **2021-09-21 23:26:50:** Account activity observed on Domain Controller `MORDORDC`.\n* **2021-09-21 23:27:00 - 23:27:04:** `WORKSTATION6` executes WMI queries via `WmiPrvSE.exe`, performs local account enumeration, resolves domain groups, and communicates with `MORDORDC` over LDAP (389), SMB (445), and Kerberos (88).\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** An obfuscated PowerShell command is executed on `WORKSTATION5`.\n2. **Discovery:** The PowerShell process spawns `net.exe` to enumerate local user accounts.\n3. **Lateral Movement / Reconnaissance:** `WORKSTATION6` initiates WMI activity, queries local groups (Administrators, Remote Desktop Users), and contacts the Domain Controller (`MORDORDC`) over SMB, LDAP, and Kerberos ports for domain-level enumeration.\n\n**MITRE ATT&CK techniques:**\n* T1059.001 - PowerShell: Used for executing obfuscated commands and spawning discovery tools.\n* T1087.001 - Account Discovery: Local Account via `net user` execution.\n* T1046 - Network Service Discovery: Host communicating across standard Active Directory ports (LDAP, SMB, Kerberos) from `WORKSTATION6`.\n* T1047 - Windows Management Instrumentation: `WmiPrvSE.exe` usage for system information gathering.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `net.exe`, `net1.exe`, `wmiprvse.exe`\n* **File Paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\net.exe`, `C:\\Windows\\System32\\net1.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n* **IP Addresses:** `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `52.114.158.53`\n* **Hashes (net.exe):** SHA256: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`\n* **Hashes (net1.exe):** SHA256: `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01`\n\n**Recommended checks:**\n* Decode and analyze the base64-encoded PowerShell command line executed by `THESHIRE\\pgustavo`.\n* Review endpoint activity for `WORKSTATION5` and `WORKSTATION6` for persistence mechanisms (scheduled tasks, registry run keys).\n* Inspect Active Directory audit logs on `MORDORDC` for abnormal LDAP queries or Kerberos ticket requests originating from `WORKSTATION6`.",
+ "input_tokens": 33855,
+ "output_tokens": 974,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

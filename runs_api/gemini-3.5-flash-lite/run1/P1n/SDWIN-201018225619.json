@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-19 02:56:05 \u2013 02:56:11:** Pre-execution activity including Explorer interactions, registry queries, and command shell preparations.\n* **2020-10-19 02:56:14:** `Outflank-Dumpert.exe` is executed from the user desktop. It opens a handle to `lsass.exe` with `0x1fffff` access rights, dumps memory, and creates `C:\\Windows\\Temp\\dumpert.dmp`.\n* **2020-10-19 02:56:17:** Process terminates, and prefetch/post-execution artifacts are generated.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** wardog\n\n**Attack steps:**\n1. The user `wardog` launched the credential-dumping tool `Outflank-Dumpert.exe` from their Desktop via command prompt.\n2. The tool loaded debugging and system DLLs (`dbghelp.dll`, `dbgcore.dll`) to interact with system processes.\n3. It acquired open-process handle access (`0x1fffff`) to `lsass.exe`.\n4. It dumped the memory contents of LSASS into a temporary file (`C:\\Windows\\Temp\\dumpert.dmp`) to harvest plaintext credentials or password hashes.\n\n**MITRE ATT&CK techniques:**\n* **T1003.001:** OS Credential Dumping: LSASS Memory \u2014 `Outflank-Dumpert.exe` accessed `lsass.exe` to extract credential material from memory.\n\n**Indicators:**\n* **Process Names:** `Outflank-Dumpert.exe`, `lsass.exe`, `cmd.exe`\n* **File Paths:** `C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe`, `C:\\Windows\\Temp\\dumpert.dmp`, `C:\\Windows\\Prefetch\\OUTFLANK-DUMPERT.EXE-440DD2BD.pf`\n* **Registry Keys:** `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **Hashes (SHA256):** `D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0` (`Outflank-Dumpert.exe`)\n* **IP Addresses:** None observed in this log window.\n\n**Recommended checks:**\n* Inspect network traffic from `WORKSTATION5` around the incident timestamp for potential exfiltration of `dumpert.dmp`.\n* Review authentication logs for account `wardog` for signs of credential misuse or subsequent lateral movement.\n* Perform a broader endpoint scan on `WORKSTATION5` for other dropped payloads or lingering attacker tools.\n* Force a password reset for the `wardog` account and any other accounts whose credentials may have been exposed in LSASS memory.",
+ "input_tokens": 10016,
+ "output_tokens": 1580,
+ "seconds": 6.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 879,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

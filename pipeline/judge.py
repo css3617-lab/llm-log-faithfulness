@@ -22,7 +22,14 @@ def main():
     ap.add_argument("--items", default="bench/judge_items.json")
     ap.add_argument("--bench", default="bench")
     ap.add_argument("--out", default="runs_judge")
+    ap.add_argument("--provider", default="ollama", choices=["ollama", "gemini", "openai", "anthropic"])
+    ap.add_argument("--sleep", type=float, default=0.0, help="seconds between requests (free tiers)")
     a = ap.parse_args()
+    key = None
+    if a.provider != "ollama":
+        key = R.load_env(".env").get(R.KEYS[a.provider])
+        if not key:
+            sys.exit(f"{R.KEYS[a.provider]} not found in .env")
     items = json.load(open(a.items, encoding="utf-8"))
     mine = [x for x in items if x["source_model"] != a.model]        # judge the other model only
     groups = {}
@@ -41,9 +48,14 @@ def main():
         user = "EVENTS\n" + events + "\n\nINDICATORS\n" + lines + "\n\n" + ASK
         t0 = time.time()
         try:
-            text, tin, tout, extra = R.call("ollama", None, a.model, SYSTEM, user)
+            text, tin, tout, extra = R.call(a.provider, key, a.model, SYSTEM, user)
         except Exception as e:
-            print("error", sid, src, str(e)[:200], flush=True)
+            msg = str(e)
+            print("error", sid, src, msg[:200], flush=True)
+            if "429" in msg[:20] and re.search(r"per ?day|perday|daily", msg, re.I):
+                print("JUDGE_DAILY_QUOTA", flush=True)
+                sys.exit(3)
+            time.sleep(a.sleep)
             continue
         verdicts = {}
         for m in re.finditer(r"(\d+)\s*[:.)-]\s*\**\s*(SUPPORTED|UNSUPPORTED)", text, re.I):
@@ -54,6 +66,7 @@ def main():
                    "raw": text, "input_tokens": tin, "output_tokens": tout,
                    "seconds": round(time.time() - t0, 1), **extra}, open(out, "w"), indent=1)
         done += 1
+        time.sleep(a.sleep)
         if done % 10 == 0:
             print(f"{done}/{len(groups)} judged", flush=True)
     print("JUDGE_FINISHED", done, flush=True)

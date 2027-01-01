@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019002900",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-19 04:28:25: User `wardog` launches `cmd.exe` from `Explorer.EXE`.\n* 2020-10-19 04:28:31: `cmd.exe` executes `esentutl.exe` to copy the Security Account Manager (SAM) database via Volume Shadow Copy Service (`/y /vss`).\n* 2020-10-19 04:28:31 - 04:28:36: VSS operations (`vssvc.exe`) create and manage the shadow copy to facilitate the database extraction.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Execution:** The adversary opens a command prompt (`cmd.exe`) from the Windows Explorer interface.\n2. **Credential Access:** The built-in Windows utility `esentutl.exe` is abused along with the Volume Shadow Copy Service (`/vss`) to access and copy the SAM hive (`C:\\windows/system32/config/SAM`) to an staging directory (`C:\\ProgramData\\SAM`), bypassing standard file-lock permissions for offline credential theft.\n\n**MITRE ATT&CK techniques:**\n* **T1003.002:** OS Credential Dumping: Security Account Manager \u2013 Demonstrated by dumping the SAM database using `esentutl.exe`.\n* **T1562.001:** Impair Defenses: Disable or Modify Tools \u2013 (Implicit in log events if logs were cleared, though primarily focused on credential theft here via native utilities). *Correction based on logs*: T1003 (OS Credential Dumping).\n\n**Indicators:**\n* **Process Names:** `cmd.exe`, `esentutl.exe`, `vssvc.exe`, `SearchIndexer.exe`\n* **File Paths:** `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\esentutl.exe`, `C:\\windows/system32/config/SAM`, `C:\\ProgramData\\SAM`, `C:\\System Volume Information\\`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Control\\Lsa`, `HKLM\\System\\CurrentControlSet\\Services\\VSS\\Diag\\`\n* **Hashes:** \n  * `esentutl.exe` SHA256: `8A0BF768502C8006CEAC62E3F1564E6893595170A4601E89B0F67C574EC98C41`\n  * `cmd.exe` SHA256: `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2`\n\n**Recommended checks:**\n* Inspect `C:\\ProgramData\\` for remaining staging files or exported registry hives (SAM, SYSTEM, SECURITY).\n* Review account activity for `wardog` for lateral movement or subsequent privilege escalation.\n* Check for external network connections or data exfiltration from WORKSTATION5 around the timestamp.\n* Audit user rights to determine why a standard user could invoke Volume Shadow Copy extraction methods.",
+ "input_tokens": 28248,
+ "output_tokens": 775,
+ "seconds": 5.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

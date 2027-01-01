@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-191027055035",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-09-22 08:37:48 - 08:38:01:** Background configuration activities and initial network connection observed across workstations.\n- **2020-08-22 08:38:03:** RDP connection established from IP `1.2.3.4` to `WORKSTATION5.theshire.local` involving user `pgustavo`, followed by theme execution (`TSTheme.exe`) and registry modifications for a remote session.\n- **2020-09-22 08:38:05 - 08:38:06:** Session establishment triggers accessibility helper execution (`Sethc.exe`, `AtBroker.exe`), clipboard redirection (`rdpclip`), and credential/SAM enumeration attempts by the computer account.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `pgustavo`, `WORKSTATION5$`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\LOCAL SERVICE`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Initial Access:** Inbound Remote Desktop Protocol (RDP) connection from external IP `1.2.3.4` to `WORKSTATION5.theshire.local` (Port 3389).\n2. **Session Initialization & Persistence/Backdoor Prep:** Execution of `TSTheme.exe` and subsequent triggering of accessibility binaries like `Sethc.exe` and `AtBroker.exe`, which are commonly abused for sticky-keys or accessibility feature persistence/lateral movement.\n3. **Discovery & Enumeration:** Accessing local security accounts manager (SAM) and registry keys (`HKLM\\SAM`, `HKLM\\SECURITY`) via `WORKSTATION5$` to gather local credential material or system info.\n4. **Lateral Movement / Domain Authentication:** Kerberos ticket requests (`4769`) and logon events associated with user `pgustavo`.\n\n**MITRE ATT&CK techniques:**\n- **T1021.001:** Remote Desktop Protocol is used for remote login from IP `1.2.3.4`.\n- **T1546.008:** Accessibility Features (`Sethc.exe` / `AtBroker.exe`) executed during login sessions, often leveraged for execution or persistence.\n- **T1003.002:** OS Credential Dumping: Security Account Manager (SAM) accessed via SAM server/domain queries.\n\n**Indicators:**\n- **IP Addresses:** `1.2.3.4`, `172.18.39.5`\n- **Process Names & File Paths:** `C:\\Windows\\System32\\TSTheme.exe`, `C:\\Windows\\System32\\Sethc.exe`, `C:\\Windows\\System32\\AtBroker.exe`, `C:\\Windows\\System32\\WUDFHost.exe`, `rdpclip.exe`\n- **Registry Keys:** `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa`, `HKU\\S-1-5-21-...\\Remote`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon`\n- **Hashes (TSTheme.exe):** MD5: `AC8ACF4923085D95BD419575F66DD0B5`, SHA256: `3F9BEFAD2FDAD5D2DC4CEBD61A909F45F5EF5E900256BBA51FE30D8FE2D63CB6`\n\n**Recommended checks:**\n- Investigate the external IP `1.2.3.4` for malicious infrastructure associations or unauthorized VPN/RDP access.\n- Audit `WORKSTATION5` for unauthorized modifications to accessibility binaries (`Sethc.exe`, `Utilman.exe`) or sticky-keys backdoors.\n- Review authentication logs for user `pgustavo` to determine if credentials were compromised or if lateral movement occurred across other domain assets.",
+ "input_tokens": 29869,
+ "output_tokens": 940,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201023020513",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-23 02:04:59: Security log cleared [E0001].\n- 2020-10-23 02:05:00: Registry modification on VFUProvider [E0002, E0003].\n- 2020-10-23 02:05:01: Explorer spawns PowerShell via feature usage tracking [E0005, E0006, E0007].\n- 2020-10-23 02:05:02: PowerShell loads network/cryptographic DLLs and accesses registry keys [E0011-E0017, E0020-E0037].\n- 2020-10-23 02:05:02: User `wardog` accesses .NETFramework registry key [E0019].\n- 2020-10-23 02:05:02: svchost accesses PowerShell process [E0018, E0021].\n- 2020-10-23 02:05:02 - 02:05:03: PowerShell writes `C:\\ProgramData\\T1218-2.dll` [E0038], queries DNS for GitHub domains [E0039, E0040], and initiates outbound HTTPS connections to external IPs [E0041, E0042].\n- 2020-10-23 02:05:05: PowerShell executes `Register-CimProvider.exe` with the payload DLL via command-line arguments [E0046, E0047].\n- 2020-10-23 02:05:05: `Register-CimProvider.exe` loads the DLL `C:\\ProgramData\\T1218-2.dll` before terminating [E0071, E0072].\n- 2020-10-23 02:05:07: Calculator application (`Calculator.exe`) is launched [E0076, E0078].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Accounts: `wardog`, `WORKSTATION5$` [E0019, E0041, E0076]\n\n**Attack steps:**\n- Security event log is cleared, indicating an attempt to destroy forensic evidence [E0001].\n- PowerShell execution is initiated from Explorer [E0007].\n- PowerShell queries external repositories (`github.com`, `raw.githubusercontent.com`) and establishes outbound network connections to download a payload [E0039, E0040, E0041, E0042].\n- PowerShell writes a malicious DLL file named `T1218-2.dll` to `C:\\ProgramData\\` [E0038].\n- PowerShell executes the signed binary `Register-CimProvider.exe` to sideload or load the malicious DLL `C:\\ProgramData\\T1218-2.dll` (matching MITRE ATT&CK T1218 technique simulation) [E0046, E0047, E0072].\n\n**MITRE ATT&CK techniques:**\n- T1070.001: Indicator Removal on Host: Clear Windows Event Logs [E0001]\n- T1059.001: Command and Scripting Interpreter: PowerShell [E0007]\n- T1105: Ingress Tool Transfer [E0039, E0040, E0041, E0042]\n- T1574.002: Hijack Execution Flow: DLL Side-Loading [E0047, E0072]\n\n**Indicators:**\n- Process names: `powershell.exe`, `Register-CimProvider.exe`, `Calculator.exe`, `svchost.exe`, `conhost.exe` [E0007, E0010, E0047, E0078]\n- File paths: `C:\\ProgramData\\T1218-2.dll`, `C:\\Windows\\SysWOW64\\Register-CimProvider.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` [E0007, E0038, E0047]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\SOFTWARE\\Microsoft\\.NETFramework`, `HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL` [E0002, E0019, E0030]\n- IP addresses: `140.82.113.4`, `151.101.208.133` [E0041, E0042]\n- Hashes: \n  - `T1218-2.dll`: SHA256=`2A75D7DA2D616DACAB45D624B7FB519F55D2ACDE237ECB83869D1B260B718A6A`, MD5=`F8391705CEC10E57E55A1CC319B848B2` [E0072]\n  - `Register-CimProvider.exe`: SHA256=`E971BB623A908F47E54AE84BD8C16FFA8D43C0A8CB1EEEC104FCEFA3119AE32F`, MD5=`5B521425FEB037753F3AA9479A8A53A3` [E0047]\n\n**Recommended checks:**\n- Inspect network traffic for additional connections to GitHub or unknown external IPs originating from WORKSTATION5 [E0041, E0042].\n- Examine filesystem for other artifacts or dropped files in `C:\\ProgramData\\` around the incident window [E0038].\n- Review user account activity for `wardog` for further unauthorized actions or persistence mechanisms [E0019, E0041].\n- Check for other instances of event log clearing across the enterprise [E0001].",
+ "input_tokens": 34867,
+ "output_tokens": 1550,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

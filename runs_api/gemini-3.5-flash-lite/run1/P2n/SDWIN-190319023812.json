@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319023812",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious [E0002, E0003, E0035]\n\nTimeline:\n- 2020-09-04 07:06:21: PowerShell activity sets a registry value `Debug` and configures a persistence run key `Updater` pointing to PowerShell executing the hidden-encoded debug content on WORKSTATION5 [E0001, E0002, E0003, E0004, E0033, E0035].\n- 2020-09-04 07:06:22: PowerShell Desired State Configuration (DSC) and WmiPrvSE activities execute on MORDORDC, loading various modules, opening LSASS, and enumerating registry certificates [E0006 through E0158].\n\nAffected hosts and accounts:\n- Hosts: WORKSTATION5.theshire.local, MORDORDC.theshire.local [E0001, E0006]\n- Accounts: NT AUTHORITY\\SYSTEM, MORDORDC$ [E0053, E0088]\n\nAttack steps:\n- An attacker utilized PowerShell to store encoded payloads in the registry under `HKCU:Software\\Microsoft\\Windows\\CurrentVersion` [E0002, E0033].\n- Persistence was established via the `Run` registry key `Updater` to execute the stored PowerShell payload invisibly on startup [E0003, E0035].\n- On the domain controller, `WmiPrvSE.exe` loaded administrative DSC PowerShell modules, accessed `lsass.exe`, and enumerated multiple certificate registry hives [E0006, E0065, E0067].\n\nMITRE ATT&CK techniques:\n- T1547.001: Registry Run Keys / Startup Folder is used via setting the `Updater` value in the `Run` registry key for persistence [E0003].\n- T1059.001: PowerShell is used to execute encoded commands and set registry properties [E0003, E0004].\n- T1003.001: LSASS Memory is accessed by `WmiPrvSE.exe` opening `lsass.exe` [E0065].\n- T1552.012: Certificate Authority is accessed via registry queries by `WmiPrvSE.exe` [E0067].\n\nIndicators:\n- Process names: `powershell.exe`, `WmiPrvSE.exe`, `lsass.exe` [E0006, E0033, E0065]\n- File paths: `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_3aoha3ye.0nk.ps1`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_dtulavjx.3b5.psm1` [E0006, E0033, E0042, E0043]\n- Registry keys: `HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Debug`, `HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Run\\`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates`, `\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN` [E0002, E0003, E0067, E0088]\n- IP addresses: not observed\n- Hashes: MD5=A10ABCBA1C906A1462BC1A8BDFC2D104, SHA256=F698A14C068AE3642117AEA5A9358F597223FA67CA7BA071C1B684C368B85E77 (and other loaded DLL hashes in E0006-E0056) [E0006]\n\nRecommended checks:\n- Inspect the decoded contents of the registry key `HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Debug` on WORKSTATION5 [E0033].\n- Review all execution logs around `WmiPrvSE.exe` interacting with `lsass.exe` on MORDORDC [E0065].\n- Audit startup and Run registry hives across the domain for unauthorized persistence entries [E0003].",
+ "input_tokens": 29651,
+ "output_tokens": 1058,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

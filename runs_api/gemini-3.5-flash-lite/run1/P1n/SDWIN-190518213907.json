@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518213907",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-20 21:39:23:** PowerShell commands execute on `WORKSTATION5` to query registry data and inspect `WORKSTATION6`.\n* **2020-09-20 21:39:25:** Account `pgustavo` connects via SMB from `172.18.39.5` (`WORKSTATION5`) to `WORKSTATION6` (`172.18.39.6`), writing a malicious project file (`pshell.xml`) to `C$\\Windows\\Tasks\\`.\n* **2020-09-20 21:39:25 - 21:39:26:** `WORKSTATION5` uses WMI (`Invoke-WmiMethod`) to remotely spawn `cmd.exe` and execute `MSBuild.exe` against the dropped XML payload on `WORKSTATION6`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (172.18.39.5), `WORKSTATION6.theshire.local` (172.18.39.6)\n* **Accounts:** `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`\n\n**Attack steps:**\n1. **Reconnaissance:** PowerShell is used on `WORKSTATION5` to enumerate registry settings and gather operating system details from `WORKSTATION6`.\n2. **Lateral Movement:** The attacker connects to admin shares (`IPC$`, `C$`) on `WORKSTATION6` via SMB from `WORKSTATION5`.\n3. **Execution (Files/Path):** An MSBuild payload (`pshell.xml`) is dropped into `C:\\Windows\\Tasks\\` on `WORKSTATION6`.\n4. **Execution (Remote Service):** WMI is leveraged to remotely trigger `cmd.exe`, which invokes `MSBuild.exe` to execute the inline tasks within the XML file.\n\n**MITRE ATT&CK techniques:**\n* **T1021.002:** SMB/Windows Admin Shares accessed via network shares during lateral movement to `WORKSTATION6`.\n* **T1047:** WMI (`Invoke-WmiMethod`) used to remotely execute processes on `WORKSTATION6`.\n* **T1127.001:** MSBuild.exe utilized as a trusted developer binary (Living off the Land) to execute malicious inline script tasks.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `MSBuild.exe`, `wmiprvse.exe`, `cmd.exe`, `conhost.exe`\n* **File paths:** `C:\\Windows\\Tasks\\pshell.xml`, `C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\MSBuild.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Control\\Lsa`\n* **IP addresses:** `172.18.39.5`, `172.18.39.6`\n* **Hashes:** \n  * `pshell.xml` execution via MSBuild (`FC060CED6B0C7D0AADA14CCDE223D3EB7DD31C9861B3FD34816C948483702B38`)\n  * `cmd.exe` (`FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`)\n\n**Recommended checks:**\n* Inspect `C:\\Windows\\Tasks\\pshell.xml` contents for malicious C# or PowerShell payloads.\n* Audit PowerShell transcript and Script Block logs (`EventID 4104`) around the incident window on `WORKSTATION5`.\n* Review network traffic and authentication logs for suspicious SMB sessions originating from `pgustavo` across other enterprise assets.",
+ "input_tokens": 33966,
+ "output_tokens": 947,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

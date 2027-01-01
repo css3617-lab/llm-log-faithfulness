@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201219070027",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0002, E0016, E0020]\n\n### Timeline\n- 2020-12-19 06:59:37: PowerShell loads `System.Dynamic.ni.dll` on WORKSTATION5 [E0002].\n- 2020-12-19 06:59:42: `csrss.exe` opens a handle to `powershell.exe` on WORKSTATION5 [E0006].\n- 2020-12-19 07:00:03: Wireshark/dumpcap executes to capture network traffic and access LSASS/service objects on WORKSTATION5 [E0016, E0020, E0090].\n- 2020-12-19 07:00:18: `cscript.exe` executes `MonitorKnowledgeDiscovery.vbs` via Microsoft Monitoring Agent on WORKSTATION5 [E00108, E0109].\n\n### Affected hosts and accounts\n- **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0002]\n- **Accounts:** THESHIRE\\pgustavo, WORKSTATION5$, NT AUTHORITY\\SYSTEM [E0020, E0016, E0109]\n\n### Attack steps\n- PowerShell execution and DLL loading observed on the workstation [E0002, E0006].\n- Packet capture utility (`dumpcap.exe`) executed by user `pgustavo` [E0020, E0022].\n- Potential credential access attempt via LSASS process handle and service interaction by dumpcap [E0016, E0021, E0090].\n- Execution of Visual Basic Script (`MonitorKnowledgeDiscovery.vbs`) via `cscript.exe` spawned by Microsoft Monitoring Agent (`MonitoringHost.exe`) [E0108, E0109].\n\n### MITRE ATT&CK techniques\n- T1059.001: PowerShell execution was observed via loaded modules and process events [E0002, E0006].\n- T1003.001: Access to the LSASS process was attempted for credential dumping [E0016].\n- T1040: Network sniffing was performed using dumpcap/Wireshark [E0020, E0096].\n- T1059.005: Visual Basic scripting was executed via `cscript.exe` [E0109].\n\n### Indicators\n- **Process names:** `powershell.exe`, `dumpcap.exe`, `Wireshark.exe`, `cscript.exe`, `conhost.exe`, `MonitorKnowledgeDiscovery.vbs` [E0002, E0020, E0022, E0108, E0116]\n- **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Program Files\\Wireshark\\dumpcap.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\wireshark_Ethernet15IGV0.pcapng` [E0002, E0022, E0096]\n- **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0010, E0030]\n- **IP addresses:** Not observed\n- **Hashes:** \n  - `AFC046175F3D0091F6C571CD0F958CAA42D28BC9E478F7889C64EAFEC9F98B51` (PowerShell related DLL) [E0002]\n  - `9AC59FE919408C450A57C6E8C1C2930D9E229255B2E7E7E0D3BC33453497A7D9` (`dumpcap.exe`) [E0022]\n  - `4F059AC07F90E95BDAF0D7F0D1C54DDCDC0651A1E0D8AA5F03D11D6B0521177F` (`cscript.exe`) [E0109]\n\n### Recommended checks\n- Inspect the contents of `MonitorKnowledgeDiscovery.vbs` for malicious logic.\n- Review network traffic logs around the time `dumpcap.exe` was executed.\n- Check for unauthorized credential access or secondary payloads deployed via PowerShell or VBS script execution.",
+ "input_tokens": 34619,
+ "output_tokens": 1143,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

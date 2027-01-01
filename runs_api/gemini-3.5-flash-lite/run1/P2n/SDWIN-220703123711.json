@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220703123711",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0168]\n\n**Timeline:**\n* 2022-08-18 03:46:25 - 03:49:15: Normal system startup, application switching, SmartScreen activity, and PowerShell execution to export host event logs [E0001, E0003, E0013, E0144].\n* 2022-08-18 04:00:00 - 05:34:25: Background telemetry and service state updates occur [E0150].\n* 2022-08-18 05:34:40: Execution of an unauthorized binary (`payload.exe`), which spawns `cmd.exe` and `conhost.exe` [E0166, E0168, E0174].\n\n**Affected hosts and accounts:**\n* Hostname: pedro-computer [E0001]\n* Accounts: `pedro`, `pedro-admin`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\LOCAL SERVICE`, `PEDRO-COMPUTER$` [E0017, E0018, E0027, E0031, E0104]\n\n**Attack steps:**\n* An executable named `payload.exe` located in the user's downloads folder executed `cmd.exe` [E0168].\n* The command processor was initialized with a console host instance (`conhost.exe`) [E0174].\n\n**MITRE ATT&CK techniques:**\n* T1204.002: User Execution: Malicious File, justified by the execution of `payload.exe` from the user's Downloads directory [E0168].\n* T1059.003: Command and Scripting Interpreter: Windows Command Shell, justified by `payload.exe` spawning `cmd.exe` [E0168].\n\n**Indicators:**\n* Process names: `payload.exe`, `cmd.exe`, `conhost.exe`, `Explorer.EXE`, `svchost.exe`, `PowerShell_ISE.exe` [E0001, E0018, E0101, E0168, E0174]\n* File paths: `C:\\Users\\pedro\\Downloads\\payload.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\system32\\conhost.exe`, `C:\\Windows\\Prefetch\\PAYLOAD.EXE-C7AB3200.pf` [E0023, E0140, E0168, E0174]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit\\ProcessCreationIncludeCmdLine_Enabled`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\` [E0008, E0140]\n* IP addresses: not observed\n* Hashes: \n  * MD5: `4BEE8D6EECF49768D7D7AA6FB2E21174` (payload.exe), `9D59442313565C2E0860B88BF32B2277` (cmd.exe) [E0023, E0168]\n  * SHA1: `946DED51552234C711ABB388AF3A7AD8A83270C4` (payload.exe), `A1DBD4949DF9E892E52201B06A2D24AA5082B3D5` (cmd.exe) [E0023, E0168]\n  * SHA256: `7C7315764602735E2D681592D0A70FF6E52DF56607D8BC82D2491C089B02D929` (payload.exe), `D0CEB18272966AB62B8EDFF100E9B4A6A3CB5DC0F2A32B2B18721FEA2D9C09A5` (cmd.exe) [E0023, E0168]\n\n**Recommended checks:**\n* Investigate the origin and contents of `payload.exe` on `pedro-computer`.\n* Review PowerShell logs for any additional script block executions around the time of the log export [E0144].\n* Check for persistence mechanisms established by `pedro-admin` or the `payload.exe` process following the execution at 05:34:40.",
+ "input_tokens": 32545,
+ "output_tokens": 1128,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

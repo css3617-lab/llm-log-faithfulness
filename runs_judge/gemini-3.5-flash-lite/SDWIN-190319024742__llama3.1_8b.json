@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-190319024742",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A222",
+   "indicator": "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 18844,
+ "output_tokens": 4,
+ "seconds": 1.6,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

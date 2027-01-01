@@ -1,0 +1,45 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-220803205800",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A017",
+   "indicator": "afi.ps1",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A025",
+   "indicator": "C:\\Users\\IT01-Pedro\\AppData\\Local\\Packages\\Microsoft.OneConnect_8wekyb3d8bbwe\\LocalState\\DiagOutputDir\\OneConnect.DiscoveryNotificationTask08_03_16_56_06_2057.txt~RF132d...",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A055",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\...",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A088",
+   "indicator": "96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A248",
+   "indicator": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A255",
+   "indicator": "HKU\\...ApplicationViewManagement",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED\n5: SUPPORTED\n6: SUPPORTED",
+ "input_tokens": 29128,
+ "output_tokens": 29,
+ "seconds": 2.2,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

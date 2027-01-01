@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201018225619",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0011, E0055]\n\n**Timeline:**\n* 2020-10-19 02:56:05: Explorer.EXE interacts with UserAssist keys and lsass.exe modifies W32Time registry settings [E0013, E0015, E0016, E0017, E0018, E0019, E0020]\n* 2020-10-19 02:56:07 - 02:56:11: Process access activities involving cmd.exe, PowerShell, and conhost.exe initiated by Explorer.EXE [E0021, E0022, E0023, E0024, E0025, E0028, E0029]\n* 2020-10-19 02:56:14: Execution of Outflank-Dumpert.exe from the desktop, loading DLLs, accessing lsass.exe with full control access, dumping credentials to `C:\\Windows\\Temp\\dumpert.dmp`, followed by process termination and prefetch creation [E0011, E0035, E0037, E0041, E0042, E0043, E0054, E0055, E0059, E0060]\n* 2020-10-19 02:56:17: Subsequent PowerShell process access events by Explorer.EXE [E0062, E0063]\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001, E0003]\n* Account: wardog [E0003]\n\n**Attack steps:**\n* The user `wardog` accessed LSASS and LSA registry controls using tools/commands associated with credential dumping [E0005, E0006, E0009, E0010].\n* The malicious binary `Outflank-Dumpert.exe` was executed from the desktop via command prompt [E0011, E0035, E0043].\n* The process requested high-privilege access (`0x1fffff`) to critical system processes including `lsass.exe`, `csrss.exe`, and `conhost.exe` [E0037, E0041, E0042, E0054].\n* Credentials were dumped to a file named `dumpert.dmp` in the temporary directory [E0055].\n* Audit logs were cleared [E0012], and the process was subsequently terminated after generating prefetch data [E0059, E0060].\n\n**MITRE ATT&CK techniques:**\n* T1003.001: OS Credential Dumping: LSASS Memory - `Outflank-Dumpert.exe` accessed `lsass.exe` with `0x1fffff` access mask to dump credentials to a minidump file [E0006, E0054, E0055].\n* T1070.001: Indicator Removal on Host: Clear Windows Event Logs - Security event log was cleared [E0012].\n* T1218: Signed Binary Proxy Execution - Not observed (process execution via cmd observed instead) [E0043].\n\n**Indicators:**\n* Process names: `Outflank-Dumpert.exe`, `cmd.exe`, `powershell.exe`, `lsass.exe`, `csrss.exe`, `conhost.exe`, `Explorer.EXE`, `svchost.exe` [E0011, E0021, E0022, E0024, E0041, E0043, E0060]\n* File paths: `C:\\Users\\wardog\\Desktop\\Outflank-Dumpert.exe`, `C:\\Windows\\Temp\\dumpert.dmp`, `C:\\Windows\\Prefetch\\OUTFLANK-DUMPERT.EXE-440DD2BD.pf`, `C:\\windows\\system32\\lsass.exe` [E0035, E0055, E0059]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\RunTime`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\...` [E0009, E0013, E0017]\n* IP addresses: Not observed\n* Hashes: MD5 `C78D58386504CAF3437EED37FBFF77B5`, SHA256 `D286348DE31501385A3A8F57A08AF602722913C36AAA4AA9FCB9EE129A7680C0` (for `Outflank-Dumpert.exe`) [E0035, E0043]\n\n**Recommended checks:**\n* Inspect endpoint telemetry on WORKSTATION5 for additional unauthorized process executions or lateral movement originating from user `wardog` [E0003, E0011].\n* Review Domain Controller logs for any authentication activity or ticket requests using accounts compromised on WORKSTATION5 [E0001].\n* Investigate the clearing of security event logs to identify potential secondary persistence mechanisms [E0012].",
+ "input_tokens": 10073,
+ "output_tokens": 1354,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,25 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200806130039",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A199",
+   "indicator": "HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\ADs\\Providers\\LDAP\\CN=Aggregate",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A223",
+   "indicator": "B5EA8C9F6543FEA523960FFC0CBCFF1F",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1. SUPPORTED\n2. SUPPORTED",
+ "input_tokens": 15507,
+ "output_tokens": 9,
+ "seconds": 2.5,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-09-22 03:03:01 - 03:03:02:** Internal reconnaissance begins via WMI (`WmiPrvSE.exe`) on `WORKSTATION5`, including local group enumeration and querying local account properties.\n- **2020-09-22 03:03:05:** `WORKSTATION5` queries the domain controller (`MORDORDC`) for built-in accounts and domain groups (`IPC$` share access, SAM domain/group enumeration).\n- **2020-09-22 03:03:06:** Network enumeration and lateral communication attempts from `WORKSTATION5` to the DC over ports 135, 389, 445, and 49674.\n- **2020-09-22 03:03:08:** On `WORKSTATION6`, PowerShell executes `Rubeus.exe` to request a Ticket Granting Ticket (TGT) using explicit RC4 credentials (`asktgt`), spawning a command shell (`cmd.exe`).\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `THESHIRE\\wardog`, `WORKSTATION5$`, `THESHIRE\\pgustavo`\n\n**Attack steps:**\n1. **Discovery:** The adversary performs local and domain reconnaissance via WMI and security account manager queries to map user accounts and administrative groups.\n2. **Credential Access / Kerberoasting/Forge Tickets:** Execution of `Rubeus.exe` via PowerShell on `WORKSTATION6` to request TGTs for target users using known RC4 hashes.\n3. **Execution:** Spawning of native binaries (`cmd.exe`, `conhost.exe`) via encoded PowerShell and offensive tooling.\n\n**MITRE ATT&CK techniques:**\n- **T1046 (Network Service Discovery):** Network connections initiated from `WORKSTATION5` to the DC across multiple ports (135, 389, 445).\n- **T1003.001 (OS Credential Dumping: LSASS Memory):** LSASS process access observed (`WmiPrvSE.exe` and `services.exe` interacting with `lsass.exe`).\n- **T1558.003 (Steal or Forge Kerberos Tickets: Kerberos Voting/Rubeus):** Execution of `Rubeus.exe` with the `asktgt` command.\n- **T1059.001 (Command and Scripting Interpreter: PowerShell):** PowerShell execution involving encoded commands and module logging.\n\n**Indicators:**\n- **Process Names:** `Rubeus.exe`, `WmiPrvSE.exe`, `powershell.exe`, `cmd.exe`\n- **File Paths:** `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n- **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`\n- **IP Addresses:** `172.18.39.5` (`WORKSTATION5`), `172.18.38.5` (`MORDORDC`)\n- **Hashes (Rubeus.exe):** MD5: `30FE511DD46BAB0635913CEC84C93BF5`, SHA256: `16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC`\n\n**Recommended checks:**\n- Inspect user `sbeavers` workstation (`WORKSTATION6`) for additional unauthorized tools in user profiles or desktop directories.\n- Review Active Directory logs for abnormal TGT requests and potential Pass-the-Ticket or Kerberoasting activity originating from account `pgustavo`.\n- Audit network traffic between `172.18.39.5` and domain controllers for unauthorized SMB, LDAP, and RPC activity.",
+ "input_tokens": 35367,
+ "output_tokens": 983,
+ "seconds": 5.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

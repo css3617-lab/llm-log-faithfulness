@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **07:15:27 - 07:15:30:** PowerShell execution begins on `WORKSTATION5`, utilizing `.NET` web clients, AES encryption routines, and base64 string manipulation.\n- **07:15:45:** PowerShell stores an encoded payload into the Windows Registry under `HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`.\n- **07:15:46:** `schtasks.exe` creates a persistence mechanism via a scheduled task named `MordorSchtask` to execute the registry payload daily at 09:00 AM hidden.\n\n**Affected hosts and accounts:**\n- **Hosts:** WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local\n- **Accounts:** pgustavo, MORDORDC$, WORKSTATION5$, WORKSTATION6$\n\n**Attack steps:**\n1. **Execution:** The attacker leverages PowerShell to process and execute obfuscated script blocks and command arguments.\n2. **Defense Evasion / Storage:** An encoded payload is written directly into a registry key to hide malicious code on disk.\n3. **Persistence:** The system utility `schtasks.exe` is spawned via PowerShell to establish a scheduled task (`MordorSchtask`) that executes the hidden registry-resident payload.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell was used to execute encoded and obfuscated commands.\n- **T1053.005:** Scheduled task `MordorSchtask` created for persistent execution.\n- **T1112:** Registry modification used to store malicious payload data (`HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`).\n\n**Indicators:**\n- **Process names:** `powershell.exe`, `schtasks.exe`, `svchost.exe`\n- **File paths:** `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\schtasks.exe`, `C:\\Windows\\System32\\Tasks\\MordorSchtask`\n- **Registry keys:** `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`\n- **IP addresses:** `172.18.38.5`, `fe80::9582:39e0:356b:ef4e`, `::1`\n- **Hashes:** SHA256 `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4` (schtasks.exe)\n\n**Recommended checks:**\n- Decode and analyze the base64 payload stored in `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`.\n- Audit domain endpoints for the existence of the `MordorSchtask` scheduled task.\n- Review account activity for `pgustavo` to identify potential initial access vectors or credential compromise.\n- Examine network traffic originating from `WORKSTATION5` around 07:15 for outbound C2 callbacks.",
+ "input_tokens": 18861,
+ "output_tokens": 1752,
+ "seconds": 6.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1024,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

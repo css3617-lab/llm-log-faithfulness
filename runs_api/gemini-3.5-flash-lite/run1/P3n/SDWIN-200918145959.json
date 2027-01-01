@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200918145959",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: benign [E0001-E0159]\n\nTimeline:\n- 2020-09-18 19:00:01: Registry activity and local service network connection observed on workstations [E0001, E0002, E0003, E0004].\n- 2020-09-18 19:00:13 to 19:00:17: PowerShell Desired State Configuration (DSC) modules and functions execute on the domain controller, checking features, DNS settings, and Active Directory modules [E0005-E0158].\n- 2020-09-18 19:00:54: System event logged on WORKSTATION6 [E0159].\n\nAffected hosts and accounts:\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0002, E0005, E0159]\n- Accounts: LOCAL SERVICE, MORDORDC$ [E0003, E0006]\n\nAttack steps:\n- Not observed (activity aligns with standard PowerShell Desired State Configuration management scripts and normal system operations) [E0005-E0158].\n\nMITRE ATT&CK techniques:\n- T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell script blocks and module invocations were executed for configuration management [E0013, E0018].\n\nIndicators:\n- Process names: C:\\windows\\System32\\svchost.exe, C:\\windows\\system32\\wbem\\wmiprvse.exe [E0001, E0153]\n- File paths: C:\\windows\\system32\\WindowsPowerShell\\v1.0\\Modules\\PSDesiredStateConfiguration\\DscResources\\MSFT_RoleResource\\MSFT_RoleResource.psm1, C:\\Program Files\\WindowsPowerShell\\Modules\\xNetworking\\DscResources\\MSFT_xDNSServerAddress\\MSFT_xDNSServerAddress.psm1, C:\\Program Files\\WindowsPowerShell\\Modules\\xActiveDirectory\\DscResources\\MSFT_xADDomain\\MSFT_xADDomain.psm1, C:\\windows\\TEMP\\theshire.local.xADDomain.completed [E0016, E0025, E0036, E0157]\n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN, \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates, \\REGISTRY\\MACHINE\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Root\\Certificates, \\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Root\\Certificates [E0001, E0006, E0008, E0009, E0010]\n- IP addresses: 172.18.39.5, 172.18.38.5, 127.0.0.1 [E0004, E0104]\n- Hashes: not observed [E0001-E0159]\n\nRecommended checks:\n- Verify if scheduled PowerShell DSC configurations are expected for MORDORDC.theshire.local [E0005].",
+ "input_tokens": 20643,
+ "output_tokens": 822,
+ "seconds": 2.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

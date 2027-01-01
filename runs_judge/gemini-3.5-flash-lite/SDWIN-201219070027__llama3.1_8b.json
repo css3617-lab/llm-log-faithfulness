@@ -1,0 +1,30 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201219070027",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A026",
+   "indicator": "InputApp.exe",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A030",
+   "indicator": "InputApp.exe",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A215",
+   "indicator": "Explorer.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1. UNSUPPORTED\n2. UNSUPPORTED\n3. SUPPORTED",
+ "input_tokens": 34541,
+ "output_tokens": 18,
+ "seconds": 1.4,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

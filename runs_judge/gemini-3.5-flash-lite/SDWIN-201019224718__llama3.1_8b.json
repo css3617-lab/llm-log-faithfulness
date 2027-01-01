@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201019224718",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A198",
+   "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 8482,
+ "output_tokens": 4,
+ "seconds": 2.6,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

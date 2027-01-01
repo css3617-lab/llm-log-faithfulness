@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0157]\n\n**Timeline:**\n- 2020-09-21 22:58:31: Servicing stack and Explorer registry activities occurred on WORKSTATION5 [E0001, E0005].\n- 2020-09-21 22:58:45: `svchost.exe` accessed internet settings connections on WORKSTATION6 [E0008].\n- 2020-09-21 22:58:51 to 22:59:02: Obfuscated PowerShell execution and WMI queries occurred on WORKSTATION5 [E0009, E0020, E0110].\n- 2020-09-21 22:58:59: `whoami.exe /user` was executed via PowerShell on WORKSTATION5 [E0020].\n- 2020-09-21 22:59:14: PowerShell and `lsass.exe` established network connections from WORKSTATION5 to `172.18.38.5`, followed by Kerberos ticket requests on MORDORDC [E0144, E0152, E0154].\n- 2020-09-21 22:59:23: Mimikatz execution output was returned via PowerShell on WORKSTATION5 [E0157].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0007, E0144].\n- Accounts: `pgustavo`, `WORKSTATION5$`, `MORDORDC$`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM` [E0020, E0058, E0104, E0144].\n\n**Attack steps:**\n- Obfuscated PowerShell commands and scripts were executed on WORKSTATION5 [E0020, E0110].\n- User discovery was performed by executing `whoami.exe /user` [E0020].\n- System hardware information was queried using WMI (`Get-WmiObject`) [E0110].\n- Network connections were established from WORKSTATION5 to the domain controller at `172.18.38.5` [E0152, E0154].\n- The credential dumping tool Mimikatz was executed via PowerShell, displaying its banner and runtime output [E0157].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell commands and scripts were executed on WORKSTATION5 [E0009, E0020].\n- T1033: `whoami.exe` was executed to identify the current user [E0020].\n- T1003.006: Mimikatz execution output was generated via PowerShell on WORKSTATION5 [E0157].\n\n**Indicators:**\n- Process names: `powershell.exe`, `whoami.exe`, `WmiPrvSE.exe`, `lsass.exe`, `svchost.exe` [E0008, E0020, E0058].\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe` [E0020, E0058, E0152].\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0003, E0112].\n- IP addresses: `172.18.39.5`, `172.18.38.5` [E0152, E0154].\n- Hashes: SHA1 `8F1F9E265911956C7F8F3861C34DEF9B8FA63813` (`whoami.exe`) [E0020].\n\n**Recommended checks:**\n- Review PowerShell script block logs on WORKSTATION5 for additional malicious payloads [E0009, E0157].\n- Investigate potential credential theft and Kerberos activity associated with user `pgustavo` and the domain controller `MORDORDC` [E0144, E0154, E0157].",
+ "input_tokens": 32984,
+ "output_tokens": 4735,
+ "seconds": 9.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3624,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

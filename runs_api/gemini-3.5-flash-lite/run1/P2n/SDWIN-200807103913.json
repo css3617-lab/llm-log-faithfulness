@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200807103913",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0043, E0113]\n\n**Timeline:**\n- 2020-08-07 14:39:14: Background replication and service activity observed on MORDORDC [E0001, E0009].\n- 2020-08-07 14:39:18: Software protection task creation and modification observed on WORKSTATION6 [E0016, E0018].\n- 2020-08-07 14:39:31 - 14:39:39: Obfuscated PowerShell execution and environment querying on WORKSTATION5 [E0031, E0043].\n- 2020-08-07 14:39:54: LSASS process access and SAM database enumeration by PowerShell on WORKSTATION5 [E0103, E0109].\n- 2020-08-07 14:39:58 - 14:40:07: Mimikatz artifact and output strings outputted via PowerShell on WORKSTATION5 [E0113, E0114].\n- 2020-08-07 14:41:01 - 14:41:46: Subsequent system checks, network connections, and task host executions across hosts [E0122, E0169].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0010, E0012]\n- Accounts: NT AUTHORITY\\SYSTEM, pgustavo, WORKSTATION5$, WORKSTATION6$, WEC$ [E0011, E0018, E0040, E0127, E0131]\n\n**Attack steps:**\n- An encoded PowerShell script executes on WORKSTATION5 [E0043].\n- The user queries system environment variables and executes `whoami.exe /user` from PowerShell [E0040, E0043].\n- PowerShell accesses the LSASS process and queries SAM database objects to gather credentials [E0103, E0109, E0110].\n- Mimikatz execution artifacts and output strings appear within PowerShell activity logs [E0113].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell is used to execute obfuscated commands and payloads [E0043].\n- T1033: `whoami.exe` is executed to discover the current system user [E0043].\n- T1003.001: LSASS process memory is accessed by PowerShell for credential dumping [E0103].\n- T1003.002: SAM database objects are queried via security handles [E0109, E0111].\n\n**Indicators:**\n- Process names: `DFSRs.exe`, `sppsvc.exe`, `svchost.exe`, `whoami.exe`, `powershell.exe`, `taskhostw.exe` [E0001, E0012, E0015, E0043, E0043, E0169]\n- File paths: `C:\\windows\\system32\\DFSRs.exe`, `C:\\Windows\\System32\\sppsvc.exe`, `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe` [E0001, E0012, E0043, E0043]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\DFSR\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\...` [E0002, E0015]\n- IP addresses: `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`, `fe80:0:0:0:3816:b2ee:1b9b:324b` [E0011, E0077, E0127, E0131, E0151]\n- Hashes: SHA1 `8F1F9E265911956C7F8F3861C34DEF9B8FA63813`, MD5 `2EEEEC89E705F73FFBCAE014E1828788` (whoami.exe) [E0043]\n\n**Recommended checks:**\n- Inspect full PowerShell script block logs (Event ID 4104) for the decoded contents of the encoded command executed by `pgustavo`.\n- Review authentication logs around `WORKSTATION5` and `MORDORDC` for lateral movement or pass-the-hash activity following the Mimikatz execution.\n- Isolate `WORKSTATION5.theshire.local` for live forensics and memory analysis.",
+ "input_tokens": 30829,
+ "output_tokens": 1246,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

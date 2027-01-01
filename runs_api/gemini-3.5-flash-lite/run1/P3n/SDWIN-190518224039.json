@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518224039",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious\n\nTimeline:\n- 2020-09-22 06:16:01 - 06:16:08: Registry activity and network connections are initiated by `svchost.exe` on WORKSTATION6 and WORKSTATION5 [E0001, E0002, E0003, E0005, E0006, E0007, E0008, E0009].\n- 2020-09-22 06:16:06 - 06:16:08: Extensive PowerShell script execution occurs on WORKSTATION5, establishing aliases and loading discovery commands associated with PowerView [E0010 through E0157].\n\nAffected hosts and accounts:\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0002, E0105]\n- Accounts: NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE [E0009, E0149]\n\nAttack steps:\n- System and network discovery commands are executed via PowerShell using PowerView functionality, establishing custom aliases for domain enumeration such as `Get-NetUser`, `Get-NetDomain`, and `Get-NetComputer` [E0016 through E0068, E0105].\n- Process access and inter-process interaction occur involving `lsass.exe`, `svchost.exe`, and `WmiPrvSE.exe` [E0145, E0151, E0153].\n\nMITRE ATT&CK techniques:\n- T1059.001: PowerShell execution is observed via PowerShell operational logs [E0010].\n- T1069.001: Local group discovery commands are configured via PowerShell aliases [E0039, E0041].\n- T1069.002: Domain group discovery is prepared via PowerView aliases [E0039, E0041].\n- T1087.001: Local account discovery aliases are set [E0027].\n- T1087.002: Domain account discovery aliases are configured [E0027, E0029].\n- T1482: Domain trust discovery commands are initialized [E0063, E0064, E0067].\n- T1548: Process access involving security support mechanisms is observed [E0145].\n\nIndicators:\n- Process names: `svchost.exe`, `lsass.exe`, `WmiPrvSE.exe`, `csrss.exe` [E0004, E0136, E0145, E0149, E0153]\n- File paths: `C:\\Windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\ntdll.dll` [E0004, E0149, E0154, E0156]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections` [E0001, E0005, E0006, E0136]\n- IP addresses: SourceIP `172.18.39.5`, DestinationIp `52.114.32.24` [E0009]\n- Hashes: SHA1 `CB0FED80A33581425BBEA334D9185F63C5EE315F`, MD5 `9D1E318E09783AFBBF2F51D6E9950662`, SHA256 `48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8` [E0004]\n\nRecommended checks:\n- Inspect PowerShell script block logs for the full content executed around WORKSTATION5.\n- Review network traffic originating from `172.18.39.5` to external or internal destinations.\n- Check for concurrent authentication activity or ticket requests originating from WORKSTATION5.",
+ "input_tokens": 21403,
+ "output_tokens": 1151,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319145126",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* At 2020-09-22 02:38:55, a network logon session for WORKSTATION6$ closed on the domain controller MORDORDC [E0001].\n* At 2020-09-22 02:39:01, svchost.exe created a service state file and modified registry keys related to VFUProvider on WORKSTATION6 and WORKSTATION5 [E0002, E0003, E0004].\n* Between 2020-09-22 02:39:11 and 02:39:14, PowerShell executed commands, loaded the Rubeus tool from a user desktop to request and pass a Kerberos ticket for user pgustavo, and accessed LSASS memory [E0008, E0009, E0010, E0011, E0012, E0013, E0014, E0069, E0088, E0089].\n* At 2020-09-22 02:39:14, a Kerberos TGT request for user pgustavo was logged on MORDORDC, followed by token modification and process termination on WORKSTATION6 [E0098, E0099, E0100, E0092].\n\n**Affected hosts and accounts:**\n* Hosts: MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0004, E0002]\n* Accounts: WORKSTATION6$, sbeavers, wardog, pgustavo, NT AUTHORITY\\SYSTEM [E0001, E0013, E0091, E0098, E0101]\n\n**Attack steps:**\n* Execution of an obfuscated PowerShell script on WORKSTATION6 [E0013].\n* Loading and execution of the Rubeus tool (`Rubeus.exe`) from `C:\\users\\sbeavers\\Desktop\\` via PowerShell to perform Kerberos ticket operations [E0013, E0069].\n* Requesting and passing a Kerberos ticket (Pass-the-Ticket) for the user `pgustavo` with RC4 encryption [E0013].\n* Interacting with the Local Security Authority Subsystem Service (LSASS) via process access with read privileges [E0088, E0089].\n* Requesting a Kerberos service ticket (KRBTGT) for `pgustavo` from the domain controller `MORDORDC` [E0098].\n* Modifying process tokens and exiting the Rubeus process [E0099, E0100, E0092].\n\n**MITRE ATT&CK techniques:**\n* T1059.001: PowerShell was used to execute command invocations and launch Rubeus [E0008, E0013].\n* T1550.002: Rubeus was used to pass a Kerberos ticket (`/ptt`) for user authentication [E0013].\n* T1558.003: Rubeus was used to request a Kerberos ticket (asktgt) abusing domain authentication primitives [E0013].\n* T1003.001: LSASS memory was accessed with specific access rights by the Rubeus process [E0088, E0089].\n\n**Indicators:**\n* Process names: `powershell.exe`, `Rubeus.exe`, `svchost.exe`, `SearchProtocolHost.exe`, `SearchFilterHost.exe`, `lsass.exe` [E0013, E0002, E0005, E0036, E0055, E0101]\n* File paths: `C:\\users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\CLR_v4.0\\UsageLogs\\Rubeus.exe.log`, `C:\\Windows\\Prefetch\\RUBEUS.EXE-E94514FC.pf` [E0013, E0002, E0091, E0097]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeHigh`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0003, E0005, E0055, E0062]\n* IP addresses: `::ffff:172.18.39.6` [E0098]\n* Hashes: MD5 `30FE511DD46BAB0635913CEC84C93BF5`, SHA1 `0E0158AA6D98C276E144268EF3C62768B84DEF96`, SHA256 `16F711036A102605E2760A9CA8E3027138DA68A3A77C2281382AB19C50FCD0EC` (for Rubeus.exe) [E0013]\n\n**Recommended checks:**\n* Inspect endpoint `WORKSTATION6` for persistence mechanisms linked to user `sbeavers` or `wardog`.\n* Review domain controller logs on `MORDORDC` for concurrent suspicious Kerberos requests involving account `pgustavo`.\n* Check for additional instances of `Rubeus.exe` across other workstations in the environment.\n\n**Rules:** not observed",
+ "input_tokens": 34638,
+ "output_tokens": 1427,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

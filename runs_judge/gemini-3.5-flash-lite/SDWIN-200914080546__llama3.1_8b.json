@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200914080546",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A216",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 35093,
+ "output_tokens": 4,
+ "seconds": 3.3,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

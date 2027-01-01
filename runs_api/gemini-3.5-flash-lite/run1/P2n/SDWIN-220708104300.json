@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220708104300",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0001-E0149]\n\n**Timeline:**\n- 2022-08-08 01:39:08: Background applications and updaters (OneDrive, Windows Update, taskhostw) initialize and load DLLs [E0001, E0002, E0003].\n- 2022-08-08 01:39:09: Windows license checks, service control manager actions, and update orchestrator tasks occur, including registry modifications by `sppsvc.exe` and `svchost.exe` [E0008, E0010, E0029, E0040].\n- 2022-08-08 01:39:10: Notification processes (`MusNotification.exe`) run, interacting with system state and `lsass.exe` [E0058, E0059].\n- 2022-08-08 01:39:11: Update store temporary files are written, telemetry logs are updated, and device census tasks execute [E0111, E0129, E0146, E0149].\n\n**Affected hosts and accounts:**\n- Hostname: Pedro01 [E0001]\n- Accounts: PEDRO01\\IT01-Pedro, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, PEDRO01$ [E0001, E0002, E0008, E0029]\n\n**Attack steps:**\n- Not observed (normal system activity related to Windows Update, OneDrive, and background maintenance) [E0001-E0149].\n\n**MITRE ATT&CK techniques:**\n- T1082: System Information Discovery - `DeviceCensus.exe` queries system configuration and registry entries [E0088, E0146, E0149].\n\n**Indicators:**\n- Process names: `OneDriveStandaloneUpdater.exe`, `taskhostw.exe`, `usocoreworker.exe`, `sppsvc.exe`, `svchost.exe`, `slui.exe`, `MusNotification.exe`, `backgroundTaskHost.exe`, `DeviceCensus.exe` [E0001, E0002, E0004, E0008, E0030, E0019, E0049, E0107, E0088]\n- File paths: `C:\\Users\\IT01-Pedro\\AppData\\Local\\Microsoft\\OneDrive\\OneDriveStandaloneUpdater.exe`, `C:\\Windows\\System32\\usocoreworker.exe`, `C:\\ProgramData\\USOPrivate\\UpdateStore\\updatestore51b519d5-b6f5-4333-8df6-e74d7c9aead4.xml~RF139e59a.TMP` [E0001, E0004, E0111]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Control\\ProductOptions`, `HKLM\\SOFTWARE\\Microsoft\\WindowsSelfHost\\ClientState\\CurrentCallsPerDayCount`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\PolicyHash` [E0008, E0040, E0045]\n- IP addresses: not observed [E0001-E0149]\n- Hashes: SHA1/MD5/SHA256/IMPHASH values present for loaded DLLs and executables such as `C366F1454F32880F97EC78A77D652CEAA310E1E2` (SHA1 for `secur32.dll`), `BA81331E6CC397BBF8DACC587B84850B6AB4F0A7` (SHA1 for `RDXTaskFactory.dll`) [E0001, E0002]\n\n**Recommended checks:**\n- Verify software inventory and scheduling tasks on host Pedro01 to confirm legitimate execution of Windows Update and OneDrive update mechanisms [E0001, E0030].\n\n**Rules:** None violated.",
+ "input_tokens": 34229,
+ "output_tokens": 1005,
+ "seconds": 3.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

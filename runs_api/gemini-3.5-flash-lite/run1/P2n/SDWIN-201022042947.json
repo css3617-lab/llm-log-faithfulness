@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0008, E0010]\n\n**Timeline:**\n* 2020-10-22 08:29:51: `MORDORDC.theshire.local` logs file creation activity for `lastalive0.dat` by `svchost.exe` [E0001].\n* 2020-10-22 08:29:53: Registry modifications and telemetry heartbeats occur on `MORDORDC.theshire.local` [E0002 through E0006].\n* 2020-10-22 08:29:53: User `pgustavo` executes `PurpleSharp.exe` from `C:\\Users\\pgustavo\\Downloads\\` via `cmd.exe` on `WORKSTATION5.theshire.local`, specifying techniques T1110.003, T1558.003, T1135, and T1021.006 [E0008, E0010].\n* 2020-10-22 08:29:53: `PurpleSharp.exe` loads various DLLs and performs process access operations on `WORKSTATION5.theshire.local` [E0013, E0015, E0016-E0074].\n* 2020-10-22 08:29:53: `MORDORDC.theshire.local` processes WMI provider activities (`WmiPrvSE.exe`) loading .NET assemblies and configuration files [E0128-E0158].\n\n**Affected hosts and accounts:**\n* Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local` [E0001, E0008]\n* Accounts: `THESHIRE\\pgustavo` [E0010]\n\n**Attack steps:**\n* Execution of an automated adversary simulation tool (`PurpleSharp.exe`) via command line specifying multiple MITRE ATT&CK test identifiers [E0008, E0010].\n* DLL loading and process interaction by the simulation tool on the workstation [E0013, E0015, E0016-E0074].\n* WMI provider activity and configuration logging on the domain controller [E0128-E0158].\n\n**MITRE ATT&CK techniques:**\n* T1059.003: Windows Command Shell was used to execute commands via `cmd.exe` [E0010].\n* T1218: Signed binary proxy execution or tool usage via execution of `PurpleSharp.exe` [E0010].\n* T1047: Windows Management Instrumentation was utilized via `WmiPrvSE.exe` activity [E0128].\n\n**Indicators:**\n* Process names: `svchost.exe`, `cmd.exe`, `PurpleSharp.exe`, `csrss.exe`, `conhost.exe`, `WmiPrvSE.exe` [E0001, E0007, E0010, E0015, E0020, E0128]\n* File paths: `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe`, `C:\\Windows\\System32\\Configuration\\ConfigurationStatus\\` [E0001, E0010, E0133]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\Default` [E0002]\n* IP addresses: not observed\n* Hashes: SHA1=`A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE`, MD5=`A094E2B38D3DD864B07580D243CB6E43`, SHA256=`C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2` [E0007]; SHA1=`38733789E468C23C5172D18BD24EE0A84176CF9D`, MD5=`1DDCFC208163EDFA63347D54B67AC30C`, SHA256=`A58C5A337E855070A95AE012A2FE14ECC724C239F54AE597D822F373C57E5228` [E0010]\n\n**Recommended checks:**\n* Verify whether `PurpleSharp.exe` execution was part of an authorized adversary emulation or red team exercise.\n* Inspect network traffic from `WORKSTATION5.theshire.local` to determine if simulated brute-force, Kerberoasting, or lateral movement attempts reached other segments.",
+ "input_tokens": 31253,
+ "output_tokens": 1226,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

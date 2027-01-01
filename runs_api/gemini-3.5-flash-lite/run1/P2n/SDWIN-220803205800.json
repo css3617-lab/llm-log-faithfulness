@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220803205800",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2022-08-03 04:43:15: `payload.exe` is executed from the Downloads directory by user `PEDRO01\\pedro`, creating temporary script policy test files and a PowerShell host named pipe [E0062, E0063, E0064, E0065, E0066].\n- 2022-08-03 04:43:34: PowerShell executes commands to create the `MiniNt` registry key under `HKLM:\\SYSTEM\\CurrentControlSet\\Control` [E0068, E0069, E0071, E0072].\n- 2022-08-03 07:22:43: `reg.exe` is launched via `cmd.exe` by user `PEDRO01\\pedro` to add the `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\MiniNt` registry key [E0151].\n- 2022-08-03 07:25:03 - 07:30:05: PowerShell script blocks and subsequent process activities execute administrative checks and task host execution [E0163].\n\n**Affected hosts and accounts:**\n- Hostname: Pedro01 [E0001]\n- Accounts: `PEDRO01\\IT01-Pedro`, `PEDRO01\\pedro`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\LOCAL SERVICE`, `NT AUTHORITY\\NETWORK SERVICE` [E0001, E0010, E0018, E0024, E0062]\n\n**Attack steps:**\n- Execution of a payload from the user's Downloads directory (`payload.exe`) [E0062].\n- Establishment of a PowerShell host IPC pipe by the payload [E0066].\n- Execution of encoded or direct PowerShell commands to create the `MiniNt` registry key, which is commonly used to indicate a Windows Preinstallation Environment (WinPE) or to bypass certain security controls/enable persistence [E0068, E0069].\n- Use of the native `reg.exe` utility via command prompt to modify the registry and ensure the `MiniNt` key is added under `CurrentControlSet` [E0151].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was used to execute commands and script blocks for registry manipulation [E0068, E0069].\n- T1547.001: Registry run keys or startup modification (`MiniNt`) were created to potentially alter system boot or environment behavior [E0069, E0151].\n- T1204.002: A payload (`payload.exe`) was executed from the Downloads directory by a local user [E0062].\n\n**Indicators:**\n- Process names: `payload.exe`, `reg.exe`, `cmd.exe`, `powershell.exe` (implied by 4104 events), `RuntimeBroker.exe`, `VBoxTray.exe`, `taskhostw.exe` [E0062, E0066, E0151, E0163]\n- File paths: `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`, `C:\\Users\\pedro\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*` [E0062, E0063]\n- Registry keys: `HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt`, `HKLM\\SYSTEM\\ControlSet001\\Control\\MiniNt` [E0069, E0119, E0151]\n- IP addresses: not observed\n- Hashes: \n  - `payload.exe` / PSScriptPolicyTest: MD5=`D17FE0A3F47BE24A6453E9EF58C94641`, SHA1=`6AB83620379FC69F80C0242105DDFFD7D98D5D9D`, SHA256=`96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7` [E0064]\n  - `reg.exe`: MD5=`05CF3CE225B05B669E3118092F4C8EAB`, SHA1=`077A4479A2CF23D3709324F21F4D19DC0EF041C8`, SHA256=`B211C25BF0B10A82B47E9D8DA12155AAD95CFF14CEBDA7C4ACB35A94B433DDFB` [E0151]\n\n**Recommended checks:**\n- Inspect the file contents and origin of `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`.\n- Review additional PowerShell transcription logs around timestamps `04:43:34` and `07:27:00` for further malicious payloads.\n- Audit all endpoints for unauthorized creation of the `MiniNt` registry key.",
+ "input_tokens": 29033,
+ "output_tokens": 1274,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001, E0003]\n\n**Timeline:** \nThe activity occurred between 2020-10-19 07:30:42 and 2020-10-19 07:30:46 [E0018, E0167]. The security event log was cleared [E0001, E0016].\n\n**Affected hosts and accounts:** \n* Hostname: WORKSTATION5 [E0001]\n* Accounts: wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM [E0003, E0008, E0102]\n\n**Attack steps:**\n* The security event log was cleared on the host [E0001, E0016].\n* User wardog connected to the IPC$ share from IP address fe80::90e:17af:263c:5209 and staged PSEXESVC [E0011, E0012].\n* PsExec was executed by user wardog to launch a registry save command [E0003, E0029].\n* The PSEXESVC service was installed and executed under the SYSTEM context [E0007, E0010, E0017, E0102].\n* The utility reg.exe was invoked to export LSA secrets from the registry hive to a temporary file at C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets [E0003, E0013, E0147].\n\n**MITRE ATT&CK techniques:**\n* T1003.004 OS Credential Dumping: LSA Secrets: The `reg.exe` utility was used to save credential policy secrets from `HKLM\\security\\policy\\secrets` [E0003, E0013, E0147].\n* T1569.002 System Services: Service Execution: PsExec was utilized to install and execute the `PSEXESVC` service [E0007, E0010, E0102].\n* T1021.002 Remote Services: SMB/Windows Admin Shares: The adversary interacted with remote IPC$ shares to deploy service binaries [E0011, E0012].\n\n**Indicators:**\n* Process names: PsExec.exe, PSEXESVC.exe, reg.exe, conhost.exe, cmd.exe, svchost.exe, Explorer.EXE, services.exe, csrss.exe [E0003, E0010, E0014, E0021, E0024, E0102, E0147, E0150]\n* File paths: C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets, C:\\windows\\PSEXESVC.exe, %SystemRoot%\\PSEXESVC.exe, C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe [E0003, E0007, E0024, E0085]\n* Registry keys: HKLM\\security\\policy\\secrets, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa, HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC, HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Sysinternals\\PsExec [E0003, E0005, E0066, E0087]\n* IP addresses: fe80::90e:17af:263c:5209 [E0011, E0012]\n* Hashes: MD5=27304B246C7D5B4E149124D5F93C5B01, SHA256=3337E3875B05E0BFBA69AB926532E3F179E8CFBF162EBB60CE58A0281437A7EF (PsExec.exe); MD5=75B55BB34DAC9D02740B9AD6B6820360, SHA256=141B2190F51397DBD0DFDE0E3904B264C91B6F81FEBC823FF0C33DA980B69944 (PSEXESVC.exe); MD5=601BDDF7691C5AF626A5719F1D7E35F1, SHA256=4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354 (reg.exe) [E0028, E0101, E0146]\n\n**Recommended checks:**\nnot observed [E0001]",
+ "input_tokens": 36067,
+ "output_tokens": 4091,
+ "seconds": 7.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2853,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

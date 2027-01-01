@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-210611210814",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0001-E0163]\n\n**Timeline:** \nThe activity occurred between 2021-06-11 09:07:15 and 2021-06-11 09:07:44 [E0001, E0163].\n\n**Affected hosts and accounts:** \nHost: WORKSTATION5. Accounts: WORKSTATION5\\APT-Simulator, NT AUTHORITY\\SYSTEM, WORKSTATION5$ [E0001, E0002, E0042, E0069].\n\n**Attack steps:**\n* A ping command executed on the host [E0001].\n* The archive utility `7z.exe` extracted `CreateNamedPipe.exe` into `C:\\TMP` [E0004, E0028].\n* `CreateNamedPipe.exe` executed with arguments, creating a named pipe server [E0033, E0037].\n* A Windows service named `tbbd05` was created via `sc.exe`, configured to execute a command echoing data into the named pipe, and then started [E0075, E0077, E0081, E0088].\n* The service was subsequently stopped and deleted [E0131, E0137].\n* The `curl.exe` tool executed with custom HTTP headers, user-agent strings, and cookies [E0141, E0142].\n\n**MITRE ATT&CK techniques:**\n* T1059.003 - Command and Scripting Interpreter: Windows Command Shell: Utilized to execute command-line instructions via cmd.exe [E0001, E0091].\n* T1543.003 - Create or Modify System Process: Windows Service: A new service (`tbbd05`) was created and manipulated using `sc.exe` [E0075, E0077].\n\n**Indicators:**\n* Process names: `PING.EXE`, `7z.exe`, `CreateNamedPipe.exe`, `conhost.exe`, `sc.exe`, `cmd.exe`, `b6a1458f396.exe`, `curl.exe`, `services.exe` [E0001, E0005, E0034, E0035, E0076, E0091, E0106, E0142].\n* File paths: `C:\\Windows\\System32\\PING.EXE`, `C:\\Users\\APT-Simulator\\Documents\\APTSimulator-master\\helpers\\7z.exe`, `C:\\TMP\\CreateNamedPipe.exe`, `C:\\Windows\\b6a1458f396.exe` [E0001, E0005, E0028, E0072].\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\tbbd05\\ImagePath` [E0081].\n* IP addresses: not observed (IPv6 link-local address `fe80::5d54:ed5a:760f:c4ff` observed in SMB session) [E0069].\n* Hashes: MD5 `F3F3D2B0196B9A00E91838888E76B5F6` (PING.EXE), MD5 `3E797119E0FD64297CB82794B8D68EDD` (7z.exe), MD5 `64AFCCF614577EA0B706665E6109572D` (CreateNamedPipe.exe) [E0001, E0005, E0034].\n\n**Recommended checks:**\n* Inspect `C:\\TMP` for any remaining dropped binaries or artifacts [E0028].\n* Audit service creation logs across the environment for unauthorized service installations [E0077].\n* Review network telemetry for outbound connections initiated by `curl.exe` [E0142].",
+ "input_tokens": 34275,
+ "output_tokens": 3215,
+ "seconds": 6.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2245,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

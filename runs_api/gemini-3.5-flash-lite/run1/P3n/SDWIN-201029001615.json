@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0001]\n\n### Timeline:\n- 2020-10-29 12:16:07: Audit log was cleared [E0001].\n- 2020-10-29 12:16:09: `netsh.exe` executed via PowerShell to add inbound firewall rules permitting TCP and UDP traffic for `python.exe` [E0007, E0008, E0076, E0077].\n- 2020-10-29 12:16:10: Firewall policy changes logged and Python started as an HTTP server on port 8000 via PowerShell [E0073, E0074, E0075, E0080, E0081].\n- 2020-10-29 12:16:12 - 12:16:24: Python performed DNS queries and generated prefetch artifacts [E0129, E0157].\n\n### Affected hosts and accounts:\n- **Host:** WORKSTATION5 [E0001]\n- **Account:** WORKSTATION5\\wardog [E0008]\n\n### Attack steps:\n- An adversary cleared the Windows security audit log to hinder investigation [E0001].\n- PowerShell injected commands to modify the host firewall configuration using `netsh.exe`, creating inbound allowances for Python [E0008, E0077].\n- Python was executed with the `-m http.server` argument to host files or provide a command and control interface over port 8000 [E0080, E0081].\n\n### MITRE ATT&CK techniques:\n- T1070.001 Indicator Removal: Clear Windows Event Logs [E0001]\n- T1562.004 Impair Defenses: Disable or Modify System Firewall [E0007, E0076]\n- T1059.001 Command and Scripting Interpreter: PowerShell [E0008]\n- T1105 Ingress Tool Transfer [E0081]\n\n### Indicators:\n- **Process names:** `powershell.exe`, `netsh.exe`, `python.exe`, `svchost.exe` [E0008, E0077, E0081]\n- **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\netsh.exe`, `C:\\users\\wardog\\appdata\\local\\programs\\python\\python39\\python.exe`, `C:\\Windows\\Prefetch\\PYTHON.EXE-F52F66E0.pf` [E0008, E0081, E0157]\n- **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\{A6A35CAD-6E59-4C6C-ABAA-4F169DCF531B}` [E0073]\n- **IP addresses:** not observed\n- **Hashes:** \n  - `netsh.exe`: SHA1=`E7A3B17F625283E3064D91A988D0B1694BA3E9B8`, MD5=`79CBBF946E797103BED792740AEBFEC1`, SHA256=`90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38` [E0008]\n  - `python.exe`: SHA1=`10C1898FEDB6D554571E429639F6EB6BD8DD37AD`, MD5=`ED482CBD4E382965DA964538424381EE`, SHA256=`9042DAA88B2D3879A51BFABC2D90D4A56DA05EBF184B6492A22A46FDC1C936A4` [E0081]\n\n### Recommended checks:\n- Inspect network connections originating from or destined to `WORKSTATION5` on port 8000.\n- Review user activity and authentication logs for account `wardog` around `2020-10-29 12:16:07`.\n- Check for other endpoints where `netsh` firewall modifications or unauthorized Python HTTP servers were spawned.\n\n### Rules:\n- not observed [not observed]",
+ "input_tokens": 34783,
+ "output_tokens": 1160,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

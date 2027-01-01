@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518213907",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** \nMalicious [E0014, E0061].\n\n**Timeline:** \nThe incident occurred between 2020-09-20 21:38:58 and 2020-09-20 21:39:26 [E0001, E0155].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0004].\n- Accounts: pgustavo, WORKSTATION5$, WORKSTATION6$, LOCAL SERVICE, NETWORK SERVICE, NT AUTHORITY\\LOCAL SERVICE, NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\SYSTEM, THESHIRE\\pgustavo [E0023, E0027, E0051, E0052, E0053, E0058, E0075, E0155].\n\n**Attack steps:**\n- Registry modifications and local file creation occurred on workstations [E0001, E0011].\n- PowerShell executed command comparisons, variable removals, WMI method calls, and name resolution queries targeting WORKSTATION6 [E0013, E0015, E0028, E0029, E0030, E0064, E0066].\n- LSASS memory access was observed on WORKSTATION6 [E0014, E0031, E0032].\n- User pgustavo established an SMB connection from IP 172.18.39.5 to access IPC$ and C$ shares on WORKSTATION6 [E0058, E0059, E0155].\n- PowerShell created and wrote the file `pshell.xml` to `\\\\WORKSTATION6.theshire.local\\C$\\Windows\\Tasks\\pshell.xml` [E0060, E0062, E0063].\n- WMI was invoked to execute `cmd.exe` running `MSBuild.exe` with the dropped XML file [E0061, E0067, E0075, E0125].\n\n**MITRE ATT&CK techniques:**\n- T1003.001: LSASS memory was accessed by system processes [E0014, E0031, E0032].\n- T1047: Windows Management Instrumentation was used to invoke methods and execute commands [E0028, E0029, E0061].\n- T1127.001: MSBuild was executed via command line to process an XML file [E0061, E0075, E0125].\n- T1021.002: Administrative SMB shares were accessed remotely to drop files [E0059, E0060, E0155].\n\n**Indicators:**\n- Process names: svchost.exe, OfficeClickToRun.exe, powershell.exe, WmiPrvSE.exe, cmd.exe, conhost.exe, MSBuild.exe [E0001, E0005, E0019, E0023, E0067, E0068, E0125].\n- File paths: C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat, C:\\Windows\\Tasks\\pshell.xml [E0011, E0060].\n- Registry keys: HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\CachedSizes, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters, HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL, HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-4228717743-1032521047-1810997296-1104\\\\Device\\HarddiskVolume2\\Windows\\System32\\cmd.exe, \\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa [E0001, E0003, E0012, E0036, E0056, E0074].\n- IP addresses: 172.18.39.5, 172.18.39.6 [E0058, E0155].\n- Hashes: SHA1=2E03CA141D735D13491049B4D6C2DC2B928B4C01 (mswsock.dll), SHA1=F1B4A5DEF12D8AD51EDB51E72D90F7055BAA6A51 (kerberos.dll), SHA1=1B0FF94983178D3017B00432D34F95F404BA34E0 (MSBuild.exe) [E0017, E0019, E0125].\n\n**Recommended checks:**\n- Not observed.",
+ "input_tokens": 34023,
+ "output_tokens": 3983,
+ "seconds": 7.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2685,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

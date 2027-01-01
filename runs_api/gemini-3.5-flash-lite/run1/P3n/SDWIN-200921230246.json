@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200921230246",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious**\n\n**Timeline:**\n- 2020-09-22 03:03:01: Background service state file creation and VFUProvider registry updates occur on WORKSTATION5 and WORKSTATION6 [E0001, E0002, E0003].\n- 2020-09-22 03:03:02: WmiPrvSE.exe spawns on WORKSTATION5 and opens a handle to LSASS [E0004, E0034], followed by local group enumeration and domain queries [E0045, E0046, E0051].\n- 2020-09-22 03:03:05 - 03:03:06: WORKSTATION5 connects to the domain controller MORDORDC over IPC$ and SAM interfaces, then makes network connections from LSASS to the domain controller [E0049, E0051, E0053, E0057, E0058, E0059, E0060].\n- 2020-09-22 03:03:08: PowerShell executes obfuscated commands and runs Rubeus.exe (`Rubeus.exe asktgt`) on WORKSTATION6 under user `sbeavers` to request a TGT, spawning a command prompt [E0071, E0074, E0114, E0121].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0003, E0049]\n- Accounts: `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `THESHIRE\\wardog`, `sbeavers`, `pgustavo` [E0004, E0043, E0049, E0074]\n\n**Attack steps:**\n- WMI provider execution is leveraged to access LSASS memory on WORKSTATION5 [E0004, E0034].\n- Enumeration of local administrators and built-in domain objects is performed from WORKSTATION5 against the domain controller [E0046, E0051].\n- Network connections are initiated from LSASS and system processes to the domain controller over directory and SMB services [E0057, E0058, E0059, E0060].\n- PowerShell executes an encoded command payload on WORKSTATION6 [E0074, E0114].\n- Rubeus is executed via PowerShell to request a Ticket Granting Ticket (TGT) for a user account using supplied RC4 hash material, spawning a command shell [E0074, E0121].\n\n**MITRE ATT&CK techniques:**\n- T1003.001: WmiPrvSE.exe opened a handle to lsass.exe to access credential memory [E0034].\n- T1055: Process injection or hollowing indicators seen via high-privilege handle access to spawned binaries [E0075, E0109].\n- T1550.002: Rubeus utilized supplied RC4 hash material to request authentication tickets [E0074].\n- T1558: Rubeus was executed to interact with Kerberos ticket functionalities (`asktgt`) [E0074].\n\n**Indicators:**\n- Process names: `WmiPrvSE.exe`, `Rubeus.exe`, `lsass.exe`, `cmd.exe`, `powershell.exe`, `sppsvc.exe` [E0004, E0074, E0057, E0121, E0120]\n- File paths: `C:\\Users\\sbeavers\\Desktop\\Rubeus.exe`, `C:\\Windows\\System32\\wbem\\wmiprvse.exe`, `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` [E0004, E0074]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0002, E0118]\n- IP addresses: `172.18.39.5`, `172.18.38.5` [E0043, E0057]\n- Hashes: MD5 `30FE511DD46BAB0635913CEC84C93BF5` (Rubeus.exe), MD5 `801E8003C257C8F540B20F1E0DECD3A6` (WmiPrvSE.exe) [E0004, E0074]\n\n**Recommended checks:**\n- Inspect user `sbeavers` session history and execution origin for unauthorized tool drops.\n- Verify Active Directory logs for abnormal TGT requests and Kerberos ticket activity involving user `pgustavo`.\n- Review endpoint telemetry on WORKSTATION5 for additional WMI abuse or credential dumping artifacts.",
+ "input_tokens": 35915,
+ "output_tokens": 1245,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220803205800",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2022-08-03 04:02:32 - 04:02:34**: PowerShell commands executed to query Windows event logs (Application and Security channels) using XPath filters.\n- **2022-08-03 04:43:15**: Execution of `payload.exe` from the user's Downloads directory, creating PowerShell policy test files and IPC named pipes.\n- **2022-08-03 04:43:34**: PowerShell script execution (`IEX`) decoding base64 commands to create the `HKLM:\\SYSTEM\\CurrentControlSet\\Control\\MiniNt` registry key.\n- **2022-08-03 07:22:43**: Command-line execution of `reg.exe` to add the `MiniNt` registry key explicitly via `cmd.exe`.\n- **2022-08-03 07:30:05**: System time change detected (`EventID=4616`) followed by scheduled task execution.\n\n### Affected hosts and accounts:\n- **Hosts:** Pedro01\n- **Accounts:** PEDRO01\\IT01-Pedro, PEDRO01\\pedro, NT AUTHORITY\\SYSTEM\n\n### Attack steps:\n1. **Reconnaissance & Log Filtering:** The adversary or script queries security and application event logs via PowerShell to check system state or clear historical artifacts.\n2. **Payload Execution:** A suspicious binary (`payload.exe`) is executed from the user's Downloads directory, initiating PowerShell script block logging tests and establishing communication channels over named pipes (`\\PSHost[...]`).\n3. **Defense Evasion / Persistence (MiniNt Trick):** The payload and subsequent command-line operations create the `MiniNt` registry key under `ControlSet001\\Control` and `CurrentControlSet\\Control`. This technique is commonly used to signal Windows that it is running in a Windows Preinstallation Environment (WinPE), which can alter system behavior or disable certain security features.\n4. **Clock Manipulation:** System time is altered (`EventID=4616`), potentially to bypass time-based detections or expire security tokens.\n\n### MITRE ATT&CK techniques:\n- **T1059.001 (Command and Scripting Interpreter: PowerShell):** Executed base64-encoded commands via `IEX` and queried event logs.\n- **T1562.001 (Impair Defenses: Disable or Modify Tools):** Creation of the `MiniNt` registry key to simulate a WinPE environment and potentially evade security mechanisms.\n- **T1070 (Indicator Removal on Host):** Querying and filtering event logs to monitor or manipulate forensic evidence.\n- **T1098 (Account Manipulation) / Time Alteration:** Detected system clock modification (`EventID=4616`).\n\n### Indicators:\n- **Process names:** `payload.exe`, `reg.exe`, `cmd.exe`, `powershell.exe`, `VBoxTray.exe`\n- **File paths:** `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`, `C:\\Users\\pedro\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*.ps1`\n- **Registry keys:** `HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt`, `HKLM\\SYSTEM\\ControlSet001\\Control\\MiniNt`\n- **Hashes (payload.exe / related):** \n  - MD5: `D17FE0A3F47BE24A6453E9EF58C94641`\n  - SHA256: `96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7`\n\n### Recommended checks:\n- Inspect endpoint telemetry for the execution origin of `payload.exe` and identify any associated phishing emails or web downloads.\n- Audit all endpoints in the environment for the unauthorized existence of the `MiniNt` registry key.\n- Review Security Event ID `4616` across the domain to investigate unauthorized system time changes.\n- Isolate host `Pedro01` for forensic triage and memory acquisition.",
+ "input_tokens": 28976,
+ "output_tokens": 977,
+ "seconds": 4.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

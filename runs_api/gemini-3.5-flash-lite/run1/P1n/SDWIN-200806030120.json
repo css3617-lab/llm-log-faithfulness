@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806030120",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- 2020-08-06 07:01:21 \u2013 07:01:31: Routine service state and registry queries observed across MORDORDC, WORKSTATION5, and WORKSTATION6, alongside local process termination for user `sbeavers`.\n- 2020-08-06 07:01:36: On `MORDORDC`, WMI provider (`WmiPrvSE.exe`) loads .NET assemblies and PowerShell modules, accesses LSASS (`lsass.exe`), and queries multiple certificate stores in the registry, followed by PowerShell Desired State Configuration (DSC) and script execution logging.\n- 2020-08-06 07:01:38: On `WORKSTATION5`, `GruntHTTP.exe` (a known Covenant C2 implant component) creates anonymous pipes (`GruntHTTP.exe`), indicating active command and control activity.\n\n**Affected hosts and accounts:**\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n- Accounts: `sbeavers`, `pgustavo`, `MORDORDC$` (SYSTEM / Network Service contexts)\n\n**Attack steps:**\n1. **Execution & C2 Activity:** `WORKSTATION5` executes `GruntHTTP.exe` from the user desktop (`pgustavo`), establishing anonymous pipes for command and control communications.\n2. **Credential Access / Discovery:** On `MORDORDC`, `WmiPrvSE.exe` interacts with `lsass.exe` (Process Access granting `0x1478`), suggesting credential dumping or memory harvesting.\n3. **Collection / Defense Evasion:** `WmiPrvSE.exe` extensively enumerates local machine certificate stores (`HKLM\\SOFTWARE\\Microsoft\\SystemCertificates` and `EnterpriseCertificates`) to harvest certificates or sensitive keys.\n4. **Internal Scripting / PowerShell Abuse:** Extensive PowerShell and DSC module loading occurs on the Domain Controller (`MORDORDC`), facilitating post-exploitation activities and administrative framework abuse via WMI and PowerShell infrastructure.\n\n**MITRE ATT&CK techniques:**\n- T1003.001: `WmiPrvSE.exe` accessed `lsass.exe` to harvest credentials from memory.\n- T1047: Windows Management Instrumentation (`WmiPrvSE.exe`) was leveraged for execution and discovery tasks on the domain controller.\n- T1588.002: Execution of Covenant C2 payload component (`GruntHTTP.exe`) for command and control.\n- T1552.004: Enumeration of local certificate stores via registry queries to access sensitive cryptographic material.\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `WmiPrvSE.exe`, `svchost.exe`, `lsass.exe`\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\System32\\Configuration\\DSCStatusHistory.mof`, `C:\\Windows\\Temp\\__PSScriptPolicyTest_*.ps1`\n- Registry keys: `HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN`\n- Hashes (WmiPrvSE DLLs / Scripts): MD5 `A10ABCBA1C906A1462BC1A8BDFC2D104`, MD5 `5ADA062A026F3E7A6F5BC384C9A89B1A`, MD5 `21DBA8996D175C1D98DF63B47B6FCB9E`\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` and `MORDORDC.theshire.local` immediately for forensic triage.\n- Inspect endpoints for persistence mechanisms associated with Covenant C2 (`GruntHTTP.exe`).\n- Review Active Directory authentication logs and Kerberos ticket requests originating from `MORDORDC` around 07:01 UTC for potential lateral movement or golden ticket usage.\n- Audit PowerShell script block logs (Event ID 4104) across all domain controllers and workstations for malicious payloads executed via WMI or PowerShell DSC.",
+ "input_tokens": 29706,
+ "output_tokens": 994,
+ "seconds": 4.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

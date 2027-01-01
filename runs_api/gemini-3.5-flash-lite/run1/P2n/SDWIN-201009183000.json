@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nbenign [E0001, E0024]\n\n### Timeline\n- 2020-10-09 22:30:01: Normal system components such as SearchUI.exe, winlogon.exe, svchost.exe, MicrosoftEdge.exe, and backgroundTaskHost.exe perform standard DLL loads, registry read/write operations, and file creation activities [E0001 to E0023, E0053 to E0083].\n- 2020-10-09 22:30:02: The Lock Screen Reminder process (`wlrmdr.exe`) is spawned by `winlogon.exe`, loads standard system DLLs, and subsequently terminates [E0024, E0030 to E0052, E0121].\n\n### Affected hosts and accounts\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0013]\n- Accounts: WORKSTATION5\\wardog [E0024]\n\n### Attack steps\nNot observed [E0001 to E0121]\n\n### MITRE ATT&CK techniques\n- Not observed [E0001 to E0121]\n\n### Indicators\n- Process names: SearchUI.exe, winlogon.exe, svchost.exe, MicrosoftEdge.exe, wlrmdr.exe, backgroundTaskHost.exe, StartMenuExperienceHost.exe [E0001, E0003, E0013, E0014, E0024, E0078, E0029]\n- File paths: C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe, C:\\windows\\system32\\winlogon.exe, C:\\windows\\System32\\svchost.exe, C:\\Windows\\SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\\MicrosoftEdge.exe, C:\\Windows\\System32\\wlrmdr.exe, C:\\windows\\system32\\backgroundTaskHost.exe, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe [E0001, E0003, E0013, E0014, E0024, E0078, E0029]\n- Registry keys: HKU\\S-1-5-21-1966984447-233561266-573182232-500\\Software\\Microsoft\\Windows\\Winlogon, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime [E0006, E0013]\n- IP addresses: Not observed [E0001 to E0121]\n- Hashes: SHA1: A41B65A11638C58B99039B5099D4229E33761541, B88A5889BDE3356DC61BDA6446DE2A9E0541E62D, 41D6E56CDD1BD745305B55033DE6D71A0C816A2A, 421C35E0949143DE72C8F98776565D24815AD47E, 09310F93E62D8B8BCBBEA36CB3AAF78CB98798EF, C90C0F1EC0EED62421BA9093A6270472F4723F29, 2189A584884301D9F9F627E0521137777D5ECCE2, 5C75F9979F43083F384FD4EA41F396011B9FCDEC, C7BA959197D19EC7C8F7707B0D8BBE77E80A9DBE, 656D13A113C83C53FEF5B3FA328579DA72F83714 [E0001, E0009, E0010, E0012, E0017, E0018, E0024, E0027, E0028, E0029]\n\n### Recommended checks\n- Review process execution ancestry for `wlrmdr.exe` across the domain to ensure normal behavior [E0024]\n- Verify user session activity for `wardog` on WORKSTATION5 [E0024]",
+ "input_tokens": 29763,
+ "output_tokens": 1204,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022022144",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0013, E0014]\n\n**Timeline:**\n- 2020-10-22 02:21:34: Audit log cleared, followed by `RuntimeBroker.exe` terminating and updating BAM registry data [E0001, E0002, E0003].\n- 2020-10-22 02:21:36: `Explorer.EXE` logs an application switch for `cmd.exe`, and various system processes interact via open handles [E0004, E0005, E0006, E0007, E0008, E0009, E0010, E0011].\n- 2020-10-22 02:21:37: `cmd.exe` executes `mshta.exe` with a JavaScript payload fetching a remote `.sct` script from GitHub [E0013, E0014].\n- 2020-10-22 02:21:38: `mshta.exe` loads libraries, caches the remote script locally as `mshta[1].sct`, queries certificates/registry settings, and spawns `calc.exe` [E0051, E0077, E0107, E0135, E0137].\n- 2020-10-22 02:21:39: `calc.exe` initializes its required DLLs, and `mshta.exe` terminates [E0150, E0151].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog [E0013, E0014]\n\n**Attack steps:**\n- Security audit log was cleared [E0001].\n- Command prompt (`cmd.exe`) spawned `mshta.exe` to execute a JavaScript object pointing to a remote script URL on GitHub [E0013, E0014].\n- `mshta.exe` downloaded and cached the remote `.sct` script file locally [E0107].\n- The executed script spawned the calculator application (`calc.exe`) as a child process [E0137].\n\n**MITRE ATT&CK techniques:**\n- T1105 Ingress Tool Transfer: `mshta.exe` downloaded a remote `.sct` file from an external GitHub repository [E0014].\n- T1218.005 System Binary Proxy Execution: Mshta: `mshta.exe` was used to execute a JavaScript payload referencing a remote scriptlet [E0014].\n- T1112 Modify Registry: `mshta.exe` interacted with Internet Settings and trust provider registry keys [E0051, E0089].\n\n**Indicators:**\n- Process names: `cmd.exe`, `mshta.exe`, `calc.exe`, `RuntimeBroker.exe`, `Explorer.EXE`, `AUDIODG.EXE`, `WUDFHost.exe`, `dashost.exe`, `backgroundTaskHost.exe`, `lsass.exe` [E0002, E0004, E0006, E0007, E0008, E0009, E0010, E0011, E0014, E0052, E0137]\n- File paths: `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\calc.exe`, `C:\\Users\\wardog\\AppData\\Local\\Microsoft\\Windows\\INetCache\\IE\\JCR0HU4M\\mshta[1].sct` [E0014, E0107, E0137]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap`, `HKLM\\System\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL` [E0003, E0005, E0051, E0082]\n- IP addresses: not observed\n- Hashes: Provided in events for loaded images and executed binaries (e.g., `mshta.exe` SHA256: `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197`, `calc.exe` SHA256: `A103A57D50B32469C5811E2808F021ADF9D9220093B540B8A9C83B5C821D370E`) [E0014, E0137]\n\n**Recommended checks:**\n- Inspect network traffic for outbound connections from WORKSTATION5 to `raw.githubusercontent.com`.\n- Verify the integrity and purpose of the cached file `mshta[1].sct`.\n- Review security event log clearing alerts prior to timestamp `2020-10-22 02:21:34`.",
+ "input_tokens": 36366,
+ "output_tokens": 1280,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

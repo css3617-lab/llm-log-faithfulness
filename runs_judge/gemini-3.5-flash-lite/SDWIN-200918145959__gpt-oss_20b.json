@@ -1,0 +1,40 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200918145959",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A049",
+   "indicator": "powershell.exe",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A238",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A242",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A247",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A252",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED\n5: SUPPORTED",
+ "input_tokens": 20408,
+ "output_tokens": 26,
+ "seconds": 2.8,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

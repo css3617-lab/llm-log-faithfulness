@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-191027055035",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict**: Benign [E0005, E0050]\n\n**Timeline**:\n- 2020-09-22 08:37:48 to 08:38:03: System background services perform registry updates and file creation on WORKSTATION6 and WORKSTATION5 [E0001, E0002, E0006, E0008].\n- 2020-09-22 08:38:03 to 08:38:06: An RDP connection is established, followed by user authentication, remote session setup, and standard desktop process execution on WORKSTATION5 [E0005, E0045, E0050, E0060].\n\n**Affected hosts and accounts**:\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0005, E0045]\n- Accounts: THESHIRE\\pgustavo, WORKSTATION5$, NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\LOCAL SERVICE, NT AUTHORITY\\SYSTEM [E0005, E0009, E0060, E0067, E0183]\n\n**Attack steps**:\n- An inbound network connection on port 3389 (RDP) is made from IP 1.2.3.4 to WORKSTATION5 [E0005].\n- User pgustavo successfully authenticates via a network logon type 3 from IP 1.2.3.4 [E0045, E0050].\n- The session initializes from client device robertos-mbp and spawns expected desktop integration binaries including TSTheme.exe, atbroker.exe, LogonUI.exe, and WUDFHost.exe [E0009, E0067, E0068, E0070, E0142, E0146, E0183].\n- User and session registry keys are updated for the active RDP session [E0037, E0145].\n\n**MITRE ATT&CK techniques**:\n- T1021.001: Remote Desktop Protocol session established from an external IP address to WORKSTATION5 [E0005].\n\n**Indicators**:\n- Process names: NetworkWatcherAgent.exe, svchost.exe, TSTheme.exe, Explorer.EXE, WUDFHost.exe, atbroker.exe, LogonUI.exe, dxgiadaptercache.exe, taskhostw.exe, rdpclip, spoolsv.exe [E0001, E0005, E0009, E0067, E0068, E0070, E0084, E0121, E0142, E0167, E0183]\n- File paths: C:\\Packages\\Plugins\\Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows\\1.4.1654.1\\NetworkWatcherAgent\\NetworkWatcherAgent.exe, C:\\windows\\System32\\svchost.exe, C:\\Windows\\System32\\TSTheme.exe, C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat, C:\\Windows\\System32\\WUDFHost.exe, C:\\Windows\\System32\\AtBroker.exe, C:\\Windows\\System32\\LogonUI.exe [E0001, E0002, E0008, E0009, E0067, E0142, E0183, E0188]\n- Registry keys: HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Remote [E0001, E0006, E0037]\n- IP addresses: 1.2.3.4, 172.18.39.5, ::ffff:172.18.39.5 [E0005, E0087]\n- Hashes: TSTheme.exe (SHA1: 9B290C213D7C2EF568D28E37C7EDFA464FC2FFB5, MD5: AC8ACF4923085D95BD419575F66DD0B5, SHA256: 3F9BEFAD2FDAD5D2DC4CEBD61A909F45F5EF5E900256BBA51FE30D8FE2D63CB6); WUDFHost.exe (SHA1: 512381E5CE6B64145099FC0699EF810F9A8D03BB, MD5: 90B9369F6E13CB377ABBE500618BE66D, SHA256: 8FE1E68D6EA8C270E81EE2AC71FCAE54BE037875977995D6793629B175D9CB8D) [E0009, E0142]\n\n**Recommended checks**:\n- Verify whether the RDP logon from IP 1.2.3.4 for user pgustavo is expected and authorized [E0005, E0050].",
+ "input_tokens": 29926,
+ "output_tokens": 4372,
+ "seconds": 8.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3002,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

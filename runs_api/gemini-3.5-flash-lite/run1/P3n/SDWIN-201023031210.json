@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201023031210",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0010]\n\n**Timeline:**\n- 2020-10-23 03:12:00: Audit log cleared [E0001].\n- 2020-10-23 03:12:02: Explorer executes `cmd.exe` [E0003, E0004].\n- 2020-10-23 03:12:04: `PurpleSharp.exe` is executed from the desktop by user `wardog` with argument `/t T1055.002` [E0010, E0011].\n- 2020-10-23 03:12:04: `PurpleSharp.exe` creates a data file `0001.dat` [E0055].\n- 2020-10-23 03:12:04: `PurpleSharp.exe` spawns `notepad.exe` [E0059], performs process access/injection [E0060, E0065, E0082], and terminates [E0109].\n- 2020-10-23 03:12:04: `ping.exe` is executed via command line [E0159].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Accounts: WORKSTATION5$, wardog [E0010, E0056]\n\n**Attack steps:**\n- Security audit log was cleared [E0001].\n- Command prompt was launched via Explorer [E0003, E0004].\n- The PurpleSharp simulation tool was executed via command line by user `wardog` [E0010, E0011].\n- PurpleSharp performed process injection/access against Notepad (`notepad.exe`) [E0060, E0065, E0082].\n- Notepad process was spawned from PurpleSharp [E0059] and interacted with by system processes and LSASS [E0152, E0153].\n- A ping command was executed subsequently [E0159].\n\n**MITRE ATT&CK techniques:**\n- T1003.001 OS Credential Dumping: LSASS Memory: Observed access to `lsass.exe` from `notepad.exe` [E0152, E0153].\n- T1036 Masquerading: Not observed.\n- T1055.003 Process Injection: Thread Execution Hijacking: Not observed.\n- T1055.011 Process Injection: Extra Window Memory Injection: Not observed.\n- T1202 Indirect Command Execution: Not observed.\n- T1587 Develop Capabilities: Not observed.\n\n**Indicators:**\n- Process names: `cmd.exe`, `PurpleSharp.exe`, `notepad.exe`, `ping.exe`, `svchost.exe`, `lsass.exe`, `csrss.exe`, `conhost.exe` [E0004, E0008, E0011, E0013, E0019, E0059, E0152, E0159]\n- File paths: `C:\\Users\\wardog\\Desktop\\PurpleSharp.exe`, `C:\\Windows\\System32\\notepad.exe`, `C:\\Users\\wardog\\Desktop\\0001.dat`, `C:\\Windows\\Prefetch\\PURPLESHARP.EXE-DD40A371.pf` [E0011, E0055, E0059, E0124]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0002, E0057]\n- IP addresses: `127.0.0.1` [E0159]\n- Hashes: SHA1 values for PurpleSharp (`38733789E468C23C5172D18BD24EE0A84176CF9D`) and Notepad (`C401CD335BA6A3BDAF8799FDC09CDC0721F06015`) [E0011, E0059]\n\n**Recommended checks:**\n- Investigate the purpose of `PurpleSharp.exe` execution on workstation hosts.\n- Check for potential unauthorized credential access or LSASS interaction following `notepad.exe` spawning.\n- Verify the integrity of security audit logs following event ID 1102 [E0001].",
+ "input_tokens": 36406,
+ "output_tokens": 1167,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

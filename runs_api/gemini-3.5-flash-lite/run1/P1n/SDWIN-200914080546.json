@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200914080546",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-09-14 12:05:50 \u2013 12:06:02: Reconnaissance, lateral movement preparation, and execution of local user creation via WMI/PowerShell across domain workstations.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n**Attack steps:**\n1. Enumeration and registry setting modifications are observed on workstations and domain controller.\n2. PowerShell is invoked on `WORKSTATION5` to execute obfuscated code and interact with WMI.\n3. `WMIC.exe` is launched via PowerShell to remotely create a local user account (`backdoor`) on `WORKSTATION6`.\n4. `net.exe` is executed locally on `WORKSTATION6` via WMI (`WmiPrvSE.exe`) to finalize the creation of the backdoor account with administrative or standard privileges.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001 (Command and Scripting Interpreter: PowerShell):** PowerShell was used to execute encoded commands and orchestrate execution.\n* **T1047 (Windows Management Instrumentation):** WMIC and WmiPrvSE were leveraged to execute processes remotely and locally.\n* **T1136.001 (Create Account: Local Account):** A new local user account (`backdoor`) was created to maintain persistence.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `WMIC.exe`, `WmiPrvSE.exe`, `net.exe`, `conhost.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\System32\\Wbem\\WMIC.exe`, `C:\\Windows\\System32\\net.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`\n* **IP addresses:** `0:0:0:0:0:0:0:1` (IPv6 loopback)\n* **Hashes (SHA256):** \n  * WMIC/Payload: `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72`\n  * Net.exe: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`\n\n**Recommended checks:**\n* Audit local administrator and user groups on `WORKSTATION5` and `WORKSTATION6` for unauthorized accounts (specifically checking for the user `backdoor`).\n* Review PowerShell Script Block Logging (Event ID 4104) around the incident window to fully decode the obfuscated payload executed by `pgustavo`.\n* Investigate user `pgustavo`'s recent activity for potential credential compromise or unauthorized access.",
+ "input_tokens": 35117,
+ "output_tokens": 778,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190403133337",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious [E0030, E0032]\n\n### Timeline:\n- **03:28:44 - 03:28:46**: Scheduled task modification and process activity observed on WORKSTATION6 [E0005, E0006, E0007, E0010, E0022].\n- **03:29:02 - 03:29:10**: PowerShell execution on WORKSTATION5 creates byte arrays and writes a DLL file named `wlbsctrl.dll` to `C:\\Windows\\System32\\` [E0029, E0030, E0031, E0032].\n- **03:29:23 - 03:29:57**: Network connections, authentication, and SMB access to the domain controller (MORDORDC) from WORKSTATION5 and WORKSTATION6 [E0036, E0037, E0038, E0110, E0113].\n- **03:30:03 - 03:30:14**: Directory service queries and Office application execution on WORKSTATION5 [E0116, E0117, E0118, E0122].\n\n### Affected hosts and accounts:\n- **Hosts**: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0002, E0036]\n- **Accounts**: WORKSTATION5$, WORKSTATION6$, MORDORDC$, pgustavo, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE [E0022, E0036, E0039, E0059, E0122, E0134]\n\n### Attack steps:\n- PowerShell is used on WORKSTATION5 to construct a byte array and write the file `wlbsctrl.dll` into the System32 directory [E0030, E0031, E0032].\n- Task scheduler registry keys are created and modified on WORKSTATION6 by `svchost.exe` [E0005, E0006, E0007].\n- Network connections and SMB IPC$ access are established between workstations and the domain controller `MORDORDC.theshire.local` [E0110, E0112, E0113].\n- Active Directory objects are queried on the domain controller [E0118].\n\n### MITRE ATT&CK techniques:\n- T1053.005 Scheduled Task/Job: Scheduled Task [E0005, E0006]\n- T1059.001 Command and Scripting Interpreter: PowerShell [E0029, E0030, E0031]\n- T1574.001 Hijack Execution Flow: DLL [E0030, E0032]\n- T1021.002 Remote Services: SMB/Windows Admin Shares [E0112, E0113]\n\n### Indicators:\n- **Process names**: `powershell.exe`, `svchost.exe`, `sppsvc.exe`, `sdxhelper.exe`, `WindowsAzureGuestAgent.exe` [E0002, E0005, E0023, E0032, E0122]\n- **File paths**: `C:\\Windows\\System32\\wlbsctrl.dll` [E0032]\n- **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\` [E0005, E0006]\n- **IP addresses**: `172.18.38.5`, `172.18.39.5`, `172.18.39.6`, `13.107.4.50` [E0036, E0039, E0110, E0113]\n- **Hashes**: Multiple SHA1/MD5/SHA256 hashes for loaded DLLs and executables such as `7DE7C7E87CFA639E8C4DF269E38FB69A391D6790` [E0002]\n\n### Recommended checks:\n- Investigate the contents and origin of `C:\\Windows\\System32\\wlbsctrl.dll` on WORKSTATION5 [E0032].\n- Review PowerShell script block logs around the time of execution for de-obfuscation [E0029].\n- Check for unauthorized scheduled tasks created on WORKSTATION6 [E0005, E0006].",
+ "input_tokens": 31054,
+ "output_tokens": 1125,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

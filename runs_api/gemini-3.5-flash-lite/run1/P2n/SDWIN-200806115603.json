@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806115603",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** unclear [E0001-E0148]\n\n**Timeline:**\n* 2020-08-06 15:56:07 - 15:56:15: `dns.exe` connects to `\\lsass` via named pipe, resolves DNS to external IP `64.4.48.201`, network connection occurs from `System` to domain controller, and routine Windows update/servicing activities spawn `taskhostw.exe`, `TrustedInstaller.exe`, and `TiWorker.exe` on `WORKSTATION6` alongside related registry modifications and file access [E0001-E0148].\n\n**Affected hosts and accounts:**\n* **Hosts:** `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0002]\n* **Accounts:** `NT AUTHORITY\\SYSTEM`, `WEC$`, `MORDORDC$`, `WORKSTATION6$`, `THESHIRE\\sbeavers` [E0003, E0004, E0008, E0109, E0115]\n\n**Attack steps:**\n* `dns.exe` opened a named pipe to `\\lsass` [E0001].\n* `dns.exe` made an outbound network connection to `64.4.48.201` on port 53 [E0003].\n* Network logons and IPC/SYSVOL share access occurred across hosts [E0004, E0005, E0006, E0007, E0008].\n* Background servicing tasks modified registry settings for Windows Update, Task Scheduler, and Prefetch layouts, subsequently executing `taskhostw.exe`, `TrustedInstaller.exe`, and `TiWorker.exe` [E0002, E0009-E0148].\n\n**MITRE ATT&CK techniques:**\n* T1003.001: `dns.exe` interacted with the `\\lsass` named pipe, which can be indicative of credential dumping or process access attempts [E0001].\n* T1072: Routine execution of scheduled tasks and software management components like `taskhostw.exe` and `TrustedInstaller.exe` occurred [E0013, E0043].\n\n**Indicators:**\n* **Process names:** `dns.exe`, `svchost.exe`, `taskhostw.exe`, `TrustedInstaller.exe`, `TiWorker.exe`, `csrss.exe`, `lsass.exe`, `services.exe` [E0001, E0002, E0013, E0043, E0045, E0074, E0137]\n* **File paths:** `C:\\windows\\system32\\dns.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\System32\\taskhostw.exe`, `C:\\Windows\\servicing\\TrustedInstaller.exe`, `C:\\Windows\\WinSxS\\amd64_microsoft-windows-servicingstack_...`, `C:\\Windows\\Prefetch\\Layout.ini` [E0001, E0002, E0013, E0043, E0074, E0132]\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\OptimalLayout`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing` [E0002, E0009, E0011, E0015, E0129]\n* **IP addresses:** `172.18.38.5`, `64.4.48.201`, `172.18.38.6`, `fe80::3816:b2ee:1b9b:324b` [E0003, E0004, E0007, E0008]\n* **Hashes:** SHA1/MD5/SHA256/IMPHASH values logged for `taskhostw.exe`, `TrustedInstaller.exe`, `TiWorker.exe`, and various system DLLs (e.g., `9245F36AA783167E0AFE948B1C0E8E7F3B81E3D4`, `0BEC3128B241FA533DC5A9D3F62AA41323D205DEFC30DCDE228C5ECC2D1E50A9`) [E0013, E0017, E0043, E0074]\n\n**Recommended checks:**\n* Investigate why `dns.exe` opened a handle to the `\\lsass` named pipe [E0001].\n* Review network traffic associated with IP address `64.4.48.201` [E0003].\n* Verify the integrity and legitimacy of `taskhostw.exe` execution under user `THESHIRE\\sbeavers` [E0013].",
+ "input_tokens": 34950,
+ "output_tokens": 1278,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

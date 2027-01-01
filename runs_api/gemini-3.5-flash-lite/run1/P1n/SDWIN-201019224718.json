@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-20 02:46:43 - 02:46:45:** User `wardog` interacted with the system, launched `cmd.exe`, and created a batch file (`art.bat`) in the local Temp directory. Audit log clearing and event log service clearing attempts were observed.\n* **2020-10-20 02:47:08:** The attacker executed `reg.exe` to modify the registry for persistence by setting the `UserInitMprLogonScript` value to point to the malicious batch script.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** Cleared Windows Security and System event logs to hide malicious activity (Event IDs 1102, 104).\n2. **Execution / File Creation:** Created a staging batch script (`art.bat`) inside `C:\\Users\\wardog\\AppData\\Local\\Temp\\`.\n3. **Persistence:** Modified the current user's environment registry key to configure a logon script (`UserInitMprLogonScript`) pointing to the malicious batch file, ensuring execution upon subsequent logins.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** *Indicator Removal on Host: Clear Windows Event Logs* \u2014 Evident by Security event 1102 and System event 104 indicating logs were cleared.\n* **T1546.015:** *Event Triggered Execution: Logon Script (Windows)* \u2014 Evident by modifying the `UserInitMprLogonScript` registry key to execute `art.bat`.\n\n**Indicators:**\n* **Process names:** `reg.exe`, `cmd.exe`, `powershell.exe`, `Sysmon.exe`\n* **File paths:** `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat`, `C:\\Windows\\Prefetch\\REG.EXE-E7E8BD26.pf`\n* **Registry keys:** `HKCU\\Environment\\UserInitMprLogonScript`\n* **Hashes:** \n  * `art.bat` creator `reg.exe` (SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354`)\n  * `rdpclip.exe` (SHA256: `FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C`)\n\n**Recommended checks:**\n* Inspect the contents of `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` to determine its full malicious payload.\n* Review authentication and process execution logs around 02:46 UTC for other compromised accounts or lateral movement from `WORKSTATION5`.\n* Verify if event logging services (Windows Event Log) were successfully restarted and remain active.\n* Check for other registry persistence mechanisms across endpoints.",
+ "input_tokens": 8472,
+ "output_tokens": 748,
+ "seconds": 4.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

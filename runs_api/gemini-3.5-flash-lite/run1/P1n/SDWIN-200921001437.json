@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200921001437",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-09-21 04:14:47 - 04:14:52**: Activity begins on `WORKSTATION5` with registry modifications and Software Protection Platform service persistence (`SvcRestartTask`).\n- **2020-09-21 04:14:53**: PowerShell execution on `WORKSTATION5` involving AES cryptography and variable manipulation. Concurrently, domain controller `MORDORDC` logs access to `SYSVOL`.\n- **2020-09-21 04:14:55**: Lateral movement/execution observed on `WORKSTATION6`. `WmiPrvSE.exe` interacts with `lsass.exe`, followed by the spawning of an obfuscated PowerShell process (`powershell.exe -enc ...`) by user `pgustavo`, process access (`0x1fffff`), and registry queries against `Lsa`.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`, `WORKSTATION6`\n- **Accounts**: `WORKSTATION5$`, `MORDORDC$`, `WORKSTATION6$`, `THESHIRE\\pgustavo`\n\n### Attack steps:\n1. **Persistence**: Creation of a scheduled task (`SvcRestartTask`) via service manipulation on `WORKSTATION5`.\n2. **Defense Evasion / Execution**: Execution of encoded and obfuscated PowerShell commands utilizing cryptographic functions on `WORKSTATION5` and `WORKSTATION6`.\n3. **Credential Access / Discovery**: `WmiPrvSE.exe` opening process handles to `lsass.exe` on `WORKSTATION6` with high privilege access rights (`0x1fffff`), alongside registry queries to LSA settings.\n4. **Lateral Movement / Remote Interaction**: Activity bridging the domain controller and workstations, evidenced by `SYSVOL` access and WMI-spawned processes.\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: PowerShell was used to execute encoded, obfuscated command-line payloads on `WORKSTATION6`.\n- **T1003.001**: `WmiPrvSE.exe` and related processes obtained open handles to `lsass.exe` to dump credentials.\n- **T1053.005**: A scheduled task (`SvcRestartTask`) was created for persistence on `WORKSTATION5`.\n- **T1047**: WMI (`WmiPrvSE.exe`) was leveraged to spawn child processes and execute commands remotely/locally.\n\n### Indicators:\n- **Process Names**: `sppsvc.exe`, `svchost.exe`, `powershell.exe`, `WmiPrvSE.exe`, `conhost.exe`, `lsass.exe`, `MsMpEng.exe`\n- **File Paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`\n- **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{A6432082-89BD-434D-9C61-D7FE6D91CCB9}`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n- **IP Addresses**: `fe80::9582:39e0:356b:ef4e`\n- **Hashes**: \n  - `sppsvc.exe` loaded DLL hashes (e.g., SHA256: `F0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E`)\n  - `WmiPrvSE.exe` (SHA256: `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C`)\n  - `powershell.exe` (SHA256: `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53`)\n\n### Recommended checks:\n- Decode and analyze the full base64-encoded PowerShell payload executed by user `pgustavo`.\n- Inspect scheduled tasks on `WORKSTATION5` for unauthorized modifications or persistence mechanisms.\n- Review security event logs for potential credential dumping or pass-the-hash activity originating from `WORKSTATION6`.\n- Audit account `THESHIRE\\pgustavo` for signs of compromise or unauthorized access across the domain.",
+ "input_tokens": 34633,
+ "output_tokens": 1184,
+ "seconds": 4.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

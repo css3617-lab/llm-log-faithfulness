@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022025808",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-22 02:57:56: Audit log was cleared [E0001].\n- 2020-10-22 02:57:57: Explorer spawned `cmd.exe` [E0002, E0003].\n- 2020-10-22 02:57:59: `cmd.exe` executed `mshta.exe` using VBScript to run a PowerShell command querying the `sysmon` service [E0009, E0010].\n- 2020-10-22 02:58:00: `mshta.exe` spawned `powershell.exe`, which subsequently spawned `conhost.exe` and loaded various DLLs and registry modifications before terminating [E0082, E0084, E0092, E0094, E0120].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: WORKSTATION5\\wardog [E0010]\n\n**Attack steps:**\n- Security audit log clearance [E0001].\n- Execution of command interpreter via Explorer [E0003].\n- Proxy execution using `mshta.exe` to execute VBScript and launch PowerShell [E0009, E0010].\n- PowerShell execution to query a service (`Get-Service sysmon`) [E0082, E0084].\n- Console host initialization for the PowerShell process [E0094].\n\n**MITRE ATT&CK techniques:**\n- T1059: `mshta.exe` and `powershell.exe` were used to execute commands and scripts via command-line interpreters [E0009, E0082].\n- T1059.001: PowerShell was abused to run the `Get-Service sysmon` command [E0082, E0084].\n- T1059.005: Visual Basic was used within the `mshta` command line argument to execute script logic [E0009].\n- T1112: Registry keys such as `AppSwitched`, `VFUProvider`, and `bam` were modified or accessed during execution [E0003, E0023, E0083].\n- T1140: Not observed\n- T1202: Not observed\n- T1218.005: `mshta.exe` was used to proxy execution of malicious VBScript and PowerShell commands [E0009, E0010].\n\n**Indicators:**\n- Process names: `cmd.exe`, `mshta.exe`, `powershell.exe`, `conhost.exe`, `Explorer.EXE`, `svchost.exe`, `csrss.exe`, `lsass.exe` [E0003, E0007, E0010, E0052, E0084, E0094]\n- File paths: `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\mshta.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\windows\\Explorer.EXE` [E0003, E0010, E0084, E0094]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\` [E0002, E0022, E0083]\n- IP addresses: Not observed\n- Hashes: Provided for loaded DLLs and executables in events E0006, E0008, E0010, E0013-E0044, E0050, E0054-E0060, E0063-E0071, E0077-E0081, E0084, E0087-E0091, E0094-E0098, E0100-E0118, E0121-E0145, E0148, E0152-E0158.\n\n**Recommended checks:**\n- Investigate the intent behind the Security log clearance [E0001].\n- Inspect parent-child process lineages originating from `Explorer.EXE` and `cmd.exe` on `WORKSTATION5` [E0003, E0010].\n- Review external network connections or subsequent payloads spawned by PowerShell around 2020-10-22 02:58:00 [E0084].",
+ "input_tokens": 36362,
+ "output_tokens": 1217,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-190301174830",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A243",
+   "indicator": "HKLM\\SYSTEM\\ControlSet001\\Control\\Lsa",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 32682,
+ "output_tokens": 4,
+ "seconds": 2.6,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

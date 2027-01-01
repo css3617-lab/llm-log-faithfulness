@@ -1,0 +1,140 @@
+{
+ "population": {
+  "F|gpt-oss:20b": 140,
+  "S|gpt-oss:20b": 4469,
+  "D|gpt-oss:20b": 26,
+  "F|llama3.1:8b": 307,
+  "S|llama3.1:8b": 3798,
+  "D|llama3.1:8b": 8
+ },
+ "by_source": {
+  "gpt-oss:20b": {
+   "audit": {
+    "items": 126,
+    "weighted_N": 4635.0,
+    "accuracy": 0.9906796116504855,
+    "kappa": 0.8300705992195836,
+    "sensitivity": 0.8584905660377358,
+    "specificity": 0.9944096898708905,
+    "precision": 0.8125,
+    "true_unsupported_rate": 0.027443365695792876
+   },
+   "reference": {
+    "items": 126,
+    "weighted_N": 4635.0,
+    "accuracy": 0.9928371089536139,
+    "kappa": 0.8809165843122853,
+    "sensitivity": 1.0,
+    "specificity": 0.9926349882426018,
+    "precision": 0.7930174563591023,
+    "true_unsupported_rate": 0.027443365695792882
+   },
+   "judge:gemini-3.5-flash-lite": {
+    "items": 126,
+    "weighted_N": 4634.999999999999,
+    "accuracy": 0.9824811218985977,
+    "kappa": 0.5767432897141489,
+    "sensitivity": 0.44968553459119487,
+    "specificity": 0.9975154177203958,
+    "precision": 0.8362573099415204,
+    "true_unsupported_rate": 0.02744336569579288
+   },
+   "judge:llama3.1:8b": {
+    "items": 126,
+    "weighted_N": 4635.0,
+    "accuracy": 0.9342481121898597,
+    "kappa": 0.0100947611213189,
+    "sensitivity": 0.053459119496855355,
+    "specificity": 0.959102000976086,
+    "precision": 0.03557229545930111,
+    "true_unsupported_rate": 0.027443365695792876
+   }
+  },
+  "llama3.1:8b": {
+   "audit": {
+    "items": 108,
+    "weighted_N": 4113.0,
+    "accuracy": 0.9982980792608801,
+    "kappa": 0.9878075377205755,
+    "sensitivity": 0.9777070063694268,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "true_unsupported_rate": 0.07634330172623388
+   },
+   "reference": {
+    "items": 108,
+    "weighted_N": 4113.0,
+    "accuracy": 0.99975686846584,
+    "kappa": 0.9982785443340753,
+    "sensitivity": 1.0,
+    "specificity": 0.9997367728349565,
+    "precision": 0.9968253968253968,
+    "true_unsupported_rate": 0.0763433017262339
+   },
+   "judge:gemini-3.5-flash-lite": {
+    "items": 108,
+    "weighted_N": 4113.0,
+    "accuracy": 0.9905567712132263,
+    "kappa": 0.9290135604345966,
+    "sensitivity": 0.8763057324840765,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "true_unsupported_rate": 0.07634330172623388
+   },
+   "judge:gpt-oss:20b": {
+    "items": 88,
+    "weighted_N": 2593.8,
+    "accuracy": 0.9300331559873545,
+    "kappa": 0.7191695031021013,
+    "sensitivity": 0.9090445859872611,
+    "specificity": 0.9329239406965523,
+    "precision": 0.6511543023998541,
+    "true_unsupported_rate": 0.12105790731744927
+   }
+  }
+ },
+ "pooled": {
+  "audit": {
+   "items": 234,
+   "weighted_N": 8748.0,
+   "accuracy": 0.9942615454961136,
+   "kappa": 0.9401009352877511,
+   "sensitivity": 0.943336355394379,
+   "specificity": 0.9969663408292001,
+   "precision": 0.9429089261440871,
+   "true_unsupported_rate": 0.05043438500228624,
+   "kappa_ci": [
+    0.9213567153970169,
+    0.9585626356310183
+   ]
+  },
+  "reference": {
+   "items": 234,
+   "weighted_N": 8748.0,
+   "accuracy": 0.996090534979424,
+   "kappa": 0.9606284249849792,
+   "sensitivity": 1.0,
+   "specificity": 0.995882891125343,
+   "precision": 0.9280605805637359,
+   "true_unsupported_rate": 0.05043438500228624,
+   "kappa_ci": [
+    0.9421296456863038,
+    0.9784628098913118
+   ]
+  },
+  "judge:gemini-3.5-flash-lite": {
+   "items": 234,
+   "weighted_N": 8748.0,
+   "accuracy": 0.9862780064014633,
+   "kappa": 0.8399691830830992,
+   "sensitivity": 0.7533091568449684,
+   "specificity": 0.9986517070352,
+   "precision": 0.9674001629991851,
+   "true_unsupported_rate": 0.05043438500228624,
+   "kappa_ci": [
+    0.7834907693722085,
+    0.8863013214047055
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2019-12-25 04:52:02 \u2013 04:52:03:** Initial PowerShell activity observed on `IT001.shire.com` utilizing `WebClient`, `Get-Random`, and network connections to `172.18.39.8`.\n- **2019-12-25 04:52:06 \u2013 04:52:07:** PowerShell commands execute `Start-Sleep` and instantiate .NET WebClients.\n- **2019-12-25 04:52:32 \u2013 04:52:33:** PowerShell modifies LSA registry keys to weaken NTLM settings (`NtlmMinClientSec`, `LMCompatibilityLevel`, `RestrictSendingNTLMTraffic`) and performs suspicious process access (`0x1f3fff`) across multiple system binaries. User `pgustavo` accesses LSA registry objects.\n\n**Affected hosts and accounts:**\n- **Hosts:** `IT001.shire.com`, `HFDC01.shire.com`, `FILE001.shire.com`, `HR001.shire.com`, `ACCT001.shire.com`\n- **Accounts:** `shire\\pgustavo`, `IT001$`, `HFDC01$`, `ACCT001$`, `LOCAL SERVICE`, `NETWORK SERVICE`, `SYSTEM`\n\n**Attack steps:**\n1. **Execution:** PowerShell is leveraged on `IT001.shire.com` to run commands and construct web requests.\n2. **Discovery / Internal Reconnaissance:** Use of `Get-Random` and `ForEach-Object` for iterating through paths (e.g., `/admin/get.php`).\n3. **Defense Evasion / Credential Access Preparation:** PowerShell modifies LSA and NTLM configuration registry settings (`LMCompatibilityLevel`, `NtlmMinClientSec`) to facilitate credential interception or relay.\n4. **Process Injection / Access:** PowerShell opens handles with high privileges (`0x1f3fff`) to sensitive processes like `svchost.exe`, `lsass.exe` equivalents, and security utilities.\n\n**MITRE ATT&CK techniques:**\n- T1059.001 (Command and Scripting Interpreter: PowerShell): PowerShell scripts executed commands, web requests, and registry modifications.\n- T1112 (Modification of Registry): PowerShell modified LSA/NTLM settings under `Control\\Lsa`.\n- T1003 (OS Credential Dumping): High-privilege process access handles (`0x1f3fff`) opened from PowerShell toward system binaries.\n\n**Indicators:**\n- **Process Names:** `powershell.exe`, `wermgr.exe`, `dfsrs.exe`, `svchost.exe`\n- **File Paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\system32\\wermgr.exe`\n- **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\LMCompatibilityLevel`, `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0\\NtlmMinClientSec`, `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0\\RestrictSendingNTLMTraffic`, `HKU\\...\\Internet Settings\\Connections`\n- **IP Addresses:** `172.18.39.8`, `172.18.39.105`, `13.86.101.172`\n- **Hashes:** MD5 `27EAC9BA127C20BEEBF0BE4179ECC380`, MD5 `5FD1D66E944223729B6C7CADCC193915`, SHA256 `28A8E73239C7556FD420A5A09A05CBD04C38230E0CBEAEF7D6874135261221EE`\n\n**Recommended checks:**\n- Inspect full PowerShell script block logs (Event ID 4104) for `IT001.shire.com` around the incident window to extract deobfuscated payloads and URLs.\n- Review network traffic originating from `172.18.39.105` to `172.18.39.8` and external IPs for data exfiltration or C2 communication.\n- Audit account `shire\\pgustavo` for unauthorized access or active sessions across the domain.\n- Verify current LSA and NTLM group policy settings across domain controllers and endpoints to ensure security baselines were not permanently degraded.",
+ "input_tokens": 25097,
+ "output_tokens": 1096,
+ "seconds": 5.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

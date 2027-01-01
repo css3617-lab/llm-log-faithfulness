@@ -1,0 +1,30 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201022035214",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A097",
+   "indicator": "Explorer.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A109",
+   "indicator": "twinapi.appcore.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A124",
+   "indicator": "bcrypt.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 34944,
+ "output_tokens": 14,
+ "seconds": 2.4,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

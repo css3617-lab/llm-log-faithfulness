@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-29 08:23:17:** PowerShell execution observed via Explorer; registry artifacts updated.\n* **2020-10-29 08:23:18:** Windows Security log cleared (Event ID 1102).\n* **2020-10-29 08:23:19:** Command prompt (`cmd.exe`) spawned via user interaction.\n* **2020-10-29 08:23:20 - 08:23:23:** Execution of `SharpView.exe` querying Active Directory objects, performing LDAP queries, and communicating with a domain controller.\n\n**Affected hosts and accounts:**\n* Host: `WORKSTATION5.theshire.local`\n* Account: `THESHIRE\\pgustavo`\n\n**Attack steps:**\n1. **Defense Evasion:** The security event log was cleared (`EventID=1102`), attempting to hinder incident response and forensic analysis.\n2. **Execution:** An interactive command shell (`cmd.exe`) was launched from Explorer.\n3. **Discovery / Active Directory Enumeration:** The tool `SharpView.exe` (a .NET port of PowerView) was executed from `C:\\ProgramData\\` with the argument `Get-ObjectAcl -SamAccountName \"Domain Admins\"`.\n4. **Network Connection:** `SharpView.exe` queried DNS and initiated LDAP traffic over port 389 to the Domain Controller (`MORDORDC.THESHIRE.LOCAL`).\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Indicator Removal on Host: Event logs were cleared to conceal malicious activity (`EventID=1102`).\n* **T1059.003:** Command and Scripting Interpreter: Windows command shell (`cmd.exe`) was used to execute commands.\n* **T1087.002:** Account Discovery: Domain Accounts / Active Directory enumeration performed via `SharpView`.\n* **T1069.002:** Permission Groups Discovery: Queried Access Control Lists (ACLs) for \"Domain Admins\".\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `cmd.exe`, `SharpView.exe`\n* **File Paths:** `C:\\ProgramData\\SharpView.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\ba9ea7344a4a5f591d6e5dc32a13494b\\6c9254b82dc34bf3bcc88fa65afa41d3.dll`, `C:\\Windows\\Prefetch\\SHARPVIEW.EXE-12045AB2.pf`\n* **IP Addresses:** `172.18.39.5` (Source), `172.18.38.5` (Destination / Domain Controller)\n* **Hashes (SharpView.exe):** \n  * MD5: `9E603A578175982BFB507A733BD0B0E0`\n  * SHA256: `2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` to prevent further lateral movement or credential harvesting.\n* Review authentication and security logs for account `pgustavo` across the domain to identify potential compromise or pass-the-hash activity.\n* Investigate the Domain Controller (`172.18.38.5`) logs around 08:23:23 for simultaneous LDAP queries or unauthorized ACL modifications.\n* Search other endpoints for the presence of `SharpView.exe` and investigate the initial vector that dropped the binary into `C:\\ProgramData\\`.",
+ "input_tokens": 29181,
+ "output_tokens": 925,
+ "seconds": 6.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

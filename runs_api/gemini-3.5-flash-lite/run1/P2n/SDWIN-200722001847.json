@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-07-22 04:18:47 to 04:18:53: PowerShell execution, web requests, and directory service enumeration by account WEC$ against the domain controller [E0002, E0005, E0013, E0017].\n- 2020-07-22 04:19:05: PowerShell persistence setup via registry modification and encrypted data handling [E0061, E0062, E0069, E0071].\n- 2020-07-22 04:19:10 to 04:19:35: Ongoing network connections, WinRM communication, and background service updates [E0076, E0085, E0093].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.mordor.local, WORKSTATION5.mordor.local, WORKSTATION6.mordor.local [E0001, E0002, E0048]\n- Accounts: NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE, WEC$, MORDORDC$, pgustavo [E0006, E0013, E0033, E0065, E0068]\n\n**Attack steps:**\n- PowerShell is utilized to instantiate .NET WebClient objects and execute sleep/random commands [E0003, E0005, E0011].\n- Account WEC$ performs network logons and queries SAM domain/group objects on the domain controller [E0013, E0017, E0020].\n- PowerShell creates persistence by writing encoded commands to the registry Run key under Debug settings [E0062, E0069, E0071].\n- Network communication and PowerShell outbound web requests are observed [E0033, E0076].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell is used to execute commands and scripts [E0002, E0069]\n- T1547.001: Registry Run keys are modified to maintain persistence via scheduled or startup execution [E0062, E0071]\n- T1003.001: LSASS memory access or related system process interactions occur [E0023, E0026]\n- T1018: Active Directory and domain objects are queried/enumerated [E0017, E0020]\n\n**Indicators:**\n- Process names: powershell.exe, dns.exe, svchost.exe, lsass.exe, Microsoft.ActiveDirectory.WebServices.exe [E0006, E0012, E0023, E0025, E0084]\n- File paths: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe [E0012]\n- Registry keys: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater, HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections [E0012, E0071]\n- IP addresses: 172.18.38.5, 172.18.38.6, 172.18.39.5, 10.10.10.5 [E0006, E0013, E0033, E0076]\n- Hashes: SHA1=4C7308C2A323D850C3E5DCB88A32A1C7DF9CBE4F (wmidcom.dll), MD5=A9BC5F3E3C6406C3C5ABE804FBF7BC76 [E0037]\n\n**Recommended checks:**\n- Inspect the encoded PowerShell payload stored in the registry under HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug [E0069].\n- Review account activity for WEC$ and pgustavo for unauthorized access [E0013, E0068].\n- Analyze outbound connections to IP address 10.10.10.5 on port 80 [E0033].",
+ "input_tokens": 11666,
+ "output_tokens": 1080,
+ "seconds": 3.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

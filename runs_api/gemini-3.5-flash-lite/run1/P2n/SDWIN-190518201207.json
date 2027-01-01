@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0064]\n\n**Timeline:**\n- 2020-09-21 08:08:50: Domain controller MORDORDC experiences network logons and file share access to SYSVOL by MORDORDC$ [E0001, E0002, E0003, E0004, E0005].\n- 2020-09-21 08:08:56 to 08:09:06: Registry and process activity occurs across Workstation5 and Workstation6 [E0007, E0011, E0044, E0045].\n- 2020-09-21 08:09:16: PowerShell executes encoded commands and invokes `net.exe` to query domain admins from WORKSTATION6 under user `sbeavers` [E0061, E0064, E0079].\n- 2020-09-21 08:09:17: `net1.exe` is spawned, interacting with `lsass.exe` and performing IPC/SAMR enumeration against the domain controller [E0087, E0113, E0116, E0132].\n- 2020-09-21 08:09:33 to 08:10:13: Credential domain secret access, telemetry, and background system connections occur [E0139, E0194].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0007, E0008]\n- Accounts: MORDORDC$, WORKSTATION6$, sbeavers, WEC$, LOCAL SERVICE, WORKSTATION5$ [E0001, E0006, E0064, E0139, E0141]\n\n**Attack steps:**\n- Discovery of domain administrator groups using encoded PowerShell and net commands [E0064, E0079].\n- Enumeration of local and domain accounts via IPC$ shares and SAMR/LSASS interaction [E0113, E0116, E0132].\n- Accessing machine account secrets and registry structures for credential harvesting [E0127, E0139].\n\n**MITRE ATT&CK techniques:**\n- T1087.002: Account Discovery: Domain Account (Queried domain groups via `net group \"Domain Admins\" /domain`) [E0064]\n- T1003.001: OS Credential Dumping: LSASS Memory (Accessed LSASS process and named pipes from net utilities) [E0113, E0116]\n- T1069.002: Permission Groups Discovery: Domain Groups (Enumerated domain administrator privileges) [E0064]\n\n**Indicators:**\n- Process names: `net.exe`, `net1.exe`, `powershell.exe`, `svchost.exe`, `MoveExcel4.exe` [E0045, E0049, E0064, E0087]\n- File paths: `C:\\Windows\\System32\\net.exe`, `C:\\Windows\\System32\\net1.exe`, `C:\\Users\\pgustavo\\Desktop\\MoveExcel4.exe` [E0045, E0064, E0087]\n- Registry keys: `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0011, E0127]\n- IP addresses: `172.18.38.5`, `172.18.39.5`, `172.18.39.6`, `52.148.151.26`, `::1` [E0002, E0133, E0140, E0194]\n- Hashes: SHA256 `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`, MD5 `A63DF9A6E9098CC189F2A3EFC37600F6` (net.exe) [E0064]; SHA256 `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01`, MD5 `3315CF38117D3CCBAC0B40EECC633FBB` (net1.exe) [E0087]\n\n**Recommended checks:**\n- Inspect PowerShell script block logs (Event ID 4104) around the time of execution for full deobfuscated payloads originating from user `sbeavers` [E0061].\n- Review authentication traffic from `172.18.39.6` for additional suspicious SAMR/RPC requests against domain controllers [E0132].\n- Investigate binary `C:\\Users\\pgustavo\\Desktop\\MoveExcel4.exe` on WORKSTATION5 for malicious behavior [E0045].",
+ "input_tokens": 28802,
+ "output_tokens": 1328,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

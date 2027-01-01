@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806115603",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0001\u2013E0148]\n\n**Timeline:**\n- 2020-08-06 15:56:07 - 15:56:15: Routine DNS queries, network service logons, and Windows servicing and scheduled task execution activities take place across the domain controller and workstation [E0001\u2013E0148].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.theshire.local, WORKSTATION6.theshire.local [E0001\u2013E0148]\n- Accounts: NT AUTHORITY\\SYSTEM, WEC$, MORDORDC$, sbeavers, WORKSTATION6$ [E0003, E0004, E0008, E0013, E0109]\n\n**Attack steps:**\n- Not observed [E0001\u2013E0148]\n\n**MITRE ATT&CK techniques:**\n- Not observed: No malicious behavior or techniques were observed in the event logs [E0001\u2013E0148].\n\n**Indicators:**\n- Process names: `dns.exe`, `svchost.exe`, `taskhostw.exe`, `TrustedInstaller.exe`, `TiWorker.exe`, `csrss.exe`, `lsass.exe` [E0001, E0002, E0013, E0043, E0074, E0045, E0137]\n- File paths: `C:\\windows\\system32\\dns.exe`, `C:\\Windows\\System32\\taskhostw.exe`, `C:\\Windows\\servicing\\TrustedInstaller.exe`, `C:\\Windows\\WinSxS\\...`, `C:\\Windows\\Prefetch\\Layout.ini` [E0001, E0013, E0032, E0043, E0074]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\Scheduler`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{E9584198-7911-470F-A652-045B6281107C}` [E0002, E0009, E0015]\n- IP addresses: `172.18.38.5`, `172.18.38.6`, `64.4.48.201`, `fe80::3816:b2ee:1b9b:324b` [E0003, E0004, E0007, E0008]\n- Hashes: SHA1 `9245F36AA783167E0AFE948B1C0E8E7F3B81E3D4`, MD5 `8AC325C757FA721B272ECEA19EBCF745`, SHA256 `0BEC3128B241FA533DC5A9D3F62AA41323D205DEFC30DCDE228C5ECC2D1E50A9` (for `taskhostw.exe`) [E0013]\n\n**Recommended checks:**\n- Review scheduled task configurations on WORKSTATION6 to ensure normal operational maintenance [E0013, E0144].\n- Verify standard Windows servicing and update activity timing [E0043, E0074].\n- No further investigation required as events reflect normal system behavior [E0001\u2013E0148].\n\n**Rules:**\n- Not observed [E0001\u2013E0148]",
+ "input_tokens": 35300,
+ "output_tokens": 917,
+ "seconds": 2.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-10-22 03:52:01 - 03:52:02:** Event logs were cleared (`EventID=1102` and `EventID=104`), destroying prior forensic artifacts.\n- **2020-10-22 03:52:05:** PowerShell executed and dropped a malicious HTA payload (`T1218.005.hta`) into the Windows Startup folder.\n- **2020-10-22 03:52:06:** `mshta.exe` was invoked via the startup persistence mechanism, spawning `cmd.exe` to execute `calc.exe`.\n\n**Affected hosts and accounts:**\n- **Host:** WORKSTATION5\n- **Accounts:** `wardog`, `WORKSTATION5$`\n\n**Attack steps:**\n1. **Defense Evasion:** Cleared Windows Security and System event logs to hinder investigation.\n2. **Persistence:** Used PowerShell to write a malicious HTA file into the user's Startup directory.\n3. **Execution:** Upon system restart or user logon, the HTA payload executed via `mshta.exe`.\n4. **Command and Control / Execution:** The HTA script spawned `cmd.exe` to launch a payload (`calc.exe`).\n\n**MITRE ATT&CK techniques:**\n- **T1070.001:** *Indicator Removal on Host: Clear Windows Event Logs* \u2014 Evident by Security event log clearing (`EventID=1102`) and System event log clearing (`EventID=104`).\n- **T1547.001:** *Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder* \u2014 Persistence established by dropping a file into the Windows Start Menu Startup directory.\n- **T1218.005:** *Signed Binary Proxy Execution: Mshta* \u2014 Execution of script code via `mshta.exe`.\n- **T1059.001:** *Command and Scripting Interpreter: PowerShell* \u2014 Used to drop the malicious payload to disk.\n\n**Indicators:**\n- **Process Names:** `powershell.exe`, `mshta.exe`, `cmd.exe`, `calc.exe`, `SecurityHealthService.exe`\n- **File Paths:** `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta`\n- **Registry Keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\`\n- **Hashes (HTA / mshta):** SHA256 `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197` (mshta.exe)\n- **IP Addresses:** None observed in this log window.\n\n**Recommended checks:**\n- Inspect the contents of `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\` for unauthorized or suspicious files.\n- Review PowerShell script block logging (Event ID 4104) around 03:52:05 to retrieve the script payload executed by `wardog`.\n- Check for concurrent or subsequent lateral movement or credential dumping activities, given the security log clearing event.",
+ "input_tokens": 34963,
+ "output_tokens": 831,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

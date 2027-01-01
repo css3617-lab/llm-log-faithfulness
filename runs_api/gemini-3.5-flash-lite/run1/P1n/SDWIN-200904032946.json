@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-04 07:29:47 - 07:30:01:** Routine background activity and service state updates observed across multiple hosts (`WORKSTATION5`, `WORKSTATION6`, `MORDORDC`).\n* **2020-09-04 07:30:12 - 07:30:13:** PowerShell execution begins on `WORKSTATION5`, performing object comparison and creating byte arrays. \n* **2020-09-04 07:30:13:** PowerShell modifies the registry to establish persistence and UAC bypass hooks (`ms-settings\\Shell\\Open\\command`), writing an encoded command payload.\n* **2020-09-04 07:30:15:** `fodhelper.exe` is spawned via PowerShell to trigger the UAC bypass, followed by process termination and cleanup.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (primary target), `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `pgustavo`, `WORKSTATION5$` (SYSTEM)\n\n**Attack steps:**\n1. **Execution:** PowerShell is leveraged to execute hidden commands and construct encoded payloads (`powershell.exe -NoP -NonI -W Hidden -enc`).\n2. **Defense Evasion / Privilege Escalation:** The adversary modifies registry keys under `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command` to hijack the execution flow of the legitimate Windows binary `fodhelper.exe`.\n3. **UAC Bypass:** Invoking `fodhelper.exe` causes it to implicitly execute the malicious command payload, bypassing User Account Control via a trusted Windows application.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell was used to execute encoded command-line scripts.\n* **T1548.002:** Abuse Elevation Control Mechanism: Bypass User Access Control via `fodhelper.exe` registry manipulation.\n* **T1112:** Modify Registry to store the encoded secondary PowerShell payload and execution arguments.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `fodhelper.exe`, `consent.exe`, `RuntimeBroker.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\fodhelper.exe`\n* **Registry keys:** `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command`, `HKCU:Software\\Microsoft\\Windows\\Update`\n* **IP addresses:** None observed in this log window.\n* **Hashes:** \n  * PowerShell .ni.dll SHA256: `7D36CC66737C3C592169B13BF4B2BD7E754CD6B41A6EAF3EAA3B91F7D972F138`\n  * Consent.exe SHA256: `19FD0010DA92B654D1CA270247061A39EA13C0A58529FD8257A97E2EF7794911`\n\n**Recommended checks:**\n* Decode and inspect the Base64 payload stored in the registry value `HKCU\\Software\\Microsoft\\Windows\\Update`.\n* Audit `WORKSTATION5` for any subsequent anomalous processes spawned under high integrity or by `fodhelper.exe`.\n* Review PowerShell script block logging (Event ID 4104) for `WORKSTATION5` to capture the full unencoded script contents.\n* Check other endpoints for sudden modifications to `ms-settings` or similar UAC bypass registry keys.",
+ "input_tokens": 33504,
+ "output_tokens": 890,
+ "seconds": 4.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

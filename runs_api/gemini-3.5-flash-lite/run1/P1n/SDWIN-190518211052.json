@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518211052",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-09-18 17:07:52.058 - 17:07:52.217:** \n  - WMI service provider host (`WmiApSrv.exe`) is spawned by `services.exe`, loads numerous DLLs, and interacts with system processes (`csrss.exe`, `svchost.exe`).\n  - Windows Azure Guest Agent registers multiple extension handlers (`NetworkWatcher`, `IaaSAntimalware`).\n  - System process `svchost.exe` performs extensive file creation and modification (Event ID 23) across various user profile directories and temporary locations (e.g., Microsoft Teams packages, Windows Explorer thumbnail caches, and registry hives).\n  - An inbound RDP connection (`3389`) is established from external IP `71.114.99.41` to internal IP `172.18.39.6`.\n\n**Affected hosts and accounts:**\n- **Host:** WORKSTATION6.theshire.local (IP: 172.18.39.6)\n- **Accounts:** NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n1. **Initial Access / Lateral Movement:** An external IP (`71.114.99.41`) establishes an RDP session to the host over port 3389, indicating potential remote desktop access.\n2. **Execution / Defense Evasion:** WMI performance adapter (`WmiApSrv.exe`) execution is observed, which can be leveraged by attackers to run native binaries or query system information.\n3. **Artifact Generation:** Extensive file creation under user application data and caching directories suggests user profile staging or application initialization following remote access.\n\n**MITRE ATT&CK techniques:**\n- **T1021.001:** Remote Services: Remote Desktop Protocol \u2014 Inbound RDP connection established from external IP `71.114.99.41` to port 3389.\n- **T1047:** Windows Management Instrumentation \u2014 Execution of `WmiApSrv.exe` process for system querying or management activity.\n\n**Indicators:**\n- **Process names:** `WmiApSrv.exe`, `WindowsAzureGuestAgent.exe`, `csrss.exe`\n- **File paths:** `C:\\Windows\\System32\\wbem\\WmiApSrv.exe`, `C:\\WindowsAzure\\GuestAgent_*`, `C:\\Users\\TEMP\\AppData\\Local\\Microsoft\\Teams\\`, `C:\\Users\\TEMP\\AppData\\Local\\Microsoft\\Windows\\`\n- **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows Azure\\HandlerState\\`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\`\n- **IP addresses:** `71.114.99.41` (Source IP), `172.18.39.6` (Destination IP)\n- **Hashes:** \n  - `WmiApSrv.exe`: SHA256: `8A221672E37FD7F30D35B3466CA9F1A473F9A77C27A5A16C6392BCEECCAFEA6F`\n  - `Update.exe`: SHA256: `B22951A9EF71509B4C9163D11BC23FF49F75CD7E0E005FC1E9963A8C722AD9F9`\n\n**Recommended checks:**\n- Investigate the origin and intent of the inbound RDP connection from IP `71.114.99.41`.\n- Verify authentication logs on `WORKSTATION6.theshire.local` around 2020-09-18 17:07:52 to identify which user account was utilized via RDP.\n- Audit scheduled tasks, service installations, and recent process executions for persistence mechanisms established during the remote session.",
+ "input_tokens": 35027,
+ "output_tokens": 931,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

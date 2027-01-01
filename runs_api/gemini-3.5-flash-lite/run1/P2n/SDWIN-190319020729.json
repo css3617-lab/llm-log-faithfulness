@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319020729",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-21 23:26:07: `svchost.exe` on `WORKSTATION5.theshire.local` communicates with Microsoft telemetry endpoints and external IP `52.114.158.53` [E0006, E0007].\n- 2020-09-21 23:26:21: Encoded PowerShell execution occurs on `WORKSTATION5.theshire.local` by user `THESHIRE\\pgustavo`, spawning `net.exe` and `net1.exe` to query user accounts [E0011, E0016, E0040, E0069].\n- 2020-09-21 23:26:50: Computer account logon activity is logged on `MORDORDC.theshire.local` [E0074, E0075].\n- 2020-09-21 23:27:00 - 23:27:07: `WORKSTATION6.theshire.local` executes WMI queries via `WmiPrvSE.exe`, performs local group/user enumeration, and establishes network connections to domain controller `172.18.38.5` over LDAP, SMB, and Kerberos [E0085, E0130, E0131, E0143, E0146, E0147].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `MORDORDC$`, `WORKSTATION6$`\n\n**Attack steps:**\n- Execution of suspicious, obfuscated PowerShell commands on `WORKSTATION5` [E0016].\n- Discovery of local user accounts using `net.exe` and `net1.exe` invoked from PowerShell [E0016, E0040].\n- Enumeration of local administrators and remote desktop users via `WORKSTATION6$` [E0130, E0131].\n- Active Directory enumeration and LDAP/Kerberos querying against domain controller `172.18.38.5` originating from `WORKSTATION6` [E0138, E0139, E0143, E0147].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was used to execute encoded commands and spawn discovery utilities [E0016].\n- T1087.001: Local user account enumeration was performed using `net user` [E0018].\n- T1069.001: Local group enumeration was executed to inspect Administrators and Remote Desktop Users [E0130, E0131].\n- T1482: Domain trust or Active Directory domain group discovery was performed against the domain controller [E0138, E0139].\n\n**Indicators:**\n- Process names: `powershell.exe`, `net.exe`, `net1.exe`, `WmiPrvSE.exe`, `sppsvc.exe`\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe`\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\IdentityCRL\\ClockData`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections` [E0001, E0008]\n- IP addresses: `172.18.39.5`, `52.114.158.53`, `172.18.39.6`, `172.18.38.5`, `172.18.39.255` [E0006, E0128, E0143]\n- Hashes: SHA256 `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (`net.exe`), SHA256 `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01` (`net1.exe`) [E0016, E0040]\n\n**Recommended checks:**\n- Decode and inspect the full PowerShell command-line payload executed by user `pgustavo` [E0016].\n- Investigate network traffic and authentication logs from domain controller `172.18.38.5` for signs of lateral movement or DCSync.\n- Review activity associated with user account `pgustavo` across the domain.\n\n**Rules:** not observed",
+ "input_tokens": 33912,
+ "output_tokens": 1247,
+ "seconds": 21.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

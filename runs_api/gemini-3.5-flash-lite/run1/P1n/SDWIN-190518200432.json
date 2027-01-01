@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-08-07 18:32:17 - 18:32:30:** Initial reconnaissance and activity observed on domain controller (`MORDORDC`) via DNS process interacting with `lsass` and internal network connections.\n* **2020-08-07 18:32:39 - 18:32:41:** PowerShell execution begins on `WORKSTATION5` by user `pgustavo`, loading .NET automation assemblies and infrastructure.\n* **2020-08-07 18:32:43 - 18:32:45:** PowerShell script parses PE headers (DOS, NT, Optional headers) and builds dynamic assemblies, indicating reflection/process injection preparation.\n* **2020-08-07 18:32:49:** PowerShell injects into or hollows `notepad.exe` on `WORKSTATION5`, followed immediately by `lsass.exe` process access (handle creation) from `notepad.exe` to harvest credentials.\n\n**Affected hosts and accounts:**\n* **Hosts:** MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local\n* **Accounts:** THESHIRE\\pgustavo, NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n1. **Discovery / Reconnaissance:** Internal network connections and service state queries across endpoints and domain controller.\n2. **Execution:** PowerShell command execution utilizing .NET reflection and type manipulation (`System.Management.Automation`).\n3. **Defense Evasion / Process Injection:** PowerShell spawns or targets `C:\\windows\\system32\\notepad.exe`, loading .NET CLR assemblies into it and creating inter-process pipes (`PSHost`).\n4. **Credential Dumping:** The injected `notepad.exe` process opens handles (`0x1000`, `0x1478`) to `lsass.exe` to read memory and extract credentials (LSASS access).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell used to execute scripts and load .NET assemblies for malicious actions.\n* **T1055:** Process injection observed where PowerShell interacts with and injects code into `notepad.exe`.\n* **T1003.001:** OS Credential Dumping via `notepad.exe` obtaining handles to `lsass.exe`.\n* **T1562.001:** Impair Defenses: Disable or modify tools (indicated by AMSI/script policy test file drops).\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `notepad.exe`, `lsass.exe`, `dns.exe`, `wmiprvse.exe`, `svchost.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\notepad.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Tracing\\notepad_RASAPI32`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n* **IP addresses:** `172.18.38.5`, `172.18.39.5`\n* **Hashes (Sample):** \n  * PowerShell ni.dll SHA256: `C71884B579C24A7A88479E5FEA921EB973994D3DEE7C605C5E25DAE964050B85`\n  * Notepad AMSI.dll SHA256: `0A6947B24CAED32006E86DD83A29C1570DFE4ED363AE22D1277D9211430F73AD`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` immediately to prevent lateral movement.\n* Review full PowerShell script block logs (Event ID 4104) for `WORKSTATION5` around 18:32:39 to recover the full payload.\n* Force a password reset for user `pgustavo` and any accounts active on `WORKSTATION5` during the incident window due to suspected LSASS credential access.\n* Hunt for similar PowerShell invocations and unexpected `lsass.exe` access handles across all other domain endpoints.",
+ "input_tokens": 31624,
+ "output_tokens": 1052,
+ "seconds": 5.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190519005224",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **07:45:15 - 07:45:16:** Initial activity begins with registry queries for WPAD settings and LSASS process access on workstations and the domain controller (`MORDORDC`), alongside extensive PowerShell script block logging (`ConvertFrom-StringData`, `Import-LocalizedData`).\n* **07:45:20:** `WORKSTATION5` interacts with `MORDORDC` over SMB (`IPC$`), authenticating via Kerberos and querying service tickets (`krbtgt`, `MORDORDC$`, `WEC$`).\n* **07:45:29 - 07:45:31:** `WORKSTATION5` loads network helper DLLs and establishes outbound HTTP connection to `13.107.4.50`.\n* **07:45:36 - 07:45:37:** `WORKSTATION5` executes advanced PowerShell commands mapping to PowerView/Active Directory enumeration functions (setting aliases like `Get-NetUser`, `Get-NetDomain`, `Get-ObjectAcl`).\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `WORKSTATION5$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Credential Access:** `svchost.exe` accesses `lsass.exe` to read process memory on `WORKSTATION5`.\n2. **Discovery & Reconnaissance:** Extensive PowerShell execution mapping to Active Directory enumeration modules (PowerView/BloodHound-related functions like `Get-NetDomain`, `Get-NetUser`, and ACL scanning).\n3. **Lateral Movement / Domain Interaction:** `WORKSTATION5` authenticates to the Domain Controller (`MORDORDC`) and requests service tickets.\n\n**MITRE ATT&CK techniques:**\n* **T1003.001:** OS Credential Dumping: LSASS Memory (Source `svchost.exe` accessing `lsass.exe` with `0x3000` access).\n* **T1059.001:** Command and Scripting Interpreter: PowerShell (Execution of complex script blocks and Active Directory enumeration modules).\n* **T1087.002:** Account Discovery: Domain Account (PowerShell aliases set for `Get-DomainUser`, `Get-DomainGroup`, etc.).\n* **T1069.002:** Permission Groups Discovery: Domain Groups (Aliases mapping to group and ACL enumeration).\n\n**Indicators:**\n* **Process names:** `svchost.exe`, `lsass.exe`, `wmiprvse.exe`, `WindowsAzureGuestAgent.exe`\n* **File paths:** `C:\\Windows\\System32\\svchost.exe`, `C:\\Windows\\System32\\lsass.exe`, `C:\\Windows\\System32\\OnDemandConnRouteHelper.dll`, `C:\\Windows\\System32\\FWPUCLNT.DLL`, `C:\\Program Files\\WindowsPowerShell\\Modules\\xActiveDirectory\\`\n* **Registry keys:** `HKU\\S-1-5-19\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Wpad`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VolatileNotifications\\`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate`\n* **IP addresses:** `172.18.39.5`, `13.107.4.50`\n* **Hashes:** SHA1 `CB0FED80A33581425BBEA334D9185F63C5EE315F`, MD5 `9D1E318E09783AFBBF2F51D6E9950662`, SHA256 `48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` to prevent further lateral movement or credential dumping.\n* Review PowerShell transcript logs and script block logs for the full payload executed around `07:45:37`.\n* Audit Active Directory for unauthorized modifications or ACL changes, especially regarding objects queried by PowerView aliases.\n* Check authentication logs on `MORDORDC` for concurrent suspicious Kerberos ticket requests or unusual service access by `WORKSTATION5$`.",
+ "input_tokens": 21343,
+ "output_tokens": 1053,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

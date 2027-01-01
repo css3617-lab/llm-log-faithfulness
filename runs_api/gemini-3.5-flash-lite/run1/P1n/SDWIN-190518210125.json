@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518210125",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2020-09-20 06:57:18**: Registry parameter modification observed on `WORKSTATION6`.\n- **2020-09-20 06:57:19**: User `pgustavo` logs off from `MORDORDC`.\n- **2020-09-20 06:57:47**: User `pgustavo` authenticates to `WORKSTATION6` from `172.18.39.5` (originating from `WORKSTATION5`) via SMB/RPC, accessing `IPC$` and service control manager (`svcctl`). Simultaneously, PowerShell activity (`Invoke-SMBExec`) starts executing remote commands.\n- **2020-09-20 06:57:48 - 06:57:49**: A remote service (`PGUJLOAKFQFVOMHGFQPX`) is created on `WORKSTATION6` executing an obfuscated PowerShell payload (involving AMSI bypass, proxy config, and downloading a payload from a remote resource). The service is subsequently deleted and stopped.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION5.theshire.local` (origin), `WORKSTATION6.theshire.local` (target), `MORDORDC.theshire.local` (DC/logon reference).\n- **Accounts**: `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `NT AUTHORITY\\SYSTEM`.\n\n### Attack steps:\n1. **Lateral Movement**: User `pgustavo` connects from `WORKSTATION5` (`172.18.39.5`) to `WORKSTATION6` (`172.18.39.6`) over SMB (Port 445) using administrative/service capabilities (`Invoke-SMBExec`).\n2. **Service Creation**: The attacker creates a temporary Windows service (`PGUJLOAKFQFVOMHGFQPX`) on `WORKSTATION6` running with `LocalSystem` privileges.\n3. **Execution & Evasion**: The service executes a heavily obfuscated PowerShell command via `cmd.exe` that performs AMSI (Antimalware Scan Interface) patching/bypassing (`amsiInitFailed`), disables script block logging, configures web client proxy settings, and downloads/executes a second-stage payload from a remote server (`/login/process.php`).\n4. **Cleanup**: The malicious service is marked for deletion and stopped immediately after execution.\n\n### MITRE ATT&CK techniques:\n- **T1021.002**: Remote Services: SMB/Windows Admin Shares \u2013 Used by `pgustavo` to interact with `WORKSTATION6` via IPC$ and service control manager.\n- **T1543.003**: Create or Modify System Process: Windows Service \u2013 Created the temporary service `PGUJLOAKFQFVOMHGFQPX` to execute code as SYSTEM on `WORKSTATION6`.\n- **T1059.001**: Command and Scripting Interpreter: PowerShell \u2013 Executed obfuscated PowerShell commands to download and run payloads.\n- **T1562.001**: Impair Defenses: Disable or Modify Tools \u2013 Patched AMSI (`amsiInitFailed`) and disabled PowerShell script block logging to evade detection.\n\n### Indicators:\n- **Process Names**: `powershell.exe`, `cmd.exe`, `conhost.exe`, `services.exe`, `CollectGuestLogs.exe`\n- **File Paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\cmd.exe`, `C:\\windows\\system32\\conhost.exe`\n- **Registry Keys**: `HKLM\\System\\CurrentControlSet\\Services\\PGUJLOAKFQFVOMHGFQPX`, `HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptLogging`\n- **IP Addresses**: `172.18.39.5` (Source), `172.18.39.6` (Destination)\n- **Hashes (PowerShell/Cmd launcher)**: \n  - MD5: `D7AB69FAD18D4A643D84A271DFC0DBDF`\n  - SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n\n### Recommended checks:\n- Isolate `WORKSTATION5` and `WORKSTATION6` for forensic analysis.\n- Review network traffic originating from `172.18.39.5` to identify external C2 connections or internal scanning.\n- Audit account `pgustavo` for compromised credentials and review domain controller logs for related lateral movement.\n- Verify if AMSI bypass or PowerShell logging tampering succeeded across other enterprise endpoints.",
+ "input_tokens": 32453,
+ "output_tokens": 1143,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

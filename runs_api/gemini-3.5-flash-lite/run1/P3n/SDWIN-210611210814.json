@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-210611210814",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2021-06-11 09:07:15: Ping utility execution observed [E0001].\n- 2021-06-11 09:07:17: The archive tool `7z.exe` extracts `CreateNamedPipe.exe` from an encrypted toolset archive into `C:\\TMP\\` [E0004, E0005, E0028].\n- 2021-06-11 09:07:18 - 09:07:39: Multiple executions of `CreateNamedPipe.exe` with various arguments [E0033, E0034, E0047, E0048, E0063, E0064].\n- 2021-06-11 09:07:41: File `b6a1458f396.exe` (copied from `CreateNamedPipe.exe`) is transferred via SMB ADMIN$ share, installed as a Windows service named `tbbd05`, started, stopped, and deleted [E0070, E0075, E0077, E0088, E0131, E0137].\n- 2021-06-11 09:07:44: `curl.exe` is executed with complex headers, cookies, and user-agent strings [E0142].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5` [E0001]\n- Accounts: `WORKSTATION5\\APT-Simulator`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$` [E0001, E0002, E0090]\n\n**Attack steps:**\n- Internal reconnaissance using ping [E0001].\n- Staging tools by extracting an encrypted toolset archive using 7-Zip [E0004, E0005, E0028].\n- Moving lateral/internal files by writing a payload binary (`b6a1458f396.exe`) to the ADMIN$ share [E0070, E0072].\n- Establishing persistence and executing code via a newly created Windows service (`tbbd05`) configured to write to a named pipe [E0075, E0077, E0081, E0085].\n- Stopping and deleting the malicious service, followed by cleanup [E0131, E0137].\n- Executing an HTTP request using `curl.exe` with custom parameters and cookies [E0142].\n\n**MITRE ATT&CK techniques:**\n- T1027: `C:\\Users\\APT-Simulator\\Documents\\APTSimulator-master\\\\enc-toolset.7z` used to hide/package binaries [E0004]\n- T1059.003: Use of `cmd.exe` to execute commands and scripts [E0001, E0005, E0076, E0091]\n- T1105: Copying `b6a1458f396.exe` to `C:\\Windows\\` via ADMIN$ share [E0070, E0072]\n- T1543.003: Creating Windows service `tbbd05` for execution [E0075, E0077]\n- T1489: Stopping service `tbbd05` [E0131]\n- T1071.001: Executing `curl.exe` with web protocol headers and cookies [E0142]\n\n**Indicators:**\n- Process names: `PING.EXE`, `7z.exe`, `CreateNamedPipe.exe`, `conhost.exe`, `sc.exe`, `cmd.exe`, `b6a1458f396.exe`, `curl.exe` [E0001, E0005, E0034, E0035, E0076, E0091, E0106, E0142]\n- File paths: `C:\\TMP\\CreateNamedPipe.exe`, `C:\\Windows\\b6a1458f396.exe`, `C:\\Users\\APT-Simulator\\Documents\\APTSimulator-master\\\\enc-toolset.7z` [E0004, E0028, E0072]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\tbbd05\\*`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\*` [E0036, E0078]\n- IP addresses: `127.0.0.1`, `fe80::5d54:ed5a:760f:c4ff` [E0001, E0069]\n- Hashes: \n  - `571670869CFA7AE69103A2A7EF34BB8F5B607BF6` (SHA1 for `CreateNamedPipe.exe` / `b6a1458f396.exe`) [E0028, E0072]\n  - `A67D3B35743F6CA383673A3848B8C97EC164CC0D` (SHA1 for `7z.exe`) [E0005]\n  - `C852A39B2BD53BE2F9CB35CF07D15D176795F47C` (SHA1 for `curl.exe`) [E0142]\n\n**Recommended checks:**\n- Inspect the destination endpoints contacted by `curl.exe` [E0142].\n- Review other systems where `APT-Simulator` or similar adversary emulation frameworks may have been deployed.\n- Check for any residual files in `C:\\TMP\\` or `C:\\Windows\\` matching the observed hashes [E0028, E0072].",
+ "input_tokens": 35028,
+ "output_tokens": 1457,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

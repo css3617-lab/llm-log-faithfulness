@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-28 07:19:03: Security log clearing is detected (`EventID=1102`), followed by normal background host activities and prefetch generation.\n- 2020-10-28 07:19:04: Explorer.exe spawns PowerShell (`powershell.exe`) and interacts with UserAssist registry keys.\n- 2020-10-28 07:19:09: PowerShell queries various certificate and trust provider registry keys, loads native images and DLLs (including `vaultcli.dll`), and interacts with `lsass.exe` (`GrantedAccess=0x1000`), indicating credential access activity.\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5\n- Account: wardog\n\n**Attack steps:**\n1. **Defense Evasion:** The audit log was cleared (`EventID=1102`) to remove forensic evidence prior to execution.\n2. **Execution:** Windows Explorer spawned PowerShell instances.\n3. **Discovery/Credential Access:** PowerShell queried system certificate stores, environment variables, and accessed `lsass.exe` memory (opening LSASS with `0x1000` access) alongside credential-related DLL loading (`vaultcli.dll`).\n\n**MITRE ATT&CK techniques:**\n- T1070.001: Clear Windows Event Logs - Evident from Security log clearing (`EventID=1102`).\n- T1059.001: Command and Scripting Interpreter: PowerShell - Spawning and execution of PowerShell via Explorer.\n- T1003.001: OS Credential Dumping: LSASS Memory - Accessing `lsass.exe` from PowerShell with read permissions.\n\n**Indicators:**\n- Process Names: `powershell.exe`, `explorer.exe`, `lsass.exe`, `conhost.exe`\n- File Paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\Explorer.EXE`, `C:\\windows\\system32\\lsass.exe`, `C:\\Windows\\System32\\vaultcli.dll`\n- Registry Keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\...`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`\n- Hashes: SHA256 `7582BC9469898ACF9182A253A7CA9851D98F7FA7D138FC0F71D5229997235B5A` (SearchUI.exe file drop/deletion context)\n\n**Recommended checks:**\n- Inspect PowerShell script block logging (Event ID 4104) around 07:19:09 to identify the exact commands executed.\n- Investigate the user session for `wardog` to check for further unauthorized access or persistence mechanisms.\n- Review network connections originating from WORKSTATION5 for potential exfiltration following the LSASS access.",
+ "input_tokens": 7724,
+ "output_tokens": 734,
+ "seconds": 4.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

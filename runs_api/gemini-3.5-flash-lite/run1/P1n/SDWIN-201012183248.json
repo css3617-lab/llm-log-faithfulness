@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201012183248",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-10-12 22:33:14:** `GruntHTTP.exe` writes `SimpleInjection.dll` to `C:\\ProgramData\\` on `WORKSTATION5`.\n- **2020-10-12 22:33:15:** `DFSRs.exe` interacts with `lsass` pipe on `MORDORDC`.\n- **2020-10-12 22:34:38:** `pgustavo` executes `GruntHTTP.exe`, spawning `cmd.exe` to run `wuauclt.exe` with proxy DLL injection (`SimpleInjection.dll`).\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `pgustavo`, `NT AUTHORITY\\SYSTEM`, `MORDORDC$`\n\n**Attack steps:**\n1. **Initial Access / Execution:** The user `pgustavo` executes the C2 implant `GruntHTTP.exe` from the desktop on `WORKSTATION5`.\n2. **Defense Evasion / Persistence:** The implant drops a malicious payload (`SimpleInjection.dll`) into `C:\\ProgramData\\`.\n3. **Process Injection / Masquerading:** `GruntHTTP.exe` launches `cmd.exe`, which executes `wuauclt.exe` loaded with the `/UpdateDeploymentProvider` parameter to side-load/inject the malicious DLL (`SimpleInjection.dll`).\n4. **Credential Access / Lateral Movement indicators:** Activity from `DFSRs.exe` and `dns.exe` interacting with the `lsass` named pipe on the Domain Controller (`MORDORDC`).\n\n**MITRE ATT&CK techniques:**\n- **T1055:** Process Injection - `wuauclt.exe` was leveraged via command line to load an arbitrary DLL (`SimpleInjection.dll`).\n- **T1218:** Signed Binary Proxy Execution - `wuauclt.exe` was used to execute code via the `/UpdateDeploymentProvider` argument.\n- **T1003:** OS Credential Dumping - Interaction with the `\\lsass` named pipe observed on `MORDORDC`.\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `wuauclt.exe`, `DFSRs.exe`\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\SimpleInjection.dll`\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n- IP addresses: `172.18.38.5`, `172.18.39.6`, `40.90.4.205`, `20.44.239.154`\n- Hashes: \n  - `GruntHTTP.exe` (SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`)\n  - `wuauclt.exe` (SHA256: `A039511A553F9DA172468D4A0EB4552212A88AB9F0D0EE18CFEE7DDF2E2A9A2C`)\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` and `MORDORDC.theshire.local` immediately.\n- Inspect `C:\\ProgramData\\` for `SimpleInjection.dll` and remove it.\n- Review process execution trees for parent-child anomalies involving signed Windows binaries (`wuauclt.exe`) spawning from non-standard locations.\n- Check Active Directory logs for unauthorized privilege escalation or credential access originating from `MORDORDC`.",
+ "input_tokens": 31170,
+ "output_tokens": 913,
+ "seconds": 5.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

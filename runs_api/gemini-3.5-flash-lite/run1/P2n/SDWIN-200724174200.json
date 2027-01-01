@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0002, E0058]\n\n**Timeline:** \nThe incident spans from 2020-09-02 01:43:45 to 2020-09-02 01:44:11 [E0001, E0159].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, and `MORDORDC.theshire.local` [E0001, E0041, E0116].\n* Accounts: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION6$`, and `WEC$` [E0002, E0058, E0116, E0126, E0144].\n\n**Attack steps:**\n* Explorer modifies registry data on WORKSTATION5 [E0001].\n* PowerShell executes the tool `MoveWMI.exe` targeting IP `172.18.39.6` [E0002, E0100].\n* `MoveWMI.exe` loads .NET assemblies and WMI utility DLLs on WORKSTATION5 [E0036, E0038].\n* Network connections occur between WORKSTATION5 and WORKSTATION6 [E0128, E0130].\n* WMI remote interaction spawns `WmiPrvSE.exe`, modifies registry keys, and executes `scrcons.exe` on WORKSTATION6 [E0041, E0058, E0087, E0148].\n* Domain controller interactions involve DNS lookups and Kerberos authentication requests [E0116, E0131, E0132].\n* Prefetch files are generated for executed binaries on the workstations [E0136, E0138].\n\n**MITRE ATT&CK techniques:**\n* T1047: `MoveWMI.exe` communicates via WMI, spawning `WmiPrvSE.exe` and `scrcons.exe` remotely [E0002, E0058, E0148].\n* T1059.001: Execution of `MoveWMI.exe` is initiated via PowerShell [E0002, E0100].\n\n**Indicators:**\n* Process names: `MoveWMI.exe`, `powershell.exe`, `WmiPrvSE.exe`, `scrcons.exe`, `Explorer.EXE`, `csrss.exe`, `conhost.exe`, `svchost.exe`, `lsass.exe`, `dns.exe`, `TiWorker.exe`, `TrustedInstaller.exe` [E0001, E0002, E0004, E0010, E0034, E0058, E0132, E0140, E0143, E0148].\n* File paths: `C:\\Users\\pgustavo\\Desktop\\MoveWMI.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe`, `C:\\Windows\\System32\\wbem\\scrcons.exe`, `C:\\Windows\\Prefetch\\MOVEWMI.EXE-FB59E0F0.pf`, `C:\\Windows\\Prefetch\\WMIPRVSE.EXE-1628051C.pf` [E0002, E0058, E0136, E0138, E0148].\n* Registry keys: `HKU\\S-1-5-21-2019960434-1190728558-3003945901-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\ActivityDataModel\\ReaderRevisionInfo\\5E671722-01E1-9BC7-8DE3-54CBFA2D2D8C`, `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKCR`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning` [E0001, E0041, E0087, E0137, E0142].\n* IP addresses: `172.18.39.6`, `172.18.39.5`, `192.175.48.42`, `172.18.38.5`, `172.18.38.6`, `fe80:0:0:0:b83c:8e02:5e7d:fdf0`, `ff02:0:0:0:0:0:1:3`, `::ffff:172.18.39.6`, `224.0.0.252` [E0002, E0116, E0126, E0127, E0128, E0131, E0133, E0144, E0147].\n* Hashes: SHA1 `19EF40D5BA35BA0DCF092CF688A403E6AFFCB55F`, MD5 `9F31011FA85C64A635305EE0E270610B`, SHA256 `794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288`, IMPHASH `F34D5F2D4577ED6D9CEEC516C1F5A744` [E0002].\n\n**Recommended checks:**\n* not observed [E0001].",
+ "input_tokens": 35177,
+ "output_tokens": 4632,
+ "seconds": 8.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3165,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

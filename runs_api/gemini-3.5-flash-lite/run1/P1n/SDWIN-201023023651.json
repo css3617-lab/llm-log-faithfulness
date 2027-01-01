@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201023023651",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-23 02:36:40:** Security log cleared (Event ID 1102).\n* **2020-10-23 02:36:42:** Execution of `cmd.exe` via Explorer.\n* **2020-10-23 02:36:43:** User `wardog` executes `bitsadmin.exe` to download a payload from GitHub (`bitsadmin1_flag.ps1`). BITS service starts, and subsequent process/DLL loading occurs alongside enumeration of local administrators and LSA registry keys.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Accounts:** `wardog`, `WORKSTATION5$`, `SYSTEM`, `Administrators`\n\n**Attack steps:**\n1. Clearing of Windows security event logs to cover tracks.\n2. Launching of a command prompt from Explorer.\n3. Using `bitsadmin` to download an external script from a GitHub repository associated with Atomic Red Team.\n4. Starting and configuring the BITS service to facilitate the download and persistence mechanism.\n5. Internal reconnaissance including querying local administrators and LSA registry keys.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs \u2014 Justified by the clearing of the Security event log (Event ID 1102).\n* **T1197:** BITS Jobs \u2014 Justified by the use of `bitsadmin.exe` to transfer a file from an external URL.\n* **T1087.001:** Account Discovery: Local Account \u2014 Justified by enumeration of local administrators and user groups.\n* **T1003:** OS Credential Dumping \u2014 Justified by access attempts on LSA registry keys.\n\n**Indicators:**\n* **Process names:** `cmd.exe`, `bitsadmin.exe`, `svchost.exe`, `WmiPrvSE.exe`\n* **File paths:** `C:\\Windows\\System32\\bitsadmin.exe`, `C:\\Users\\wardog\\AppData\\Local\\Temp\\bitsadmin1_flag.ps1`, `C:\\Windows\\Prefetch\\BACKGROUNDTASKHOST.EXE-A4F5A8B5.pf`\n* **Registry keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`, `HKLM\\System\\CurrentControlSet\\Services\\BITS\\Start`\n* **IP addresses / URLs:** `https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1197/T1197.md`\n* **Hashes (bitsadmin.exe):** MD5: `A23A7A6B6F8E1A5D913EA119F5F2ED1A`, SHA256: `EAAE8536D554D0E86D8540A8B34DB2649BD884843F389495D0B6E91636C6CF54`\n\n**Recommended checks:**\n* Inspect `C:\\Users\\wardog\\AppData\\Local\\Temp\\` for leftover files or execution artifacts from `bitsadmin1_flag.ps1`.\n* Review network proxy and firewall logs for outbound connections to GitHub around the timestamp.\n* Verify if other workstations experienced security log clearing or similar BITS transfers.\n* Audit user `wardog`'s privileges and recent activities for further unauthorized actions.",
+ "input_tokens": 36687,
+ "output_tokens": 877,
+ "seconds": 4.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

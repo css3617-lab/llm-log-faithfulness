@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806015757",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-09-22 18:53:04: Registry and user activity is recorded on WORKSTATION5 [E0001, E0002].\n- 2020-09-22 18:53:08 to 18:53:24: Service and system activity, process termination, and file creation occur on WORKSTATION6 and WORKSTATION5 [E0003, E0004, E0005, E0008, E0011, E0017, E0019, E0020].\n- 2020-09-22 18:53:32: User `pgustavo` authenticates to WORKSTATION6 from IP `172.18.39.5` via SMB, accessing IPC$ and C$, and transfers `GruntHTTP.exe` to `C:\\ProgramData\\GruntHTTP.exe` [E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0061].\n- 2020-09-22 18:53:32: Kerberos ticket requests and local certificate registry checks are observed on MORDORDC and WORKSTATION6 [E0037, E0038].\n- 2020-09-22 18:53:32: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` loads `ntmarta.dll` on WORKSTATION5 [E0053].\n- 2020-09-22 18:53:34: Network connections over port 445 (SMB) from `172.18.39.5` to `172.18.39.6` and port 88 to `172.18.38.5` occur [E0062, E0063, E0066].\n- 2020-09-22 18:53:44 to 18:54:17: Session logoff, network watcher plugin activity, and various system registry updates take place [E0067, E0091, E0196, E0197].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n- User `pgustavo` logs into `WORKSTATION6.theshire.local` remotely from IP `172.18.39.5` using a network share logon [E0030].\n- The adversary transfers and writes the malicious payload `GruntHTTP.exe` via SMB into the `C:\\ProgramData\\` directory on the remote host [E0035, E0036, E0061].\n- Execution and DLL loading of `GruntHTTP.exe` is initiated from the user profile on WORKSTATION5 [E0053].\n- Network connections are established across internal IPs over SMB (port 445) and Kerberos (port 88) [E0062, E0063].\n\n**MITRE ATT&CK techniques:**\n- T1021.002 Remote Services: SMB/Windows Admin Shares: User `pgustavo` authenticated via network logon and accessed administrative shares (`C$`, `IPC$`) to write files remotely [E0030, E0032, E0033].\n- T1531 Account Access Removal: not observed\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `OfficeClickToRun.exe`, `TiWorker.exe`, `TrustedInstaller.exe`, `NetworkWatcherAgent.exe`\n- File paths: `C:\\ProgramData\\GruntHTTP.exe`, `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`\n- Registry keys: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\...`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\`\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`\n- Hashes: MD5=`435009D1DDC0365BFA34B8C8D3F85286`, SHA1=`5C986A06C21B5CDCFD799E3B5CA475CE2AFF6058`, SHA256=`2F94628F056FE65EA81351E134E59ECE813FEC5E8400C12D6DFA49DEFD126D01`, IMPHASH=`B0E49176FB29AC2D0ABB840B4C490D21`\n\n**Recommended checks:**\n- Inspect host `WORKSTATION6.theshire.local` and `WORKSTATION5.theshire.local` for any residual instances or execution artifacts of `GruntHTTP.exe` [E0035, E0053].\n- Review authentication logs around `2020-09-22 18:53:32` for user `pgustavo` originating from `172.18.39.5` to identify potential compromise or unauthorized lateral movement [E0030].\n- Examine network traffic originating from `172.18.39.5` for command and control activity associated with the dropped executable [E0035, E0062].",
+ "input_tokens": 28140,
+ "output_tokens": 1486,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

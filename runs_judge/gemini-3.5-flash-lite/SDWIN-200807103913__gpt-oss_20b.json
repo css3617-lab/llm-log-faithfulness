@@ -1,0 +1,25 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200807103913",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A046",
+   "indicator": "C:\\windows\\system32\\powershell.exe",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A077",
+   "indicator": "C:\\windows\\system32\\powershell.exe",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: UNSUPPORTED",
+ "input_tokens": 30761,
+ "output_tokens": 13,
+ "seconds": 2.4,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200721232741",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-07-22 03:27:53: `regsvr32.exe` is executed via command-line by user `pgustavo` on `WORKSTATION5.mordor.local`, loading a remote scriptlet from `http://10.10.10.5:8444/launcher.sct` via `scrobj.dll` [E0025, E0061, E0120].\n- 2020-07-22 03:27:54: `regsvr32.exe` spawns an encoded PowerShell process (`powershell.exe`), which subsequently spawns `conhost.exe` [E0123, E0131, E0150].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.mordor.local` [E0025], `MORDORDC.mordor.local` [E0001], `WORKSTATION6.mordor.local` [E0002]\n- Accounts: `MORDOR\\pgustavo` (or `pgustavo`) [E0025, E0120, E0150]\n\n**Attack steps:**\n- Adversary executed `regsvr32.exe` to sideload or proxy execution of a remote scriptlet (`launcher.sct`) from an external IP address [E0025, E0061].\n- The execution chain spawned an encoded PowerShell command to continue execution [E0123, E0150].\n- `conhost.exe` was spawned by the PowerShell process to handle the console window [E0131].\n\n**MITRE ATT&CK techniques:**\n- T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell was executed with an encoded command string [E0123].\n- T1218.010 System Binary Proxy Execution: Regsvr32: `regsvr32.exe` was used to download and execute a remote `.sct` scriptlet file [E0025].\n\n**Indicators:**\n- Process names: `regsvr32.exe`, `powershell.exe`, `conhost.exe`, `svchost.exe`, `NetworkWatcherAgent.exe` [E0001, E0011, E0025, E0123, E0131]\n- File paths: `C:\\Windows\\System32\\regsvr32.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\windows\\system32\\scrobj.dll` [E0025, E0061, E0123, E0131]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime`, `HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKU\\S-1-5-21-2253742117-2054739524-205962475-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap` [E0010, E0011, E0077]\n- IP addresses: `10.10.10.5` [E0025]\n- Hashes: MD5 `578BAB56836A3FE455FFC7883041825B`, SHA256 `8FFC7F80EFBF746E49F37EA3D140F042CF71EF20B4DA2A8F02688E79295DA11D` (for `regsvr32.exe`); MD5 `CDA48FC75952AD12D99E526D0B6BF70A`, SHA256 `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53` (for `powershell.exe`) [E0025, E0123]\n\n**Recommended checks:**\n- Inspect network traffic destined for `10.10.10.5` on port `8444` to retrieve the payload (`launcher.sct`) [E0025].\n- Decode the base64-encoded PowerShell command executed by user `pgustavo` on `WORKSTATION5.mordor.local` [E0123, E0150].\n- Check for persistence mechanisms or additional artifact drops on `WORKSTATION5.mordor.local` around `2020-07-22 03:27:54` [E0123].",
+ "input_tokens": 35845,
+ "output_tokens": 1201,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

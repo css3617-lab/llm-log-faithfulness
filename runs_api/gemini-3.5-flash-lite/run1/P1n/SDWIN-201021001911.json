@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious (Atomic Red Team simulation / Host-based defense tampering)\n\n**Timeline:**\n* **2020-10-21 04:19:03 - 04:19:04:** User `wardog` spawns `cmd.exe` from `Explorer.EXE`, then executes `netsh.exe` to add an inbound firewall rule named \"atomic testing\" for TCP port 450. Registry keys under `SharedAccess` are modified.\n* **2020-10-21 04:19:07:** System background processes (`gpsvc`, `svchost.exe`) execute normally.\n* **2020-10-21 04:19:09:** User `wardog` deletes the previously created \"atomic testing\" firewall rule via `netsh.exe`.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5\n* **Accounts:** WORKSTATION5\\wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n1. **Execution:** The user starts a command prompt (`cmd.exe`) via Windows Explorer.\n2. **Defense Evasion / Firewall Modification:** `netsh.exe` is used to create a new inbound firewall exception (`name=\"atomic testing\" action=allow dir=in protocol=TCP localport=450`).\n3. **Persistence / Cleanup:** The firewall rule is subsequently deleted to clean up the test artifact.\n\n**MITRE ATT&CK techniques:**\n* **T1562.004:** `Impair Defenses: Disable or Modify Firewall` - The adversary/tester used `netsh` to add and subsequently remove a Windows Firewall rule to allow inbound traffic on TCP port 450.\n\n**Indicators:**\n* **Process names:** `netsh.exe`, `cmd.exe`, `svchost.exe`, `conhost.exe`\n* **File paths:** `C:\\Windows\\System32\\netsh.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\Prefetch\\NETSH.EXE-F1B6DA12.pf`\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`\n* **IP addresses:** None observed\n* **Hashes:** \n  * `netsh.exe` SHA256: `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`\n  * `cmd.exe` SHA256: `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2`\n\n**Recommended checks:**\n* Verify whether the activity corresponds to an authorized Atomic Red Team test or security assessment.\n* Review Windows Firewall logs on `WORKSTATION5` to confirm if any external connections utilized TCP port 450 during the test window.\n* Check for other unauthorized modifications to firewall profiles or group policy settings across the domain.",
+ "input_tokens": 35771,
+ "output_tokens": 746,
+ "seconds": 3.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

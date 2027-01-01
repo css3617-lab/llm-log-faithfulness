@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign\n\n**Timeline:**\n- 2020-10-09 22:30:01 - 22:30:02: Standard Windows background processes (SearchUI.exe, winlogon.exe, MicrosoftEdge.exe, backgroundTaskHost.exe, wlrmdr.exe) load DLLs, query registry keys for configuration/extensions, and manage user session settings.\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local\n- Accounts: WORKSTATION5\\wardog (S-1-5-21-1966984447-233561266-573182232-500)\n\n**Attack steps:**\n- None. The activity reflects normal operating system and built-in application startup behavior (Cortana, Edge, Winlogon).\n\n**MITRE ATT&CK techniques:**\n- None (All observed behaviors are standard administrative and application functions with no malicious intent).\n\n**Indicators:**\n- Process names: SearchUI.exe, winlogon.exe, MicrosoftEdge.exe, backgroundTaskHost.exe, wlrmdr.exe, svchost.exe, csrss.exe\n- File paths: C:\\Windows\\System32\\, C:\\Windows\\SystemApps\\, C:\\Users\\wardog\\AppData\\Local\\Packages\\\n- Registry keys: HKU\\S-1-5-21-1966984447-233561266-573182232-500\\Software\\Microsoft\\Windows\\Winlogon, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\n- IP addresses: None\n- Hashes: Provided in logs for standard system binaries (e.g., A41B65A11638C58B99039B5099D4229E33761541 for OneCoreCommonProxyStub.dll)\n\n**Recommended checks:**\n- No further action required as this is standard noise from Windows OS components.",
+ "input_tokens": 29706,
+ "output_tokens": 490,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200721232741",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-07-22 03:27:53: User `pgustavo` on `WORKSTATION5` executes `regsvr32.exe` to download and execute a remote `.sct` script (`launcher.sct`) via Squiblydoo technique.\n* 2020-07-22 03:27:54: The malicious script launches an encoded PowerShell payload (`powershell.exe`) accompanied by `conhost.exe`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.mordor.local` (primary target), `WORKSTATION6.mordor.local`, `MORDORDC.mordor.local` (background noise/time sync activity).\n* **Accounts:** `MORDOR\\pgustavo`\n\n**Attack steps:**\n1. **Defense Evasion / Execution:** The user leverages `regsvr32.exe` to bypass application whitelisting and fetch a remote script (`launcher.sct`) from an external IP via WebDAV/HTTP.\n2. **Execution:** `regsvr32` loads `scrobj.dll` to execute the COM scriptlet, which in turn spawns an obfuscated PowerShell session (`-enc` parameter) for follow-on payload execution.\n\n**MITRE ATT&CK techniques:**\n* **T1218.010:** Regsvr32 - Used to execute malicious scriptlets via `regsvr32.exe /s /n /u /i:` with a remote `.sct` file.\n* **T1059.001:** PowerShell - Spawned an encoded PowerShell command to execute further post-exploitation actions.\n\n**Indicators:**\n* **Process Names:** `regsvr32.exe`, `powershell.exe`, `conhost.exe`\n* **File Paths:** `C:\\Windows\\System32\\regsvr32.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n* **IP Addresses:** `10.10.10.5` (Port 8444)\n* **URLs:** `http://10.10.10.5:8444/launcher.sct`\n* **Hashes:** \n  * Regsvr32 SHA256: `8FFC7F80EFBF746E49F37EA3D140F042CF71EF20B4DA2A8F02688E79295DA11D`\n  * PowerShell SHA256: `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53`\n\n**Recommended checks:**\n* Inspect network traffic from `WORKSTATION5` to `10.10.10.5:8444` to retrieve the full `launcher.sct` script content and any subsequent payloads.\n* Decode the base64 PowerShell command line found in event `E0123` to analyze the attacker's secondary script logic.\n* Review endpoint logs for user `pgustavo` across the domain for lateral movement or credential dumping activities.",
+ "input_tokens": 35528,
+ "output_tokens": 768,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

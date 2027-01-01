@@ -45,7 +45,7 @@ def fig1():
     grn_fc, grn_ec = "#e9f7f1", "#1a9e6e"
     box(ax, 0.01, 0.70, 0.17, 0.25, "Event log E", "Windows host logs\n96 OTRF scenarios")
     box(ax, 0.01, 0.38, 0.17, 0.25, "Rendering R(E)", "35 fields, grouping,\n60,000-char budget,\nevent ids E0001...")
-    box(ax, 0.01, 0.06, 0.17, 0.25, "Summary S", "$S = f_{\\theta}(\\pi, R(E))$\n2 models, 7 prompts")
+    box(ax, 0.01, 0.06, 0.17, 0.25, "Summary S", "$S = f_{\\theta}(\\pi, R(E))$\n3 models, 7 prompts")
     arrow(ax, 0.095, 0.70, 0.095, 0.63); arrow(ax, 0.095, 0.38, 0.095, 0.31)
     box(ax, 0.22, 0.06, 0.15, 0.89, "Extraction \u03c7(S)", "", fc=blue_fc, ec=blue_ec)
     items = [("I(S)", "indicators"), ("T(S)", "technique ids"), ("C(S)", "event citations"),
@@ -94,9 +94,11 @@ def fig2(sens_csv):
     colors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
     prompts = sorted({r["prompt"] for r in rows}, key=lambda p: p[:2])
     lab = lambda p: {"P0": "P0 Plain", "P1": "P1 Structured", "P2": "P2 Grounded", "P3": "P3 Hints"}[p[:2]]
-    fig, axes = plt.subplots(1, 2, figsize=(W, 3.0), sharey=True)
-    fig.subplots_adjust(left=0.075, right=0.995, top=0.80, bottom=0.14, wspace=0.06)
-    for ax, (mk, title) in zip(axes, (("gpt-oss:20b", "gpt-oss-20b"), ("llama3.1:8b", "Llama 3.1 8B"))):
+    allm = (("gpt-oss:20b", "gpt-oss-20b"), ("llama3.1:8b", "Llama 3.1 8B"), ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite"))
+    ms = [m for m in allm if any(r["model"] == m[0] for r in rows)]
+    fig, axes = plt.subplots(1, len(ms), figsize=(W, 3.0), sharey=True)
+    fig.subplots_adjust(left=0.065, right=0.995, top=0.80, bottom=0.14, wspace=0.05)
+    for ax, (mk, title) in zip(axes, ms):
         val = {(r["variant"], r["prompt"]): 100 * float(r["HI"]) for r in rows if r["model"] == mk}
         bw, gap = 0.15, 0.01
         for j, (v, l) in enumerate(variants):
@@ -104,7 +106,7 @@ def fig2(sens_csv):
             hs = [val[(v, p)] for p in prompts]
             ax.bar(xs, hs, width=bw, color=colors[j], label=l, zorder=3, linewidth=0)
             for x, h in zip(xs, hs):
-                ax.text(x, h + 0.8, f"{h:.0f}", ha="center", va="bottom", fontsize=5.5, color=INK)
+                ax.text(x, h + 0.8, f"{h:.0f}", ha="center", va="bottom", fontsize=5.5 if len(ms) < 3 else 4.5, color=INK)
         ax.set_xticks(range(len(prompts)), [lab(p).replace(" ", "\n", 1) for p in prompts], color=INK, fontsize=7)
         ax.set_title(title, fontsize=8, color=INK, pad=3)
         ax.set_ylim(0, 75); ax.set_yticks(range(0, 71, 10))
@@ -114,7 +116,7 @@ def fig2(sens_csv):
         ax.spines["bottom"].set_color(INK2); ax.tick_params(axis="y", length=0, colors=INK2)
         ax.tick_params(axis="x", length=0)
     axes[0].set_ylabel("Summaries with an unsupported indicator (%)", color=INK)
-    axes[0].legend(ncol=5, frameon=False, loc="lower center", bbox_to_anchor=(1.03, 1.08), fontsize=7,
+    axes[0].legend(ncol=5, frameon=False, loc="lower center", bbox_to_anchor=(len(ms) / 2 + 0.05 * (len(ms) - 1) / 2, 1.08), fontsize=7,
                    handlelength=1.0, handleheight=0.8, columnspacing=1.2)
     save(fig, "Figure2")
 

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200922042230",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-22 08:22:31 \u2013 08:22:32:** Background telemetry and service activity noted on `WORKSTATION6`.\n* **2020-09-22 08:22:43 \u2013 08:22:44:** PowerShell execution begins on `WORKSTATION5` under user `pgustavo`, leveraging .NET compilation (`csc.exe`, `cvtres.exe`) to build custom dynamic assemblies (`swetvsln`, `avdbqyi5`).\n* **2020-09-22 08:22:44:** PowerShell accesses `lsass.exe` and queries SAM registry hives (`HKLM:\\SAM\\SAM\\Domains\\Account`).\n* **2020-09-22 08:22:48:** PowerShell outputs extracted credential hashes (Mimikatz-style output, including local account `wardog`).\n* **2020-09-22 08:22:52 \u2013 08:23:28:** Normal service and update activities conclude across workstations and the domain controller (`MORDORDC`).\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution & Obfuscation:** PowerShell is executed with encoded commands (`-enc`) on `WORKSTATION5`.\n2. **Defense Evasion / Compilation:** The script utilizes `csc.exe` to compile C# code dynamically in the user's `AppData\\Local\\Temp` directory to perform API calls and privilege adjustments.\n3. **Credential Access:** The process opens a handle to `lsass.exe` and queries the SAM registry hives (`HKLM\\SAM\\SAM\\Domains\\Account\\Users`) to dump local credentials.\n4. **Exfiltration / Output:** The script extracts and formats NTLM password hashes (e.g., for user `wardog`).\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** Command and Scripting Interpreter: PowerShell \u2014 Executed encoded PowerShell commands to drive the credential-dumping workflow.\n* **T1143 / T1564:** Hidden Window \u2014 PowerShell launched with window style hidden (`-w 1`).\n* **T1003.001:** OS Credential Dumping: LSASS Memory \u2014 PowerShell opened a handle to `lsass.exe` with high privileges (`0x1f3fff`).\n* **T1003.002:** OS Credential Dumping: Security Account Manager \u2014 Queried SAM registry keys (`HKLM:\\SAM\\SAM\\Domains\\Account`) to retrieve local hashes.\n* **T1127.001:** Trusted Developer Utilities Proxy Execution: csc.exe \u2014 Leveraged the C# compiler to compile and execute payload code from temp directories.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `csc.exe`, `cvtres.exe`, `lsass.exe`, `sppsvc.exe`, `usocoreworker.exe`\n* **File paths:** \n  * `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n  * `C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe`\n  * `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\swetvsln\\`\n  * `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\avdbqyi5\\`\n  * `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\tbj1ab1i\\`\n* **Registry keys:** `HKLM\\SAM\\SAM\\Domains\\Account`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`\n* **Hashes (csc.exe / cvtres.exe):** \n  * MD5: `28D96A80131C05E552066C798C0D8ACB` (csc.exe), `C877CBB966EA5939AA2A17B6A5160950` (cvtres.exe)\n  * SHA256: `C5270C0D8718C66382240DB538F9BACDED8DB55424768C2D942A6210B96B2720` (csc.exe)\n\n**Recommended checks:**\n* Inspect the full decoded PowerShell command line and script block logs (Event ID 4104) for `pgustavo` on `WORKSTATION5`.\n* Reset credentials immediately for any accounts compromised during this session, specifically `pgustavo` and the local `wardog` account.\n* Check for lateral movement originating from `WORKSTATION5` following the 08:22 timestamp.\n* Hunt across the domain for similar execution patterns involving `csc.exe` spawning from `powershell.exe` in user temp paths.",
+ "input_tokens": 28597,
+ "output_tokens": 1224,
+ "seconds": 4.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

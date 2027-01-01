@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign [E0001, E0014, E0082]\n\n**Timeline:**\n- 2020-12-19 07:50:07: Background system processes and PowerShell startup activities execute on WORKSTATION5 and WORKSTATION6 [E0001, E0002, E0003, E0004, E0005, E0006, E0007, E0008, E0009].\n- 2020-12-19 07:50:10: User session logoff/cleanup occurs on WORKSTATION6, followed by the execution of the Windows Update Orchestrator worker (`usocoreworker.exe`) handling update tasks and logging [E0010, E0012, E0013, E0014, E0015, E0044, E0057].\n- 2020-12-19 07:50:12 to 07:50:13: Explorer jump view updates and Windows consent UI (`consent.exe`) run on WORKSTATION5 for administrative or application handling [E0077, E0078, E0082, E0085].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0002]\n- Accounts: `THESHIRE\\pgustavo`, `WORKSTATION6$`, `WORKSTATION5$`, `NT AUTHORITY\\SYSTEM` [E0005, E0014, E0015, E0082, E0085]\n\n**Attack steps:**\n- Not observed (activities reflect normal operating system maintenance, PowerShell initialization, and Windows Update orchestrator tasks).\n\n**MITRE ATT&CK techniques:**\n- T1059.001 Command and Scripting Interpreter: PowerShell: PowerShell startup and profile data generation were observed [E0005, E0006].\n- T1053.005 Scheduled Task/Job: Scheduled Task: Windows Update orchestrator and scheduler registry tasks were accessed and configured [E0012, E0013, E0057].\n\n**Indicators:**\n- Process names: `powershell.exe`, `usocoreworker.exe`, `consent.exe`, `svchost.exe`, `conhost.exe`, `csrss.exe`, `Explorer.EXE`, `RuntimeBroker.exe`, `MsMpEng.exe` [E0002, E0003, E0004, E0014, E0015, E0070, E0085, E0145]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\usocoreworker.exe`, `C:\\Windows\\System32\\consent.exe`, `C:\\ProgramData\\USOShared\\Logs\\System\\` [E0002, E0015, E0044, E0085]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\` [E0009, E0012, E0013]\n- IP addresses: not observed [none]\n- Hashes: MD5 `2F728734F75D20FFD7F638DF9969C9CA`, `C968F259491B952786E7B70C2C8AFB86`, `EE2A1C85C472F89B146CC8EE598CCCBC` [E0005, E0015, E0085]\n\n**Recommended checks:**\n- Review parent-child process relationships for unexpected invocations of PowerShell or update binaries outside normal maintenance windows [E0004, E0015].\n- Confirm whether scheduled update tasks align with known administrative policies [E0013].",
+ "input_tokens": 34467,
+ "output_tokens": 1003,
+ "seconds": 3.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

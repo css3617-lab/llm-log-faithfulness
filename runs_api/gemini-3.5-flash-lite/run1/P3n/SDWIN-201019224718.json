@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious**\n\n**Timeline:**\n- 2020-10-20 02:46:43: Explorer interacts with UserAssist and application features [E0007, E0008, E0009, E0010].\n- 2020-10-20 02:46:44: Explorer spawns or interacts with processes including cmd.exe, PowerShell, and conhost.exe [E0011, E0012, E0014, E0018].\n- 2020-10-20 02:46:45: Cmd.exe creates the batch file `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` [E0020].\n- 2020-10-20 02:46:54: Sysmon and Windows Defender activity occurs, including file creation for `rdpclip.exe` archiving [E0024, E0026].\n- 2020-10-20 02:47:00: Svchost updates VFUProvider registry values [E0035, E0036].\n- 2020-10-20 02:47:08: Reg.exe executes via command line to modify the user environment registry key, setting `UserInitMprLogonScript` to `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` [E0038, E0052, E0053].\n- 2020-10-20 02:47:10: PowerShell processes are accessed by Explorer [E0057, E0058].\n\n**Affected hosts and accounts:**\n- Hostname: WORKSTATION5 [E0001]\n- Account: wardog [E0004]\n\n**Attack steps:**\n- The user account `wardog` executes a registry modification using `reg.exe` to add a logon script via the `UserInitMprLogonScript` environment variable pointing to `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` [E0004, E0038].\n- The batch file `art.bat` is written to the local temporary directory by `cmd.exe` [E0020].\n- Audit log clearing or security log clearing is observed [E0001, E0006].\n\n**MITRE ATT&CK techniques:**\n- T1037.001: Adversaries may use Windows logon scripts automatically executed at logon initialization to establish persistence, as observed via the `UserInitMprLogonScript` registry modification pointing to `art.bat` [E0004, E0038].\n- T1547.001: Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key or environment variable location that executes upon logon [E0004, E0038].\n\n**Indicators:**\n- Process names: `REG.exe`, `cmd.exe`, `powershell.exe`, `Explorer.EXE`, `svchost.exe`, `Sysmon.exe`, `rdpclip.exe`, `MsMpEng.exe`, `conhost.exe` [E0004, E0010, E0018, E0024, E0026, E0038]\n- File paths: `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat`, `C:\\Archive\\CLIP-71EB9D4793E87CBAC3368D6CBF88DD802A654BABC0382082190B70C02979E559B82D3CB9FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C00000000000000000000000000000000`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat` [E0020, E0023, E0024]\n- Registry keys: `HKCU\\Environment`, `HKCU\\Environment\\UserInitMprLogonScript`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0004, E0007, E0035, E0052, E0053]\n- IP addresses: not observed\n- Hashes: SHA1: `EB3B03616EEE42F16D0703F64DE23E7E34FE8524`, MD5: `601BDDF7691C5AF626A5719F1D7E35F1`, SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` (for reg.exe/command); SHA1: `71EB9D4793E87CBAC3368D6CBF88DD802A654BAB`, MD5: `C0382082190B70C02979E559B82D3CB9`, SHA256: `FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C` (for rdpclip.exe) [E0026, E0038]\n\n**Recommended checks:**\n- Inspect the contents of `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` to determine the payload functionality [E0004, E0020].\n- Review security event logs around the time of E0001 and E0006 to investigate why audit logs were cleared [E0001, E0006].\n- Check for other persistence mechanisms or unauthorized scheduled tasks on `WORKSTATION5`.",
+ "input_tokens": 8639,
+ "output_tokens": 1586,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

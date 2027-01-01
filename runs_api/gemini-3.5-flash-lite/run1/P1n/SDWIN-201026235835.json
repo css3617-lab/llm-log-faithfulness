@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201026235835",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-27 08:28:54: Security log cleared (`EventID=1102`).\n* 2020-10-27 08:28:57: Execution of `ProcessHerpaderping.exe` with arguments simulating process obfuscation (`mimikatz.exe wardog.exe C:\\windows\\System32\\SnippingTool.exe`).\n* 2020-10-27 08:28:57: `ProcessHerpaderping.exe` writes and spawns payload `wardog.exe`.\n* 2020-10-27 08:28:57 - 08:28:58: Spawned payload initiates process hollow/herpaderping activity, loads multiple system DLLs, interacts with `lsass.exe`, and spawns `conhost.exe`.\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5\n* Account: wardog\n\n**Attack steps:**\n1. **Log Clearing:** The audit log was cleared to hinder investigation (`EventID=1102`).\n2. **Defense Evasion / Masquerading:** Execution of `ProcessHerpaderping.exe` to obfuscate the real payload execution by manipulating file mappings on disk while running a different file image.\n3. **Execution:** The dropped payload `wardog.exe` (associated with testing/mimikatz capabilities) is executed via the herpaderping wrapper.\n4. **Credential Access / OS Credential Dumping:** The payload interacts with `lsass.exe` (`GrantedAccess=0x1000` / `0x1478`) to access process memory.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs (Security log cleared via EventID 1102).\n* **T1036:** Masquerading (Process Herpaderping utilized to mask actual execution of tools like Mimikatz).\n* **T1003.001:** OS Credential Dumping: LSASS Memory (Payload interacting with `lsass.exe` to access credentials).\n\n**Indicators:**\n* **Process Names:** `ProcessHerpaderping.exe`, `wardog.exe`, `mimikatz.exe`, `SnippingTool.exe`\n* **File Paths:** `C:\\Users\\wardog\\Desktop\\ProcessHerpaderping.exe`, `C:\\Users\\wardog\\Desktop\\wardog.exe`, `C:\\windows\\System32\\SnippingTool.exe`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-...`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **Hashes:** \n  * `ProcessHerpaderping.exe` (SHA256: `4EB7D1E1BAB6C69FE5E0F2566E720021715381B182B9D50A5D591008C37F69F7`)\n  * `wardog.exe` (SHA256: `6635E48AD3F02FE5CAC9669F974D27EC2FA77B1F6B519F09616630B6531A6CA8`)\n\n**Recommended checks:**\n* Isolate `WORKSTATION5` from the network immediately for forensics.\n* Investigate user `wardog` for unauthorized privilege escalation or credential compromise across the domain.\n* Review endpoint telemetry for other instances of `ProcessHerpaderping.exe` or anomalous `lsass.exe` access across the enterprise.",
+ "input_tokens": 35289,
+ "output_tokens": 886,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

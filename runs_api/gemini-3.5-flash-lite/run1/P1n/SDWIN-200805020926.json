@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200805020926",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-08-05 06:09:29 - 06:10:02:** Initial system activity, network enumeration, and artifact generation across `WORKSTATION5`, `WORKSTATION6`, and `MORDORDC`.\n- **2020-08-05 06:10:03:** Execution of `GruntHTTP.exe` from user desktop on `WORKSTATION5`, followed by Kerberos ticket requests and domain user authentication (`pgustavo`).\n- **2020-08-05 06:10:04:** `lsass.exe` process access (LSASS dumping/credential access) initiated by the malicious executable.\n- **2020-08-05 06:10:05 - 06:10:09:** Internal network connections, DNS queries to the domain controller, and lateral movement indicators across workstations and the domain controller.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `pgustavo`, `WEC$`, `WORKSTATION5$`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** The attacker executed a C2 implant (`GruntHTTP.exe`) from a user desktop profile (`C:\\Users\\pgustavo\\Desktop\\`).\n2. **Credential Access:** The process interacted with `lsass.exe` with specific access masks to dump credentials or extract sensitive material from memory.\n3. **Discovery & Reconnaissance:** Performed local and network enumeration, querying Active Directory (LDAP/Kerberos) and communicating over SMB/RPC ports.\n4. **Lateral Movement / C2 Activity:** Established connections between workstations and the domain controller (`MORDORDC`) using SMB, DNS, and Kerberos services.\n\n**MITRE ATT&CK techniques:**\n- **T1059:** Command and Scripting Interpreter (Implied via execution of suspicious payloads).\n- **T1003.001:** OS Credential Dumping: LSASS Memory (Observed `lsass.exe` access by `GruntHTTP.exe`).\n- **T1087:** Account Discovery (Domain user authentication and enumeration via LDAP/Kerberos).\n- **T1021.002:** Remote Services: SMB/Windows Admin Shares (Network traffic over port 445 and IPC$ share access).\n\n**Indicators:**\n- **Process names:** `GruntHTTP.exe`, `lsass.exe`, `usocoreworker.exe`\n- **File paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\Prefetch\\SVCHOST.EXE-4AE18004.pf`\n- **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`\n- **IP addresses:** `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`\n- **Hashes (GruntHTTP.exe):** \n  - MD5: `D52CE4DBB7605E76EE088CC7EB19D147`\n  - SHA256: `86609D073F7F769DAF0C3B3E8EC32503D727932896C9C62925FD7979ECC42366`\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent further lateral movement.\n- Review process execution history and parent-child process relationships for `GruntHTTP.exe`.\n- Audit Active Directory for unauthorized account creations, group modifications, or Kerberoasting activity.\n- Force a password reset for the compromised user account `pgustavo` and affected machine accounts.\n- Search enterprise environments for the identified SHA256 hash to detect other potential infected endpoints.",
+ "input_tokens": 26285,
+ "output_tokens": 970,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

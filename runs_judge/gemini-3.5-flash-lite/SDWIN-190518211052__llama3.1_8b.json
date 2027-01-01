@@ -1,0 +1,30 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-190518211052",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A027",
+   "indicator": "C:\\Windows\\System",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A146",
+   "indicator": "C:\\Windows\\System32\\fastprox.dll.",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A203",
+   "indicator": "win32u.dll",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 35019,
+ "output_tokens": 16,
+ "seconds": 1.4,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

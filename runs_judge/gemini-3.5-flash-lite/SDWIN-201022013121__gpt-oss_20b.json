@@ -1,0 +1,25 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201022013121",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A034",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A039",
+   "indicator": "C:\\windows\\SysWOW64\\shell32.dll\u201d",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1. SUPPORTED\n2. SUPPORTED",
+ "input_tokens": 35666,
+ "output_tokens": 9,
+ "seconds": 2.2,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518235535",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **18:33:07 - 18:33:21**: Obfuscated PowerShell execution begins on `WORKSTATION5`, executing enumeration commands like `whoami.exe` and loading .NET/WMI modules (`Get-WmiObject`).\n- **18:33:36**: PowerShell interacts with LSASS, accesses DPAPI/crypto keys, and creates `.pfx`, `.key`, and `.der` files (`ntds_capi_*`). Concurrently, user `pgustavo` authenticates to the Domain Controller (`MORDORDC`) and accesses LSA secret backup keys (`BCKUPKEY`).\n- **18:33:44**: Network connections establish SMB (port 445) and LDAP (port 389) traffic between hosts, indicative of DCSync or remote domain database access.\n- **18:33:51 - 18:33:4`: Mimikatz execution output (`mimikatz 2.2.0`) logged via PowerShell, demonstrating credential dumping/manipulation.\n\n### Affected hosts and accounts:\n- **Hosts**: `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local`, `WORKSTATION7.theshire.local`\n- **Accounts**: `pgustavo`, `WORKSTATION5$`\n\n### Attack steps:\n1. **Execution**: Adversary runs obfuscated PowerShell scripts on `WORKSTATION5`.\n2. **Discovery**: Executes `whoami /user` and queries WMI for system information.\n3. **Credential Access / Dumping**: Accesses LSASS memory, interacts with DPAPI, and extracts Domain Backup Keys (`BCKUPKEY`) from the Domain Controller (`MORDORDC`).\n4. **Lateral Movement / Replication**: Initiates network connections over SMB and LDAP to simulate DCSync activity to extract domain credentials.\n5. **Tool Execution**: Loads and runs Mimikatz via PowerShell for credential extraction.\n\n### MITRE ATT&CK techniques:\n- **T1059.001**: Command and Scripting Interpreter: PowerShell (Obfuscated PowerShell scripts executed to drive the attack).\n- **T1033**: System Owner/User Discovery (`whoami.exe` executed to identify the current security context).\n- **T1003.001**: OS Credential Dumping: LSASS Memory (Accessing LSASS and running Mimikatz).\n- **T1003.006**: OS Credential Dumping: DCSync (Accessing LSA secret backup keys `BCKUPKEY` on the DC via replication APIs).\n- **T1047**: Windows Management Instrumentation (`Get-WmiObject` and `wmiprvse.exe` activity for discovery).\n\n### Indicators:\n- **Process names**: `powershell.exe`, `whoami.exe`, `wmiprvse.exe`, `lsass.exe`\n- **File paths**: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe`, `C:\\Windows\\System32\\ntds_capi_*`\n- **Registry keys**: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `Policy\\Secrets\\G$BCKUPKEY_*`\n- **IP addresses**: `172.18.39.5`, `172.18.38.5`\n- **Hashes**: `8F1F9E265911956C7F8F3861C34DEF9B8FA63813` (whoami.exe), `F848CFC966D3A1297FC304F43E921647909B78ECC67441BC2934DDD1FB4FD3ED` (Microsoft.Management.Infrastructure.Native.ni.dll)\n\n### Recommended checks:\n- Isolate `WORKSTATION5.theshire.local` from the network immediately.\n- Review Active Directory logs for unauthorized replication rights or anomalous replication requests (DCSync).\n- Reset passwords for compromised accounts, specifically `pgustavo` and the krbtgt account if a full domain compromise is suspected.\n- Hunt for other endpoints executing the same encoded PowerShell payloads or generating similar `ntds_capi_*` artifacts.",
+ "input_tokens": 32976,
+ "output_tokens": 996,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

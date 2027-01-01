@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0014, E0022]\n\n**Timeline:**\n- At 2020-10-21 08:45:31, security and system logs were cleared, followed by explorer executing command prompt and PowerShell [E0001, E0002, E0004, E0011].\n- At 08:45:33, the user `wardog` modified the `Fax` Windows service binary path to execute a PowerShell command via `sc.exe` [E0014, E0015, E0022].\n- At 08:45:35, the `Fax` service was started, executing PowerShell under `NT AUTHORITY\\NETWORK SERVICE` [E0026, E0027, E0032].\n- At 08:45:41, the `Fax` service binary path was restored to its original executable [E0169, E0171].\n\n**Affected hosts and accounts:**\n- Hostname: `WORKSTATION5` [E0001]\n- Accounts: `WORKSTATION5\\wardog`, `WORKSTATION5$`, `NT AUTHORITY\\NETWORK SERVICE` [E0014, E0028, E0032]\n\n**Attack steps:**\n- Event logs were cleared on the host [E0001, E0002].\n- The attacker used `sc.exe` to modify the `Fax` service configuration (`ImagePath`) to point to a malicious PowerShell command [E0014, E0022].\n- The attacker started the `Fax` service, leading to the execution of the PowerShell payload for persistence testing [E0026, E0032].\n- The attacker restored the `Fax` service configuration back to its legitimate path (`fxssvc.exe`) [E0169, E0171].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell was executed to run command-line instructions [E0032].\n- T1543.003: The Windows service `Fax` configuration was modified to execute a payload [E0022].\n- T1569.002: The `Fax` service was started via service control manager commands to trigger execution [E0027].\n\n**Indicators:**\n- Process names: `cmd.exe`, `powershell.exe`, `sc.exe`, `explorer.exe`, `services.exe` [E0004, E0015, E0022, E0032]\n- File paths: `C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\WINDOWS\\system32\\fxssvc.exe` [E0014, E0169]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Fax\\ImagePath` [E0022]\n- IP addresses: not observed\n- Hashes: `SHA256=39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A` (`sc.exe`), `SHA256=908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53` (`powershell.exe`) [E0015, E0032]\n\n**Recommended checks:**\n- Inspect PowerShell script block logs and transcript logs around 2020-10-21 08:45:35 to determine the full scope of the executed commands [E0032].\n- Investigate the event log clearing activity to identify potential underlying compromise or credential abuse [E0001, E0002].\n- Review user activity for account `wardog` to check for other unauthorized service modifications [E0014].",
+ "input_tokens": 33208,
+ "output_tokens": 969,
+ "seconds": 2.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

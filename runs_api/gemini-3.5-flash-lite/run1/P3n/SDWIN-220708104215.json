@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220708104215",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0009, E0034, E103]\n\n**Timeline:**\n- 2022-08-04 07:51:04: `payload.exe` modified the EventLog service start registry key [E0009].\n- 2022-08-04 07:51:12 - 07:51:16: PowerShell executed commands and used `Get-WinEvent` to query event logs [E0012, E0013, E0015, E0016].\n- 2022-08-04 08:20:54: `payload.exe` spawned `cmd.exe`, which subsequently spawned `conhost.exe` [E0034, E0044].\n- 2022-08-04 08:21:03 - 08:21:16: `cmd.exe` executed `reg.exe` to add a registry value setting the EventLog service start type to 4 [E0103, E0105, E0120].\n- 2022-08-04 08:21:24 - 08:21:33: PowerShell executed script blocks and queried event logs again [E0126, E0128, E0132, E0133].\n- 2022-08-04 08:36:50: `payload.exe` loaded .NET assemblies and Windows Defender modules [E0154, E0156, E0158, E0162].\n\n**Affected hosts and accounts:**\n- Hostname: Pedro01 [E0001]\n- Accounts: PEDRO01\\IT01-Pedro, PEDRO01\\pedro, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\LOCAL SERVICE [E0001, E0004, E0009, E0014]\n\n**Attack steps:**\n- Execution of an unauthorized executable named `payload.exe` from the user downloads directory [E0009, E0034].\n- Tampering with system logging by modifying the EventLog service start configuration to disable it via registry and command-line utility `reg.exe` [E0009, E0103, E0120].\n- Use of PowerShell to query application and security event logs [E0012, E0015, E0016, E0132, E0133].\n- Process spawning chain where `payload.exe` executed `cmd.exe` and `conhost.exe` [E0034, E0044].\n- Loading of Common Language Runtime (.NET) assemblies and AMSI by `payload.exe` [E0154, E0156, E0158].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: Adversaries may abuse PowerShell commands and scripts for execution [E0012, E0015].\n- T1112: Adversaries may interact with the Windows Registry as part of a variety of other techniques [E0009, E0120].\n- T1204.002: An adversary may rely upon a user opening a malicious file in order to gain execution [E0034].\n\n**Indicators:**\n- Process names: `payload.exe`, `cmd.exe`, `conhost.exe`, `reg.exe`, `PowerShell_ISE.exe`, `svchost.exe`, `Explorer.EXE` [E0009, E0028, E0034, E0044, E0105]\n- File paths: `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\conhost.exe`, `C:\\Windows\\system32\\reg.exe` [E0009, E0034, E0044, E0105]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\EventLog\\Start`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0009, E0014]\n- IP addresses: not observed [not observed]\n- Hashes: SHA256 hashes for `payload.exe` (`D0CEB18272966AB62B8EDFF100E9B4A6A3CB5DC0F2A32B2B18721FEA2D9C09A5`), `conhost.exe` (`BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69`), and `reg.exe` (`B211C25BF0B10A82B47E9D8DA12155AAD95CFF14CEBDA7C4ACB35A94B433DDFB`) [E0034, E0044, E0105]\n\n**Recommended checks:**\n- Check endpoint for additional instances of `payload.exe` and investigate user activity [not observed].",
+ "input_tokens": 34032,
+ "output_tokens": 4310,
+ "seconds": 7.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 3028,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

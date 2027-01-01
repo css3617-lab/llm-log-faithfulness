@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201021001911",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious**\n\n**Timeline:**\n* 2020-10-21 04:19:03: Explorer launches `cmd.exe` and creates registry feature usage and process access entries [E0016, E0017, E0018, E0019].\n* 2020-10-21 04:19:04: `netsh.exe` is executed via `cmd.exe` by user `wardog` to add an inbound firewall rule named \"atomic testing\" for TCP port 450, modifying registry firewall policies [E0002, E0021, E0027, E0106, E0107].\n* 2020-10-21 04:19:07 - 04:19:08: Service Host (`svchost.exe`) runs group policy client (`gpsvc`) and accesses LSASRV/Registry items [E0010, E0121, E0142, E0151, E0157].\n* 2020-10-21 04:19:09: User `wardog` executes `netsh.exe` via `cmd.exe` to delete the previously created firewall rule \"atomic testing\" [E0013, E0161, E0162].\n* 2020-10-21 04:19:10: PowerShell is accessed via Explorer [E0164].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5` [E0001]\n* Accounts: `wardog` [E0002], `WORKSTATION5$` [E0006], `NT AUTHORITY\\SYSTEM` [E0121]\n\n**Attack steps:**\n* Execution: A command interpreter (`cmd.exe`) was spawned from `Explorer.EXE` [E0017, E0019].\n* Defense Evasion / Firewall Modification: The built-in utility `netsh.exe` was used to add an inbound firewall allowance rule for TCP port 450 named \"atomic testing\", which modified the Windows Firewall registry keys [E0002, E0027, E0107].\n* Cleanup: The same `netsh` command was subsequently run to delete the firewall rule, indicating testing or cleanup activity [E0013, E0161, E0162].\n* Supporting activity: Security log clearing [E0001], event log clearing [E0015], and group policy/service host executions [E0010, E0121].\n\n**MITRE ATT&CK techniques:**\n* T1562.004: Impair Defenses: Disable or Modify Windows Firewall (`netsh` command used to add and delete firewall rules) [E0002, E0013, E0107]\n* T1070.001: Indicator Removal on Host: Clear Windows Event Logs (Security log cleared) [E0001, E0015]\n\n**Indicators:**\n* Process names: `cmd.exe`, `netsh.exe`, `svchost.exe`, `conhost.exe`, `powershell.exe`, `Explorer.EXE`, `rdpclip.exe` [E0002, E0010, E0016, E0018, E0027, E0157, E0164]\n* File paths: `C:\\windows\\system32\\cmd.exe`, `C:\\windows\\system32\\netsh.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\Prefetch\\NETSH.EXE-F1B6DA12.pf` [E0002, E0010, E0027, E0109]\n* Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa` [E0003, E00106]\n* IP addresses: not observed\n* Hashes: SHA1/MD5/SHA256 hashes present for loaded DLLs and binaries such as `netsh.exe` (SHA256: `90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`) and `cmd.exe` [E0020, E0023, E0121]\n\n**Recommended checks:**\n* Inspect workstation `WORKSTATION5` for additional unauthorized PowerShell scripts or Atomic Red Team testing artifacts executed by user `wardog` [E0002, E0164].\n* Review Domain Controller logs to check if the security event logs or audit policies were tampered with across other systems [E0001, E0015].\n* Verify whether TCP port 450 remains bound or utilized by any suspicious listening services on the host [E0002].",
+ "input_tokens": 35828,
+ "output_tokens": 1223,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

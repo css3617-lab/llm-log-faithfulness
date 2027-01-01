@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-210427020247",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Benign\n\n**Timeline:**\n* 2021-04-27 04:07:34 - 04:07:36: ADFS service (`Microsoft.IdentityServer.ServiceHost.exe`) and Windows Azure Guest Agent start up and perform normal health and status checks.\n* 2021-04-27 04:07:42 - 04:07:58: Windows Defender ATP (`MsSense.exe` / `SenseCncProxy.exe`) initializes, loads required DLLs, and conducts internal proxy and security operations. \n* 2021-04-27 04:07:56: Windows Internal Database (`sqlservr.exe`) queries the ADFS artifact database via `adfsArtifactDbVerify.dll`.\n* 2021-04-27 04:07:59 - 04:08:12: ADFS establishes internal network communication and service logons (`svc_ADFS$`).\n* 2021-04-27 04:08:28 - 04:08:31: Routine RDP clipboard utility (`rdpclip.exe`) and service control manager network connections occur.\n\n**Affected hosts and accounts:**\n* **Hosts:** `ADFS01.blacksmith.local` (192.168.2.5)\n* **Accounts:** `LOCAL SERVICE`, `NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM`, `BLACKSMITH\\adfsadmin`, `ADFS01$`, `svc_ADFS$`\n\n**Attack steps:**\n* No malicious attack steps detected. The activity reflects standard system startup, Windows Defender ATP telemetry collection, ADFS database verification routines, and routine administrative/service authentication on an ADFS server.\n\n**MITRE ATT&CK techniques:**\n* T1078 - Valid Accounts: System and service accounts (`LOCAL SERVICE`, `NETWORK SERVICE`, `ADFS01$`) authenticating and performing standard operating system and application tasks.\n* T1562.001 - Impair Defenses: Tools and proxy components associated with security software (`MsSense.exe`, `SenseCncProxy.exe`) initializing and loading system DLLs.\n\n**Indicators:**\n* **Process names:** `WindowsAzureGuestAgent.exe`, `Microsoft.IdentityServer.ServiceHost.exe`, `sqlservr.exe`, `MsSense.exe`, `SenseCncProxy.exe`, `rdpclip.exe`\n* **File paths:** `C:\\WindowsAzure\\Packages\\GuestAgent\\WindowsAzureGuestAgent.exe`, `C:\\Windows\\ADFS\\Microsoft.IdentityServer.ServiceHost.exe`, `C:\\Windows\\WID\\Binn\\sqlservr.exe`, `C:\\Program Files\\Windows Defender Advanced Threat Protection\\SenseCncProxy.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\GuestAgent`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **IP addresses:** `192.168.2.4`, `192.168.2.5`, `192.168.2.6`, `40.65.232.222` (Microsoft Defender telemetry endpoint)\n* **Hashes:** See event logs for specific SHA1/MD5/SHA256 hashes of standard system binaries and DLLs (e.g., `aggregatestatus_*.json`, `adfsArtifactDbVerify.dll`).\n\n**Recommended checks:**\n* Verify that outbound connections to IP `40.65.232.222` correspond to expected Microsoft Defender ATP cloud telemetry.\n* Confirm that service account logons (`svc_ADFS$`) align with scheduled maintenance or service restarts.",
+ "input_tokens": 23682,
+ "output_tokens": 873,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

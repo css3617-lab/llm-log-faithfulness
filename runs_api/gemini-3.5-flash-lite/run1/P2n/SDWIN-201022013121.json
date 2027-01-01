@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022013121",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "Verdict: malicious\n\nTimeline:\n- 2020-10-22 01:31:04-05: Security log audit clearing and system log event log clearing occur [E0001, E0002].\n- 2020-10-22 01:31:06-09: Explorer spawns PowerShell, which performs DNS queries, network connections to GitHub, and creates a control panel file [E0003, E0004, E0005, E0037, E0038, E0039, E0041, E0043].\n- 2020-10-22 01:31:10: PowerShell executes `control.exe` to load the `.cpl` file, which subsequently spawns `rundll32.exe` processes (both 64-bit and 32-bit SysWOW64) to execute the payload [E0044, E0045, E0104, E0105, E0146, E0147].\n\nAffected hosts and accounts:\n- Hostname: WORKSTATION5 [E0001]\n- Accounts: `wardog`, `NT AUTHORITY\\NETWORK SERVICE` [E0021, E0040, E0041]\n\nAttack steps:\n- Defense evasion via clearing event logs [E0001, E0002].\n- Execution of commands and scripts via PowerShell spawned from Explorer [E0004, E0005].\n- File creation of a control panel item (`calc.cpl`) in `C:\\ProgramData\\` [E0037].\n- Command and control activity via DNS queries to GitHub domains and HTTPS connections to external IP addresses [E0038, E0039, E0041, E0043].\n- Abuse of Control Panel items and Rundll32 to execute malicious payloads [E0044, E0104, E0146].\n\nMITRE ATT&CK techniques:\n- T1070.001: Clear Windows Event Logs is observed through security and system log clearing events [E0001, E0002].\n- T1059.001: PowerShell is used to execute commands and drop files [E0004, E0037].\n- T1218.002: Control Panel Item execution is used to launch the `.cpl` payload [E0044].\n- T1218.011: Rundll32 is leveraged to execute code via shell32.dll exports [E0104, E0146].\n- T1105: Ingress Tool Transfer is indicated by PowerShell querying GitHub for external content [E0038, E0039].\n\nIndicators:\n- Process names: `powershell.exe`, `control.exe`, `rundll32.exe`, `explorer.exe`, `svchost.exe`, `csrss.exe`, `lsass.exe` [E0003, E0005, E0008, E0045, E0047, E0091, E0105, E0147]\n- File paths: `C:\\ProgramData\\calc.cpl`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\control.exe`, `C:\\Windows\\System32\\rundll32.exe`, `C:\\Windows\\SysWOW64\\rundll32.exe` [E0005, E0037, E0045, E0105, E0147]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\.NETFramework`, `HKLM\\SOFTWARE\\Microsoft\\Tracing` [E0003, E0018, E0021]\n- IP addresses: `192.168.2.5`, `168.63.129.16`, `140.82.114.3`, `151.101.208.133` [E0040, E0041, E0043]\n- Hashes: MD5/SHA256 hashes for loaded DLLs and binaries such as `AD1C5309AA873F6A284EABE382812868E20C3D3D64197F3E6EF9D015EA060CAA`, `D6E21DA3BE0701162A36F8C9F94E616B1A0C5FD4CC1B52EFD81959CB257957C1`, `7D99C80A1249A1EC9AF0F3047C855778B06EA57E11943A271071985AFE09E6C2` [E0009, E0045, E0147]\n\nRecommended checks:\n- Inspect `C:\\ProgramData\\calc.cpl` for malicious functionality and review its creation source.\n- Investigate user `wardog` activity around the time of log clearing and PowerShell execution [E0001, E0004].\n- Review network traffic destined for external IP addresses `140.82.114.3` and `151.101.208.133` [E0041, E0043].",
+ "input_tokens": 35729,
+ "output_tokens": 1410,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

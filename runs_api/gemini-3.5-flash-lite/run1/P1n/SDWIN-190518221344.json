@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518221344",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-07-22 04:00:48 - 04:01:01:** Background system and Cortana/FeedbackHub registry activities occur across `WORKSTATION5` and `WORKSTATION6`.\n* **2020-07-22 04:01:03 - 04:01:06:** PowerShell executes suspicious script blocks (`Compare-Object`, `Get-Process`, `Resolve-Path`), referencing `launcher.dll`.\n* **2020-07-22 04:01:04:** `powershell.exe` opens and injects into `notepad.exe` (Process Access EventID 10/8), loads `launcher.dll` and CLR assemblies, and queries WMI (`Win32_OperatingSystem`).\n* **2020-07-22 04:01:06 - 04:01:08:** PowerShell script policy test files are created and cleaned up; PowerShell creates a named pipe (`\\PSHost...`).\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local`, `MORDORDC.mordor.local`\n* **Accounts:** `MORDOR\\pgustavo`, `WORKSTATION6$`\n\n**Attack steps:**\n1. **Execution:** PowerShell is leveraged to run commands, parse system information, and load a local DLL (`launcher.dll`).\n2. **Defense Evasion / Process Injection:** `powershell.exe` opens and injects code into a legitimate Windows binary (`notepad.exe`) to execute payload logic under a trusted process context.\n3. **Discovery:** The script queries WMI (`Win32_OperatingSystem`) and enumerates local system details.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell - Executed commands via `Microsoft-Windows-PowerShell/Operational` (EventID 4103).\n* **T1055:** Process Injection - PowerShell injected into and opened handles (`0x1f3fff`) to `notepad.exe` (Sysmon EventID 8/10).\n* **T1047:** Windows Management Instrumentation - Utilized WMI via `Get-WmiObject` for system discovery.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `notepad.exe`, `wmiprvse.exe`\n* **File Paths:** `C:\\windows\\system32\\launcher.dll`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*.ps1`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WSMAN`\n* **Hashes (`launcher.dll`):**\n  * MD5: `2C64882B63E15E9466D2E6C91B3C3CB1`\n  * SHA1: `93E7F6320E3A7305397C2DA3C9877D1FF732AA0F`\n  * SHA256: `D3E76A2735DA0A7B81F18378B272876BF07E38D852691D1984C79D4FD56D8414`\n\n**Recommended checks:**\n* Inspect `WORKSTATION5` for persistence mechanisms associated with `launcher.dll` or scheduled tasks created by user `pgustavo`.\n* Review full PowerShell script block logs (EventID 4104) around 04:01:03 to extract deobfuscated payloads.\n* Hunt across the environment for other instances of `launcher.dll` and process injections originating from PowerShell into non-standard parent/child processes.",
+ "input_tokens": 30524,
+ "output_tokens": 899,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

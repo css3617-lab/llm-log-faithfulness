@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806022635",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0036, E0037]\n\n**Timeline:**\n- On 2020-08-06 from 06:26:41 to 06:27:09, domain controller MORDORDC performed network logons, registry updates for group policy, SYSVOL share access, and local LDAP queries [E0001, E0004, E0007, E0009, E0011, E0027, E0031, E0032].\n- On 2020-08-06 at 06:26:50, `GruntHTTP.exe` executed on WORKSTATION5 and created/connected to named pipes [E0036, E0037].\n- On 2020-08-06 from 06:26:51 to 06:27:21, workstations and domain controllers engaged in network connections, process spawning, and task host activities [E0039, E0040, E0076, E0087].\n\n**Affected hosts and accounts:**\n- Hosts: MORDORDC.theshire.local, WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0002, E0036]\n- Accounts: WORKSTATION6$, MORDORDC$, pgustavo, sbeavers, LOCAL SERVICE, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\NETWORK SERVICE [E0001, E0011, E0031, E0034, E0039, E0053, E0061, E0169]\n\n**Attack steps:**\n- Execution of a known C2 beacon (`GruntHTTP.exe`) on a workstation [E0036, E0037].\n- Network reconnaissance and connection attempts from the compromised workstation to other internal IPs over port 135 [E0039, E0040].\n- Domain controller group policy modifications, SYSVOL share enumeration, and internal LDAP queries [E0004, E0007, E0027, E0031].\n- Scheduled task / task host execution on workstation [E0087].\n\n**MITRE ATT&CK techniques:**\n- T1071.001: `GruntHTTP.exe` communicates over HTTP/HTTPS as a command and control channel [E0036].\n- T1021.002: Accessing SYSVOL shares across the domain [E0027].\n- T1053.005: Task host execution indicating scheduled task activity [E0087].\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `RuntimeBroker.exe`, `svchost.exe`, `lsass.exe`, `dns.exe`, `dfsrs.exe`, `taskhostw.exe`, `TrustedInstaller.exe`, `TiWorker.exe` [E0002, E0004, E0009, E0031, E0036, E0038, E0071, E0087, E0115, E0146]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\System32\\RuntimeBroker.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\windows\\system32\\lsass.exe`, `C:\\Windows\\System32\\dns.exe`, `C:\\windows\\system32\\DFSRs.exe`, `C:\\Windows\\System32\\taskhostw.exe`, `C:\\Windows\\servicing\\TrustedInstaller.exe` [E0002, E0004, E0009, E0036, E0038, E0062, E0087, E0115]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC1C75`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy`, `HKU\\.DEFAULT\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Network\\Location Awareness`, `HKLM\\System\\CurrentControlSet\\Control\\hivelist\\\\REGISTRY\\MACHINE\\DRIVERS` [E0002, E0004, E0006, E0041]\n- IP addresses: `172.18.38.5`, `172.18.39.5`, `172.18.39.6`, `13.107.4.50`, `fe80::3816:b2ee:1b9b:324b` [E0011, E0027, E0032, E0038, E0039, E0040, E0076]\n- Hashes: SHA256 `BFD0137D9615A3C2B02FF8E1B5B33221A8F7DEEC573AC27CDCDAE68DEA72CD95` (FWPUCLNT.DLL), `0BEC3128B241FA533DC5A9D3F62AA41323D205DEFC30DCDE228C5ECC2D1E50A9` (taskhostw.exe), `336701CCB71B703003DD5EB01C69B7CF37AAE33AD19FFE7F9483A5C12D18F41A` (TrustedInstaller.exe), `C65EA7B7ABDB8A8358624E3CB620F44D66F0C04B1B2861FCE282F3D05F4E45E5` (TiWorker.exe) [E0072, E0087, E0115, E0146]\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately due to the presence of `GruntHTTP.exe` [E0036].\n- Investigate user `pgustavo` for compromised credentials or unauthorized tool usage [E0039, E0169].\n- Review network traffic originating from `172.18.39.5` to external and internal destinations [E0039].\n- Check domain controller logs for abnormal SYSVOL access or group policy tampering [E0027, E0028].",
+ "input_tokens": 32013,
+ "output_tokens": 1594,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

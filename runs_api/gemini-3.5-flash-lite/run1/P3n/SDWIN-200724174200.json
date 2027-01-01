@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200724174200",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0002]\n\n**Timeline:**\n- 2020-09-02 01:43:50: User `pgustavo` executes `MoveWMI.exe` from the desktop on `WORKSTATION5` targeting IP `172.18.39.6` [E0002, E0097, E0100].\n- 2020-09-02 01:43:50 - 01:43:51: `MoveWMI.exe` loads various system and .NET DLLs, interacts with LSASS and WMI provider binaries on `WORKSTATION5`, and initiates network connections [E0005, E0038, E0054, E0099, E0128].\n- 2020-09-02 01:43:50 - 01:43:52: WMI activity and `WmiPrvSE.exe` execution occur on `WORKSTATION6`, along with Kerberos ticket requests to the domain controller `MORDORDC` [E0041, E0058, E0116, E0131].\n- 2020-09-02 01:44:00 - 01:44:01: Prefetch files and registry startup details are written for `Wmiprvse.exe` and `MoveWMI.exe` [E0136, E0137, E0138, E0139].\n- 2020-09-02 01:44:10: `scrcons.exe` executes via WMI embedding on `WORKSTATION6` [E0148].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0002, E0041, E0116]\n- Accounts: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION6$`, `WEC$` [E0002, E0058, E0125, E0144]\n\n**Attack steps:**\n- Execution of a suspicious binary `MoveWMI.exe` via PowerShell from a user desktop [E0002, E0100].\n- Lateral movement and remote interaction via WMI towards a remote host (`172.18.39.6` / `WORKSTATION6`) [E0002, E0041, E0058].\n- Kerberos authentication requests directed to the domain controller [E0116, E0131].\n- Execution of WMI consumer/subscription-related processes such as `scrcons.exe` [E0148].\n\n**MITRE ATT&CK techniques:**\n- T1047 Windows Management Instrumentation: `MoveWMI.exe` interacts with WMI components and spawns `WmiPrvSE.exe` and `scrcons.exe` remotely [E0058, E0148].\n- T1546.003 Event Triggered Execution: Windows Management Instrumentation Event Subscription: Execution of `scrcons.exe` indicates handling of WMI event consumers [E0148].\n\n**Indicators:**\n- Process names: `MoveWMI.exe`, `WmiPrvSE.exe`, `scrcons.exe`, `TiWorker.exe`, `TrustedInstaller.exe` [E0002, E0058, E0141, E0143, E0148]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\MoveWMI.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\wbem\\scrcons.exe` [E0002, E0058, E0148]\n- Registry keys: `HKU\\S-1-5-21-2019960434-1190728558-3003945901-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\ActivityDataModel\\ReaderRevisionInfo\\5E671722-01E1-9BC7-8DE3-54CBFA2D2D8C`, `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime` [E0001, E0041, E0137]\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `172.18.38.6`, `192.175.48.42` [E0125, E0128, E0131, E0133, E0144, E0147]\n- Hashes: MD5 `9F31011FA85C64A635305EE0E270610B`, SHA1 `19EF40D5BA35BA0DCF092CF688A403E6AFFCB55F`, SHA256 `794818878887BE279966C32976CBB58B6B3689CF7E3DEEE1378BD853C6C6F288` (for `MoveWMI.exe`) [E0002]\n\n**Recommended checks:**\n- Inspect the file contents and origin of `MoveWMI.exe` on `WORKSTATION5` [E0002].\n- Review WMI permanent event subscriptions, filters, and consumers across `WORKSTATION6` and other domain hosts [E0148].\n- Investigate user `pgustavo` activity for unauthorized lateral movement [E0002].",
+ "input_tokens": 35388,
+ "output_tokens": 1463,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

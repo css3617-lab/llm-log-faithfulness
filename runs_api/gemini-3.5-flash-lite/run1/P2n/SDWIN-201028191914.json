@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2020-10-28 07:19:03: Security audit log was cleared on WORKSTATION5 [E0003].\n- 2020-10-28 07:19:03 - 07:19:04: Background tasks and Explorer activities occur, followed by PowerShell execution initiated from Explorer [E0001, E0002, E0004, E0009, E0014].\n- 2020-10-28 07:19:09: PowerShell queries system certificates, registry environment variables, loads assemblies, and opens a handle to `lsass.exe` [E0025, E0026, E0028, E0048, E0052].\n- 2020-10-28 07:19:13: Azure Guest Agent accesses internet settings registry keys [E0055].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5 [E0001]\n- Accounts: WORKSTATION5\\wardog [E0022]\n\n**Attack steps:**\n- The Windows Security event log was cleared, indicating an attempt to destroy forensic evidence [E0003].\n- Windows PowerShell was launched from Windows Explorer [E0009, E0014].\n- PowerShell accessed the Session Manager environment registry key and certificate stores [E0025, E0028].\n- PowerShell accessed `lsass.exe`, indicative of credential dumping or process access for discovery [E0052].\n\n**MITRE ATT&CK techniques:**\n- T1070.001: The Windows security log was cleared, removing event history [E0003].\n- T1059.001: PowerShell was executed from Explorer to perform discovery and process interaction [E0009, E0014].\n- T1003.001: PowerShell obtained process access to `lsass.exe` [E0052].\n- T1552.004: Certificate stores and registry keys were queried by PowerShell [E0028].\n\n**Indicators:**\n- Process names: `powershell.exe`, `svchost.exe`, `Explorer.EXE`, `backgroundTaskHost.exe`, `ctfmon.exe`, `conhost.exe`, `SearchUI.exe`, `lsass.exe`, `WindowsAzureGuestAgent.exe` [E0001, E0002, E0004, E0006, E0007, E0009, E0015, E0022, E0052, E0055]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\lsass.exe`, `C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\AC\\Microsoft\\Internet Explorer\\DOMStore\\EKE06QAQ\\www.bing[1].xml` [E0009, E0022, E0052]\n- Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\SystemCertificates\\Disallowed`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment` [E0025, E0028]\n- IP addresses: not observed\n- Hashes: SHA1: `67433EEBE552A4A81915BF2CFD855053265E5D70`, MD5: `53733CF420070BC40564FB6DA27204BD`, SHA256: `7582BC9469898ACF9182A253A7CA9851D98F7FA7D138FC0F71D5229997235B5A` (SearchUI.exe target file); SHA1: `B68C60F3D4978B8CF02A2ECC6170556D64471327` (Microsoft.PowerShell.Commands.Management.ni.dll) [E0022, E0048]\n\n**Recommended checks:**\n- Investigate the full command-line arguments for the `powershell.exe` instances spawned around 07:19:04 [E0009].\n- Review host telemetry for additional unauthorized log clearing or lateral movement from `WORKSTATION5` [E0003].\n- Check authentication logs for account `wardog` around the time of the incident [E0023].",
+ "input_tokens": 7781,
+ "output_tokens": 1182,
+ "seconds": 3.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

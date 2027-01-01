@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201017061100",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- On October 18, 2020, at 06:17:00, system services activity and provider start events were recorded on WORKSTATION5 [E0022, E0023].\n- At 06:17:02, `cmd.exe` was spawned by `Explorer.EXE` [E0024].\n- At 06:17:03, `WMIC.exe` executed a command leveraging an external XSL script URL, loaded numerous DLLs, queried DNS for `raw.githubusercontent.com`, and initiated an outbound HTTPS connection to `151.101.248.133` [E0026, E0081, E0126].\n- Concurrently, WMI provider execution (`WmiPrvSE.exe`) and process/object access interactions were observed [E0088, E0130].\n- At 06:17:06, `calc.exe` terminated [E0176].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5 [E0001]\n- Accounts: WORKSTATION5$, SYSTEM, wardog, NT AUTHORITY\\NETWORK SERVICE [E0001, E0003, E0088]\n\n**Attack steps:**\n- Execution of commands and payload processing via WMIC utilizing a remote XSL script [E0020, E0026].\n- Network reconnaissance or staging via DNS lookup to GitHub and outbound HTTPS communication to download or interact with external resources [E0081, E0126].\n- Process discovery and interaction across multiple system processes via WMI and command-line execution [E0130].\n\n**MITRE ATT&CK techniques:**\n- T1047: `wmiprvse.exe` and `WMIC.exe` were executed to manage WMI activity [E0016, E0026].\n- T1055.011: Not observed\n- T1057: WMIC interacted with processes and queried process lists [E0020, E0130].\n- T1059.005: Not observed\n- T1059.007: Not observed\n- T1220: `WMIC.exe` processed an external XSL script via command-line arguments [E0020, E0026].\n\n**Indicators:**\n- Process names: `RuntimeBroker.exe`, `svchost.exe`, `Calculator.exe`, `calc.exe`, `wmiprvse.exe`, `WMIC.exe`, `cmd.exe`, `Explorer.EXE`, `csrss.exe`, `conhost.exe`, `lsass.exe`, `vssvc.exe`, `LogonUI.exe`, `ctfmon.exe`, `sihost.exe`, `rdpclip.exe`, `SearchIndexer.exe`, `dashost.exe`, `spoolsv.exe`, `SearchProtocolHost.exe`, `WUDFHost.exe`, `powershell.exe`, `unsecapp.exe`, `smartscreen.exe`, `SecurityHealthHost.exe`, `ApplicationFrameHost.exe`, `InputApp.exe`, `SecurityHealthSystray.exe` [E0001, E0002, E0007, E0008, E0013, E0016, E0020, E0024, E0029, E0040, E0128, E0129, E0132, E0133, E0134, E0135, E0136, E0137, E0138, E0140, E0142, E0143, E0144, E0145, E0146, E0147, E0148, E0149]\n- File paths: `C:\\Windows\\System32\\RuntimeBroker.exe`, `C:\\windows\\system32\\svchost.exe`, `C:\\Windows\\System32\\calc.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe`, `C:\\windows\\system32\\cmd.exe`, `C:\\windows\\Explorer.EXE`, `C:\\Windows\\System32\\wbem\\WMIC.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe` [E0001, E0002, E0008, E0016, E0020, E0024, E0026, E0088]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKU\\...`, `HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\CA`, `HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL` [E0023, E0155, E0161, E0172]\n- IP addresses: `151.101.248.133`, `192.168.2.5` [E0081]\n- Hashes: SHA1/MD5/SHA256/IMPHASH values as logged for loaded modules and binaries such as `WMIC.exe` (`SHA256=96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72`) [E0026]\n\n**Recommended checks:**\n- Inspect web proxy and firewall logs for connections from WORKSTATION5 to `151.101.248.133` or `raw.githubusercontent.com`.\n- Review user activity for account `wardog` around the time of execution.\n- Check for persistence mechanisms established via WMI or scheduled tasks on WORKSTATION5.",
+ "input_tokens": 34678,
+ "output_tokens": 1409,
+ "seconds": 4.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

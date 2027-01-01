@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022015432",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n* **2016-10-22 01:54:20**: Audit log clearing is performed (`EventID=1102` and `EventID=10`).\n* **2016-10-22 01:54:21**: PowerShell is launched via Explorer by user `wardog`.\n* **2016-10-22 01:54:23**: PowerShell queries GitHub domains and downloads a malicious INF file (`T1218.003_uacbypass.inf`), followed by executing `cmstp.exe` with the `/s` flag for UAC bypass.\n* **2016-10-22 01:54:24**: CMSTP leverages COM/DllHost (`cmlua.dll`) to spawn a command prompt (`cmd.exe`) with elevated privileges.\n\n### Affected hosts and accounts:\n* **Host**: WORKSTATION5\n* **Accounts**: WORKSTATION5\\wardog, WORKSTATION5$\n\n### Attack steps:\n1. **Defense Evasion**: Clears security event logs and system event logs to hide malicious activity.\n2. **Execution**: Spawns PowerShell from Explorer to download staged payloads.\n3. **Command and Control / Ingress**: Connects to GitHub domains over HTTPS to retrieve an INF file for a UAC bypass technique.\n4. **Privilege Escalation**: Executes `cmstp.exe` using the downloaded INF payload, leveraging the CMSTP COM interfaces (`cmstplua.dll` / `cmlua.dll`) to bypass User Account Control (UAC).\n5. **Execution**: Spawns an elevated command shell (`cmd.exe`) via `DllHost.exe`.\n\n### MITRE ATT&CK techniques:\n* **T1070.001**: Indicator Removal on Host: Clear Windows Event Logs (Cleared security logs and system event logs).\n* **T1059.001**: Command and Scripting Interpreter: PowerShell (Executed PowerShell scripts for staging and downloading payloads).\n* **T1218.003**: Signed Binary Proxy Execution: CMSTP (Used `cmstp.exe` to execute an INF file and bypass UAC).\n* **T1548.002**: Abuse Elevation Control Mechanism: Bypass User Account Control (Leveraged CMSTP COM objects to elevate privileges).\n\n### Indicators:\n* **Process Names**: `powershell.exe`, `cmstp.exe`, `DllHost.exe`, `cmd.exe`, `MsMpEng.exe`\n* **File Paths**: `C:\\ProgramData\\T1218.003_uacbypass.inf`, `C:\\ProgramData\\Microsoft\\Network\\Connections\\Cm\\malcorp`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\cmstp.exe`\n* **Registry Keys**: `HKLM\\SOFTWARE\\Microsoft\\Tracing`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\cmmgr32.exe`\n* **IP Addresses**: `140.82.113.3`, `151.101.248.133` (GitHub infrastructure)\n* **Domains**: `github.com`, `raw.githubusercontent.com`\n* **Hashes**: CMSTP SHA256 `6391B1B331AF29C25DD8E187E08E733746E078108131E3FD44979E0DA1EA2CEB`, PowerShell-loaded DLL hashes present in logs.\n\n### Recommended checks:\n* Inspect endpoint for persistence mechanisms established immediately after the `cmd.exe` execution at `01:54:24`.\n* Review network traffic surrounding `WORKSTATION5` for additional outbound connections or data exfiltration attempts.\n* Verify integrity of Windows Event Forwarding (WEF) to ensure cleared local logs were safely captured remotely.\n* Hunt for similar `cmstp.exe` executions across other enterprise endpoints.",
+ "input_tokens": 34700,
+ "output_tokens": 936,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518210652",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign\n\n**Timeline:**\n- **2020-09-20 16:16:10 - 16:16:11:** Background processes (`RuntimeBroker.exe`) terminate and normal network parameter registry modifications occur on `WORKSTATION6`.\n- **2020-09-20 16:16:24 - 16:16:39:** Windows Error Reporting and Azure Guest Agent perform routine registry updates, followed by legitimate Microsoft Office Click-to-Run maintenance (`OfficeC2RClient.exe`) triggered by the Task Scheduler.\n- **2020-09-20 16:16:43:** Domain controller `MORDORDC` processes normal group policy objects via SYSVOL access.\n- **2020-09-20 16:16:47 - 16:16:57:** Office C2R client telemetry activity completes, and PowerShell execution logs on `WORKSTATION5` show normal administrative script activity (`Compare-Object`, `New-Object`).\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `sbeavers`, `WORKSTATION6$`, `MORDORDC$`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n- No attack steps identified; logs reflect routine operating system maintenance, Microsoft Office updates, PowerShell utility usage, and standard Active Directory Group Policy replication.\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell execution observed via script block and module logging for administrative tasks.\n- T1547.001: Group Policy file access (`SYSVOL`) observed during normal domain controller operations.\n\n**Indicators:**\n- Process Names: `RuntimeBroker.exe`, `svchost.exe`, `WindowsAzureGuestAgent.exe`, `OfficeC2RClient.exe`, `lsass.exe`, `csrss.exe`\n- File Paths: `C:\\Program Files\\Common Files\\Microsoft Shared\\ClickToRun\\OfficeC2RClient.exe`, `C:\\Windows\\System32\\config\\systemprofile\\AppData\\Local\\Microsoft\\Office\\OTele\\officec2rclient.exe.db-wal`\n- Registry Keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason`\n- IP Addresses: `172.18.38.5`, `fe80::9582:39e0:356b:ef4e`\n- Hashes: SHA256 `010B0651370BE1E96B9616CC1B24396242B35B8FA67FDB8DBFC4A4B79A4CED28` (`OfficeC2RClient.exe`)\n\n**Recommended checks:**\n- Verify the SHA256 hash of `OfficeC2RClient.exe` against known Microsoft Office binaries to confirm integrity.\n- Review PowerShell script block logs on `WORKSTATION5` to ensure executed scripts align with internal administrative tooling.",
+ "input_tokens": 30908,
+ "output_tokens": 741,
+ "seconds": 2.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

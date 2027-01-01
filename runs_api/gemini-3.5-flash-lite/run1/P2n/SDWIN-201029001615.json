@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201029001615",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-29 12:16:07: The security event log was cleared on WORKSTATION5 [E0001].\n* 2020-10-29 12:16:08: PowerShell interacted with Explorer and wrote UserAssist registry keys [E0002, E0003, E0004].\n* 2020-10-29 12:16:09: PowerShell spawned `netsh.exe` to create inbound firewall rules permitting TCP and UDP traffic for Python [E0007, E0008, E0076, E0077].\n* 2020-10-29 12:16:10: `svchost.exe` recorded the firewall rule changes in the registry [E0073, E0075, E0078, E0079], and PowerShell executed Python to start an HTTP server on port 8000 [E0080, E0081].\n* 2020-10-29 12:16:12 - 12:16:24: Python performed DNS queries, and various system processes interacted via open process handles, followed by prefetch and event log data file creation [E0129, E0130 through E0158].\n\n**Affected hosts and accounts:**\n* Host: WORKSTATION5 [E0001]\n* Account: WORKSTATION5\\wardog [E0008]\n\n**Attack steps:**\n* Clearing audit logs to cover tracks [E0001].\n* Modifying the Windows Firewall configuration using `netsh.exe` to allow inbound connections for a Python interpreter [E0007, E0076].\n* Executing a Python HTTP server module from the user's local application data directory [E0080].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: The Windows security log was cleared [E0001].\n* T1562.004: `netsh.exe` was used to add inbound firewall rules permitting traffic for Python [E0007, E0076].\n* T1204.002: A script or command launched Python from a user profile directory [E0080].\n\n**Indicators:**\n* Process names: `powershell.exe`, `netsh.exe`, `python.exe`, `svchost.exe`, `Explorer.EXE`, `conhost.exe` [E0002, E0008, E0073, E0080, E0081]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\netsh.exe`, `C:\\users\\wardog\\appdata\\local\\programs\\python\\python39\\python.exe`, `C:\\Windows\\Prefetch\\PYTHON.EXE-F52F66E0.pf` [E0002, E0008, E0073, E0157]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\...`, `HKLM\\System\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules\\{A6A35CAD-6E59-4C6C-ABAA-4F169DCF531B}` [E0003, E0073]\n* IP addresses: not observed\n* Hashes: \n  * `netsh.exe`: SHA1=`E7A3B17F625283E3064D91A988D0B1694BA3E9B8`, MD5=`79CBBF946E797103BED792740AEBFEC1`, SHA256=`90F0822D26680C8FFD703A080C876F87695580747A3704C169E39E1A8802EA38`, IMPHASH=`90B4317BE51850B8EF9F14EB56FB7DDC` [E0008]\n  * `python.exe`: SHA1=`10C1898FEDB6D554571E429639F6EB6BD8DD37AD`, MD5=`ED482CBD4E382965DA964538424381EE`, SHA256=`9042DAA88B2D3879A51BFABC2D90D4A56DA05EBF184B6492A22A46FDC1C936A4`, IMPHASH=`F0EA749F47650B36D9712C2C487F984B` [E0081]\n\n**Recommended checks:**\n* Inspect network connections originating from or destined for WORKSTATION5 to identify external clients connecting to the Python HTTP server on port 8000 [E0080].\n* Review broader system logs around 2020-10-29 12:16:07 to determine how the security event log was cleared and investigate potential prior compromise [E0001].\n* Audit other endpoints for similar unauthorized firewall modifications and unintended Python-based services [E0007, E0080].",
+ "input_tokens": 34721,
+ "output_tokens": 1397,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

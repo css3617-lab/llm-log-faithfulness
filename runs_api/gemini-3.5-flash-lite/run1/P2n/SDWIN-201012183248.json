@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201012183248",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0008, E0105]\n\n**Timeline:**\n- 2020-10-12 22:32:48 to 22:34:37: Routine host activity, service configuration updates, and domain controller replication, DNS, and group policy events occur across WORKSTATION5, WORKSTATION6, and MORDORDC [E0001 through E0104].\n- 2020-10-12 22:34:38: `GruntHTTP.exe` drops `SimpleInjection.dll` and spawns `cmd.exe` to execute `wuauclt.exe` loading the injected DLL [E0105, E0109, E0159].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0006, E0007]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `pgustavo`, `MORDORDC$` [E0007, E0019, E0079, E0105]\n\n**Attack steps:**\n- A binary file creates a DLL payload on the local disk of a workstation [E0008].\n- The process launches a command shell to execute a signed binary (`wuauclt.exe`) alongside the dropped DLL via COM server handling [E0105, E0109, E0159].\n\n**MITRE ATT&CK techniques:**\n- T1218.004: `wuauclt.exe` is abused to execute malicious code via the `/UpdateDeploymentProvider` parameter [E0105].\n- T1036.003: A signed system binary (`wuauclt.exe`) is leveraged for proxy execution [E0105].\n\n**Indicators:**\n- Process names: `GruntHTTP.exe`, `cmd.exe`, `wuauclt.exe`, `conhost.exe`, `sihost.exe`, `Explorer.EXE`, `svchost.exe`, `dns.exe`, `DFSRs.exe` [E0001, E0003, E0007, E0008, E0009, E0109, E0116, E0159]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\SimpleInjection.dll`, `C:\\Windows\\System32\\wuauclt.exe`, `C:\\Windows\\System32\\cmd.exe` [E0008, E0105, E0109, E0159]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\S-1-5-21-4107722679-1012484280-3777968168-1104\\\\Device\\HarddiskVolume2\\Windows\\System32\\cmd.exe` [E0004, E0005, E0108]\n- IP addresses: `172.18.38.5`, `172.18.39.6`, `172.18.39.5`, `40.90.4.205`, `20.44.239.154`, `fe80:0:0:0:74bc:2942:9832:aa63`, `0:0:0:0:0:0:0:1` [E0007, E0018, E0021, E0024, E0055, E0069]\n- Hashes: SHA1 `8DCA9749CD48D286950E7A9FA1088C937CBCCAD4`, MD5 `D7AB69FAD18D4A643D84A271DFC0DBDF`, SHA256 `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` (for `cmd.exe`) [E0109]; SHA1 `2F40F94E713BC7D5759B15A15A2877014E27C05C`, MD5 `66A49AF6FA9EBC17ACF17313D0DE25E1`, SHA256 `A039511A553F9DA172468D4A0EB4552212A88AB9F0D0EE18CFEE7DDF2E2A9A2C` (for `wuauclt.exe`) [E0159]\n\n**Recommended checks:**\n- Inspect network traffic originating from `WORKSTATION5.theshire.local` for connections related to `GruntHTTP.exe` [E0008].\n- Review endpoint telemetry for additional executions of `SimpleInjection.dll` across the domain [E0008].",
+ "input_tokens": 31227,
+ "output_tokens": 1319,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

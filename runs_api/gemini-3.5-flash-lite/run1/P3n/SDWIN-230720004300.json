@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2023-07-19 05:32:49: System log records event log clearing (Event ID 104) on DC01 [E0001]. PowerShell logs command invocation for `Get-Date` and `Collection-Start.ps1` [E0002, E0003, E0004].\n- 2023-07-19 05:32:58: Explorer creates the file `launcher.exe` on the Administrator desktop [E0020].\n- 2023-07-19 05:33:01: SmartScreen and `launcher.exe` execute, followed by AMSI-bypassing PowerShell execution (`powershell -noP -sta -w 1 -enc ...`) spawning `conhost.exe` [E0022, E0074, E0076, E0085, E0094, E0098, E0105]. Background service host processes are also initiated [E0082, E0097].\n- 2023-07-19 05:33:02: PowerShell and `svchost.exe` load auxiliary DLLs and query identity/certificate registry keys [E0120 through E0149].\n\n**Affected hosts and accounts:**\n- Hostname: `DC01.pandalab.com` [E0001]\n- Accounts: `PANDALAB\\Administrator`, `DC01$`, `NT AUTHORITY\\SYSTEM` [E0005, E0021, E0082]\n\n**Attack steps:**\n- Clearing of event logs on the domain controller [E0001].\n- Execution of PowerShell scripts (`Collection-Start.ps1`) [E0003].\n- Dropping and execution of a binary named `launcher.exe` from the Administrator desktop [E0020, E0076].\n- Execution of an encoded PowerShell command designed to bypass AMSI and security controls [E0085].\n- Spawning of `conhost.exe` by PowerShell and interaction with system certificates and identity registry keys via `svchost.exe` [E0098, E0105, E0133, E0138].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell commands and scripts were executed with encoded payloads [E0085].\n- T1204.002: A malicious file (`launcher.exe`) was executed from the user desktop [E0076].\n- T1685 (Rule-suggested/Event-backed mapping): Event log clearing was performed on the system channel [E0001].\n\n**Indicators:**\n- Process names: `launcher.exe`, `powershell.exe`, `conhost.exe`, `smartscreen.exe`, `svchost.exe` [E0022, E0076, E0082, E0094, E0105]\n- File paths: `C:\\Users\\Administrator\\Desktop\\launcher.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\system32\\conhost.exe` [E0020, E0094, E0105]\n- Registry keys: `HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched\\Microsoft.Windows.Explorer`, `HKLM\\SYSTEM\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `HKLM\\SOFTWARE\\Microsoft\\IdentityCRL\\LoginUrl` [E0005, E0093, E0138]\n- IP addresses: not observed\n- Hashes: \n  - `launcher.exe`: MD5=`4491E56ABD4171BA0A3DA55740FAE28D`, SHA1=`CF089C6C2C954ECEB622150E83167D15C05E1A93`, SHA256=`5F87065D21D607C0464287824156447BD0E475485824F40856E3EEE777D07E2F`, IMPHASH=`B4C6FFF030479AA3B12625BE67BF4914` [E0076]\n  - `smartscreen.exe`: MD5=`49C7B3D13254AA2333251AF90B3F5274`, SHA1=`83137B3E94FD512E3AE68013E853B234BAECC702`, SHA256=`019507275D0317C6093114C69FE0EE8BF5FA4D78141653C9BADB7FD2A7FCF8AA`, IMPHASH=`C73E8667A142C144D48D3ADDAE496529` [E0022]\n  - `powershell.exe`: MD5=`2E0CCB27064856E3D55017FA2D33A7B9`, SHA1=`5B1A36A8B206FE9DAECE7E2CD702CDD4E10BB895`, SHA256=`1C84C8632C5269F24876ED9F49FA810B49F77E1E92E8918FC164C34B020F9A94`, IMPHASH=`BF7A6E7A62C3F5B2E8E069438AC1DD3D` [E0094]\n\n**Recommended checks:**\n- Inspect the full decoded content of the encoded PowerShell command executed by `Administrator` [E0085].\n- Review the contents of `Collection-Start.ps1` for data collection or exfiltration activities [E0003].\n- Examine backup and log integrity following the System event log clearing event [E0001].",
+ "input_tokens": 34468,
+ "output_tokens": 1572,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

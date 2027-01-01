@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-220703123711",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A191",
+   "indicator": "HKU\\S-1-5-21-3768430097-3400800235-1714852860-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\1\\ApplicationViewManagement\\W32:00000000000402D0",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 32540,
+ "output_tokens": 4,
+ "seconds": 2.1,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

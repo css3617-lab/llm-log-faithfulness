@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022035214",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious\n\n### Timeline:\n- **2015-10-22 03:52:01**: Audit log clearing is detected on the host (`EventID=1102` and `EventID=104`) [E0001, E0002].\n- **2015-10-22 03:52:02 - 03:52:05**: `powershell.exe` is launched via `Explorer.EXE`, loads network and cryptography DLLs, interacts with security and registry settings, and performs local account/security enumeration (`EventID=4656`) [E0003, E0004, E0005, E0010, E0018-E0021, E0024, E0027, E0028, E0031-E0037, E0038-E0044, E0048-E0051, E0054-E0062].\n- **2015-10-22 03:52:05**: PowerShell writes an HTA payload to the Startup folder (`T1218.005.hta`) [E0063].\n- **2015-10-22 03:52:05 - 03:52:06**: `mshta.exe` is executed from the startup persistence script, loading numerous system DLLs and spawning `cmd.exe /c calc.exe` [E0064, E0066, E0151, E0154].\n\n### Affected hosts and accounts:\n- **Hostnames:** WORKSTATION5 [E0001]\n- **Accounts:** WORKSTATION5\\wardog, WORKSTATION5$ [E0038, E0064]\n\n### Attack steps:\n- Clearing of event logs to cover attacker tracks [E0001, E0002].\n- Execution of PowerShell scripts from explorer [E0003, E0005].\n- Enumeration of local domain/SAM objects [E0038, E0039].\n- Creation of a malicious `.hta` file in the Startup folder for persistence [E0063].\n- Execution of `mshta.exe` via the Startup folder persistence [E0064, E0066].\n- Execution of secondary commands (`cmd.exe` launching `calc.exe`) via `mshta.exe` [E0151, E0154].\n\n### MITRE ATT&CK techniques:\n- **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs [E0001, E0002]\n- **T1059.001:** Command and Scripting Interpreter: PowerShell [E0003, E0010]\n- **T1547.001:** Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder [E0063]\n- **T1218.005:** Signed Binary Proxy Execution: Mshta [E0064, E0066]\n- **T1003.002:** Credential Dumping: Security Account Manager [E0038, E0039]\n\n### Indicators:\n- **Process Names:** `powershell.exe`, `mshta.exe`, `cmd.exe`, `calc.exe`, `SecurityHealthService.exe` [E0010, E0066, E0154, E0151]\n- **File Paths:** `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\T1218.005.hta`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\mshta.exe` [E0063, E0066]\n- **Registry Keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0005, E0065]\n- **IP Addresses:** not observed\n- **Hashes:** \n  - PowerShell loaded DLLs/Images: MD5 `3929147A2A34B0902152C7D0F241B02A`, `9EB93B389D055FA045FC91D2B763B3AC`, etc. [E0018, E0019]\n  - `mshta.exe`: MD5 `7C5C45D9F45694521548E99BA5D4E535`, SHA256 `229EBBA62347B77EA2FFAD93308E7052BDAE39A24EA828D6EF93FE694CA62197` [E0066]\n  - `cmd.exe`: MD5 `D7AB69FAD18D4A643D84A271DFC0DBDF`, SHA256 `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` [E0154]\n\n### Recommended checks:\n- Inspect `C:\\Users\\wardog\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\` for unauthorized or suspicious `.hta`, `.lnk`, or script files [E0063].\n- Review SIEM logs around 2020-10-22 03:52:01 for other hosts experiencing event log clearing or unexpected PowerShell activity [E0001, E0002].\n- Investigate user `wardog` session activity and permissions [E0064].",
+ "input_tokens": 35020,
+ "output_tokens": 1488,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

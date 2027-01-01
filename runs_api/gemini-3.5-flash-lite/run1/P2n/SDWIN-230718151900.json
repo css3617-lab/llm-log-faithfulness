@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2023-07-19 09:02:17: PowerShell commands and script execution begin on the domain controller [E0002, E0003, E0004].\n* 2023-07-19 09:02:24: An interactive command prompt (`cmd.exe`) and `conhost.exe` are spawned by Explorer [E0038, E0046].\n* 2023-07-19 09:02:47: A temporary directory is prepared for Active Directory database materialization [E0109].\n* 2023-07-19 09:03:37: `ntdsutil.exe` is executed to create a full install from media (IFM) database dump into `C:\\Windows\\Temp\\ntds_T1003` [E0112, E0113, E0154].\n\n**Affected hosts and accounts:**\n* Hosts: `DC01.pandalab.com` [E0001]\n* Accounts: `PANDALAB\\Administrator`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\LOCAL SERVICE`, `DC01$` [E0005, E0007, E0009, E0025, E0106, E0108]\n\n**Attack steps:**\n* Execution and discovery activities initiated via PowerShell and command shell [E0002, E0003, E0038].\n* Spawning of `cmd.exe` from `explorer.exe` [E0038].\n* Creation of a staging directory at `C:\\Windows\\Temp\\ntds_T1003` [E0109].\n* Execution of `ntdsutil` to perform an IFM database creation (`ntdsutil \"ac i ntds\" \"ifm\" \"create full C:\\Windows\\Temp\\ntds_T1003\" q q`), accessing LSASS and dumping registry/NTDS data to disk [E0112, E0147, E0150, E0154].\n\n**MITRE ATT&CK techniques:**\n* T1003.003: `ntdsutil` was executed via command line to dump Active Directory database credentials and registry files [E0112, E0154].\n* T1059.001: PowerShell commands and scripts were invoked on the host [E0002, E0003].\n* T1059.003: Windows Command Shell (`cmd.exe`) was used to execute commands [E0038, E0112].\n\n**Indicators:**\n* Process names: `PowerShell_ISE.exe`, `cmd.exe`, `conhost.exe`, `ntdsutil.exe`, `svchost.exe`, `Explorer.EXE`, `SearchApp.exe`, `RuntimeBroker.exe`, `WmiPrvSE.exe` [E0005, E0007, E0011, E0012, E0030, E0038, E0046, E0113, E0105]\n* File paths: `C:\\Windows\\Temp\\ntds_T1003`, `C:\\Windows\\Temp\\ntds_T1003\\registry`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\ntdsutil.exe` [E0109, E0113, E0154]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate`, `HKU\\S-1-5-21-...`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0005, E0007, E0037]\n* IP addresses: `fe80::3b31:a8fa:5adc:7b9e` [E0025]\n* Hashes: SHA1/MD5/SHA256 hashes provided for loaded DLLs and binaries such as `AB3B164709E4BA214D9AB3A699BB29547DD0E59D99E3480A5D557EB69A7D150D` (ExecModelClient.dll), `EB71EA69DD19F728AB9240565E8C7EFB59821E19E3788E289301E1E74940C208` (cmd.exe), `90CB5DB5455977BF19DBDA8DFC37AC0848E155E50EE14A5E4C2D6AB88149BE58` (ntdsutil.exe) [E0012, E0038, E0113]\n\n**Recommended checks:**\n* Inspect `C:\\Windows\\Temp\\` and other staging directories for exfiltration archives or remaining database files.\n* Review authentication logs and account activity for signs of lateral movement or unauthorized privilege use following the NTDS dump.\n* Check network egress traffic for large data transfers originating from `DC01.pandalab.com`.\n* Audit Active Directory permissions and monitor for newly created privileged accounts.\n\n**Rules:** not observed",
+ "input_tokens": 34236,
+ "output_tokens": 1296,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

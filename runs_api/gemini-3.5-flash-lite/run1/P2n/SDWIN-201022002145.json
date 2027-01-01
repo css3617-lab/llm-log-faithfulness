@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious** [E0001, E0002, E0038, E0044]\n\n**Timeline:**\n* 2020-10-22 12:21:33: Security audit logs and event logs were cleared on WORKSTATION5 [E0001, E0002].\n* 2020-10-22 12:21:35 - 12:21:38: PowerShell execution and network connectivity to GitHub domains/IPs occurred [E0006, E0039, E0040, E0041, E0123].\n* 2020-10-22 12:21:37: A compiled HTML help file was written to disk (`C:\\ProgramData\\T1218.001.chm`) by PowerShell [E0038].\n* 2020-10-22 12:21:38: HTML Help executable (`hh.exe`) launched the compiled help file, subsequently spawning `cmd.exe` and `conhost.exe` to execute `calc.exe` [E0042, E0044, E0150, E0152, E0160].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Account: WORKSTATION5\\wardog [E0019]\n\n**Attack steps:**\n* Security event logs and the system log were cleared to impede investigation [E0001, E0002].\n* PowerShell was launched from Explorer [E0006] and performed DNS queries and outbound HTTPS connections to GitHub [E0039, E0040, E0041, E0123].\n* PowerShell dropped a malicious compiled HTML file (`T1218.001.chm`) into `C:\\ProgramData\\` [E0038].\n* The HTML Help application (`hh.exe`) executed the payload contained in the `.chm` file [E0042, E0044].\n* HTML Help executed a command prompt (`cmd.exe`) which launched `calc.exe` and spawned `conhost.exe` [E0150, E0152, E0160].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs: Event logs and system logs were cleared on the host [E0001, E0002].\n* T1218.001: Signed Binary Proxy Execution: Compiled HTML File: PowerShell dropped and executed a `.chm` file via `hh.exe` [E0038, E0044].\n* T1059.001: Command and Scripting Interpreter: PowerShell: PowerShell was executed and initiated network connections [E0006, E0041].\n\n**Indicators:**\n* Process names: `powershell.exe`, `hh.exe`, `cmd.exe`, `conhost.exe`, `calc.exe`, `Explorer.EXE`, `svchost.exe`, `lsass.exe`, `RuntimeBroker.exe` [E0003, E0006, E0009, E0044, E0152, E0160]\n* File paths: `C:\\ProgramData\\T1218.001.chm`, `C:\\Windows\\hh.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\conhost.exe` [E0038, E0044, E0152, E0160]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\SOFTWARE\\Microsoft\\Tracing`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\` [E0004, E0017, E0043]\n* IP addresses: `192.168.2.5`, `140.82.112.4`, `151.101.248.133` [E0041, E0123]\n* Hashes: SHA256 hashes provided for loaded DLLs and binaries such as `2505CBAB7459C0ECD8EDDCD3E2C09827B08D718BAF197AB24BB4E69B3948A27F`, `85518D00317A597DC83EE3FB78743538B9444664273BD592DF16603D2C3E4C28`, `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` [E0010, E0044, E0152]\n\n**Recommended checks:**\n* Inspect the contents of `C:\\ProgramData\\T1218.001.chm` and any other files dropped around the same timestamp [E0038].\n* Review PowerShell script block logs and transcript logs for the execution context of user `wardog` [E0041].\n* Investigate potential unauthorized access or credential dumping tools associated with the suspicious child process spawn from `hh.exe` [E0044].\n* Verify network traffic logs for external connections made to GitHub IP addresses from `WORKSTATION5` [E0041, E0123].",
+ "input_tokens": 35748,
+ "output_tokens": 1421,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

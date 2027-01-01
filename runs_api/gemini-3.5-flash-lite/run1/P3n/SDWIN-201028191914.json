@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201028191914",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-28 07:19:03: System processes perform cross-process access, audit logs are cleared, and registry/prefetch activity occurs [E0001, E0002, E0003, E0004, E0005].\n* 2020-10-28 07:19:04: Explorer interacts with PowerShell, creating processes, console hosts, and UserAssist registry entries [E0006, E0007, E0008, E0009, E0010, E0011, E0012, E0013, E0014, E0015, E0016, E0017, E0018, E0019, E0020, E0021].\n* 2020-10-28 07:19:06 - 07:19:09: Cortana deletes a temporary browser DOM file, security auditing events occur, and PowerShell queries certificate stores, loads .NET assemblies, and accesses LSASS memory [E0022, E0023, E0024, E0025, E0026, E0027, E0028, E0029, E0030, E0031, E0032, E0033, E0034, E0035, E0036, E0037, E0038, E0039, E0040, E0041, E0042, E0043, E0044, E0045, E0046, E0047, E0048, E0049, E0050, E0051, E0052, E0053, E0054].\n* 2020-10-28 07:19:13: Azure Guest Agent accesses internet settings registry keys [E0055].\n\n**Affected hosts and accounts:**\n* Hosts: WORKSTATION5 [E0001]\n* Accounts: wardog [E0022]\n\n**Attack steps:**\n* An audit log clearing event is executed on the host [E0003].\n* Windows Explorer spawns PowerShell processes [E0009].\n* PowerShell queries various certificate trust and policy registry hives [E0027\u2013E0047].\n* PowerShell opens a handle to the Local Security Authority Subsystem Service (LSASS) process, indicating credential dumping activity [E0052].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs: Observed via Security event log clearing [E0003].\n* T1059.001: Command and Scripting Interpreter: PowerShell: Observed via execution of PowerShell from Explorer [E0009].\n* T1003.001: OS Credential Dumping: LSASS Memory: Observed via PowerShell opening a handle to lsass.exe [E0052].\n\n**Indicators:**\n* Process names: `backgroundTaskHost.exe`, `svchost.exe`, `Explorer.EXE`, `ctfmon.exe`, `powershell.exe`, `conhost.exe`, `SearchUI.exe`, `WindowsAzureGuestAgent.exe`, `lsass.exe` [E0001, E0002, E0004, E0006, E0007, E0009, E0015, E0022, E0052, E0055]\n* File paths: `C:\\Windows\\Prefetch\\BACKGROUNDTASKHOST.EXE-A4F5A8B5.pf`, `C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\AC\\Microsoft\\Internet Explorer\\DOMStore\\EKE06QAQ\\www.bing[1].xml` [E0004, E0022]\n* Registry keys: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Session Manager\\Environment`, `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed` [E0005, E0025, E0036]\n* IP addresses: not observed\n* Hashes: SHA1: `67433EEBE552A4A81915BF2CFD855053265E5D70`, MD5: `53733CF420070BC40564FB6DA27204BD`, SHA256: `7582BC9469898ACF9182A253A7CA9851D98F7FA7D138FC0F71D5229997235B5A` (for `www.bing[1].xml`) [E0022]\n\n**Recommended checks:**\n* Investigate the parent-child process lineage originating from Windows Explorer to determine how PowerShell was invoked [E0009].\n* Inspect the full command line and script block logging for the PowerShell execution associated with the LSASS handle access [E0052].\n* Review authentication logs and account activity for user `wardog` following potential credential access [E0052].\n* Check for subsequent lateral movement or persistence mechanisms established from `WORKSTATION5` [E0001].",
+ "input_tokens": 7811,
+ "output_tokens": 1388,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

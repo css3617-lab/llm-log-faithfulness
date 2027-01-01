@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200722001847",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **04:18:47 \u2013 04:18:49:** PowerShell commands execute on `WORKSTATION5`, utilizing `System.Net.WebClient` and `Start-Sleep` to initiate web requests.\n* **04:18:51:** Suspicious remote access (`WEC$`) and domain enumeration activity occur against the domain controller (`MORDORDC`), including access to SAM and LSARPC pipes and domain groups.\n* **04:18:53 \u2013 04:19:01:** `WORKSTATION5` initiates outbound HTTP traffic to an external IP (`10.10.10.5`). \n* **04:19:05:** PowerShell on `WORKSTATION5` uses AES decryption routines (`AesCryptoServiceProvider`), writes encoded payloads into the registry under `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug`, and sets a persistence mechanism in `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\` named \"Updater\".\n\n**Affected hosts and accounts:**\n* **Hosts:** `MORDORDC.mordor.local`, `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local`\n* **Accounts:** `MORDOR\\pgustavo`, `WEC$`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Discovery / Enumeration:** An account/service queries Active Directory objects, SAM domains, and groups via IPC$ shares and RPC pipes from `172.18.38.6` to `MORDORDC`.\n2. **Command and Control / Web Request:** `WORKSTATION5` executes PowerShell scripts using `Net.WebClient` to communicate with an external IP address over HTTP.\n3. **Defense Evasion / Obfuscation:** Payloads are handled using AES encryption (`AesCryptoServiceProvider`) via PowerShell.\n4. **Persistence:** The attacker establishes persistence by writing an encoded payload to a registry key (`HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug`) and creating a Run key (`Updater`) to launch it silently using `powershell.exe -Win Hidden -enc`.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell is used extensively for executing command invocations, web requests, and setting persistence.\n* **T1071.001:** Outbound HTTP connections to `10.10.10.5` suggest command and control web traffic.\n* **T1547.001:** A registry Run key (`Updater`) is created to ensure execution upon system startup.\n* **T1003.001 / T1018:** Access to SAM and LSARPC shares indicates internal reconnaissance and credential dumping preparations.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `dns.exe`, `svchost.exe`, `lsass.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug`, `HKU\\S-1-5-21-...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`\n* **IP addresses:** `172.18.38.5`, `172.18.38.6`, `172.18.39.5`, `172.18.39.6`, `10.10.10.5`\n* **Hashes (DLLs):** SHA1 `4C7308C2A323D850C3E5DCB88A32A1C7DF9CBE4F` (`wmidcom.dll`), SHA1 `C50FDD4A17CA9451C66413BA04ED2CC79883AD16` (`dpapi.dll`), SHA1 `F81D76B9C3499F8712FA6398554C10D389103930` (`perfctrs.dll`), SHA1 `3A839A656D9DCEDFCDFDF58AC4D923E387E671B9` (`perfos.dll`)\n\n**Recommended checks:**\n* Inspect the decoded payload contents stored in `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Debug` on `WORKSTATION5`.\n* Review network traffic and firewall logs for connections to `10.10.10.5`.\n* Audit user account `pgustavo` and the `WEC$` computer account for unauthorized activity or token manipulation.\n* Check other endpoints for similar registry run-key modifications (`Updater`).",
+ "input_tokens": 11609,
+ "output_tokens": 1116,
+ "seconds": 5.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

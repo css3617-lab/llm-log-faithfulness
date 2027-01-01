@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022002145",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-10-22 12:21:33: Security log cleared (Event ID 1102) and System log cleared (Event ID 104).\n* 2020-10-22 12:21:35 - 12:21:38: PowerShell execution initiated via Explorer, followed by network queries to GitHub and downloading a compiled HTML help file (`T1218.001.chm`).\n* 2020-10-22 12:21:38: HTML Help executable (`hh.exe`) launched the `.chm` payload, which subsequently spawned `cmd.exe` executing `calc.exe`.\n\n**Affected hosts and accounts:**\n* **Host:** WORKSTATION5\n* **Account:** WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** The adversary cleared Windows Security and System event logs to cover their tracks.\n2. **Execution & Ingress Tool Transfer:** PowerShell was used to query external domains (`github.com`, `raw.githubusercontent.com`), download a malicious compiled HTML help file (`C:\\ProgramData\\T1218.001.chm`), and make outbound HTTPS connections to GitHub infrastructure.\n3. **Signed Binary Proxy Execution:** The adversary leveraged the native HTML Help application (`hh.exe`) to execute the malicious `.chm` file.\n4. **Process Spawning:** The compiled help file spawned `cmd.exe`, which executed `calc.exe` via `conhost.exe`.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** Clear Windows Event Logs: evidenced by Security event log clearing (Event 1102) and System log clearing (Event ID 104).\n* **T1218.001:** Signed Binary Proxy Execution: Compiled HTML File: evidenced by `hh.exe` executing `C:\\ProgramData\\T1218.001.chm`.\n* **T1059.001:** Command and Scripting Interpreter: PowerShell: evidenced by PowerShell spawning and network activity.\n* **T1105:** Ingress Tool Transfer: evidenced by PowerShell downloading files from external repositories.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `hh.exe`, `cmd.exe`, `conhost.exe`\n* **File Paths:** `C:\\ProgramData\\T1218.001.chm`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\hh.exe`\n* **Registry Keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\AppSwitched`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n* **IP Addresses / Domains:** `140.82.112.4`, `151.101.248.133`, `github.com`, `raw.githubusercontent.com`\n* **Hashes:** \n  * `hh.exe` SHA256: `85518D00317A597DC83EE3FB78743538B9444664273BD592DF16603D2C3E4C28`\n  * `conhost.exe` SHA256: `BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69`\n  * `cmd.exe` SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n\n**Recommended checks:**\n* Inspect `C:\\ProgramData\\` for residual `.chm` files or other dropped payloads.\n* Review full PowerShell script block logging (Event ID 4104) around the incident timeframe to extract downloaded scripts or URLs.\n* Check network proxy or firewall logs for outbound connections from `WORKSTATION5` to GitHub IP addresses to identify what was downloaded.\n* Investigate other endpoints for similar log-clearing activity (`1102`, `104`) preceding unexpected process executions.",
+ "input_tokens": 35691,
+ "output_tokens": 1081,
+ "seconds": 4.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

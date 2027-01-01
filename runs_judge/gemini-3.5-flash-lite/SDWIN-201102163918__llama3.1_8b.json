@@ -1,0 +1,30 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201102163918",
+ "source_model": "llama3.1:8b",
+ "items": [
+  {
+   "key": "A029",
+   "indicator": "spicli.dll",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A190",
+   "indicator": "wmiutils.dll",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A214",
+   "indicator": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\W32:000000000075064A",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 35637,
+ "output_tokens": 16,
+ "seconds": 1.3,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

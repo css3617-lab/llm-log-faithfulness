@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious [E0157]\n\n**Timeline:** \n2020-09-21 22:58:31 to 2020-09-21 22:59:29 [E0001, E0167]\n\n**Affected hosts and accounts:** \nHosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local, MORDORDC.theshire.local [E0001, E0007, E0144]. Accounts: pgustavo, THESHIRE\\pgustavo, WORKSTATION5$, MORDORDC$, NT AUTHORITY\\NETWORK SERVICE, NT AUTHORITY\\SYSTEM [E0020, E0058, E0104, E0144, E0154].\n\n**Attack steps:**\n- PowerShell executed encoded and script block commands on WORKSTATION5 [E0009, E0016, E0017].\n- The user executed `whoami.exe /user` via PowerShell for user discovery [E0020].\n- WMI was utilized to query system processor information [E0110] and spawn `wmiprvse.exe` [E0058].\n- Network connections were established from WORKSTATION5 to the domain controller MORDORDC over ports 135, 49674, and 88 [E0152, E0153, E0154].\n- Mimikatz execution and output were generated within the PowerShell session [E0157].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell execution and command invocation were observed [E0009, E0016].\n- T1033: System Owner/User Discovery via whoami.exe execution [E0020].\n- T1003: Credential dumping indicated by Mimikatz output [E0157].\n- T1047: Windows Management Instrumentation usage via WmiPrvSE.exe [E0058, E0110].\n\n**Indicators:**\n- Process names: `powershell.exe`, `whoami.exe`, `WmiPrvSE.exe`, `lsass.exe` [E0020, E0058, E0138]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\whoami.exe`, `C:\\windows\\system32\\wbem\\wmiprvse.exe` [E0020, E0058]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\TiRunning`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections` [E0003, E0008]\n- IP addresses: `172.18.39.5`, `172.18.38.5`, `fe80::9582:39e0:356b:ef4e`, `::ffff:172.18.39.5` [E0144, E0152, E0153, E0167]\n- Hashes: SHA1 `8F1F9E265911956C7F8F3861C34DEF9B8FA63813` (`whoami.exe`), SHA256 `D0D7BC27720907E4344D76529D6161F2D667D71AF6871282553FE67C013A57CF` (`Microsoft.Management.Infrastructure.Native.ni.dll`) [E0017, E0020]\n\n**Recommended checks:**\n- Inspect memory and running processes on WORKSTATION5 for credential theft activity [E0157].\n- Investigate network traffic between IP addresses `172.18.39.5` and `172.18.38.5` [E0152].",
+ "input_tokens": 32761,
+ "output_tokens": 3601,
+ "seconds": 8.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2609,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019033054",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-19 07:30:42: User `wardog` launches `cmd.exe` from `Explorer.EXE` on `WORKSTATION5`.\n* 2020-10-19 07:30:46: `PsExec.exe` is executed from `C:\\Users\\wardog\\Downloads\\PSTools\\` to dump LSA secrets.\n* 2020-10-19 07:30:46: `PSEXESVC.exe` service is installed and started as `NT AUTHORITY\\SYSTEM`.\n* 2020-10-19 07:30:46: `reg.exe` runs via `PsExec` to save `HKLM\\security\\policy\\secrets` to a temporary file (`C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets`).\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5\n* **Accounts:** wardog, WORKSTATION5$, NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n1. **Execution via Living off the Land:** The user initiated command-line activity and executed `PsExec` from a downloads directory.\n2. **Service Creation:** `PsExec` created and started the `PSEXESVC` Windows service to elevate privileges to `NT AUTHORITY\\SYSTEM`.\n3. **Credential Dumping:** The attacker used the built-in `reg.exe` utility via `PsExec` to export the registry hive containing LSA secrets (`HKLM\\security\\policy\\secrets`) to a local temporary file for offline credential theft.\n\n**MITRE ATT&CK techniques:**\n* **T1569.002:** `PsExec` was used to execute commands remotely or locally via service creation (`PSEXESVC`).\n* **T1003.002:** The registry hive `HKLM\\security\\policy\\secrets` was exported using `reg save` to dump LSA secrets.\n* **T1078:** Valid accounts (`wardog`) were used to execute administrative tools and perform credential access.\n\n**Indicators:**\n* **Process names:** `PsExec.exe`, `PSEXESVC.exe`, `reg.exe`, `conhost.exe`, `cmd.exe`\n* **File paths:** `C:\\Users\\wardog\\Downloads\\PSTools\\PsExec.exe`, `C:\\Windows\\PSEXESVC.exe`, `C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets`\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\PSEXESVC`, `HKLM\\security\\policy\\secrets`\n* **IP addresses:** `fe80::90e:17af:263c:5209` (IPv6 link-local)\n* **Hashes:** \n  * PsExec.exe (SHA256): `3337E3875B05E0BFBA69AB926532E3F179E8CFBF162EBB60CE58A0281437A7EF`\n  * PSEXESVC.exe (SHA256): `141B2190F51397DBD0DFDE0E3904B264C91B6F81FEBC823FF0C33DA980B69944`\n  * reg.exe (SHA256): `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354`\n\n**Recommended checks:**\n* Inspect `C:\\Users\\wardog\\AppData\\Local\\Temp\\secrets` for exfiltration or further analysis tools.\n* Check for lateral movement originating from or targeting `WORKSTATION5` around 2020-10-19.\n* Audit user `wardog` permissions and activity for broader compromise.\n* Review authentication logs for Pass-the-Hash or Kerberoasting activity following the LSA secret dump.",
+ "input_tokens": 35629,
+ "output_tokens": 962,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220803205800",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2022-08-03 04:01:35 - 04:02:34: RuntimeBroker performs file operations and PowerShell executes time-filtering log queries [E0001, E0002, E0003, E0004, E0020, E0021, E0022, E0023].\n- 2022-08-03 04:43:15 - 04:43:34: `payload.exe` executes from Downloads, creates temporary script policy files and a PowerShell host named pipe, then executes base64-encoded PowerShell to create the `MiniNt` registry key [E0062, E0063, E0064, E0065, E0066, E0068, E0069, E0071, E0072].\n- 2022-08-03 04:56:42 - 04:57:03: `payload.exe` runs again, creates temporary files, and PowerShell executes a script to create a `MiniNt` registry key under `ControlSet001` [E0109, E0110, E0111, E0112, E0113, E0118, E0119, E0121, E0122].\n- 2022-08-03 07:22:43: `reg.exe` adds `HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\MiniNt via command-line [E0151].\n- 2022-08-03 07:30:05: System time change and taskhostw execution occur [E0159, E0160, E0163].\n\n**Affected hosts and accounts:**\n- Hostname: Pedro01 [E0001]\n- Accounts: PEDRO01\\IT01-Pedro, PEDRO01\\pedro, NT AUTHORITY\\SYSTEM, NT AUTHORITY\\LOCAL SERVICE, NT AUTHORITY\\NETWORK SERVICE [E0001, E0005, E0010, E0024, E0062]\n\n**Attack steps:**\n- Execution of an unauthorized binary (`payload.exe`) from the user downloads directory [E0062].\n- Creation of .NET/PowerShell runspace named pipes by the payload [E0066, E0113].\n- Execution of obfuscated (base64-encoded) PowerShell commands to modify the Windows Registry [E0068, E0118].\n- Modification of the Windows Registry to create `MiniNt` keys, commonly associated with defense evasion or simulating a Windows Preinstallation Environment (WinPE) [E0069, E0119, E0151].\n- Execution of `reg.exe` via command prompt to add registry entries [E0151].\n\n**MITRE ATT&CK techniques:**\n- T1059.001: PowerShell commands and scripts were executed via encoded strings and script blocks [E0068, E0118].\n- T1112: The Windows Registry was modified to create the `MiniNt` keys [E0069, E0119, E0151].\n- T1204.002: A malicious file (`payload.exe`) was executed from the Downloads directory by a user [E0062].\n\n**Indicators:**\n- Process names: `payload.exe`, `reg.exe`, `cmd.exe`, `RuntimeBroker.exe`, `taskhostw.exe` [E0001, E0062, E0151, E0163]\n- File paths: `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`, `C:\\Users\\pedro\\AppData\\Local\\Temp\\__PSScriptPolicyTest_*` [E0062, E0063]\n- Registry keys: `HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt`, `HKLM\\SYSTEM\\ControlSet001\\Control\\MiniNt` [E0069, E0119, E0151]\n- IP addresses: not observed\n- Hashes: \n  - MD5: `D17FE0A3F47BE24A6453E9EF58C94641` (payload temp files), `05CF3CE225B05B669E3118092F4C8EAB` (`reg.exe`) [E0064, E0151]\n  - SHA256: `96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7` (payload temp files), `B211C25BF0B10A82B47E9D8DA12155AAD95CFF14CEBDA7C4ACB35A94B433DDFB` (`reg.exe`) [E0064, E0151]\n\n**Recommended checks:**\n- Isolate host Pedro01 for forensic analysis.\n- Inspect the file `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe` for further analysis and sandbox execution.\n- Review PowerShell script block logs (Event ID 4104) for additional decoded commands executed by `pedro`.\n- Investigate other endpoints for the presence of `payload.exe` and unauthorized `MiniNt` registry modifications.",
+ "input_tokens": 29681,
+ "output_tokens": 1359,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

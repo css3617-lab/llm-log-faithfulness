@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2018-09-21 21:58:17:** A scheduled task registry key modification (`SecurityDescriptor`) is created by `svchost.exe`.\n* **2018-09-21 21:58:18:** PowerShell executes, sets a registry value (`HKLM:\\Software\\Microsoft\\Network\\debug`) with a base64-encoded payload, and spawns `schtasks.exe` to create a persistence mechanism (`MordorElevated`) configured to run hidden via PowerShell upon logon with SYSTEM privileges.\n* **2018-09-21 21:58:42\u201344:** Background system activity occurs, including Windows Defender update processes (`MpCmdRun.exe`) and software protection service (`sppsvc.exe`) initialization.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n**Attack steps:**\n1. **Defense Evasion / Persistence Prep:** An attacker utilizes PowerShell to store a base64-encoded payload within an arbitrary registry location (`HKLM:\\Software\\Microsoft\\Network\\debug`).\n2. **Persistence:** The attacker uses `schtasks.exe` via PowerShell to create a scheduled task named `MordorElevated` set to trigger at logon (`/SC ONLOGON`) running as `SYSTEM` (`/RU system`).\n3. **Execution:** The scheduled task payload executes PowerShell with hidden window flags (`-W hidden`), retrieves the base64 string from the registry, decodes it, and executes it via `IEX` (Invoke-Expression).\n\n**MITRE ATT&CK techniques:**\n* **T1053.005:** Scheduled Task \u2014 Created a scheduled task (`MordorElevated`) to establish persistence.\n* **T1140:** Deobfuscate/Decode Files or Information \u2014 Decoded a base64-encoded PowerShell payload stored in the registry at execution time.\n* **T1027:** Obfuscated Files or Information \u2014 Utilized base64 encoding and registry storage to hide the malicious command line payload.\n* **T1548.002:** Abuse Elevation Control Mechanism \u2014 Configured the scheduled task to execute with elevated `SYSTEM privileges`.\n\n**Indicators:**\n* **Process Names:** `powershell.exe`, `schtasks.exe`, `MpCmdRun.exe`, `sppsvc.exe`\n* **File Paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\schtasks.exe`, `C:\\Windows\\System32\\Tasks\\MordorElevated`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Network\\debug`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{B0B74E52-DBE7-4DCB-8D67-48005276051C}`\n* **Hashes:** \n  * `schtasks.exe` SHA256: `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4`\n  * `MpCmdRun.exe` SHA256: `F3A89B19AF1A084C6E827848BDC020C048B9ABCFB0F052DA50EACC37F6FDA1A6`\n\n**Recommended checks:**\n* Inspect the contents of the registry key `HKLM:\\Software\\Microsoft\\Network\\debug` to fully decode and analyze the secondary payload.\n* Audit all scheduled tasks on `WORKSTATION5` for unauthorized entries, specifically checking tasks created with `SYSTEM` privileges.\n* Review PowerShell script block logging (Event ID 4104) around the incident timestamp for user `THESHIRE\\pgustavo` to identify broader malicious execution history.\n* Check for lateral movement or similar registry/scheduled task anomalies on other endpoints in the `.theshire.local` domain.",
+ "input_tokens": 33375,
+ "output_tokens": 990,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

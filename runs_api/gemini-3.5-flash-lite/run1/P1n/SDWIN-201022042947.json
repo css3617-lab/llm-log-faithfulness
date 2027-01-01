@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201022042947",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious (Simulated / Adversary Emulation Activity)\n\n### Timeline\n* **2020-10-22 08:29:51**: Diagnostic logging updates occur on the domain controller (`MORDORDC.theshire.local`).\n* **2020-10-22 08:29:53**: User `pgustavo` executes `PurpleSharp.exe` from `C:\\Users\\pgustavo\\Downloads\\` on `WORKSTATION5.theshire.local`, specifying adversary emulation modules for brute-forcing, kerberoasting, network enumeration, and remote service session abuse. Concurrently, WMI provider activity and registry updates occur on the domain controller.\n\n### Affected Hosts and Accounts\n* **Hosts:** `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`\n\n### Attack Steps\n1. **Execution:** The user `pgustavo` executes the `PurpleSharp.exe` automated adversary emulation tool from the Downloads directory via command prompt.\n2. **Adversary Simulation / Technique Triggering:** `PurpleSharp.exe` launches with command-line arguments targeting multiple post-compromise techniques (`T1110.003`, `T1558.003`, `T1135`, `T1021.006`), interacting with system DLLs and .NET runtime components.\n3. **Enumeration & Lateral Movement Prep:** Internal service activity and WMI (`WmiPrvSE.exe`) queries execute on the domain controller in response to simulation activities.\n\n### MITRE ATT&CK Techniques\n* **T1059.001:** Command and Scripting Interpreter: PowerShell (Implicitly loaded via .NET and automation tool execution).\n* **T1218:** System Binary Proxy Execution (Execution of testing frameworks or utilities).\n* **T1047:** Windows Management Instrumentation (`WmiPrvSE.exe` activity observed on `MORDORDC`).\n\n### Indicators\n* **Process Names:** `PurpleSharp.exe`, `cmd.exe`, `svchost.exe`, `WmiPrvSE.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Downloads\\PurpleSharp.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\HeartBeats\\`\n* **Hashes:** \n  * `PurpleSharp.exe` SHA256: `A58C5A337E855070A95AE012A2FE14ECC724C239F54AE597D822F373C57E5228`\n  * `PurpleSharp.exe` MD5: `1DDCFC208163EDFA63347D54B67AC30C`\n* **IP Addresses:** None explicitly logged in this event window.\n\n### Recommended Checks\n* Confirm whether an authorized Red Team or security testing engagement was scheduled for `WORKSTATION5` by user `pgustavo`.\n* Review network traffic originating from `WORKSTATION5` for anomalous SMB, Kerberos, or LDAP activity matching the requested PurpleSharp modules.\n* Inspect endpoint security alerts for associated credential dumping or brute-force telemetry.",
+ "input_tokens": 31196,
+ "output_tokens": 773,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

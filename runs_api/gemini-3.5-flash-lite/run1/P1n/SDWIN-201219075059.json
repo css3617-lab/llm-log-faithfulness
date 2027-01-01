@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201219075059",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Benign\n\n**Timeline:**\n* **07:50:07:** Normal system housekeeping and telemetry activity observed across hosts. `svchost.exe` logs baseline data on `WORKSTATION6` and initializes PowerShell and `conhost.exe` interaction on `WORKSTATION5`.\n* **07:50:10:** User `pgustavo` initializes an interactive PowerShell profile session on `WORKSTATION5`. Simultaneously, `WORKSTATION6` executes standard Windows Update Orchestrator tasks via `usocoreworker.exe`.\n* **07:50:12 - 07:50:13:** Explorer updates shell jump lists and cloud store telemetry for PowerShell. The Windows Elevation utility (`consent.exe`) is spawned legitimately by `svchost.exe` (`Appinfo` service) on `WORKSTATION5` to process certificate store and system checks.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `WORKSTATION6$`\n\n**Attack steps:**\n* No attack steps observed. The telemetry reflects standard administrative background tasks, user interactive session creation for PowerShell, and internal Windows Update Orchestrator / UAC (`consent.exe`) execution.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001 (Command and Scripting Interpreter: PowerShell):** Local user `pgustavo` opened an interactive PowerShell session on `WORKSTATION5`.\n* **T1548.002 (Abuse Elevation Control Mechanism: Bypass User Account Control):** Standard execution of `consent.exe` by the Application Information service for legitimate system tasks (though often watched, here it aligns with normal OS behavior).\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `usocoreworker.exe`, `consent.exe`, `svchost.exe`, `Explorer.EXE`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\usocoreworker.exe`, `C:\\Windows\\System32\\consent.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\PowerShell\\StartupProfileData-Interactive`\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Orchestrator\\...`\n* **IP addresses:** None\n* **Hashes:** (Example PowerShell hash) SHA256=`F850ADCB0C90A0A7FD42A6E9363C53C4DD3782A4405CE5DE4290E7773016F5A7`\n\n**Recommended checks:**\n* Verify if user `pgustavo` running PowerShell interactively at 07:50 aligns with expected user activity or scheduled login hours.\n* Review full process trees for `usocoreworker.exe` and `consent.exe` to ensure parent-child relationships match standard Windows OS binaries and paths.",
+ "input_tokens": 34065,
+ "output_tokens": 739,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

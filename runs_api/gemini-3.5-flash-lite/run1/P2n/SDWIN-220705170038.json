@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: benign\nThe events show standard system and application activity, including Microsoft Edge normal browser initialization, Windows Update/COM object tasks (`dllhost.exe`), registry updates for app activity and Volatile Notifications by legitimate system services, and local DNS/network queries to Microsoft domains. No malicious behavior or indicators of compromise were observed.\n\n### Timeline:\n- **2022-07-05 02:00:36 - 02:00:38:** System services (`svchost.exe`, `RuntimeBroker.exe`) and `Explorer.EXE` update registry keys related to application activity, shell extensions, and Volatile Notifications [E0001 through E0013, E0021 through E0032]. Microsoft Edge initializes processes, loads system DLLs, creates named pipes, and performs file operations [E0014 through E0020, E0033 through E0038].\n- **2022-07-05 02:00:39 - 02:00:41:** `DllHost.exe` is spawned via DCOM launch by `svchost.exe`, loading standard application packages and COM libraries (such as Skype context DLLs) [E0039 through E0041, E0082, E0114 through E0151]. Microsoft Edge queries certificate stores and performs DNS queries for Microsoft infrastructure (`ntp.msn.com`, `api.edgeoffer.microsoft.com`), alongside local cache/database file writes [E0042 through E0078, E0085 through E0110].\n- **2022-07-05 02:01:09:** A standard Windows system event (Event ID 44) is logged [E0152].\n\n### Affected hosts and accounts:\n- **Hosts:** DESKTOP-CQF82L6 [E0001]\n- **Accounts:** NT AUTHORITY\\SYSTEM, DESKTOP-CQF82L6\\pedro [E0001, E0012]\n\n### Attack steps:\n- not observed\n\n### MITRE ATT&CK techniques:\n- T1073 (Not applicable / benign software component loading) - not observed as malicious activity; standard DLL loading by legitimate applications [E0014].\n\n### Indicators:\n- **Process names:** svchost.exe, Explorer.EXE, msedge.exe, RuntimeBroker.exe, dllhost.exe, sihost.exe [E0001, E0012, E0014, E0032, E0039, E0081]\n- **File paths:** C:\\Windows\\system32\\svchost.exe, C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe, C:\\Windows\\explorer.exe, C:\\Windows\\SysWOW64\\dllhost.exe, C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\ [E0001, E0014, E0036, E0039, E0085]\n- **Registry keys:** HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager\\, HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\VolatileNotifications\\, HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\ [E0001, E0011, E0032]\n- **IP addresses:** not observed\n- **Hashes:** \n  - SHA256: 494B7E2E452A875C11DE6AE4EA9B7760B1AFE23E160638313E1CCEFBDFADDDC8 (edputil.dll) [E0014]\n  - SHA256: 0F8BD0FBC1D6BE6647EACC4DD43CE31946D2030E7483B958D5082297885ACB55 (msedge.exe) [E0017]\n  - SHA256: 1EF0D9B4F2DD6CDECF12D1D93A03ED8620AF880A72AAF04170210CA141BE4E8A (FWPUCLNT.DLL) [E0020]\n  - SHA256: 3ED69CAAB035258E008EFBCF40DB305891B40BA02CA2737E20DEFA7C2D4AFAF7 (dllhost.exe) [E0039]\n\n### Recommended checks:\n- Review baseline execution paths for `msedge.exe` and `dllhost.exe` to confirm normal user browsing and COM activation.\n- Verify scheduled tasks or user login triggers if abnormal persistence is suspected, though current logs reflect normal startup activity.",
+ "input_tokens": 32942,
+ "output_tokens": 1221,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign\n\n**Timeline:**\n- 2020-08-06 07:56:22 - 07:56:24: WORKSTATION5 performs normal diagnostic/telemetry activities (DiagTrack, Azure Network Watcher updates) and communicates with internal DC (`MORDORDC`) and Microsoft IPs.\n- 2020-08-06 07:56:29 - 07:56:32: WORKSTATION6 authenticates to `MORDORDC` via SMB/IPC$ and performs routine DiagTrack telemetry updates.\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local` (172.18.39.5), `WORKSTATION6.theshire.local` (172.18.39.6), `MORDORDC.theshire.local` (172.18.38.5)\n- Accounts: `NT AUTHORITY\\SYSTEM`, `WORKSTATION5$`, `WORKSTATION6$`\n\n**Attack steps:**\n- No attack steps observed. The logs show routine operating system telemetry generation (`DiagTrack`), registry modifications for diagnostic settings, and standard domain computer authentication over SMB.\n\n**MITRE ATT&CK techniques:**\n- T1082: System Information Discovery (Registry keys queried by DiagTrack for system and hardware specs)\n- T1016: System Network Configuration Discovery (Local network/TCP/IP parameter checks via registry and DNS)\n\n**Indicators:**\n- Process names: `svchost.exe`, `NetworkWatcherAgent.exe`, `dns.exe`, `lsass.exe`\n- File paths: `C:\\Packages\\Plugins\\Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows\\1.4.1587.1\\NetworkWatcherAgent\\NetworkWatcherAgent.exe`, `C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json`, `C:\\Windows\\Prefetch\\RUNTIMEBROKER.EXE-5EFAD463.pf`\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\`, `HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`\n- IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `52.114.158.91`, `52.167.249.196`\n- Hashes: \n  - `utcutil.dll`: MD5 `9D9EEBCD25847591B574D5717B67D7E9`, SHA256 `B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6`\n  - `dcntel.dll`: MD5 `738FE3A1BABE65CCCEB9D16AEF78C94C`, SHA256 `7917823F4975970F826582F104C1116CBB1C3499B716429422EE0B917A66CE3E`\n  - `OnDemandConnRouteHelper.dll`: MD5 `9D1E318E09783AFBBF2F51D6E9950662`, SHA256 `48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8`\n\n**Recommended checks:**\n- Verify that outbound HTTPS connections to Microsoft telemetry endpoints (`52.114.158.91`, `52.167.249.196`) align with baseline organizational software update and telemetry policies.",
+ "input_tokens": 24118,
+ "output_tokens": 973,
+ "seconds": 3.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

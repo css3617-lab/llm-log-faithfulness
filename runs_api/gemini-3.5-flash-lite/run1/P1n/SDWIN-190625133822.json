@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190625133822",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-09-22 08:28:23 - 08:28:26:** PowerShell activity initiates on `WORKSTATION5`, utilizing obfuscated routines, `System.Net.WebClient`, and random URI generation indicative of C2 beaconing preparation.\n- **2020-09-22 08:28:40 - 08:28:42:** PowerShell instantiates AES encryption routines (`AesCryptoServiceProvider`) and executes `reg.exe save HKLM\\sam sam` to dump the Security Account Manager (SAM) registry hive.\n- **2020-09-22 08:28:55:** Domain Controller (`MORDORDC`) records local system logons.\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `THESHIRE\\pgustavo`, `MORDORDC$`\n\n**Attack steps:**\n1. **Command and Scripting Interpretation:** An encoded/obfuscated PowerShell script executes on `WORKSTATION5`, setting up network web clients and randomized payloads.\n2. **Credential Access:** The PowerShell process invokes `reg.exe` to save a copy of the Windows SAM hive (`HKLM\\sam` to `sam`), enabling offline credential theft.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001:** PowerShell is used to execute obfuscated commands and initiate utility operations.\n- **T1003.002:** Credential Dumping: Security Account Manager via `reg.exe save HKLM\\sam`.\n\n**Indicators:**\n- **Process names:** `powershell.exe`, `reg.exe`\n- **File paths:** `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\reg.exe`, `C:\\Windows\\System32\\sam`\n- **Registry keys:** `HKLM\\sam`, `HKU\\S-1-5-21-4228717743-...`\n- **Hashes:** SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` (`reg.exe`)\n\n**Recommended checks:**\n- Isolate `WORKSTATION5.theshire.local` immediately to prevent lateral movement.\n- Inspect the full PowerShell script block logs (Event ID 4104) for `pgustavo` to extract C2 indicators or dropped files.\n- Force a password reset for user `pgustavo` and check for any concurrent unauthorized authentications across the domain.",
+ "input_tokens": 9879,
+ "output_tokens": 663,
+ "seconds": 2.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

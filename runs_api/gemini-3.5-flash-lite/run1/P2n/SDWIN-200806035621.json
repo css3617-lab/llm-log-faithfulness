@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806035621",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: benign [E0001 - E0185]\n\n### Timeline:\n* 2020-08-06 07:56:22: WORKSTATION5 performs routine Azure Network Watcher agent registry queries, establishes outbound HTTPS connections to Microsoft IPs, connects to the domain controller over SMB, and updates diagnostic telemetry settings via `svchost.exe` [E0001, E0002, E0003, E0004, E0006, E0008, E0011, E0012, E0016].\n* 2020-08-06 07:56:24: WORKSTATION5 continues telemetry-related HTTPS communication [E0048], while MORDORDC logs DNS and network traffic [E0049, E0050].\n* 2020-08-06 07:56:29 - 07:56:32: WORKSTATION6 generates prefetch data, logs local IPC$ pipe access, updates DiagTrack registry keys, authenticates to the domain controller via network logon, and communicates with external telemetry endpoints [E0051 - E0185].\n\n### Affected hosts and accounts:\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0004, E0005]\n* Accounts: `NT AUTHORITY\\SYSTEM`, `WORKSTATION6$` [E0002, E00104]\n\n### Attack steps:\n* Not observed (activity reflects normal operating system diagnostics, telemetry, and domain interactions) [E0001 - E0185].\n\n### MITRE ATT&CK techniques:\n* Not observed [E0001 - E0185]\n\n### Indicators:\n* Process names: `NetworkWatcherAgent.exe`, `svchost.exe`, `dns.exe`, `lsass.exe` [E0001, E0002, E0049, E0053]\n* File paths: `C:\\Packages\\Plugins\\Microsoft.Azure.NetworkWatcher.NetworkWatcherAgentWindows\\1.4.1587.1\\NetworkWatcherAgent\\NetworkWatcherAgent.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat`, `C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\TELEMETRY.ASM-WINDOWSSQ.json.new`, `C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json.new`, `C:\\Windows\\Prefetch\\RUNTIMEBROKER.EXE-5EFAD463.pf` [E0001, E0005, E0007, E0032, E0051]\n* Registry keys: `HKU\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\...`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Wosc\\Client\\Persistent`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0001, E0006, E0008, E0053]\n* IP addresses: `172.18.39.5`, `172.18.39.6`, `172.18.38.5`, `52.114.158.91`, `52.167.249.196`, `13.107.252.10` [E0002, E0003, E0004, E0048, E0049, E0050, E0104]\n* Hashes: SHA1=`C3D8C0EF09655C3FD46B79250C56C73C521359CB`, MD5=`9D9EEBCD25847591B574D5717B67D7E9`, SHA256=`B64B27D95EB74424D33BE13258083658328F94F31566855499936981ADCE43B6` (for `utcutil.dll`); SHA1=`E7D5D7D62BC8990BC97625FFA6ABF2800839BBD0`, MD5=`738FE3A1BABE65CCCEB9D16AEF78C94C`, SHA256=`7917823F4975970F826582F104C1116CBB1C3499B716429422EE0B917A66CE3E` (for `dcntel.dll`); SHA1=`CB0FED80A33581425BBEA334D9185F63C5EE315F`, MD5=`9D1E318E09783AFBBF2F51D6E9950662`, SHA256=`48C0E264A522173740EBD7627900BE7E6FEDAEE2264F67A00E78D4A6D76865D8` (for `OnDemandConnRouteHelper.dll`) [E0011, E0012, E0016]\n\n### Recommended checks:\n* Verify that outbound connections to Microsoft IP addresses correspond to expected telemetry and Azure agent functions [E0002, E0048].\n* Confirm normal Domain Controller authentication logs for machine accounts `WORKSTATION6$` [E0104].",
+ "input_tokens": 24175,
+ "output_tokens": 1433,
+ "seconds": 3.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

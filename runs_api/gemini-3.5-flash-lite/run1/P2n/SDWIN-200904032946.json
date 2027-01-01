@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200904032946",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0022, E0030]\n\n**Timeline:**\n* 2020-09-04 07:29:47 to 07:30:01: Background runtime broker and service state updates occur across hosts [E0001, E0002, E0003, E0004, E0005, E0006].\n* 2020-09-04 07:30:12: PowerShell starts executing various commands including object comparisons and byte array creation on WORKSTATION5 [E0007, E0008, E0009, E0010, E0011].\n* 2020-09-04 07:30:13: PowerShell loads native image assemblies and sets registry persistence values under HKCU and HKU registry hives, configuring `ms-settings` execution to launch PowerShell with encoded payloads [E0012, E0013, E0014, E0015, E0016, E0017, E0018, E0021, E0022, E0029, E0030].\n* 2020-09-04 07:30:13 to 07:30:15: `fodhelper.exe` is invoked by PowerShell, triggering UAC bypass behavior, process injection/access interactions via `svchost.exe` and `consent.exe`, and certificate store enumeration [E0032, E0033, E0072, E0088, E0121].\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0002, E0005]\n* Accounts: `pgustavo`, `WORKSTATION5$` [E0072, E0078]\n\n**Attack steps:**\n* Execution of suspicious PowerShell commands and loading of .NET assemblies on `WORKSTATION5` [E0007, E0012].\n* Persistence and UAC bypass preparation by creating and modifying registry keys under `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command` to execute encoded PowerShell commands [E0017, E0022, E0030].\n* Storing encoded payloads in registry values via PowerShell [E0018].\n* Launching `fodhelper.exe` to proxy execution and bypass User Account Control (UAC) [E0032, E0072, E0121].\n* Process access and interaction involving `svchost.exe`, `consent.exe`, and system DLLs during the UAC bypass and credential/certificate enumeration steps [E0033, E0040, E0088].\n\n**MITRE ATT&CK techniques:**\n* T1548.002: Abuse Elevation Control Mechanism: Bypass User Account Control - Justified by the creation of `ms-settings` registry keys and execution of `fodhelper.exe` [E0022, E0032].\n* T1059.001: Command and Scripting Interpreter: PowerShell - Justified by the execution of PowerShell commands and scripts [E0007, E0012].\n* T1112: Modify Registry - Justified by writing command values and update strings into the Windows registry [E0018, E0022, E0030].\n\n**Indicators:**\n* Process names: `powershell.exe`, `fodhelper.exe`, `consent.exe`, `svchost.exe`, `RuntimeBroker.exe` [E0001, E0002, E0012, E0032, E0039]\n* File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\fodhelper.exe`, `C:\\windows\\system32\\consent.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive0.dat` [E0002, E0012, E0032, E0039]\n* Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKCU:Software\\Microsoft\\Windows\\Update`, `HKCU:\\Software\\Classes\\ms-settings\\Shell\\Open\\command` [E0001, E0004, E0015, E0017]\n* IP addresses: not observed\n* Hashes: SHA1: CB0E1F0F8B8282AC007148BBF246473471745298, MD5: 9AFDCDF6B899FAF6C00A1A0658B220E7, SHA256: 7D36CC66737C3C592169B13BF4B2BD7E754CD6B41A6EAF3EAA3B91F7D972F138 (Microsoft.Management.Infrastructure.Native.ni.dll) [E0012]\n\n**Recommended checks:**\n* Inspect memory and command-line arguments for running PowerShell instances on `WORKSTATION5`.\n* Review registry modifications under `HKCU\\Software\\Classes\\ms-settings\\` across enterprise workstations.\n* Audit user account control (UAC) configuration settings and monitor for anomalous executions of native binaries like `fodhelper.exe`.\n\n**Rules:** not observed",
+ "input_tokens": 33561,
+ "output_tokens": 1376,
+ "seconds": 3.9,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

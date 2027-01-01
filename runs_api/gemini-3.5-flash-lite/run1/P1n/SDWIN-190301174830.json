@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190301174830",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-09-21 22:58:51 - 22:58:58: Obfuscated PowerShell commands execution begins on WORKSTATION5.\n* 2020-09-21 22:58:59: Reconnaissance commands (`whoami.exe`) executed via PowerShell.\n* 2020-09-21 22:59:00 - 22:59:01: WMI enumeration (`Get-WmiObject`) performed via PowerShell.\n* 2020-09-21 22:59:14: Network connection established from WORKSTATION5 to MORDORDC; successful Kerberos TGS request and network logon for user `pgustavo`.\n* 2020-09-21 22:59:23 - 22:59:29: PowerShell outputs indicate execution of Mimikatz (`mimikatz 2.2.0`), harvesting credentials.\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5.theshire.local (172.18.39.5), MORDORDC.theshire.local (172.18.38.5), WORKSTATION6.theshire.local\n* **Accounts:** THESHIRE\\pgustavo, WORKSTATION5$, MORDORDC$\n\n**Attack steps:**\n1. **Execution:** An encoded, obfuscated PowerShell script is executed on `WORKSTATION5`.\n2. **Discovery:** The attacker runs `whoami.exe /user` and queries WMI objects (`Win32_Processor`) for system discovery.\n3. **Lateral Movement:** The attacker authenticates from `WORKSTATION5` to the domain controller (`MORDORDC`) via SMB/RPC (ports 135/49674) and Kerberos.\n4. **Credential Dumping:** PowerShell loads modules reflecting Mimikatz (`mimikatz 2.2.0`), extracting credentials and dumping ticket/account information.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell - Executed obfuscated PowerShell scripts and commands for post-exploitation activities.\n* **T1033:** System Owner/User Discovery - Ran `whoami.exe /user` to identify the current security context.\n* **T1047:** Windows Management Instrumentation - Queried WMI classes (`Win32_Processor`) for system information gathering.\n* **T1003.001:** OS Credential Dumping: LSASS Memory - Utilized Mimikatz within PowerShell to extract credentials from memory.\n* **T1078:** Valid Accounts - Leveraged compromised domain user credentials (`pgustavo`) for lateral movement to the domain controller.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `whoami.exe`, `wmiprvse.exe`, `lsass.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\whoami.exe`, `C:\\Windows\\Prefetch\\WHOAMI.EXE-B8288E39.pf`\n* **IP addresses:** `172.18.39.5`, `172.18.38.5`\n* **Hashes:** \n  * `whoami.exe`: SHA1=`8F1F9E265911956C7F8F3861C34DEF9B8FA63813`, MD5=`2EEEEC89E705F73FFBCAE014E1828788`\n  * `WmiPrvSE.exe`: SHA1=`51B8646308EE0B68AD1F7F1291B85395434DE49A`, MD5=`801E8003C257C8F540B20F1E0DECD3A6`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` from the network immediately.\n* Inspect PowerShell script block logging (Event ID 4104) on `WORKSTATION5` to fully de-obfuscate the executed payload.\n* Force a password reset for user `pgustavo` and check for any unauthorized persistence or privilege escalation across the domain.\n* Review authentication logs on `MORDORDC` for concurrent suspicious access or ticket requests originating from `172.18.39.5`.",
+ "input_tokens": 32704,
+ "output_tokens": 1070,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

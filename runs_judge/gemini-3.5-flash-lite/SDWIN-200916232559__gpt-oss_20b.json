@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200916232559",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A110",
+   "indicator": "svchost.exe",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED",
+ "input_tokens": 34680,
+ "output_tokens": 135,
+ "seconds": 2.2,
+ "done_reason": "STOP",
+ "reasoning_tokens": 131,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

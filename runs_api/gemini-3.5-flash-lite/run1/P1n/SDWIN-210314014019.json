@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-210314014019",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2021-03-14 01:39:33: Exchange Search Service updates index status; Sysmon logs file creation and PowerShell execution with suspicious arguments.\n* 2021-03-14 01:39:37: Exchange Health Manager Worker (`MSExchangeHMWorker.exe`) initiates local network connections.\n* 2021-03-14 01:39:39: `MSExchangeHMWorker.exe` spawns `netsh.exe` to query TCP settings, followed by extensive DLL loading and registry activity.\n* 2021-03-14 01:39:52: Microsoft Monitoring Agent spawns `cscript.exe` running `MonitorKnowledgeDiscovery.vbs`, loading `vbscript.dll` and Windows Defender AMSI components.\n\n**Affected hosts and accounts:**\n* **Hosts:** MXS01.azsentinel.local\n* **Accounts:** NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n1. **Execution/Discovery:** Execution of PowerShell and subsequent spawning of `netsh.exe` by the Exchange Health Manager Worker process, indicating potential post-compromise enumeration or web-shell activity typical of Microsoft Exchange vulnerabilities (e.g., ProxyLogon).\n2. **Network Enumeration:** `netsh.exe` is utilized to query network configurations (`interface tcp show global`) and modify/query tracing and PeerDist registry keys.\n3. **Script Execution:** Execution of VBScript (`MonitorKnowledgeDiscovery.vbs`) via `cscript.exe` spawned by the Microsoft Monitoring Agent.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell - Logged via process creation and script block events involving `powershell.exe`.\n* **T1016:** System Network Configuration Discovery - Observed via `netsh.exe interface tcp show global` execution.\n* **T1046:** Network Service Discovery - Internal connections established by Exchange worker processes.\n* **T1562.001:** Impair Defenses: Disable or Modify Tools - Script execution interacting with AMSI and Windows Defender components (`MpOAV.dll`).\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `netsh.exe`, `MSExchangeHMWorker.exe`, `cscript.exe`, `conhost.exe`\n* **File paths:** `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\netsh.exe`, `C:\\Program Files\\Microsoft\\Exchange Server\\V15\\Bin\\MSExchangeHMWorker.exe`, `C:\\Windows\\System32\\cscript.exe`, `MonitorKnowledgeDiscovery.vbs`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\ExchangeServer\\v15\\Search\\IndexStatus\\`, `HKU\\.DEFAULT\\System\\CurrentControlSet\\Control\\NetTrace`, `HKLM\\SOFTWARE\\Microsoft\\Windows Script Host\\Settings`\n* **IP addresses:** `192.168.2.5`\n* **Hashes:** \n  * `netsh.exe` SHA256: `E5888E649C881E4BBBCE472F6808F93B2B5564D3094995A5A08E66B2406C1607`\n  * `powershell.exe` SHA256: `EDDBB3524F3776A7E81376B5918FB80E6C1025DC6CAC32C088F7B9E7A1CCDBCB`\n  * `cscript.exe` SHA256: `6216383428EAB3292C5590C70D24B33A7D84FBF1C463E331C40F052E6EA356FE`\n\n**Recommended checks:**\n* Inspect IIS logs on `MXS01.azsentinel.local` for anomalous HTTP POST requests to Exchange OWA/EWS endpoints around 01:38 - 01:40 UTC.\n* Check for newly created or modified web-shells within Exchange installation directories (e.g., `frontends/owa` or `aspnet_client`).\n* Review process ancestry for unexpected child processes spawned by `w3wp.exe` or `MSExchangeHMWorker.exe`.\n* Verify the integrity and source of `MonitorKnowledgeDiscovery.vbs` to ensure it is part of authorized monitoring tooling.",
+ "input_tokens": 37019,
+ "output_tokens": 1069,
+ "seconds": 5.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

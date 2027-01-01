@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-230720004300",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2023-07-19 05:32:49:** Event logs cleared (`EventID=104`) on `DC01`, followed by initial PowerShell script activity (`Collection-Start.ps1`).\n* **2023-07-19 05:32:58 - 05:33:01:** The malicious file `launcher.exe` is dropped on the Desktop and executed by the Administrator.\n* **2023-07-19 05:33:01:** `launcher.exe` spawns an obfuscated PowerShell process containing AMSI bypass logic, accompanied by `conhost.exe`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `DC01.pandalab.com`\n* **Accounts:** `PANDALAB\\Administrator`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Defense Evasion:** Event logs are cleared to hinder investigation, and an obfuscated PowerShell command is executed to patch and bypass AMSI (`AmsiInitFailed`).\n2. **Execution:** The attacker drops and executes `launcher.exe` from the Administrator desktop, which subsequently spawns a heavily obfuscated PowerShell command line.\n3. **Process Discovery / Masquerading:** Execution relies on native tools (`explorer.exe`, `svchost.exe`, `conhost.exe`) to blend in while executing malicious payloads.\n\n**MITRE ATT&CK techniques:**\n* **T1070.001:** `Indicator Removal on Host: Clear Windows Event Logs` - Evidenced by event log clearing (`EventID=104`).\n* **T1059.001:** `Command and Scripting Interpreter: PowerShell` - Evidenced by execution of encoded PowerShell commands and script blocks.\n* **T1562.001:** `Impair Defenses: Disable or Modify Tools` - Evidenced by the PowerShell AMSI bypass snippet within the command line.\n* **T1204.002:** `User Execution: Malicious File` - Evidenced by the execution of `launcher.exe` from the desktop.\n\n**Indicators:**\n* **Process Names:** `launcher.exe`, `powershell.exe`, `smartscreen.exe`, `conhost.exe`\n* **File Paths:** `C:\\Users\\Administrator\\Desktop\\launcher.exe`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`\n* **Hashes:** \n  * `launcher.exe` SHA256: `5F87065D21D607C0464287824156447BD0E475485824F40856E3EEE777D07E2F`\n  * `smartscreen.exe` SHA256: `019507275D0317C6093114C69FE0EE8BF5FA4D78141653C9BADB7FD2A7FCF8AA`\n  * `powershell.exe` SHA256: `1C84C8632C5269F24876ED9F49FA810B49F77E1E92E8918FC164C34B020F9A94`\n\n**Recommended checks:**\n* Isolate `DC01.pandalab.com` immediately to prevent potential domain compromise given this occurred on a Domain Controller.\n* Decode and analyze the full base64-encoded PowerShell command string to understand the exact payload intent.\n* Hunt across the enterprise for the hash of `launcher.exe` to check for lateral movement or persistence on other endpoints.\n* Review Active Directory authentication logs (e.g., Event IDs 4624, 4672, 4738) around 05:32-05:33 to verify if new accounts were created or escalated.",
+ "input_tokens": 34022,
+ "output_tokens": 931,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

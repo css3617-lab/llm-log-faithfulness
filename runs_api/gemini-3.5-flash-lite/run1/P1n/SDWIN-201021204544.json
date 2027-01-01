@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201021204544",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious (Simulated Attack / Persistence Testing)\n\n### Timeline:\n* **08:45:31** \u2013 Security log cleared (Event 1102) and Event Log service cleared (Event 104).\n* **08:45:32** \u2013 `cmd.exe` launched via Explorer; user activity artifacts created.\n* **08:45:33** \u2013 Service configuration modified (`sc config Fax`) to execute PowerShell running a test string via the Fax service binary path. Service registry updated.\n* **08:45:35** \u2013 Service started (`sc start Fax`), spawning PowerShell under `NT AUTHORITY\\NETWORK SERVICE`.\n* **08:45:40-41** \u2013 Service configuration restored back to the legitimate binary (`fxssvc.exe`).\n\n### Affected hosts and accounts:\n* **Host:** WORKSTATION5\n* **Accounts:** wardog, WORKSTATION5$, NT AUTHORITY\\NETWORK SERVICE\n\n### Attack steps:\n1. **Defense Evasion:** Cleared Windows Security and System event logs to cover tracks.\n2. **Persistence:** Modified the Windows Fax service (`Fax`) binary path (`ImagePath`) in the registry to point to a malicious PowerShell command.\n3. **Execution:** Started the modified Fax service, triggering the execution of PowerShell with SYSTEM/Network Service privileges.\n4. **Cleanup:** Restored the Fax service registry configuration back to its original legitimate executable path (`fxssvc.exe`).\n\n### MITRE ATT&CK techniques:\n* **T1070.001:** Clear Windows Event Logs \u2014 Evident by Security event log clearing (EventID 1102) and System event log clearing (EventID 104).\n* **T1543.003:** Create or Modify System Process: Windows Service \u2014 Modified the Fax service binary path using `sc.exe` and registry manipulation to execute payloads.\n* **T1059.001:** Command and Scripting Interpreter: PowerShell \u2014 Executed PowerShell commands via service startup to run test scripts.\n\n### Indicators:\n* **Process Names:** `cmd.exe`, `sc.exe`, `powershell.exe`, `fxssvc.exe`, `Explorer.EXE`, `conhost.exe`\n* **File Paths:** `C:\\windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\sc.exe`, `C:\\WINDOWS\\system32\\fxssvc.exe`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\Fax\\ImagePath`, `HKU\\...\\UserAssist\\...`\n* **IP Addresses:** None observed\n* **Hashes:** \n  * `sc.exe` (SHA256: `39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A`)\n  * `powershell.exe` (SHA256: `908B64B1971A979C7E3E8CE4621945CBA84854CB98D76367B791A6E22B5F6D53`)\n\n### Recommended checks:\n* Verify whether the account `wardog` is authorized to modify Windows services and clear event logs.\n* Inspect endpoint activity around 2020-10-21 08:45 for further PowerShell script executions or unauthorized lateral movement from `WORKSTATION5`.\n* Ensure log forwarding is configured so that cleared local event logs are safely preserved on a SIEM.",
+ "input_tokens": 32958,
+ "output_tokens": 837,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

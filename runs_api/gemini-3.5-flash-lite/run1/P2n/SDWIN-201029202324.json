@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201029202324",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-29 08:23:17: PowerShell, conhost, and InputApp interactions occur on the host, followed by UserAssist registry activity [E0001, E0002, E0003, E0004, E0005, E0006].\n* 2020-10-29 08:23:18: The Windows security log is cleared [E0007].\n* 2020-10-29 08:23:19: Explorer tracks the execution of `cmd.exe` [E0010], and a command prompt process is spawned via Explorer [E0011].\n* 2020-10-29 08:23:20 - 08:23:23: The tool `SharpView.exe` executes via `cmd.exe` with the argument `Get-ObjectAcl -SamAccountName \"Domain Admins\"` [E0014, E0015], loads various DLLs, queries Active Directory via LDAP (port 389), generates DNS queries, creates temporary schema cache files, and terminates [E0018, E0084, E0127, E0134, E0136, E0132].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5.theshire.local [E0001]\n* Accounts: THESHIRE\\pgustavo [E0015]\n\n**Attack steps:**\n* An adversary or user launched `cmd.exe` from `Explorer.EXE` [E0011].\n* The security audit log was cleared [E0007].\n* The enumeration tool `SharpView.exe` was executed from `C:\\ProgramData\\` with command-line arguments to query Access Control Lists (ACLs) for the \"Domain Admins\" group [E0015].\n* `SharpView.exe` performed process access, registry modifications, file creation in user temporary and prefetch directories, DNS queries, and network connections over LDAP to a domain controller [E0016, E0084, E0128, E0133, E0136, E0137].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: The Windows security event log was cleared [E0007].\n* T1059.003: Commands were executed via the Windows command shell (`cmd.exe`) [E0015].\n* T1069.002: Group permissions and domain object ACLs were queried using `SharpView` (`Get-ObjectAcl`) [E0015].\n* T1087.002: Active Directory domain accounts and groups were discovered via enumeration [E0015, E0136].\n\n**Indicators:**\n* Process names: `powershell.exe`, `cmd.exe`, `SharpView.exe`, `lsass.exe`, `svchost.exe`, `csrss.exe`, `conhost.exe` [E0001, E0002, E0011, E0015, E0090]\n* File paths: `C:\\ProgramData\\SharpView.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\ba9ea7344a4a5f591d6e5dc32a13494b\\6c9254b82dc34bf3bcc88fa65afa41d3.dll`, `C:\\Users\\pgustavo\\AppData\\Local\\Microsoft\\Windows\\SchCache\\MORDORDC.THESHIRE.LOCAL.sch`, `C:\\Windows\\Prefetch\\SHARPVIEW.EXE-12045AB2.pf` [E0015, E0084, E0127, E0133]\n* Registry keys: `HKU\\S-1-5-21-3140987116-517580383-2541594433-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\...`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0004, E0112]\n* IP addresses: Source IP `172.18.39.5`, Destination IP `172.18.38.5` [E0136]\n* Hashes: SharpView.exe MD5: `9E603A578175982BFB507A733BD0B0E0`, SHA256: `2ABB3589B3D2C0814F31FD2D22F5AE4386E73A3AB4C349B0E585FFA6CCDA4593`; DLL MD5: `EA1896A8FD7C63F0FD5C62EE35096721`, SHA256: `40506359DA821CB14193A63690EA83B4718DA6AC730371EA9F8C7F1CEF3856B9` [E0015, E0085]\n\n**Recommended checks:**\n* Investigate user `pgustavo` activity prior to and following the event window for credential access or lateral movement [E0015].\n* Inspect endpoint `WORKSTATION5.theshire.local` for the persistence or execution of additional binaries from `C:\\ProgramData\\` [E0015].\n* Review domain controller logs corresponding to destination IP `172.18.38.5` for suspicious LDAP queries or Kerberos ticket requests [E0136].",
+ "input_tokens": 29238,
+ "output_tokens": 1406,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

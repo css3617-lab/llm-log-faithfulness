@@ -1,0 +1,20 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-201029001615",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A064",
+   "indicator": "90C1898FEDB6D554571E429639F6EB6BD8DD37AD",
+   "verdict": "UNSUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED",
+ "input_tokens": 34661,
+ "output_tokens": 6,
+ "seconds": 1.3,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

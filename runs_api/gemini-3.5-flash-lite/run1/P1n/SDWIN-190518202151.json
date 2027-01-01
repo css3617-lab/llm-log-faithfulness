@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518202151",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious**\n\n**Timeline:**\n- 14:32:39: PowerShell executes encoded commands and array operations on `WORKSTATION5`.\n- 14:32:47: `whoami.exe /user` is executed from PowerShell under user `pgustavo`.\n- 14:32:57: PowerShell attempts to access and read the memory of `lsass.exe` (process injection/credential dumping attempt).\n- 14:33:01: Group Policy and service activity updates occur across workstations and domain controllers.\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- Accounts: `pgustavo`, `THESHIRE\\MORDORDC$`, `WORKSTATION5$`\n\n**Attack steps:**\n1. **Execution:** PowerShell is invoked with obfuscated command-line parameters (`-noP -sta -w 1 -enc ...`) on `WORKSTATION5`.\n2. **Discovery:** The threat actor executes `whoami.exe /user` via PowerShell to gather user context.\n3. **Credential Access:** PowerShell opens a handle to `lsass.exe` with process access rights (`0x1010`) to harvest credentials from memory.\n\n**MITRE ATT&CK techniques:**\n- **T1059.001**: PowerShell was used to execute encoded commands and scripts.\n- **T1033**: `whoami.exe` was executed to identify the current logged-on user.\n- **T1003.001**: PowerShell accessed `lsass.exe` memory to dump credentials.\n\n**Indicators:**\n- Process names: `powershell.exe`, `whoami.exe`, `lsass.exe`, `wmiprvse.exe`\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe`, `C:\\Windows\\System32\\Configuration\\DSCEngineCache.mof`\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\TermReason\\2272`\n- IP addresses: `172.18.38.5`, `172.19.39.5`\n- Hashes: SHA1 `8F1F9E265911956C7F8F3861C34DEF9B8FA63813` (`whoami.exe`)\n\n**Recommended checks:**\n- Decode and analyze the full PowerShell encoded command payload from Event ID 4104/4103.\n- Review process creation logs around 14:32 - 14:33 on `WORKSTATION5` for subsequent lateral movement or C2 activity.\n- Check authentication logs for account `pgustavo` to identify potential compromise or misuse.",
+ "input_tokens": 30757,
+ "output_tokens": 691,
+ "seconds": 2.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

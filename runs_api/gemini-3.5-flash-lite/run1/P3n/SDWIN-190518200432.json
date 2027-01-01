@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518200432",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- At 2020-08-07 18:32:17, `dns.exe` interacted with a named pipe on `MORDORDC.theshire.local` [E0001].\n- At 2020-08-07 18:32:39, PowerShell activity and script block logging began on `WORKSTATION5.theshire.local` under user `pgustavo` [E0010, E0012].\n- Between 2020-08-07 18:32:41 and 18:32:49, PowerShell injected code into `notepad.exe` and performed reflection/process manipulation activities on `WORKSTATION5.theshire.local` [E0024, E0049, E0102, E0113, E0114].\n\n**Affected hosts and accounts:**\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0003, E0006]\n- Accounts: `NT AUTHORITY\\SYSTEM`, `pgustavo` (`THESHIRE\\pgustavo`) [E0005, E0010, E0088]\n\n**Attack steps:**\n- A process on the domain controller interacted with the LSASS named pipe [E0001].\n- PowerShell commands were executed on `WORKSTATION5.theshire.local` using utilities like `Compare-Object`, `Get-Random`, and `New-Object` [E0012, E0014, E0015].\n- PowerShell allocated memory and injected code into `notepad.exe` (`C:\\windows\\system32\\notepad.exe`) with high privileges (`0x1f3fff`) [E0024].\n- PowerShell utilized .NET reflection to resolve Win32 APIs and structures (such as `IsWow64Process`, `CreateThread`, and PE headers) [E0026, E0028, E0031].\n- `notepad.exe` loaded .NET assemblies, AMSI, and Defender DLLs, followed by opening handles to `lsass.exe` and modifying tracing registry keys [E0053, E0063, E0065, E0113, E0114, E0120].\n\n**MITRE ATT&CK techniques:**\n- T1055: PowerShell injected code into `notepad.exe` [E0024].\n- T1055.003: PowerShell created threads and hijacked execution flow within `notepad.exe` [E0028].\n- T1059.001: Adversaries abused PowerShell command and script execution on the workstation [E0012].\n- T1531: not observed\n- T1685: not observed\n- T1021.003: not observed\n\n**Indicators:**\n- Process names: `dns.exe`, `wmiprvse.exe`, `svchost.exe`, `powershell.exe`, `notepad.exe`, `lsass.exe`, `msdtc.exe`\n- File paths: `C:\\windows\\system32\\dns.exe`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\notepad.exe`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_p0zfzb1m.iyh.ps1`, `C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_3w0vqlsw.nn5.psm1`\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Wbem\\CIMOM`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKU\\S-1-5-21-1363495622-3806888128-621328882-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\WinTrust\\Trust Providers\\Software Publishing`, `HKLM\\SOFTWARE\\Microsoft\\Tracing\\notepad_RASAPI32`, `HKLM\\SOFTWARE\\Microsoft\\Tracing\\notepad_RASMANCS`\n- IP addresses: `172.18.38.5`, `172.18.39.5` [E0005]\n- Hashes: \n  - `C71884B579C24A7A88479E5FEA921EB973994D3DEE7C605C5E25DAE964050B85` (SHA256) [E0019]\n  - `B849ED13127FC62D5166B96BB1651EF1A26A245E7282B5D5707ED17CAB2C86F7` (SHA256) [E0020]\n  - `45EEBCAC9CFBCE29602713648CBDF23FE898FBA6EE69C529148D35ED0ED732EC` (SHA256) [E0021]\n  - `96FAF5D1ADB3CF056CA7F48242058534EAE641FB88F53C4F9CCB5ED68C0C4CDF` (SHA256) [E0022]\n  - `7E99AB85203F83B844F0C6316F7CCDF5BA876A8D89FCC528A31249E5564E0F3D` (SHA256) [E0023]\n  - `96AD1146EB96877EAB5942AE0736B82D8B5E2039A80D3D6932665C1A4C87DCF7` (SHA256) [E0088]\n\n**Recommended checks:**\n- Inspect full PowerShell script block logs for `pgustavo` on `WORKSTATION5.theshire.local` around 18:32:40.\n- Investigate the activity of `dns.exe` interacting with the `\\lsass` named pipe on `MORDORDC.theshire.local`.\n- Check for any unauthorized credential dumping or access attempts against `lsass.exe` originating from `notepad.exe`.",
+ "input_tokens": 31948,
+ "output_tokens": 1607,
+ "seconds": 4.1,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

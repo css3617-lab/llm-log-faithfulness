@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220708104215",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2022-08-04 07:51:04 - 07:51:08:** Initial execution of `payload.exe` from the Downloads folder; attempts to disable the Windows Event Log service via registry modification.\n* **2022-08-04 07:51:12 - 07:51:16:** PowerShell queries event logs (`Get-WinEvent`) to gather application and security log data.\n* **2022-08-04 08:20:54:** Secondary execution phase; `payload.exe` spawns `cmd.exe` and `conhost.exe`.\n* **2022-08-04 08:21:07 - 08:21:16:** Execution of `reg.exe` to enforce the disabling of the Event Log service (`Start` value set to `4`).\n* **2022-08-04 08:36:50:** Subsequent execution of `payload.exe` loading .NET CLR libraries (`mscoree.dll`, `clr.dll`), indicating a managed executable payload.\n\n**Affected hosts and accounts:**\n* **Host:** Pedro01\n* **Accounts:** `PEDRO01\\pedro`, `PEDRO01\\IT01-Pedro`, `NT AUTHORITY\\SYSTEM`\n\n**Attack steps:**\n1. **Execution:** The threat actor executes a .NET binary (`payload.exe`) from a user Downloads directory.\n2. **Defense Evasion:** The payload modifies the registry to disable the Windows Event Log service (setting `Start` to `4` / Disabled).\n3. **Discovery/Collection:** PowerShell is leveraged to query and parse local Event Logs (Application and Security channels) for reconnaissance or validation.\n4. **Command and Control / Further Execution:** The payload spawns command shell processes (`cmd.exe`) and reinforcing registry commands (`reg.exe`) to ensure security logging remains disabled.\n\n**MITRE ATT&CK techniques:**\n* **T1562.002:** Impair Defenses: Disable Windows Event Log \u2014 `payload.exe` and `reg.exe` modify the registry to disable the Event Log service (`Start` = 4).\n* **T1059.001:** Command and Scripting Interpreter: PowerShell \u2014 PowerShell commands are executed to query and filter Windows event logs.\n* **T1204.002:** User Execution: Malicious File \u2014 Execution of `payload.exe` from a user-controlled Downloads directory.\n* **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs \u2014 Automated querying and potential clearing/manipulation of security and application logs.\n\n**Indicators:**\n* **Process Names:** `payload.exe`, `cmd.exe`, `conhost.exe`, `reg.exe`, `PowerShell_ISE.exe`\n* **File Paths:** `C:\\Users\\IT01-Pedro\\Downloads\\payload.exe`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\EventLog\\Start`\n* **Hashes (payload.exe):** \n  * MD5: `9D59442313565C2E0860B88BF32B2277`\n  * SHA1: `A1DBD4949DF9E892E52201B06A2D24AA5082B3D5`\n  * SHA256: `D0CEB18272966AB62B8EDFF100E9B4A6A3CB5DC0F2A32B2B18721FEA2D9C09A5`\n\n**Recommended checks:**\n* Isolate host `Pedro01` from the network immediately to prevent lateral movement.\n* Inspect the contents of `C:\\Users\\IT01-Pedro\\Downloads\\` and quarantine `payload.exe`.\n* Review endpoint telemetry for network connections made around 07:50\u201308:37 to identify potential C2 traffic or data exfiltration.\n* Verify the integrity and current operational status of the Windows Event Log service across surrounding endpoints.",
+ "input_tokens": 33408,
+ "output_tokens": 967,
+ "seconds": 4.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

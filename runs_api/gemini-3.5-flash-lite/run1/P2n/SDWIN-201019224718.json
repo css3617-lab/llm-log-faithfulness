@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019224718",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-20 02:46:43: Windows Explorer interacted with UserAssist keys related to command shell usage and file execution [E0007, E0008, E0009, E0010].\n* 2020-10-20 02:46:44: Explorer spawned processes including `cmd.exe`, `powershell.exe`, and `conhost.exe` [E0011, E0014, E0018].\n* 2020-10-20 02:46:45: `cmd.exe` created a batch file named `art.bat` in the user's local temp directory [E0020].\n* 2020-10-20 02:46:54: Sysmon archived configuration files and loaded utility DLLs [E0024, E0027].\n* 2020-10-20 02:47:00: `svchost.exe` modified registry values under `VFUProvider` [E0035, E0036].\n* 2020-10-20 02:47:08: `reg.exe` was executed via `cmd.exe` to modify the `UserInitMprLogonScript` registry value to point to `art.bat`, followed by process termination and prefetch creation [E0004, E0038, E0052, E0053, E0054, E0055].\n* 2020-10-20 02:47:10: Explorer interacted with PowerShell processes [E0057, E0058].\n* Unspecified times: Security log was cleared (Event ID 1102) and System log was cleared (Event ID 104) [E0001, E0006].\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5 [E0001]\n* Account: wardog [E0004]\n\n**Attack steps:**\n* An actor or script cleared the Windows Security and System event logs to cover tracks [E0001, E0006].\n* The command shell (`cmd.exe`) created a payload or script file named `art.bat` in the user temporary directory [E0020].\n* Persistence was established by modifying the `UserInitMprLogonScript` registry value to execute `art.bat` upon user logon [E0004, E0053].\n\n**MITRE ATT&CK techniques:**\n* T1070.001: The Windows Security event log and System event log were cleared [E0001, E0006].\n* T1547.004: The `UserInitMprLogonScript` registry value was modified to point to a batch file for persistence [E0004, E0053].\n\n**Indicators:**\n* Process names: `REG.exe`, `cmd.exe`, `powershell.exe`, `conhost.exe`, `svchost.exe`, `MsMpEng.exe`, `Sysmon.exe`, `rdpclip.exe` [E0004, E0011, E0013, E0018, E0021, E0024, E0026, E0038]\n* File paths: `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat`, `C:\\Archive\\CLIP-71EB9D4793E87CBAC3368D6CBF88DD802A654BABC0382082190B70C02979E559B82D3CB9FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C00000000000000000000000000000000`, `C:\\Windows\\Prefetch\\REG.EXE-E7E8BD26.pf` [E0020, E0023, E0024, E0055]\n* Registry keys: `HKCU\\Environment`, `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Environment\\UserInitMprLogonScript`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider` [E0004, E0035, E0053]\n* IP addresses: not observed\n* Hashes: SHA1: `71EB9D4793E87CBAC3368D6CBF88DD802A654BAB`, MD5: `C0382082190B70C02979E559B82D3CB9`, SHA256: `FC277FA04A5D4DD7B528CBADD827C88711F8D21338F91A19A4B91BA13203D22C` [E0026]; SHA1: `13D34F2596A43A2467CFC901CEEBE8457B7F195F`, MD5: `85B87A7B4F529EC541818C241B8C0F43`, SHA256: `2505CBAB7459C0ECD8EDDCD3E2C09827B08D718BAF197AB24BB4E69B3948A27F` [E0027]; SHA1: `A330EDE32DFA03AE6808EE7FB6916D8DEB8F5DDE`, MD5: `A094E2B38D3DD864B07580D243CB6E43`, SHA256: `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2` [E0037]; SHA1: `EB3B03616EEE42F16D0703F64DE23E7E34FE8524`, MD5: `601BDDF7691C5AF626A5719F1D7E35F1`, SHA256: `4ED2A27860FA154415F65452FF1F94BD6AF762982E2F3470030C504DC3C8A354` [E0038]\n\n**Recommended checks:**\n* Inspect the contents of `C:\\Users\\wardog\\AppData\\Local\\Temp\\art.bat` [E0020].\n* Review other endpoints for similar registry modifications to `UserInitMprLogonScript` [E0004].\n* Investigate potential preceding events leading up to the clearing of the Security and System event logs [E0001, E0006].",
+ "input_tokens": 8529,
+ "output_tokens": 1860,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

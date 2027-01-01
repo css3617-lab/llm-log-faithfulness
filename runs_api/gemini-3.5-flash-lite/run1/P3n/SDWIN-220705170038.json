@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-220705170038",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** benign\n\n**Timeline:**\n- 2022-07-05 02:00:36 - 02:00:41: Routine system activity, Windows Store app registry updates, Microsoft Edge process creation, extension caching, certificate store access, DNS queries, and background DCOM/DllHost execution associated with standard OS and browser operations [E0001 through E0151].\n- 2022-07-05 02:01:09: System event logged [E0152].\n\n**Affected hosts and accounts:**\n- Hostname: DESKTOP-CQF82L6 [E0001]\n- Accounts: NT AUTHORITY\\SYSTEM, DESKTOP-CQF82L6\\pedro [E0001, E0012]\n\n**Attack steps:**\n- Not observed (all observed activity aligns with standard browser browsing, application updating, and operating system background tasks).\n\n**MITRE ATT&CK techniques:**\n- T1055 Process Injection: Not observed (process access events reflect normal system and DCOM management without evidence of code injection) [E0040, E0041, E0083, E0084, E0086, E0089].\n- T1112 Modify Registry: Not observed (registry modifications are standard application state tracking, shell extension caching, and update histories) [E0001-E0013, E0021-E0032].\n- T1202 Indirect Command Execution: Not observed.\n- T1204.002 User Execution: Not observed.\n- T1566.001 Phishing: Not observed.\n- T1053.005 Scheduled Task/Job: Not observed.\n- T1070.004 Indicator Removal: Not observed.\n- T1197 BITS Jobs: Not observed.\n- T1685.001 Disable or Modify Tools: Not observed.\n- T1685.005 Disable or Modify Tools: Not observed.\n\n**Indicators:**\n- Process names: `svchost.exe`, `Explorer.EXE`, `msedge.exe`, `RuntimeBroker.exe`, `dllhost.exe`, `sihost.exe` [E0001, E0012, E0014, E0032, E0039, E0081]\n- File paths: `C:\\Windows\\system32\\svchost.exe`, `C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe`, `C:\\Users\\pedro\\AppData\\Local\\Microsoft\\Edge\\User Data\\` [E0001, E0014, E0085]\n- Registry keys: `HKU\\S-1-5-21-2073674718-3587034731-622476709-1001\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\HostActivityManager\\CommitHistory\\...`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...` [E0001, E0032]\n- IP addresses: Not observed\n- Hashes: SHA1/MD5/SHA256/IMPHASH values associated with standard system binaries and Edge components such as `edputil.dll`, `FWPUCLNT.DLL`, and `msedge.exe` [E0014, E0020, E0017]\n\n**Recommended checks:**\n- Verify user activity around the timestamp to confirm normal web browsing session initiation via Microsoft Edge [E0014, E0075].\n- No further security checks required as no anomalous behavior is present.\n\n**Rules:**\n- Not observed [E0001 through E0152].",
+ "input_tokens": 33328,
+ "output_tokens": 900,
+ "seconds": 3.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

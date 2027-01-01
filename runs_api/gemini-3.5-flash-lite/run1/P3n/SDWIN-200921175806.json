@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200921175806",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- At 21:58:17, `svchost.exe` configured registry task cache settings on `WORKSTATION5.theshire.local` [E0002].\n- At 21:58:18, PowerShell executed base64-encoded commands and created a persistent scheduled task named `MordorElevated` configured to run as SYSTEM at logon, decoding a payload from `HKLM:\\Software\\Microsoft\\Network\\debug` [E0005, E0006, E0010, E0017, E0045, E0053].\n- At 21:58:38, an Azure NetworkWatcher agent modified internet connection settings on `WORKSTATION6.theshire.local` [E0055].\n- At 21:58:42, Windows Defender components (`MsMpEng.exe`, `MpCmdRun.exe`) performed routine signature updates and background maintenance activities on `WORKSTATION5.theshire.local` [E0057, E0065].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0055]\n- Accounts: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION5$` [E0006, E0057, E0059, E0067]\n\n**Attack steps:**\n- PowerShell was used to store obfuscated/base64-encoded command strings within the registry at `HKLM:\\Software\\Microsoft\\Network\\debug` [E0005, E0010].\n- The adversary used `schtasks.exe` spawned via PowerShell to create a persistence mechanism via a scheduled task named `MordorElevated` configured to execute the stored PowerShell payload on logon with SYSTEM privileges [E0006, E0053].\n\n**MITRE ATT&CK techniques:**\n- T1027: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -noP -sta -w 1 -enc SQBGACg...` [E0006]\n- T1053.005: `\"C:\\windows\\system32\\schtasks.exe\" /Create /F /RU system /SC ONLOGON /TN MordorElevated ...` [E0006]\n- T1059.001: `powershell.exe -noP -sta -w 1 -enc SQBGACg...` [E0006]\n- T1140: `IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKLM:\\Software\\Microsoft\\Network debug).debug)))` [E0006]\n- T1547.001: `TargetObject=HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MordorElevated` [E0035]\n\n**Indicators:**\n- Process names: `powershell.exe`, `schtasks.exe`, `MpCmdRun.exe`, `MsMpEng.exe`, `sppsvc.exe` [E0005, E0006, E0057, E0110]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\schtasks.exe`, `C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.2008.9-0\\MpCmdRun.exe`, `C:\\Windows\\System32\\Tasks\\MordorElevated` [E0006, E0049, E0057]\n- Registry keys: `HKLM:\\Software\\Microsoft\\Network\\debug`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\{0C327141-EACA-4468-ADCC-601D8CC57D62}\\SecurityDescriptor`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MordorElevated` [E0002, E0005, E0035]\n- IP addresses: not observed\n- Hashes: SHA256 `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4` (`schtasks.exe`) [E0006]\n\n**Recommended checks:**\n- Inspect the contents of registry value `HKLM:\\Software\\Microsoft\\Network\\debug` for further analysis of the decoded PowerShell payload [E0006].\n- Review the configuration and execution history of the scheduled task `MordorElevated` on `WORKSTATION5.theshire.local` [E0006].\n- Audit user `THESHIRE\\pgustavo` for unauthorized administrative actions or persistence establishment [E0006].",
+ "input_tokens": 34241,
+ "output_tokens": 1209,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

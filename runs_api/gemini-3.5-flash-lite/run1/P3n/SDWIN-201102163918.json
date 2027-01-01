@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201102163918",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious [E0014]\n\n### Timeline:\n- **2020-11-02 04:39:07 - 04:39:09:** Explorer spawns Command Prompt (`cmd.exe`) [E0005, E0006].\n- **2020-11-02 04:39:11:** The utility `Seatbelt.exe` is executed via `cmd.exe` by user `wardog` with arguments `-group=user` [E0013, E0014], loading various .NET and system assemblies [E0017-E0043].\n- **2020-11-02 04:39:13:** WMI Provider Host (`wmiprvse.exe`) is spawned via svchost [E00114, E00115] and enumerates system information and registry entries [E00150].\n\n### Affected hosts and accounts:\n- **Host:** WORKSTATION5 [E0001]\n- **Accounts:** wardog, WORKSTATION5$ (COMPUTER$), NETWORK SERVICE [E0013, E0007, E0115]\n\n### Attack steps:\n- An interactive command prompt is launched from Windows Explorer [E0005, E0006].\n- Execution of the security enumeration tool Seatbelt (`Seatbelt.exe`) to gather host security posture information under the user group context [E0013, E0014].\n- Enumeration of local system information via Windows Management Instrumentation (WMI) through `wmiprvse.exe` [E00114, E00151].\n- Accessing sensitive registry keys and system controls for discovery purposes [E0037, E0109].\n\n### MITRE ATT&CK techniques:\n- **T1047 Windows Management Instrumentation:** `wmiprvse.exe` was spawned to handle WMI queries and execution operations [E00115].\n- **T1083 File and Directory Discovery:** `Seatbelt.exe` was executed to inspect host configurations, files, and settings [E0014].\n- **T1087 Account Discovery:** Seatbelt enumeration includes gathering user and account information from the host [E0014].\n- **T1059.001 Command and Scripting Interpreter: PowerShell / Command-Line Interface:** Use of `cmd.exe` to execute discovery payloads [E0014].\n\n### Indicators:\n- **Process names:** `cmd.exe`, `Seatbelt.exe`, `wmiprvse.exe`, `MsMpEng.exe` [E0006, E0014, E0115, E0088]\n- **File paths:** `C:\\windows\\system32\\cmd.exe`, `C:\\Users\\wardog\\Desktop\\Seatbelt.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe` [E0006, E0014, E0115]\n- **Registry keys:** `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\...`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa` [E0001, E0037]\n- **IP addresses:** not observed\n- **Hashes:** \n  - Seatbelt.exe SHA256: `0F8A8AFA346B03AA4AC926CC55368EE8A131E0958FD67D8E32B4A708A12CA78A` [E0014]\n  - WmiPrvSE.exe SHA256: `A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C` [E0115]\n\n### Recommended checks:\n- Inspect user `wardog`'s desktop and workstation for additional unauthorized enumeration or post-exploitation tooling [E0014].\n- Review process execution telemetry surrounding `WORKSTATION5` for prior or subsequent persistence mechanisms.\n\n### Rules:\n- An unauthorized command shell execution was spawned from Explorer [E0005, E0006].\n- The enumeration tool Seatbelt was executed by user `wardog` [E0013, E0014].\n- System and WMI querying processes were initiated via `wmiprvse.exe` [E00114, E00115].",
+ "input_tokens": 35826,
+ "output_tokens": 1131,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2023-07-19 09:02:17:** Event logs cleared (`EventID=104`) on `DC01.pandalab.com`, followed by PowerShell script activity (`Collection-Start.ps1`).\n- **2023-07-19 09:02:24:** An interactive command prompt (`cmd.exe`) and `conhost.exe` are spawned by the Administrator via Explorer.\n- **2023-07-19 09:02:47:** The target directory `C:\\Windows\\Temp\\ntds_T1003` is created.\n- **2023-07-19 09:03:37:** `ntdsutil.exe` is executed to perform an Active Directory database snapshot and Installation Media (IFM) creation for credential theft.\n\n**Affected hosts and accounts:**\n- **Host:** `DC01.pandalab.com`\n- **Accounts:** `PANDALAB\\Administrator`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\LOCAL SERVICE`\n\n**Attack steps:**\n1. **Defense Evasion:** Cleared Windows Event logs to hinder investigation and detection.\n2. **Collection/Execution:** Executed PowerShell commands and scripts (e.g., `Collection-Start.ps1`), followed by spawning `cmd.exe`.\n3. **Credential Access:** Utilized the built-in utility `ntdsutil.exe` to dump the Active Directory NTDS.dit database and SYSTEM registry hive to `C:\\Windows\\Temp\\ntds_T1003`, facilitating offline credential extraction.\n\n**MITRE ATT&CK techniques:**\n- **T1070.001:** Indicator Removal on Host: Clear Windows Event Logs (Justified by `EventID=104` system log clearing).\n- **T1059.001:** Command and Scripting Interpreter: PowerShell (Justified by PowerShell operational channel logs executing commands and scripts).\n- **T1003.003:** Credential Dumping: OS Credential Dumping: NTDS (Justified by the execution of `ntdsutil` with IFM parameters to snapshot Active Directory).\n\n**Indicators:**\n- **Process names:** `PowerShell_ISE.exe`, `cmd.exe`, `conhost.exe`, `ntdsutil.exe`, `svchost.exe`, `SearchApp.exe`\n- **File paths:** `C:\\Windows\\Temp\\ntds_T1003`, `C:\\Windows\\System32\\ntdsutil.exe`, `C:\\Windows\\System32\\cmd.exe`\n- **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate`, `HKU\\...\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\...`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\`\n- **IP addresses:** `fe80::3b31:a8fa:5adc:7b9e` (IPv6 link-local)\n- **Hashes (SHA256):** \n  - `AB3B164709E4BA214D9AB3A699BB29547DD0E59D99E3480A5D557EB69A7D150D` (`ExecModelClient.dll`)\n  - `EB71EA69DD19F728AB9240565E8C7EFB59821E19E3788E289301E1E74940C208` (`cmd.exe`)\n  - `90CB5DB5455977BF19DBDA8DFC37AC0848E155E50EE14A5E4C2D6AB88149BE58` (`ntdsutil.exe`)\n\n**Recommended checks:**\n- Inspect the contents of `C:\\Windows\\Temp\\ntds_T1003` to determine if the NTDS database and registry hives were exfiltrated.\n- Review surrounding authentication logs for abnormal ticket requests (e.g., DCSync activity) or unauthorized lateral movement originating from `DC01`.\n- Audit Domain Admin account activity and force a credential reset for compromised accounts.\n- Check SIEM or log forwarders to verify if log collection was successfully restored after the event log clearing incident.",
+ "input_tokens": 34179,
+ "output_tokens": 1025,
+ "seconds": 5.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319131123",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* 2020-09-22 02:13:38 - 02:13:45: The Software Protection service (`sppsvc.exe`) is accessed and a scheduled task (`SvcRestartTask`) is created via registry modifications on `WORKSTATION6`.\n* 2020-09-22 02:14:05 - 02:14:18: Suspicious PowerShell activity is initiated, loading modules and reflection-related .NET assemblies, followed by execution of `whoami.exe /user` and WMI queries (`WmiPrvSE.exe`).\n* 2020-09-22 02:14:23: Authentication and share access activity is observed on the domain controller `MORDORDC`.\n\n**Affected hosts and accounts:**\n* Hosts: `WORKSTATION6.theshire.local`, `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`\n* Accounts: `wardog`, `THESHIRE\\wardog`, `WORKSTATION6$`, `MORDORDC$`\n\n**Attack steps:**\n* **Persistence:** Created a scheduled task (`SvcRestartTask`) via registry entries under `TaskCache`.\n* **Discovery:** Executed reconnaissance commands (`whoami.exe /user` and WMI queries for processor details) via an encoded PowerShell script.\n* **Defense Evasion / Execution:** Utilized heavily parameterized/encoded PowerShell commands and reflection-based memory manipulation (inspecting PE headers and memory addresses).\n* **Lateral Movement / Domain Reconnaissance:** Interacted with domain controller shares (`SYSVOL`) from IP addresses associated with the environment.\n\n**MITRE ATT&CK techniques:**\n* T1053.005: Scheduled Task/Job: Scheduled Task - Created a persistent task (`SvcRestartTask`) via registry modification.\n* T1033: System Owner/User Discovery - Executed `whoami.exe /user` to identify the current user context.\n* T1047: Windows Management Instrumentation - Utilized `WmiPrvSE.exe` to query system hardware (`Win32_Processor`).\n* T1027: Obfuscated Files or Information - Executed encoded PowerShell command lines (`-enc`).\n* T1055: Process Injection - Reflected by PowerShell loading .NET types and parsing PE headers (`NtHeadersPtr`, `DllCharacteristics`).\n\n**Indicators:**\n* Processes: `sppsvc.exe`, `svchost.exe`, `powershell.exe`, `whoami.exe`, `WmiPrvSE.exe`\n* File Paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\whoami.exe`\n* Registry Keys: `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTask`\n* IP Addresses: `172.18.39.6`, `13.107.4.50`, `172.18.38.5`\n* Hashes: \n  * `whoami.exe` SHA256: `A8A4C4719113B071BB50D67F6E12C188B92C70EEAFDFCD6F5DA69B6AAA99A7FD`\n  * `sppsvc.exe` (clbcatq.dll load) SHA256: `F0541B07D7B00C8D09BC72DF7E2D974F83482E42CD88B4E8260B832B7A71682E`\n\n**Recommended checks:**\n* Decode and analyze the full PowerShell encoded command payload executed by user `wardog`.\n* Inspect the scheduled task `SvcRestartTask` on `WORKSTATION6` for unauthorized action triggers.\n* Review network connections originating from `WORKSTATION6` to external IP `13.107.4.50`.\n* Audit domain controller security logs for anomalous ticket requests or further enumeration following the `SYSVOL` access.",
+ "input_tokens": 31415,
+ "output_tokens": 977,
+ "seconds": 4.5,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

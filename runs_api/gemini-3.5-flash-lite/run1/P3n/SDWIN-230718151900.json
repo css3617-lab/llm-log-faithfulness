@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-230718151900",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- 2023-07-19 09:02:17: PowerShell activity is initiated on the domain controller [E0002, E0003, E0004].\n- 2023-07-19 09:02:19: File shares are accessed by the computer account [E0025, E0026].\n- 2023-07-19 09:02:24: Command prompt (`cmd.exe`) and `conhost.exe` are spawned by `explorer.exe` [E0038, E0046].\n- 2023-07-19 09:02:47: A temporary directory `C:\\Windows\\Temp\\ntds_T1003` is created via `cmd.exe` [E0109].\n- 2023-07-19 09:03:37: The `ntdsutil.exe` utility is executed via `cmd.exe` to perform IFM (Install from Media) creation targeting the NTDS database and interacting with `lsass.exe` [E0112, E0113, E0147, E0150, E0154].\n\n**Affected hosts and accounts:**\n- Hosts: `DC01.pandalab.com` [E0001]\n- Accounts: `PANDALAB\\Administrator`, `NT AUTHORITY\\NETWORK SERVICE`, `NT AUTHORITY\\SYSTEM`, `DC01$` [E0005, E0007, E0009, E0025]\n\n**Attack steps:**\n- The adversary executes PowerShell commands and scripts on the domain controller [E0002, E0003, E0004].\n- The adversary spawns a command shell (`cmd.exe`) from the desktop environment [E0038].\n- The adversary creates a staging directory at `C:\\Windows\\Temp\\ntds_T1003` [E0109].\n- The adversary uses `ntdsutil.exe` to create an Active Directory Database IFM backup (`create full`), dumping the NTDS database and associated registry hives for credential theft [E0112, E0113, E0147, E0150, E0154].\n\n**MITRE ATT&CK techniques:**\n- T1003.003 OS Credential Dumping: NTDS: `ntdsutil.exe` was used with the `ifm` parameter to create a full backup of the Active Directory database (`ntds.dit`) into `C:\\Windows\\Temp\\ntds_T1003` [E0112, E0113, E0154].\n\n**Indicators:**\n- Process names: `powershell_ise.exe`, `cmd.exe`, `conhost.exe`, `ntdsutil.exe`, `svchost.exe`, `SearchApp.exe`, `RuntimeBroker.exe`, `WmiPrvSE.exe`, `lsass.exe` [E0005, E0011, E0012, E0030, E0038, E0046, E0105, E0113, E0150]\n- File paths: `C:\\Windows\\Temp\\ntds_T1003`, `C:\\Windows\\Temp\\ntds_T1003\\registry` [E0109, E0154]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\AutoUpdate`, `HKU\\S-1-5-21-477444970-2264162048-1418806404-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FeatureUsage\\TrayButtonClicked`, `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\` [E0005, E0007, E0037]\n- IP addresses: `fe80::3b31:a8fa:5adc:7b9e` [E0025]\n- Hashes: Multiple file hashes recorded for loaded DLLs and binaries (e.g., SHA256: `AB3B164709E4BA214D9AB3A699BB29547DD0E59D99E3480A5D557EB69A7D150D`, `90CB5DB5455977BF19DBDA8DFC37AC0848E155E50EE14A5E4C2D6AB88149BE58`) [E0012, E0113]\n\n**Recommended checks:**\n- Inspect `C:\\Windows\\Temp\\` and other staging directories for exfiltrated archive files containing `ntds.dit` or registry hives.\n- Review Active Directory authentication logs for anomalous lateral movement or privilege abuse following the NTDS dump.\n- Investigate the scope of compromise for the `PANDALAB\\Administrator` account.",
+ "input_tokens": 34586,
+ "output_tokens": 1219,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

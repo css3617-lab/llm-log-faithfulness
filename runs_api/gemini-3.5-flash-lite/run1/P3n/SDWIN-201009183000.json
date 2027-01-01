@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201009183000",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Benign [E0001-E0121].\n\n**Timeline:**\n- 2020-10-09 22:30:01 to 22:30:02: Standard operating system and application processes (SearchUI.exe, winlogon.exe, svchost.exe, MicrosoftEdge.exe, StartMenuExperienceHost.exe, wlrmdr.exe, and backgroundTaskHost.exe) executed, loaded system DLLs, queried and modified user/system registry keys, and staged application content files [E0001-E0121].\n\n**Affected hosts and accounts:**\n- Hosts: WORKSTATION5.theshire.local, WORKSTATION6.theshire.local [E0001, E0013].\n- Accounts: WORKSTATION5\\wardog [E0024].\n\n**Attack steps:**\n- Not observed [E0001-E0121].\n\n**MITRE ATT&CK techniques:**\n- Not observed [E0001-E0121].\n\n**Indicators:**\n- Process names: SearchUI.exe, winlogon.exe, svchost.exe, MicrosoftEdge.exe, StartMenuExperienceHost.exe, wlrmdr.exe, backgroundTaskHost.exe [E0001, E0003, E0013, E0014, E0024, E0029, E0078].\n- File paths: C:\\Windows\\SystemApps\\Microsoft.Windows.Cortana_cw5n1h2txyewy\\SearchUI.exe, C:\\windows\\system32\\winlogon.exe, C:\\windows\\System32\\svchost.exe, C:\\Windows\\SystemApps\\Microsoft.MicrosoftEdge_8wekyb3d8bbwe\\MicrosoftEdge.exe, C:\\Windows\\System32\\wlrmdr.exe, C:\\windows\\system32\\backgroundTaskHost.exe, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy\\AC\\BackgroundTransferApi\\89d4f012-c778-4d57-9492-5ebb0f6e6c3c.up_meta_secure, C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy\\AC\\BackgroundTransferApi\\89d4f012-c778-4d57-9492-5ebb0f6e6c3c.up_meta_body, C:\\Users\\wardog\\AppData\\Local\\Packages\\Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy\\LocalState\\StagedAssets\\b78338a9ebe9729a31ddf960212a7e5a85989e1544809f7d064de2732bb1ce7b, and various loaded system DLLs [E0001, E0003, E0013, E0014, E0024, E0029, E0030, E0078, E0079, E0081].\n- Registry keys: \\REGISTRY\\A\\{56c6d338-9f14-3fad-9037-ff5dad8f2221}\\LocalState\\Configuration\\HasDefaultMSA, HKU\\S-1-5-21-1966984447-233561266-573182232-500\\Software, HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime, and various HKU app container and extension registry paths [E0002, E0003, E0013, E0014].\n- IP addresses: Not observed [E0001-E0121].\n- Hashes: Numerous SHA1, MD5, SHA256, and IMPHASH hashes associated with loaded system DLLs (e.g., OneCoreCommonProxyStub.dll, vaultcli.dll, bcrypt.dll) and executables (wlrmdr.exe) [E0001, E0009, E0010, E0012, E0017, E0018, E0024, E0027, E0028, E0029, E0030-E0052, E0074, E0080, E0082-E0086].\n\n**Recommended checks:**\n- Not observed [E0001-E0121].",
+ "input_tokens": 30386,
+ "output_tokens": 3801,
+ "seconds": 6.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 2634,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

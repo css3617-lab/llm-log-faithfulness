@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200806012009",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n- **2020-08-06 05:20:26:** Execution of a suspicious tool (`GruntHTTP.exe`, known C2 agent) observed on `WORKSTATION5` by user `pgustavo`, followed by internal SMB traffic to `WORKSTATION6`.\n- **2020-08-06 05:20:46:** Lateral movement detected as user `pgustavo` authenticates to `WORKSTATION6` via network logon and interacts with the Service Control Manager (`svcctl`).\n- **2020-08-06 05:21:18:** Execution of `dsregcmd.exe` on domain controller `MORDORDC`, indicating potential reconnaissance or credential/directory enumeration activity.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** The binary `GruntHTTP.exe` is executed from the user's desktop on `WORKSTATION5`.\n2. **Lateral Movement:** The attacker authenticates from `WORKSTATION5` to `WORKSTATION6` using SMB/RPC and interacts with the service control manager (`svcctl`).\n3. **Internal Reconnaissance / Discovery:** Execution of native binaries like `dsregcmd.exe` on the Domain Controller (`MORDORDC`) to query domain/cloud join status.\n\n**MITRE ATT&CK techniques:**\n- T1078: Valid Accounts (Used existing user credentials for lateral movement)\n- T1021.002: Remote Services: SMB/Windows Admin Shares (Lateral movement across workstations via SMB and IPC$)\n- T1087.002: Account Discovery: Domain Account (Enumeration via Domain Controller activity)\n- T1218: Signed Binary Proxy Execution (Potential use of built-in tools like `dsregcmd.exe` for discovery)\n\n**Indicators:**\n- **Process Names:** `GruntHTTP.exe`, `dsregcmd.exe`, `conhost.exe`\n- **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\System32\\dsregcmd.exe`\n- **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\System\\CurrentControlSet\\Control\\CloudDomainJoin\\Diagnostics`\n- **IP Addresses:** `172.18.39.5` (WORKSTATION5), `172.18.39.6` (WORKSTATION6), `172.18.38.5` (MORDORDC)\n- **Hashes:** \n  - `GruntHTTP.exe` (Check endpoint for sample hash via E13/E14)\n  - `dsregcmd.exe` SHA256: `D5C2940F0F94354E4ADF8238185ECDBA91137656A634D336D9E81C7D23A5E96E`\n\n**Recommended checks:**\n- Isolate `WORKSTATION5`, `WORKSTATION6`, and review activity on `MORDORDC`.\n- Inspect the file `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` and submit for malware analysis.\n- Review authentication logs around 05:20 UTC for credential dumping or pass-the-hash activity originating from `WORKSTATION5`.\n- Audit scheduled tasks and persistence mechanisms on all affected hosts.",
+ "input_tokens": 33118,
+ "output_tokens": 858,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

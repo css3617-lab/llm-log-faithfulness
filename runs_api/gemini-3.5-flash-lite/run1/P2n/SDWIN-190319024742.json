@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319024742",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious\n\n### Timeline\n- **2020-09-21 07:15:27**: PowerShell activity begins on WORKSTATION5, performing web requests and cryptographic functions [E0001, E0002, E0004, E0018, E0019].\n- **2020-09-21 07:15:45**: PowerShell creates a registry value in `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion` named `debug` containing base64-encoded instructions [E0029, E0031].\n- **2020-09-21 07:15:45**: `schtasks.exe` is executed by PowerShell to create a daily scheduled task named `MordorSchtask` that executes the base64-encoded payload from the registry [E0035, E0081].\n- **2020-09-21 07:15:47**: Scheduled task creation is finalized in the Security log [E0087].\n\n### Affected hosts and accounts\n- **Hosts**: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0013, E0005]\n- **Accounts**: `THESHIRE\\pgustavo`, `THESHIRE\\MORDORDC$`, `THESHIRE\\WORKSTATION5$`, `THESHIRE\\WORKSTATION6$` [E0007, E0025, E0035, E0131]\n\n### Attack steps\n- Execution of obfuscated PowerShell commands involving AES encryption and web client interactions [E0002, E0018, E0019, E0027].\n- Persistence mechanism establishment by storing an encoded payload in the Windows registry [E0031].\n- Scheduled task creation via `schtasks.exe` to execute the stored registry payload daily [E0035].\n\n### MITRE ATT&CK techniques\n- **T1059.001**: PowerShell used for command and script execution [E0002].\n- **T1547.001**: Registry run keys / startup folder (persistence via registry payload storage) [E0031].\n- **T1053.005**: Scheduled Task/Job created for persistence (`MordorSchtask`) [E0035].\n\n### Indicators\n- **Process names**: `powershell.exe`, `schtasks.exe`, `svchost.exe`, `TiWorker.exe`, `TrustedInstaller.exe` [E0001, E0021, E0035]\n- **File paths**: `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\schtasks.exe`, `C:\\Windows\\System32\\Tasks\\MordorSchtask` [E0001, E0035, E0077]\n- **Registry keys**: `HKU\\S-1-5-21-4228717743-1032521047-1810997296-1104\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug`, `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\MordorSchtask` [E0001, E0029, E0063]\n- **IP addresses**: `fe80::9582:39e0:356b:ef4e`, `::1`, `172.18.38.5` [E0008, E0020, E0125]\n- **Hashes**: \n  - schtasks.exe MD5: `003D681048A63B9862C299F30492CFDF`, SHA1: `2CA6101525953606730412294C36D415FEE06B18`, SHA256: `D3222E48A036C6C730BB4E67B4C02E83C87860701975F408E5BF708B4B9CDBF4` [E0035]\n\n### Recommended checks\n- Inspect the contents of the registry key `HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\debug` on `WORKSTATION5` [E0031].\n- Examine the scheduled task `MordorSchtask` configuration for further indicators [E0035].\n- Review network connections originating from `WORKSTATION5` around 07:15 UTC for external communications [not observed].",
+ "input_tokens": 18918,
+ "output_tokens": 1175,
+ "seconds": 3.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

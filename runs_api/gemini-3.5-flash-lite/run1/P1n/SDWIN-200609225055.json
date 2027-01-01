@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200609225055",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious (Simulated Active Directory enumeration and reconnaissance)\n\n**Timeline:**\n* **02:50:56 \u2013 02:50:57:** Normal background search indexing and time sync activity on `WORKSTATION6`.\n* **02:50:58 \u2013 02:51:01:** Time synchronization events and DNS traffic across workstations and `MORDORDC`.\n* **02:51:03:** Sensitive Active Directory group and user enumeration queries executed on the Domain Controller (`MORDORDC`).\n* **02:51:05 \u2013 02:51:07:** Software Protection service (`sppsvc.exe`) startup, WMI provider instantiation, SMB IPC$ share access, and background task execution.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.mordor.local`, `WORKSTATION6.mordor.local`, `MORDORDC.mordor.local`\n* **Accounts:** `sbeavers`, `MORDORDC$`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`\n\n**Attack steps:**\n1. **Discovery:** The adversary or automated script queries local and domain objects on the Domain Controller.\n2. **Account Enumeration:** Accesses built-in Administrator, Domain Admins, and Enterprise Admins groups via SAM/Directory Service handles.\n3. **Lateral Movement / Internal Recon:** Establishes IPC$ SMB connections and leverages WMI (`WmiPrvSE.exe`) for internal system querying.\n\n**MITRE ATT&CK techniques:**\n* **T1087.002 (Account Discovery: Domain Account):** Enumeration of domain groups like Domain Admins and Enterprise Admins via security event logs (4661, 4799).\n* **T1047 (Windows Management Instrumentation):** Execution and provider loading via `WmiPrvSE.exe` for system information gathering.\n* **T1021.002 (Remote Services: SMB/Windows Admin Shares):** Accessing the IPC$ share on `MORDORDC`.\n\n**Indicators:**\n* **Process names:** `SearchUI.exe`, `dns.exe`, `WmiPrvSE.exe`, `sppsvc.exe`, `backgroundTaskHost.exe`\n* **File paths:** `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\windows\\system32\\sppsvc.exe`\n* **Registry keys:** `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\Config\\LastKnownGoodTime`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`\n* **IP addresses:** `172.18.38.5`, `192.168.5.2`, `40.90.4.4`, `172.18.39.6`, `fe80::5cb9:6d15:e592:60fe`\n* **Hashes:** MD5 `BC121A5E9B7192BC34FA15146900E3EE` (`tscfgwmi.dll`), MD5 `49D503CA73BABD8FCCF522A611B539D1` (`sppsvc.exe`)\n\n**Recommended checks:**\n* Inspect process execution and command-line logs around 02:51:03 on `MORDORDC` for enumeration tools (e.g., BloodHound, PowerView).\n* Audit account `sbeavers` for anomalous logins, privilege abuse, or lateral movement across the domain.\n* Review network flow logs for unusual SMB or LDAP traffic originating from `WORKSTATION5` or `WORKSTATION6`.",
+ "input_tokens": 34099,
+ "output_tokens": 2551,
+ "seconds": 8.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1694,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-210611210814",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious (Simulated adversary activity via APTSimulator framework)\n\n**Timeline:** \n2021-06-11 09:07:15 to 09:07:44 UTC\n\n**Affected hosts and accounts:**\n* Hostname: WORKSTATION5\n* Accounts: WORKSTATION5\\APT-Simulator, NT AUTHORITY\\SYSTEM\n\n**Attack steps:**\n1. **Reconnaissance & Extraction:** Executed diagnostic ping and extracted an encrypted toolset archive (`enc-toolset.7z`) using `7z.exe` to `C:\\TMP`, dropping `CreateNamedPipe.exe`.\n2. **Execution & Inter-Process Communication:** Executed `CreateNamedPipe.exe` multiple times to establish named pipe communication (`\\\\.\\pipe\\...`).\n3. **Lateral Movement / File Drop:** Copied payload `b6a1458f396.exe` to `C:\\Windows\\` via the `ADMIN$` share.\n4. **Persistence:** Created and started a Windows service named `tbbd05` configured to execute the dropped binary via a command shell interacting with a named pipe. The service was subsequently stopped and deleted.\n5. **Command and Control (C2):** Executed `curl.exe` with custom headers, user-agents, and cookies to simulate outbound web traffic.\n\n**MITRE ATT&CK techniques:**\n* **T1560.001:** Archive Collected Data: Archive via Utility (`7z.exe` used to extract tools).\n* **T1021.002:** Remote Services: SMB/Windows Admin Shares (Files dropped via `ADMIN$` share).\n* **T1543.003:** Create or Modify System Process: Windows Service (`tbbd05` service created for execution/persistence).\n* **T1071.001:** Application Layer Protocol: Web Protocols (`curl.exe` utilized for HTTP/S communications).\n* **T1059.003:** Command and Scripting Interpreter: Windows Command Shell (`cmd.exe` spawned via service execution).\n\n**Indicators:**\n* **Process Names:** `7z.exe`, `CreateNamedPipe.exe`, `curl.exe`, `sc.exe`, `b6a1458f396.exe`\n* **File Paths:** `C:\\TMP\\CreateNamedPipe.exe`, `C:\\Windows\\b6a1458f396.exe`, `C:\\Users\\APT-Simulator\\Documents\\APTSimulator-master\\`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\tbbd05\\`\n* **IP Addresses / Network:** `127.0.0.1`, `fe80::5d54:ed5a:760f:c4ff`, named pipes (`\\\\.\\pipe\\334485`)\n* **Hashes (SHA256):** \n  * `C7245E21A7553D9E52D434002A401C77A7CA7D0F245F2311B0DDF16F8F946C6F` (`7z.exe`)\n  * `5DDC0ABC2C0DA8195B7832EA1C27E0EBE6F2CC4EB379FEFEEBFBFD93DF12A181` (`CreateNamedPipe.exe` / `b6a1458f396.exe`)\n\n**Recommended checks:**\n* Inspect endpoints for the presence of the `APTSimulator-master` directory and associated tools.\n* Review firewall and proxy logs for outbound connections originating from `curl.exe` matching the observed User-Agent and cookie strings.\n* Audit service creation logs (Event ID 4697 / 7045) across the domain for unauthorized or suspicious service installations.",
+ "input_tokens": 34218,
+ "output_tokens": 2191,
+ "seconds": 7.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": 1296,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

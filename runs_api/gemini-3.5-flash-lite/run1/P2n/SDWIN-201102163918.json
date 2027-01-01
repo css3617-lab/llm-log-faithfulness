@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201102163918",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict\nMalicious [E0013, E0014]\n\n### Timeline\n- **2020-11-02 04:39:07**: Explorer updates application view management registry keys [E0001, E0002].\n- **2020-11-02 04:39:08**: Audit log clearance is detected [E0003].\n- **2020-11-02 04:39:09**: Command prompt (`cmd.exe`) execution is initiated via Explorer [E0005, E0006].\n- **2020-11-02 04:39:11**: Enumeration tool `Seatbelt.exe` is executed by user `wardog` from the desktop, loading various DLLs and querying registry keys [E0013, E0014, E0037, E0038].\n- **2020-11-02 04:39:13**: WMI provider host (`WmiPrvSE.exe`) is spawned, performing local system discovery and interacting with system processes [E0114, E0115].\n\n### Affected Hosts and Accounts\n- **Hosts**: WORKSTATION5 [E0001]\n- **Accounts**: WORKSTATION5\\wardog, WORKSTATION5$, NT AUTHORITY\\NETWORK SERVICE [E0013, E0014, E0007, E0115]\n\n### Attack steps\n- The user account `wardog` launches `cmd.exe` from the desktop [E0005, E0013, E0014].\n- The user executes `Seatbelt.exe` with the `-group=user` argument to perform local host and security enumeration [E0013, E0014].\n- `Seatbelt.exe` accesses sensitive registry hives, such as LSA and environment variables, to gather system configuration details [E0037, E0038, E0109, E0110].\n- Windows Defender logs indicate file scanning activities related to the execution [E0088-E0096].\n- WMI Provider Host (`WmiPrvSE.exe`) is executed to query system information [E0114, E0115].\n\n### MITRE ATT&CK techniques\n- **T1059.003**: Windows Command Shell was used to launch commands and enumeration tools [E0014].\n- **T1082**: System Information Discovery was performed by running `Seatbelt.exe` [E0014].\n- **T1047**: Windows Management Instrumentation was utilized via `WmiPrvSE.exe` [E0115].\n- **T1070.001**: Clear Defenses / Audit Log Clearance was observed [E0003].\n\n### Indicators\n- **Process Names**: `cmd.exe`, `Seatbelt.exe`, `Explorer.EXE`, `svchost.exe`, `WmiPrvSE.exe`, `MsMpEng.exe` [E0005, E0014, E0001, E0010, E0115, E0088]\n- **File Paths**: `C:\\windows\\system32\\cmd.exe`, `C:\\Users\\wardog\\Desktop\\Seatbelt.exe`, `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe` [E0006, E0014, E0115]\n- **Registry Keys**: `HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SessionInfo\\2\\ApplicationViewManagement\\...`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa` [E0001, E0037]\n- **IP Addresses**: not observed\n- **Hashes**: \n  - `Seatbelt.exe`: MD5=`09BE4FBE48F2405C6C33D6697AFBEDDE`, SHA1=`A676B7C4561AED013E783C195D5E2707C83F8086`, SHA256=`0F8A8AFA346B03AA4AC926CC55368EE8A131E0958FD67D8E32B4A708A12CA78A` [E0014]\n  - `WmiPrvSE.exe`: MD5=`801E8003C257C8F540B20F1E0DECD3A6`, SHA1=`51B8646308EE0B68AD1F7F1291B85395434DE49A`, SHA256=`A75C85F3B089993E9C042FB82ECB7757E8F460ED8065FC7991CAA38A6DE0F50C` [E0115]\n\n### Recommended checks\n- Investigate the workstation for additional unauthorized binaries dropped in user profiles or desktops [E0014].\n- Review security audit log configurations and investigate the event log clearing action [E0003].\n- Inspect user `wardog`'s recent authentication sessions and activities for lateral movement or persistence establishment.",
+ "input_tokens": 35630,
+ "output_tokens": 1333,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

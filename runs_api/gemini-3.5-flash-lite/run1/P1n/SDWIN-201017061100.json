@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201017061100",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-10-18 06:17:00:** Service host initiates registry operations associated with VFUProvider (E0022, E0023).\n* **2020-10-18 06:17:02 \u2013 06:17:03:** User `wardog` executes `cmd.exe`, which subsequently spawns `wmic.exe` leveraging a remote XSL script from GitHub (Atomic Red Team test pattern) (E0026).\n* **2020-10-18 06:17:03:** `wmic.exe` connects to an external IP (`151.101.248.133`) to fetch the stylesheet (E0081), loads security and defender DLLs (`MpOAV.dll`), and interacts with local processes (`lsass.exe`, `wmiprvse.exe`).\n* **2020-10-18 06:17:06:** `calc.exe` terminates (E0176).\n\n**Affected hosts and accounts:**\n* **Hosts:** WORKSTATION5\n* **Accounts:** WORKSTATION5$, wardog, SYSTEM, NT AUTHORITY\\NETWORK SERVICE\n\n**Attack steps:**\n* **Execution & Defense Evasion via Compiled HTML / Script:** The user executed `wmic.exe` pointing to a remote URL (`https://raw.githubusercontent.com/.../wmicscript.xsl`), attempting to execute arbitrary script content via WMIC XSL transformation (T1220).\n* **Discovery / Reconnaissance:** The process queried process lists and interacted with system objects.\n* **Network Connection:** `wmic.exe` initiated an outbound HTTPS connection to retrieve the remote stylesheet.\n\n**MITRE ATT&CK techniques:**\n* **T1220:** XSL Script Processing (`wmic.exe` executed with a remote `/FORMAT` XSL stylesheet parameter).\n* **T1047:** Windows Management Instrumentation (`wmic.exe` used to query process information).\n* **T1106:** Native API (Process injection/access behaviors observed via open process handles).\n\n**Indicators:**\n* **Process names:** `wmic.exe`, `cmd.exe`, `calc.exe`, `wmiprvse.exe`\n* **File paths:** `C:\\Windows\\System32\\wbem\\WMIC.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\calc.exe`\n* **Registry keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`, `HKU\\..._Classes\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap`\n* **IP addresses:** `151.101.248.133` (GitHub CDN)\n* **Hashes (SHA256):** \n  * `96BEC668680152DF51EC1DE1D5362C64C2ABA1EDA86F9121F517646F5DEC2B72` (`wmic.exe`)\n  * `C441E19D20961D4E990E117A300ED318BEDBF2F8BA0FF07BEE7832AC502CDDF2` (`sechost.dll`)\n\n**Recommended checks:**\n* Investigate the user session for `wardog` on `WORKSTATION5` for further unauthorized script executions or downloaded payloads.\n* Review outbound web proxy or firewall logs for connections to `raw.githubusercontent.com` or external IPs originating from non-browser processes.\n* Check for persistence mechanisms or scheduled tasks created around the time of the incident.",
+ "input_tokens": 34400,
+ "output_tokens": 873,
+ "seconds": 5.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

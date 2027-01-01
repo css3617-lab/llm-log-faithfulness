@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518201207",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious [E0064]\n\n**Timeline:**\n- 2020-09-21 08:08:50: MORDORDC.theshire.local accesses SYSVOL shares and policy INI files [E0003, E0004, E0005].\n- 2020-09-21 08:09:16: PowerShell executes an encoded command on WORKSTATION6.theshire.local invoking `net group \"Domain Admins\" /domain` via `net.exe` and `net1.exe` [E0061, E0064, E0087].\n- 2020-09-21 08:09:17: User `sbeavers` establishes a network logon to MORDORDC.theshire.local and queries the `samr` pipe over IPC$ [E00129, E00131, E00132].\n\n**Affected hosts and accounts:**\n- Hosts: `MORDORDC.theshire.local`, `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0007, E0008]\n- Accounts: `MORDORDC$`, `WORKSTATION6$`, `WORKSTATION5$`, `sbeavers`, `WEC$`, `LOCAL SERVICE`, `NT AUTHORITY\\SYSTEM` [E0001, E0006, E0064, E0089, E0139]\n\n**Attack steps:**\n- Domain policy and SYSVOL enumeration is performed from the domain controller [E0003, E0004, E0005].\n- Encoded PowerShell is executed on `WORKSTATION6.theshire.local` [E0064].\n- Discovery of domain administrators group is performed using `net.exe` and `net1.exe` [E0064, E0087].\n- Remote SMB connection to the domain controller and access to the SAMR interface via IPC$ is initiated by user `sbeavers` [E0131, E0132].\n\n**MITRE ATT&CK techniques:**\n- T1069.002 Permission Groups Discovery: Domain Groups: The command `net group \"Domain Admins\" /domain` was executed [E0064].\n- T1087.002 Account Discovery: Domain Account: Domain accounts and groups were queried [E0089].\n- T1021.002 Remote Services: SMB/Windows Admin Shares: Network share and IPC$ connections were established to the domain controller [E0131, E0132].\n- T1135 Network Share Discovery: SYSVOL and IPC$ shares were accessed [E0003, E0031].\n- T1018 Remote System Discovery: Not observed.\n- T1007 System Service Discovery: Not observed.\n- T1049 System Network Connections Discovery: Not observed.\n- T1069.001 Permission Groups Discovery: Local Groups: Not observed.\n- T1087.001 Account Discovery: Local Account: Not observed.\n- T1201 Password Policy Discovery: Not observed.\n- T1531 Account Access Removal: Not observed.\n\n**Indicators:**\n- Process names: `net.exe`, `net1.exe`, `powershell.exe`, `svchost.exe` [E0007, E0049, E0064, E0087]\n- File paths: `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`, `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\ServiceState\\EventLog\\Data\\lastalive1.dat` [E0007, E0049, E0064, E0087]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime`, `HKLM\\System\\CurrentControlSet\\Services\\W32Time\\SecureTimeLimits\\SecureTimeHigh` [E0012, E0052]\n- IP addresses: `172.18.38.5`, `172.18.39.6`, `172.18.38.6`, `172.18.39.5`, `52.148.151.26`, `fe80::9582:39e0:356b:ef4e`, `::1` [E0001, E0002, E0003, E0133, E0140, E0194]\n- Hashes: MD5 `A63DF9A6E9098CC189F2A3EFC37600F6`, SHA256 `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B` (for `net.exe`); MD5 `3315CF38117D3CCBAC0B40EECC633FBB`, SHA256 `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01` (for `net1.exe`) [E0064, E0087]\n\n**Recommended checks:**\n- Inspect the full decoded PowerShell payload for user `sbeavers` on `WORKSTATION6.theshire.local` [E0064].\n- Review authentication logs for user `sbeavers` across the domain to identify further lateral movement or privilege escalation [E0129].\n- Check for persistence mechanisms established around the time of SYSVOL access on `MORDORDC.theshire.local` [E0003].",
+ "input_tokens": 29216,
+ "output_tokens": 1458,
+ "seconds": 3.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

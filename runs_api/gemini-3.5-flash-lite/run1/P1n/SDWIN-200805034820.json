@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200805034820",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-08-05 07:48:29:** Execution of `GruntHTTP.exe` (`C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`) on `WORKSTATION5`.\n* **2020-08-05 07:48:29 - 07:48:30:** The payload spawns `cmd.exe` and `conhost.exe`, querying the `IKEEXT` service on the domain controller `MORDORDC.theshire.local` via `sc.exe`.\n* **2020-08-05 07:48:32 - 07:48:33:** Network connection over RPC/SMB (port 135/445) from `WORKSTATION5` to `MORDORDC`.\n* **2020-08-05 07:48:51:** Successful Kerberos ticket requests and network logon (`LogonType 3`) for user `pgustavo` on `MORDORDC`.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (source), `MORDORDC.theshire.local` (target), `WORKSTATION6.theshire.local` (unrelated background activity).\n* **Accounts:** `THESHIRE\\pgustavo`\n\n**Attack steps:**\n1. **Execution:** The Covenant C2 implant (`GruntHTTP.exe`) is executed from the user's desktop on `WORKSTATION5`.\n2. **Discovery:** The implant uses `sc.exe` to query the `IKEEXT` service on the domain controller (`MORDORDC`), a common technique to check service status or interact with RPC endpoints.\n3. **Lateral Movement / Credential Access:** The process establishes network connections and authenticates to the domain controller, staging further post-exploitation actions.\n\n**MITRE ATT&CK techniques:**\n* **T1204.002:** *User Execution: Malicious File* \u2014 Execution of `GruntHTTP.exe` from a user desktop.\n* **T1046:** *Network Service Discovery* \u2014 Querying remote services via `sc.exe \\\\MORDORDC ... query IKEEXT`.\n* **T1021.002:** *Remote Services: SMB/Windows Admin Shares* \u2014 Network communication over ports 135 and 445 between the workstation and DC.\n\n**Indicators:**\n* **Process Names:** `GruntHTTP.exe`, `cmd.exe`, `sc.exe`, `conhost.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`\n* **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`\n* **IP Addresses:** `172.18.39.5` (`WORKSTATION5`), `172.18.38.5` (`MORDORDC`)\n* **Hashes (GruntHTTP.exe):** \n  * MD5: `D7AB69FAD18D4A643D84A271DFC0DBDF`\n  * SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n\n**Recommended checks:**\n* Isolate `WORKSTATION5.theshire.local` immediately to prevent further C2 communication or lateral movement.\n* Investigate user `pgustavo` for compromised credentials; review active sessions and recent authentication logs on `MORDORDC`.\n* Hunt across the enterprise for the execution of `GruntHTTP.exe` or matching file hashes.\n* Check for persistence mechanisms established by `pgustavo` or the Covenant implant during the incident window.",
+ "input_tokens": 31473,
+ "output_tokens": 894,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

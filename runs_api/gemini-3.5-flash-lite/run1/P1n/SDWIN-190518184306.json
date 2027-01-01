@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518184306",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- **2020-09-04 20:43:13 - 20:43:15:** Normal broker/task host DLL loading activities observed on `WORKSTATION5`.\n- **2020-09-04 20:43:17:** `MORDORDC` initiates network connections and loads `NetSetupSvc.dll` via `svchost.exe`.\n- **2020-09-04 20:43:27 - 20:43:28:** PowerShell executes WMI event consumer and filter creation (`Updater`) under user `pgustavo` on `WORKSTATION5`.\n- **2020-09-04 20:43:31 - 20:43:36:** `WmiPrvSE.exe` and `sppsvc.exe` execute on `MORDORDC`, followed by SAM database enumeration and security group queries by the computer account.\n\n**Affected hosts and accounts:**\n- **Hosts:** `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`\n- **Accounts:** `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `MORDORDC$`\n\n**Attack steps:**\n1. **Persistence via WMI Event Subscription:** An attacker on `WORKSTATION5` uses PowerShell to create a WMI event filter (`Updater`), command-line event consumer, and binder to establish persistence.\n2. **Discovery & Enumeration:** On `MORDORDC`, the domain controller machine account queries sensitive local security accounts and built-in security groups (Administrators, Domain Admins, Enterprise Admins).\n3. **Internal Reconnaissance:** DNS and NetBIOS enumeration traffic is generated between the hosts.\n\n**MITRE ATT&CK techniques:**\n- **T1546.003:** Event Triggered Execution: WMI Event Subscription (Used PowerShell to create WMI filter, consumer, and binding for persistence).\n- **T1003.002:** OS Credential Dumping: Security Account Manager (Queried SAM objects to enumerate users and local administrators).\n- **T1069.002:** Permission Groups Discovery: Domain Groups (Enumerated domain groups such as Domain Admins and Enterprise Admins).\n\n**Indicators:**\n- **Process Names:** `svchost.exe`, `WmiPrvSE.exe`, `sppsvc.exe`, `dns.exe`, `RuntimeBroker.exe`\n- **File Paths:** `C:\\Windows\\System32\\wbem\\WmiPrvSE.exe`, `C:\\Windows\\System32\\svchost.exe`\n- **Registry Keys:** `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Notifications\\Data\\418A073AA3BC3475`, `HKLM\\SOFTWARE\\Microsoft\\Wbem\\WDM\\`\n- **IP Addresses:** `172.18.38.5`, `172.18.39.5`, `172.18.38.255`, `40.90.4.205`\n- **Hashes (SHA256):** `B2202952542D7A3748540F8A2E25BA75B1DEF53A068ED89ABB6988DBE36E910E`, `7FD065BAC18C5278777AE44908101CDFED72D26FA741367F0AD4D02020787AB6`, `04CF5A7DDB377C741A788F520409E18C98E08A1002CBA26E83806A965A919A74`\n\n**Recommended checks:**\n- Inspect WMI namespaces (`root\\subscription`) on `WORKSTATION5` for the `Updater` filter and associated consumers.\n- Review PowerShell script block logs (Event ID 4104) around the timestamp for full payload visibility.\n- Audit security event logs on `MORDORDC` for abnormal account enumeration or unauthorized group membership modifications.",
+ "input_tokens": 34828,
+ "output_tokens": 988,
+ "seconds": 4.2,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

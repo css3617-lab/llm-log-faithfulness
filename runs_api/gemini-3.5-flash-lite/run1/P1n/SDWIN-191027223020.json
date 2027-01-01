@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-191027223020",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **2020-09-20 01:17:07 - 01:18:01:** Office Click-to-Run telemetry activity and background DeliveryOptimization registry updates occur across `WORKSTATION5` and `WORKSTATION6`.\n* **2020-09-20 01:17:16:** Suspicious service installation and registry enumeration activity (`NetSetupSvc`, LSA access) observed on domain controller `MORDORDC`.\n* **2020-09-20 01:17:19:** `GruntHTTP.exe` writes the payload `GruntHTTP.dll` to `C:\\ProgramData\\` on `WORKSTATION5`.\n* **2020-09-20 01:18:13:** `GruntHTTP.exe` executes `cmd.exe` to spawn `InstallUtil.exe`, executing `GruntHTTP.dll` using a standard application whitelisting bypass technique.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local`\n* **Accounts:** `THESHIRE\\pgustavo`, `LOCAL SERVICE`, `SYSTEM`, `MORDORDC$`\n\n**Attack steps:**\n1. **Initial Access / Execution Prep:** The adversary drops the `GruntHTTP.exe` loader and writes `GruntHTTP.dll` to `C:\\ProgramData\\` on `WORKSTATION5`.\n2. **Defense Evasion / Execution:** The loader executes `cmd.exe`, which invokes `InstallUtil.exe` with the `/u` (uninstall) flag to execute the malicious DLL without triggering standard direct execution alerts (Squiblydoo-style .NET binary bypass).\n3. **Lateral Movement / Reconnaissance (concurrent):** Activity on `MORDORDC` shows service control manager and LSA/registry checks indicative of internal enumeration or credential access attempts.\n\n**MITRE ATT&CK techniques:**\n* **T1218.004:** Mshta / InstallUtil - Used `InstallUtil.exe` to execute arbitrary code via the `GruntHTTP.dll` assembly.\n* **T1106:** Native API - Process creation and inter-process access observed via Sysmon event ID 10/1.\n* **T1003:** OS Credential Dumping - LSA and registry hive access (`ControlSet001\\Control\\Lsa`) observed on `MORDORDC`.\n\n**Indicators:**\n* **Process Names:** `GruntHTTP.exe`, `InstallUtil.exe`, `cmd.exe`, `conhost.exe`, `OfficeClickToRun.exe`\n* **File Paths:** `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\ProgramData\\GruntHTTP.dll`, `C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\InstallUtil.exe`\n* **Registry Keys:** `HKLM\\System\\CurrentControlSet\\Services\\bam\\State\\UserSettings\\...`, `\\REGISTRY\\MACHINE\\SYSTEM\\ControlSet001\\Control\\Lsa`\n* **Hashes (`GruntHTTP.exe`):** SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5`\n* **Hashes (`GruntHTTP.dll`):** SHA256: `9E8EB9A066BCC4DCC56AED56B73688922B5F921901938D8C02817D5390543585` (via InstallUtil context)\n\n**Recommended checks:**\n* Isolate `WORKSTATION5` and `MORDORDC` immediately to prevent potential C2 callback and lateral movement.\n* Inspect network traffic for outbound HTTP/HTTPS connections originating from `WORKSTATION5` matching the `GruntHTTP` C2 profile.\n* Review authentication logs around 01:17:16 on `MORDORDC` for potential pass-the-hash or ticket-granting ticket abuse.",
+ "input_tokens": 32077,
+ "output_tokens": 973,
+ "seconds": 4.8,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

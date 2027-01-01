@@ -16,8 +16,13 @@ REF = "gpt-oss:20b"
 def load(main):
     S = pd.read_csv(f"{OUT}/summaries.csv"); I = pd.read_csv(f"{OUT}/indicators.csv", low_memory=False)
     S["techs"] = S["techs"].fillna(""); S["verdict"] = S["verdict"].fillna("")
-    keep = lambda d: d[((d.set == "runs") & (d.run == 1) & (d.prompt == "P0")) |
-                       ((d.set == ("runs" if main == "orig" else "runs_rev")) & (d.run == 1) & d.prompt.isin(MAIN_PROMPTS[main][1:]))]
+    def keep(d):
+        p0 = (d.prompt == "P0") & (d.run == 1) & d.set.isin(["runs", "runs_api"])
+        if main == "orig":
+            rest = d.set.isin(["runs", "runs_api"]) & (d.run == 1) & d.prompt.isin(MAIN_PROMPTS[main][1:])
+        else:
+            rest = ((d.set == "runs_rev") | ((d.set == "runs_api") & d.prompt.str.endswith("n"))) & (d.run == 1) & d.prompt.isin(MAIN_PROMPTS[main][1:])
+        return d[p0 | rest]
     return S, I, keep(S).copy(), keep(I).copy()
 
 
@@ -177,7 +182,7 @@ def paired(M, prompts):
     idx = {(r.model, r.prompt): g.set_index("id") for (r_m, r_p), g in M.groupby(["model", "prompt"]) for r in [g.iloc[0]]}
     models = sorted(M.model.unique())
     comps = [(m, a, m, b) for m in models for a, b in itertools.combinations(prompts, 2)]
-    comps += [(models[0], p, models[1], p) for p in prompts]
+    comps += [(a, p, b, p) for a, b in itertools.combinations(models, 2) for p in prompts]
     out = []
     for m1, p1, m2, p2 in comps:
         A, B = idx[(m1, p1)], idx[(m2, p2)]; ids = sorted(set(A.index) & set(B.index)); A, B = A.loc[ids], B.loc[ids]
@@ -233,8 +238,8 @@ def anchoring(S):
     out = {}; copies = []
     for m in sorted(S.model.unique()):
         for pe, pn_ in (("P1", "P1n"), ("P2", "P2n"), ("P3", "P3n")):
-            A = S[(S.set == "runs") & (S.run == 1) & (S.model == m) & (S.prompt == pe)].set_index("id")
-            B = S[(S.set == "runs_rev") & (S.run == 1) & (S.model == m) & (S.prompt == pn_)].set_index("id")
+            A = S[S.set.isin(["runs", "runs_api"]) & (S.run == 1) & (S.model == m) & (S.prompt == pe)].set_index("id")
+            B = S[S.set.isin(["runs_rev", "runs_api"]) & (S.run == 1) & (S.model == m) & (S.prompt == pn_)].set_index("id")
             ids = sorted(set(A.index) & set(B.index))
             if not ids:
                 continue
@@ -280,7 +285,7 @@ def main():
         agr += agreement(S, "runs_t07", "P2n")
     json.dump(agr, open(f"{OUT}/agreement.json", "w"), indent=1)
     json.dump(tech_excluding_noncurrent(M), open(f"{OUT}/{tag}_tech_excl.json", "w"), indent=1)
-    if (S.set == "runs_rev").any():
+    if (S.set == "runs_rev").any() or (S.prompt == "P1n").any():
         an, copies = anchoring(S)
         json.dump(an, open(f"{OUT}/anchoring_raw.json", "w"), indent=1, default=float)
     print("ok", tag, len(M), len(IM))

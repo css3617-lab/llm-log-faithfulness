@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-200805034820",
+ "prompt": "P2n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "### Verdict: malicious [E0017]\n\n### Timeline:\n- 2020-08-05 07:48:29: `GruntHTTP.exe` creates named pipes and spawns `cmd.exe` to query the `IKEEXT` service on `MORDORDC.theshire.local` [E0014, E0015, E0017].\n- 2020-08-05 07:48:29 - 07:48:30: Execution of `conhost.exe` and `sc.exe` to perform the remote service query [E0026, E0066].\n- 2020-08-05 07:48:30: Security access checks and registry queries occur on `WORKSTATION5` [E0094, E0095].\n- 2020-08-05 07:48:32: DNS queries for `MORDORDC.theshire.local` and network connection over port 135 [E0097, E0100].\n- 2020-08-05 07:48:51: Successful Kerberos ticket requests and network logon by user `pgustavo` on `MORDORDC` [E0117, E0120].\n\n### Affected hosts and accounts:\n- Hosts: `WORKSTATION5.theshire.local`, `MORDORDC.theshire.local`, `WORKSTATION6.theshire.local` [E0001, E0009, E0013]\n- Accounts: `THESHIRE\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `WORKSTATION5$`, `MORDORDC$` [E0013, E0017, E0098, E0112, E0132, E0149]\n\n### Attack steps:\n- A malicious executable (`GruntHTTP.exe`) runs on a workstation and spawns a command shell [E0017].\n- The process queries a remote service (`IKEEXT`) on the domain controller (`MORDORDC`) using `sc.exe` [E0017, E0066].\n- The host performs DNS resolution and establishes RPC/SMB connections to the domain controller [E0097, E0100, E0126].\n- The user authenticates to the domain controller via Kerberos and network logon [E0117, E0120].\n\n### MITRE ATT&CK techniques:\n- T1059.003: `cmd.exe` was executed via command-line from a suspicious parent process [E0017].\n- T1021.002: Remote service querying and SMB/RPC connections were made to a remote system [E0066, E0100].\n- T1046: Network service discovery was performed via `sc.exe query` against a remote host [E0017].\n- T1574.002: DLL side-loading or loading of common system DLLs was observed during execution [E0021].\n\n### Indicators:\n- Process names: `GruntHTTP.exe`, `cmd.exe`, `conhost.exe`, `sc.exe`, `svchost.exe`, `lsass.exe` [E0017, E0026, E0066, E0098, E0127]\n- File paths: `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe`, `C:\\Windows\\System32\\cmd.exe`, `C:\\Windows\\System32\\sc.exe` [E0017, E0066]\n- Registry keys: `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters` [E0011, E0012]\n- IP addresses: `172.18.38.5`, `172.18.39.5` [E0013, E0100]\n- Hashes: SHA256: `FF79D3C4A0B7EB191783C323AB8363EBD1FD10BE58D8BCC96B07067743CA81D5` (`GruntHTTP.exe`), SHA256: `BAF97B2A629723947539CFF84E896CD29565AB4BB68B0CEC515EB5C5D6637B69` (`conhost.exe`), SHA256: `39C59C362649090B4D34E5C8221C6E86552C07FE2DF3478D591A68B70917BC0A` (`sc.exe`) [E0017, E0026, E0066]\n\n### Recommended checks:\n- Investigate the origin and execution context of `C:\\Users\\pgustavo\\Desktop\\GruntHTTP.exe` [E0017].\n- Check for any additional lateral movement or credential dumping activities originating from `WORKSTATION5.theshire.local` [E0009].\n- Review authentication logs on `MORDORDC.theshire.local` for anomalous session activity by user `pgustavo` [E0120].",
+ "input_tokens": 31530,
+ "output_tokens": 1321,
+ "seconds": 3.6,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

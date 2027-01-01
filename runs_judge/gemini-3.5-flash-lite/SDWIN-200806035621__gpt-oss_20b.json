@@ -1,0 +1,30 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-200806035621",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A061",
+   "indicator": "HKLM\\SOFTWARE\\Microsoft\\Diagnostics\\DiagTrack\\SettingsRequests\\TELEMETRY.ASM-WINDOWSSQ",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A086",
+   "indicator": "NetworkWatcherAgent.exe",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A117",
+   "indicator": "C:\\ProgramData\\Microsoft\\Diagnosis\\DownloadedSettings\\utc.tracing.json.new",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: SUPPORTED\n2: SUPPORTED\n3: SUPPORTED",
+ "input_tokens": 24135,
+ "output_tokens": 14,
+ "seconds": 1.5,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

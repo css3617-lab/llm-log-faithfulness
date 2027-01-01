@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190518202151",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict: malicious**\n\n**Timeline:**\n- 2020-08-07 14:32:29: Network parameters registry updated on WORKSTATION5 [E0001].\n- 2020-08-07 14:32:39: PowerShell command execution with `Compare-Object` observed on WORKSTATION5 [E0005].\n- 2020-08-07 14:32:46: PowerShell script activity involving variable manipulation and byte array creation on WORKSTATION5 [E0026, E0027, E0028, E0029, E0031].\n- 2020-08-07 14:32:47: PowerShell executes `whoami.exe /user` under user `pgustavo` on WORKSTATION5 [E0058, E0067].\n- 2020-08-07 14:32:47: Group Policy access and SYSVOL share reads observed on MORDORDC [E0040, E0099, E0100].\n- 2020-08-07 14:32:49: PowerShell queries WMI class `Win32_Processor` on WORKSTATION5 [E0110].\n- 2020-08-07 14:32:57: PowerShell opens a handle to `lsass.exe` with access mask `0x1010` on WORKSTATION5, indicating credential dumping behavior [E0131, E0132].\n\n**Affected hosts and accounts:**\n- Hosts: `WORKSTATION5.theshire.local`, `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` [E0001, E0003, E0002]\n- Accounts: `pgustavo`, `NT AUTHORITY\\SYSTEM`, `MORDORDC$`, `WORKSTATION5$` [E0058, E0002, E0097, E0101]\n\n**Attack steps:**\n- Execution of suspicious PowerShell commands and script blocks on WORKSTATION5 [E0005, E0026, E0029].\n- System user discovery via the execution of `whoami.exe` spawned from PowerShell on WORKSTATION5 [E0058].\n- Account and system discovery via WMI queries for processor information on WORKSTATION5 [E0110].\n- Domain controller SYSVOL share access and group policy history enumeration on MORDORDC [E0040, E0099, E0100].\n- Process access to Local Security Authority Subsystem Service (`lsass.exe`) from PowerShell to perform credential dumping on WORKSTATION5 [E0131, E0132].\n\n**MITRE ATT&CK techniques:**\n- T1003.001: PowerShell opened a handle to `lsass.exe` with memory read permissions [E0131, E0132].\n- T1033: PowerShell spawned `whoami.exe /user` to identify the current user context [E0058, E0067].\n- T1059.001: Multiple PowerShell command and scripting engine execution events recorded [E0005, E0026].\n- T1087.001: not observed\n- T1531: not observed\n\n**Indicators:**\n- Process names: `powershell.exe`, `whoami.exe`, `svchost.exe`, `wmiprvse.exe`, `lsass.exe`, `dns.exe` [E0032, E0058, E0001, E0033, E0131, E0002]\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\whoami.exe`, `C:\\Windows\\System32\\Configuration\\DSCEngineCache.mof` [E0032, E0058, E0033]\n- Registry keys: `HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters`, `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Group Policy` [E0001, E0036]\n- IP addresses: `172.18.38.5`, `172.18.39.5`, `fe80::3816:b2ee:1b9b:324b` [E0002, E0098]\n- Hashes: SHA1 `8F1F9E265911956C7F8F3861C34DEF9B8FA63813` (whoami.exe) [E0058]\n\n**Recommended checks:**\n- Inspect the full PowerShell script block logs for the encoded payload executed by `powershell.exe` [E0058].\n- Investigate network connections originating from `WORKSTATION5.theshire.local` around the time of the LSASS handle creation [E0131].\n- Review authentication logs for user `pgustavo` across the domain to detect lateral movement or privilege escalation [E0058].",
+ "input_tokens": 31021,
+ "output_tokens": 1261,
+ "seconds": 3.3,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

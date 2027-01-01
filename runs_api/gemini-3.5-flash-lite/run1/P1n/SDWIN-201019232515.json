@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-201019232515",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n* 2020-10-21 09:40:38: Event log cleared (Security 1102, System 104).\n* 2020-10-21 09:40:42 - 09:40:44: PowerShell executed, resolving DNS (`github.com`, `raw.githubusercontent.com`), dropping a file to `C:\\ProgramData\\T1055.dll`, and connecting outward via HTTPS.\n* 2020-10-21 09:40:49: PowerShell spawns `notepad.exe`.\n* 2020-10-21 09:40:56: PowerShell executes `mavinject.exe` to inject the DLL (`C:\\ProgramData\\T1055.dll`) into the running `notepad.exe` process.\n\n**Affected hosts and accounts:**\n* Host: WORKSTATION5\n* Account: WORKSTATION5\\wardog\n\n**Attack steps:**\n1. **Defense Evasion:** Clears event logs to hide activity.\n2. **Command and Scripting / Ingress Tool Transfer:** PowerShell connects to GitHub/Raw GitHub to download/drop a payload (`C:\\ProgramData\\T1055.dll`).\n3. **Execution:** PowerShell spawns an instance of `notepad.exe`.\n4. **Defense Evasion / Privilege Escalation (Process Injection):** The built-in Windows utility `mavinject.exe` is invoked by PowerShell to inject `T1055.dll` into the `notepad.exe` process space.\n\n**MITRE ATT&CK techniques:**\n* T1070.001: Clear Windows Event Logs (Cleared security and system logs to impede investigation)\n* T1059.001: PowerShell (Used interactive PowerShell to download payloads and execute commands)\n* T1105: Ingress Tool Transfer (Downloaded files from GitHub/raw.githubusercontent.com)\n* T1055.001: DLL Injection via mavinject.exe (Injected malicious DLL into a legitimate notepad.exe process)\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `mavinject.exe`, `notepad.exe`, `Sysmon.exe`\n* **File paths:** `C:\\ProgramData\\T1055.dll`, `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\mavinject.exe`, `C:\\windows\\system32\\notepad.exe`\n* **IP addresses:** `192.168.2.5` (Source), `140.82.121.4`, `151.101.208.133` (Destination - GitHub)\n* **Domains:** `github.com`, `raw.githubusercontent.com`\n* **Hashes (DLL):** MD5: `02B502B00CFBC8A45EA828E7A6AF3E11`, SHA256: `A99AB9D23883CB0A9D392C220DEBDCBB9D8B34C36EA6AB1E4EF4923C3BE4A800`\n\n**Recommended checks:**\n* Inspect network traffic to determine if additional payloads were exfiltrated or downloaded from the external IP addresses.\n* Review endpoint telemetry prior to `09:40:38` to identify initial access vectors before the logs were cleared.\n* Audit other endpoints for the presence of `T1055.dll` in `C:\\ProgramData\\` or unexpected executions of `mavinject.exe`.",
+ "input_tokens": 34806,
+ "output_tokens": 866,
+ "seconds": 4.0,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

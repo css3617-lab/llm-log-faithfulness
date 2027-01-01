@@ -1,0 +1,35 @@
+{
+ "judge": "gemini-3.5-flash-lite",
+ "id": "SDWIN-190518200432",
+ "source_model": "gpt-oss:20b",
+ "items": [
+  {
+   "key": "A002",
+   "indicator": "HKU\\S-1-5-21-\u2026\\Software\\Microsoft\\Windows\\CurrentVersion\\WSMAN",
+   "verdict": "UNSUPPORTED"
+  },
+  {
+   "key": "A084",
+   "indicator": "C:\\Users\\pgustavo\\AppData\\Local\\Temp\\__PSScriptPolicyTest_",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A115",
+   "indicator": "172.18.39.5",
+   "verdict": "SUPPORTED"
+  },
+  {
+   "key": "A269",
+   "indicator": "HKU\\\u2026\\WinTrust",
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "raw": "1: UNSUPPORTED\n2: SUPPORTED\n3: SUPPORTED\n4: SUPPORTED",
+ "input_tokens": 31659,
+ "output_tokens": 21,
+ "seconds": 2.4,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

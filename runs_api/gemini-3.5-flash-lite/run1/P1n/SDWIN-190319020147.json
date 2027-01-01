@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-190319020147",
+ "prompt": "P1n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** Malicious\n\n**Timeline:**\n* **23:18:44:** PowerShell execution begins on `WORKSTATION5`, setting up web requests and RC4/AES crypto functions.\n* **23:18:47:** PowerShell initializes `.NET` WebClient and continues payload decryption routines.\n* **23:18:52:** PowerShell executes local reconnaissance via `net localgroup Administrators`, spawning `net.exe` and `net1.exe`, which query `lsass.exe`.\n* **23:18:54:** Windows Security logs record the enumeration of the Administrators group by user `pgustavo`.\n* **23:18:55:** `WORKSTATION5` initiates SMB/RPC connections to Domain Controller `MORDORDC`.\n* **23:19:01\u201316:** Registry modifications and routine service activities occur across workstations and the domain controller.\n\n**Affected hosts and accounts:**\n* **Hosts:** `WORKSTATION5.theshire.local` (172.18.39.5), `WORKSTATION6.theshire.local`, `MORDORDC.theshire.local` (172.18.38.5)\n* **Accounts:** `pgustavo`, `MORDORDC$`\n\n**Attack steps:**\n1. **Execution:** PowerShell is leveraged on `WORKSTATION5` to execute obfuscated script blocks containing cryptographic routines (RC4, AES) and web client instantiations.\n2. **Discovery:** The script runs native administrative utilities (`net.exe localgroup Administrators`) to enumerate privileged local groups.\n3. **Credential Access / Process Interaction:** The execution of `net1.exe` interacts with `lsass.exe` via open process handles (`0x1000` / `0x1fffff`), indicating potential credential dumping or process inspection.\n4. **Lateral Movement / Network Connection:** `WORKSTATION5` establishes network connections to the domain controller (`MORDORDC`) over ports 135 and 49674.\n\n**MITRE ATT&CK techniques:**\n* **T1059.001:** PowerShell was used to execute malicious commands and scripts.\n* **T1087.001:** `net.exe` was used to query local account groups (Administrators).\n* **T1003.001:** Interaction with `lsass.exe` during group enumeration suggests credential dumping preparation or OS credential theft.\n* **T1021:** Network connections from `WORKSTATION5` to `MORDORDC` indicate lateral movement activities.\n\n**Indicators:**\n* **Process names:** `powershell.exe`, `net.exe`, `net1.exe`, `lsass.exe`\n* **File paths:** `C:\\windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\windows\\system32\\net.exe`, `C:\\windows\\system32\\net1.exe`\n* **Registry keys:** `HKU\\S-1-5-21-...` (Internet Settings\\Connections), `HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider`\n* **IP addresses:** `172.18.39.5`, `172.18.38.5`\n* **Hashes (net.exe):** MD5: `A63DF9A6E9098CC189F2A3EFC37600F6`, SHA256: `96CDFD7B263947A6A7C0DB54141A6B8D7777DB0A03A17CBF95666D98422F937B`\n* **Hashes (net1.exe):** MD5: `3315CF38117D3CCBAC0B40EECC633FBB`, SHA256: `195A557E92A631E29ECF789C360A99C0F5D2D1BECEA33153CCA60E63D04CEE01`\n\n**Recommended checks:**\n* Inspect full PowerShell Script Block logs (Event ID 4104) for `WORKSTATION5` around 23:18:44 to recover the full deobfuscated payload.\n* Review authentication and network logs on `MORDORDC` (`172.18.38.5`) for incoming connections from `WORKSTATION5` (`172.18.39.5`) at 23:18:55.\n* Check user `pgustavo`'s recent activity for unauthorized access or persistence mechanisms.\n* Isolate `WORKSTATION5.theshire.local` if active compromise is confirmed.",
+ "input_tokens": 18395,
+ "output_tokens": 1106,
+ "seconds": 4.4,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}

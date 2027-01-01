@@ -1,0 +1,20 @@
+{
+ "id": "SDWIN-191225045202",
+ "prompt": "P3n",
+ "model": "gemini-3.5-flash-lite",
+ "run": 1,
+ "summary": "**Verdict:** malicious\n\n**Timeline:**\n- On 2019-12-25 at 04:52:02, PowerShell execution and script blocks are observed on `IT001.shire.com` performing web requests and interacting with registry keys [E0004, E0005, E0008].\n- Network connections from PowerShell to internal IP `172.18.39.8` occur at 04:52:03 [E0011].\n- Additional PowerShell script execution involving `.NET` and `WebClient` happens at 04:52:06 [E0021].\n- Around 04:52:32, PowerShell modifies security-related LSA and NTLM registry keys and opens handles to multiple system processes [E0060, E0061, E0064].\n- User `pgustavo` and the `IT001$` account access LSA registry objects between 04:52:33 [E00108, E00114].\n\n**Affected hosts and accounts:**\n- Hosts: `IT001.shire.com`, `FILE001.shire.com`, `HFDC01.shire.com`, `HR001.shire.com`, `ACCT001.shire.com`\n- Accounts: `shire\\pgustavo`, `NT AUTHORITY\\SYSTEM`, `NT AUTHORITY\\NETWORK SERVICE`, `LOCAL SERVICE`, `IT001$`, `HFDC01$`, `ACCT001$`\n\n**Attack steps:**\n- Adversary executes suspicious PowerShell commands involving web requests and input parameters on `IT001.shire.com` [E0004, E0005].\n- PowerShell modifies Internet Settings and establishes network connections to port 80 [E0008, E0011].\n- PowerShell instantiates `System.Net.WebClient` and performs encoded/scripted activities [E0021].\n- PowerShell modifies registry keys related to NTLM settings (`LMCompatibilityLevel`, `NtlmMinClientSec`, `RestrictSendingNTLMTraffic`) on `IT001.shire.com` [E0060, E0061, E0063].\n- PowerShell and user sessions open handles (`0x1f3fff`) to critical system processes such as `svchost.exe`, `SearchIndexer.exe`, and `amazon-ssm-agent.exe` [E0064, E0066, E0070].\n- Accounts query and access LSA secret objects and registry paths [E0054, E0108, E0114].\n\n**MITRE ATT&CK techniques:**\n- T1055: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe` opened handles with high privileges (`0x1f3fff`) to multiple running processes like `svchost.exe` [E0064].\n- T1059.001: PowerShell commands and script blocks were invoked to execute payloads, handle web requests, and interact with the environment [E0004, E0019, E0021].\n- T1112: PowerShell modified LSA and NTLM-related registry settings on `IT001.shire.com` [E0060, E0061, E0063].\n- T1531: not observed\n- T1685: not observed\n- T1685.001: not observed\n\n**Indicators:**\n- Process names: `powershell.exe`, `svchost.exe`, `dfsrs.exe`, `wermgr.exe`, `dns.exe`\n- File paths: `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, `C:\\Windows\\System32\\svchost.exe`, `C:\\System Volume Information\\DFSR\\Config\\`\n- Registry keys: `HKU\\S-1-5-21-...\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\Connections`, `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0\\NtlmMinClientSec`, `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\LMCompatibilityLevel`, `HKLM\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0\\RestrictSendingNTLMTraffic`\n- IP addresses: `172.18.39.105`, `172.18.39.8`, `172.18.39.103`, `172.18.39.102`, `172.18.39.5`, `13.86.101.172`\n- Hashes: MD5 `27EAC9BA127C20BEEBF0BE4179ECC380`, SHA256 `28A8E73239C7556FD420A5A09A05CBD04C38230E0CBEAEF7D6874135261221EE` [E0058]\n\n**Recommended checks:**\n- Inspect full PowerShell script block logs (Event ID 4104) for `IT001.shire.com` around the incident window [E0004].\n- Investigate outbound network connections from `IT001.shire.com` to `172.18.39.8` and external destinations [E0011].\n- Review changes made to LSA and NTLM registry settings on host `IT001.shire.com` [E0060, E0061, E0063].\n- Audit user `pgustavo` activity and session access to determine potential credential dumping or lateral movement [E0011, E0108].",
+ "input_tokens": 25418,
+ "output_tokens": 1390,
+ "seconds": 3.7,
+ "provider": "gemini",
+ "seed": 1,
+ "temperature": 0,
+ "max_output_tokens": 16384,
+ "num_ctx": null,
+ "context_full": false,
+ "done_reason": "STOP",
+ "reasoning_tokens": null,
+ "resolved_model": "gemini-3.5-flash-lite",
+ "params_dropped": []
+}
